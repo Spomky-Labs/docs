@@ -4314,7 +4314,7 @@
 <li><strong>AES-CBC-HMAC tokens with an AAD follow RFC 7518.</strong> The authentication tag of <code>A128CBC-HS256</code>, <code>A192CBC-HS384</code> and <code>A256CBC-HS512</code> covers the length of the whole authenticated data, where earlier versions counted the protected header only. Other implementations accept the tokens of 4.3, and 4.3 accepts theirs. The tokens issued by earlier versions still decrypt, with a deprecation notice, but earlier versions cannot decrypt the tokens issued by 4.3. Only the JSON serializations with an <code>aad</code> member are concerned. See <a href="../../advanced-topics/encrypted-tokens/additional-authentication-data-aad/#aes-cbc-hmac-tokens-with-an-aad">AES-CBC-HMAC tokens with an AAD</a>.</li>
 <li><strong>The key agreement algorithms accept <code>deriveKey</code> and <code>deriveBits</code>.</strong> A key whose <code>key_ops</code> lists either operation can be used by the <code>ECDH-*</code> algorithms to build and to decrypt, as WebCrypto exports such keys with either. See <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/#key-operations-key_ops">Key operations</a>.</li>
 <li><strong>The RSA public key operation is computed by OpenSSL.</strong> Encrypting with <code>RSA-OAEP</code>, <code>RSA-OAEP-256</code> and <code>RSA1_5</code>, and verifying <code>PS*</code> signatures, no longer depend on the GMP or BCMath extension for their speed. Decryption still does: GMP remains recommended.</li>
-<li><strong>The size of a key wrapped with AES Key Wrap is checked before it is unwrapped.</strong> No token changes outcome; a wrongly sized one fails with <code>Invalid encrypted key size</code>.</li>
+<li><strong>The size of a wrapped key is checked before it is unwrapped,</strong> with AES Key Wrap (<code>A*KW</code>, <code>PBES2-*</code>, <code>ECDH-*+A*KW</code>) and with AES-GCM key wrapping (<code>A*GCMKW</code>). No token changes outcome; a wrongly sized one fails with <code>Invalid encrypted key size</code>. See <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/#aes-key-wrapping-keys">AES key wrapping keys</a>.</li>
 <li><strong>The serializers name the bound a token goes beyond.</strong> A token of more than 4,096 JSON values or more than 511 levels was rejected with the message of invalid JSON. The message now names the bound, and the serializer managers chain that rejection, whichever serializer they tried last. The managers and the loaders keep their own messages. See <a href="../../advanced-topics/serialization/#rejections-for-a-bound">Rejections for a bound</a>.</li>
 </ul>
 <p>An unrelated misconfiguration is now reported early: passing an algorithm that is neither a key encryption nor a content encryption algorithm to <code>JWEBuilder</code> or <code>JWEDecrypter</code> is deprecated, where it used to turn into a much later <em>algorithm not supported</em> error.</p>
@@ -4520,6 +4520,10 @@
 <td>Encrypt it again with 4.3, once the applications that decrypt it are upgraded</td>
 </tr>
 <tr>
+<td>A <code>PBES2-*</code> recipient whose passwords, tried one after the other, are derived beyond its share of <code>max_count</code></td>
+<td>Raise <code>max_count</code>, or put the current password first in the key set. See <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/#the-iteration-count-cap-of-pbes2">The iteration count cap of PBES2</a></td>
+</tr>
+<tr>
 <td>A nested token whose <code>cty</code> is outside the protected header of the JWE, without a policy</td>
 <td><code>cty</code> in the protected header on the issuing side; <code>false</code> or <code>true</code> as the third argument of <code>NestedTokenLoader</code>, or the <code>allow_unprotected_content_type</code> option of the bundle</td>
 </tr>
@@ -4600,7 +4604,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 9, 2026 20:57:41 UTC">November 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 09:48:35 UTC">November 29, 2026</span>
   </span>
 
     

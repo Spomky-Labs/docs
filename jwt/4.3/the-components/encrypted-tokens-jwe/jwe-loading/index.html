@@ -3423,7 +3423,7 @@
 <p class="admonition-title">Warning</p>
 <p>Without that argument, the number of recipients is not limited. Since 4.3, loading a token with more than 10 recipients without a maximum is deprecated: in 5.0, such a token is rejected unless a higher maximum is set. Setting a maximum, higher or lower than 10, silences the notice. The argument is read with <code>func_num_args()</code>/<code>func_get_arg(3)</code> until 5.0 declares it, with <code>JWELoader::DEFAULT_MAX_RECIPIENTS</code> (10) as its default value.</p>
 </div>
-<p>Since 4.2.6, the recipients of a token also share the iteration count cap of the <code>PBES2-*</code> algorithms: in a token with N recipients, a PBES2 recipient may request at most <code>max_count / N</code> iterations, <code>max_count</code> being the third argument of the constructor of the algorithm (1,000,000 by default). A recipient that requests more is not decrypted. Tokens with a single recipient are not affected, and tokens built with the default count of 4,096 iterations are still decrypted up to 244 recipients.</p>
+<p>Since 4.2.6, the recipients of a token also share the iteration count cap of the <code>PBES2-*</code> algorithms: in a token with N recipients, a PBES2 recipient may request at most <code>max_count / N</code> iterations, <code>max_count</code> being the third argument of the constructor of the algorithm (1,000,000 by default). A recipient that requests more is not decrypted. Tokens with a single recipient are not affected, and tokens built with the default count of 4,096 iterations are still decrypted up to 244 recipients. Since 4.3, the passwords of the key set tried for one recipient share that part as well: see <a href="../encryption-algorithms/#the-iteration-count-cap-of-pbes2">The iteration count cap of PBES2</a>.</p>
 <h2 id="jweloaderfactory-object">JWELoaderFactory object<a class="headerlink" href="#jweloaderfactory-object" title="Link to this section">&para;</a></h2>
 <p>The <code>JWELoaderFactory</code> object is able to create <code>JWELoader</code> objects on demand. It requires the following factories:</p>
 <ul>
@@ -3526,7 +3526,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 9, 2026 09:16:00 UTC">November 9, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 09:48:35 UTC">November 29, 2026</span>
   </span>
 
     
