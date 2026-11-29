@@ -118,7 +118,10 @@ $jwk = (new JWKFactory())->oct(256, ['alg' => 'A256KW', 'use' => 'enc']);
 
 The same goes for the experimental `A128CTR`, `A192CTR` and `A256CTR` (128, 192 and 256 bits) and `chacha20-poly1305` (256 bits) key encryption algorithms.
 
-Since 4.3, the decrypter also checks the size of a key wrapped with AES Key Wrap (`A*KW`, `PBES2-*` and `ECDH-*+A*KW`) before unwrapping it: any size but the CEK size plus 64 bits is rejected with `Invalid encrypted key size`.
+Since 4.3, the decrypter also checks the size of a wrapped key before unwrapping it, and rejects any other size with `Invalid encrypted key size`:
+
+* AES Key Wrap (`A*KW`, `PBES2-*` and `ECDH-*+A*KW`) adds 64 bits: the encrypted key must have the CEK size plus 64 bits;
+* AES-GCM key wrapping (`A*GCMKW`) adds nothing, because its tag is the `tag` header parameter: the encrypted key must have the CEK size.
 
 ### RSA keys
 
@@ -215,3 +218,25 @@ $algorithmManager = new AlgorithmManager([
     new PBES2HS256A128KW(16, 1024),
 ]);
 ```
+
+### The iteration count cap of PBES2
+
+The sender of a token chooses its iteration count, the `p2c` header parameter, and the decrypter derives each password it tries with that count. The third argument of the constructor, `max_count`, is the highest count accepted when decrypting: 1,000,000 by default. A token above it is rejected before any derivation.
+
+```php
+<?php
+
+use Jose\Component\Core\AlgorithmManager;
+use Jose\Component\Encryption\Algorithm\KeyEncryption\PBES2HS256A128KW;
+
+$algorithmManager = new AlgorithmManager([
+    new PBES2HS256A128KW(64, 600_000, 1_200_000), // salt size, count, max_count
+]);
+```
+
+The cap bounds what one token may cost, so it is shared:
+
+* **between the recipients of a token**, since 4.2.6: in a token with N recipients, each one may request at most `max_count / N` iterations. See [Maximum number of recipients](jwe-loading.md#maximum-number-of-recipients).
+* **between the passwords tried for a recipient**, since 4.3. The decrypter tries the keys of the key set one after the other, and each password costs one derivation at the count of the token: a token at the cap, decrypted with a key set holding 8 passwords, costs 8 derivations at the cap. Deriving more iterations in total than the share of the recipient is deprecated. From 5.0, the keys beyond the share are not tried. Only the keys that are derived count: keys of another type are left out, and so are keys whose `alg`, `use` or `key_ops` excludes the algorithm.
+
+To size the cap, multiply the count of the tokens you receive by the number of passwords they may have to go through. With the default count (4,096) and the default cap, 244 passwords can be tried. With 600,000 iterations and two passwords in rotation, set `max_count` to 1,200,000. Otherwise, put the current password first in the key set: a token encrypted for it is decrypted by the first derivation and triggers nothing.

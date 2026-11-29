@@ -34,7 +34,7 @@ Your algorithm will be available through the algorithm manager factory service a
 
 ## PBES2-\* algorithms
 
-When installed, the `PBES2-*` algorithms are available through the algorithm manager factory. They have the default configuration, i.e. a salt of 64 bytes and a count of 4096. If these values do not fit your needs, you can create a new algorithm service with your own values:
+When installed, the `PBES2-*` algorithms are available through the algorithm manager factory. They have the default configuration: a salt of 64 bytes, a count of 4096, and a maximum count of 1,000,000 accepted when decrypting. The maximum is the third argument; size it for the number of passwords in your key sets, as explained in [The iteration count cap of PBES2](../the-components/encrypted-tokens-jwe/encryption-algorithms.md#the-iteration-count-cap-of-pbes2). If these values do not fit your needs, you can create a new algorithm service with your own values:
 
 ```yaml
 services:

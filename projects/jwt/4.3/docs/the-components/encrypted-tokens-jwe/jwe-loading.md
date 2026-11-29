@@ -128,7 +128,7 @@ The value must be a positive integer. The compact and JSON Flattened serializati
 
     Without that argument, the number of recipients is not limited. Since 4.3, loading a token with more than 10 recipients without a maximum is deprecated: in 5.0, such a token is rejected unless a higher maximum is set. Setting a maximum, higher or lower than 10, silences the notice. The argument is read with `func_num_args()`/`func_get_arg(3)` until 5.0 declares it, with `JWELoader::DEFAULT_MAX_RECIPIENTS` (10) as its default value.
 
-Since 4.2.6, the recipients of a token also share the iteration count cap of the `PBES2-*` algorithms: in a token with N recipients, a PBES2 recipient may request at most `max_count / N` iterations, `max_count` being the third argument of the constructor of the algorithm (1,000,000 by default). A recipient that requests more is not decrypted. Tokens with a single recipient are not affected, and tokens built with the default count of 4,096 iterations are still decrypted up to 244 recipients.
+Since 4.2.6, the recipients of a token also share the iteration count cap of the `PBES2-*` algorithms: in a token with N recipients, a PBES2 recipient may request at most `max_count / N` iterations, `max_count` being the third argument of the constructor of the algorithm (1,000,000 by default). A recipient that requests more is not decrypted. Tokens with a single recipient are not affected, and tokens built with the default count of 4,096 iterations are still decrypted up to 244 recipients. Since 4.3, the passwords of the key set tried for one recipient share that part as well: see [The iteration count cap of PBES2](encryption-algorithms.md#the-iteration-count-cap-of-pbes2).
 
 ## JWELoaderFactory object
 
