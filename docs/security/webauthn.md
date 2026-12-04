@@ -11,6 +11,9 @@ line carries every fix.
 
 | Published | Advisory | Severity | Fixed in |
 |---|---|---|---|
+| 2026-12-04 | [Registration username check ignores user providers: account takeover](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-27jj-799j-9253) | High | 5.3.18 |
+| 2026-12-04 | [CurrentUserEntityGuesser binds passkeys to namesakes across user providers](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-xj53-6vp8-fg9v) | Medium | 5.3.18 |
+| 2026-12-04 | [x5c sent as a CBOR map bypasses attestation chain validation](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-3m9m-888v-4275) | Medium | 5.3.18 |
 | 2026-11-19 | [Default client override policy lets the client waive the attestation that a creation profile requests](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-473f-pfcw-p4h2) | Medium | 5.3.13 |
 | 2026-11-19 | [CheckMetadataStatement skips the attestation trust path verification under the null AAGUID](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-2jv3-c2vg-rhc4) | Medium | 5.3.13 |
 | 2026-11-19 | [webauthn-stimulus registration and authentication controllers send the PRF extension results to the server](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-79w9-wmw2-9hh3) | Medium | 5.3.15 |

@@ -304,6 +304,16 @@ The `allowed_origins` and `allow_subdomains` options of the `webauthn.controller
 
 When the `extensions` client override is enabled, which is the default of the deprecated `client_override_policy` node, the extensions sent by the client used to replace those of the profile. They are now added to them: an extension the profile sets keeps its value, and the client can neither remove nor replace it. The options helpers apply the same rule to the extensions set with `withExtensions()`. A client that relied on removing an extension of the profile gets it from now on: leave the extension out of the profile instead.
 
+## The client can no longer replace the `enterprise` attestation conveyance
+
+!!! info
+
+    **Changed in v5.4.0**
+
+When a creation profile, a creation controller or the options helper asks for the `enterprise` attestation conveyance, the options keep it whatever the client sends. Until v5.3.x, the default [client override policy](../symfony-bundle/advanced-behaviors/client-override-policy.md) let the client obtain `indirect` or `direct` instead, and `none` when the application allowed it. The trust anchors pinned for enterprise attestations, new in 5.4.0, apply when the stored options say `enterprise`, so that choice is now the one of the server alone.
+
+Only applications that ask for `enterprise` on the server and send another `attestation` member from their front end are affected. To offer another conveyance, select on the server a profile, a creation controller or a helper call that does not ask for `enterprise`. A custom `PublicKeyCredentialCreationOptionsBuilder` has to pass the conveyance of the server as the third argument of `ClientOverridePolicy::getEffectiveValue()`.
+
 ## Other changes
 
 Opt-in features, nothing to do on your side unless you want them:

@@ -90,6 +90,12 @@ webauthn:
 
     A creation controller that relied on it to add a credential to an existing account named in the request body now stores the credential under a new user handle. Identify the account with `CurrentUserEntityGuesser`, or with a guesser of your own bound to a route behind an access control, as in the examples above.
 
+!!! danger
+
+    **Changed in v5.3.18:** `CurrentUserEntityGuesser` refuses a signed-in user that is not the account passkeys sign in to ([GHSA-xj53-6vp8-fg9v](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-xj53-6vp8-fg9v)). It used to find the user entity from the identifier of the signed-in user only, and an identifier is unique within one user provider. When users could sign in through a user provider other than the one passkeys sign in with (another authenticator with its own `provider`, or another firewall), a user of that other provider with the same identifier as a passkey account received the creation options of that account and could register a passkey on it.
+
+    The guesser now loads the name of the entity with the user providers passkeys sign in with, and answers "Unable to find the user entity" when the account they load is not the signed-in user: an account of an unrelated class, or with other roles or another password. Applications with a single user provider, and users signed in through the provider their passkeys use, are not affected. If one person exists in two providers, implement `EquatableInterface` on the signed-in user class so that it recognises its counterpart, or use a guesser of your own.
+
 !!! info
 
     **Changed in v5.3.13:** the options issued by a creation or request controller are bound to it (`controllers.creation.<name>`, `controllers.request.<name>`), and so are those of a firewall (`firewall.<name>`). A result endpoint refuses the options issued by another endpoint, so a challenge obtained where user verification is only preferred can no longer be redeemed where it is required ([GHSA-g9ff-w9h6-7ff3](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-g9ff-w9h6-7ff3)). Options stored without scope by your own code are still accepted.

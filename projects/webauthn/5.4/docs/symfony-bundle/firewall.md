@@ -207,6 +207,18 @@ webauthn:
 
 TO BE WRITTEN
 
+!!! danger
+
+    **Changed in v5.3.18:** a registration through the firewall, or through a `WebauthnPassport` that allows registration, is refused with "The username already exists" when the user provider of the firewall (or the user loader of the badge) already returns a user for the requested username, even if the user entity repository reports it free ([GHSA-27jj-799j-9253](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-27jj-799j-9253)). From v4.2.0 to v5.3.17, only the user entity repository was asked, and the visitor was then signed in as the user that the provider returned for that username. When the provider knew an account the repository did not know (a chain provider with in-memory, LDAP or legacy accounts first), or compared usernames more loosely than the repository (letter case), a visitor who registered that username was signed in as the existing account.
+
+    To give its first passkey to an existing account, authenticate its owner first and use a [creation controller](advanced-behaviors/register-authenticators.md). A user provider must throw `UserNotFoundException` for a username that has no account yet.
+
+!!! danger
+
+    **One user entity repository for every firewall.** The user entity repository and the credential repository are shared by all the firewalls that enable `webauthn`, while each firewall loads the user of a session from its own user provider, by the name of the user entity. The usernames of your user entity repository are therefore a single namespace for the whole application: a user entity named `alice` signs in as the `alice` account of the provider of whichever `webauthn` firewall receives the assertion.
+
+    If two firewalls use different user providers, make sure that `findOneByUsername()` knows every account of every one of these providers, with the same comparison (letter case included), and that no username can exist in two of them for different people. Do not enable `webauthn` on a firewall whose accounts are unknown to the user entity repository.
+
 ## Authentication attributes
 
 The security token returned by the firewall sets some attributes depending on the assertion and the capabilities of the authenticator. The attributes are:

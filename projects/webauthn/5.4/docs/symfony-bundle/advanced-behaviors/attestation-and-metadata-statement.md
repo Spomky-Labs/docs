@@ -199,6 +199,8 @@ webauthn:
 
 When the creation options ask for `enterprise`, a full attestation must then chain up to one of these anchors, whether its AAGUID has a Metadata Statement or not. The status reports of the AAGUID still apply.
 
+The client cannot change that conveyance: an `enterprise` conveyance chosen by the server is kept whatever the [client override policy](client-override-policy.md) allows.
+
 An application serving several organizations pins the anchors of the organization a registration belongs to, for that verification only. The devices another organization manages are then refused:
 
 ```php linenums="1"

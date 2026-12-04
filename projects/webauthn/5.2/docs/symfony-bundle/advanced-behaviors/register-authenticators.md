@@ -84,6 +84,12 @@ webauthn:
 
     The option `hide_existing_credentials` should be `false` when adding authenticators from a secured area. Set `true` when this action is performed by anonymous users.
 
+!!! danger
+
+    **Fixed in v5.3.18 only:** `CurrentUserEntityGuesser` finds the user entity from the identifier of the signed-in user only, and an identifier is unique within one user provider ([GHSA-xj53-6vp8-fg9v](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-xj53-6vp8-fg9v)). When users can sign in through a user provider other than the one passkeys sign in with (another authenticator with its own `provider`, or another firewall), a user of that other provider with the same identifier as a passkey account receives the creation options of that account and can register a passkey on it. No 5.2 release fixes it.
+
+    Upgrade to v5.3.18, or restrict the creation routes to a role only passkey accounts hold, or use a guesser of your own that checks the class of the signed-in user. Applications with a single user provider are not affected.
+
 ```yaml title="config/packages/security.yaml" linenums="1"
 security:
     access_control:

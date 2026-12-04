@@ -205,6 +205,18 @@ webauthn:
 
 TO BE WRITTEN
 
+!!! danger
+
+    **Fixed in v5.3.18 only:** a registration through the firewall, or through a `WebauthnPassport` that allows registration, decides that the requested username is free by asking the user entity repository only, then signs the visitor in as the user that the user provider of the firewall (or the user loader of the badge) returns for that username ([GHSA-27jj-799j-9253](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-27jj-799j-9253)). When the provider knows an account the repository does not know (a chain provider with in-memory, LDAP or legacy accounts first), or compares usernames more loosely than the repository (letter case), a visitor who registers that username is signed in as the existing account. No 5.2 release fixes it.
+
+    Upgrade to v5.3.18, or make `findOneByUsername()` of the user entity repository return an entity for every username the provider of the firewall knows, with the same comparison, or disable the registration on the firewall.
+
+!!! danger
+
+    **One user entity repository for every firewall.** The user entity repository and the credential repository are shared by all the firewalls that enable `webauthn`, while each firewall loads the user of a session from its own user provider, by the name of the user entity. The usernames of your user entity repository are therefore a single namespace for the whole application: a user entity named `alice` signs in as the `alice` account of the provider of whichever `webauthn` firewall receives the assertion.
+
+    If two firewalls use different user providers, make sure that `findOneByUsername()` knows every account of every one of these providers, with the same comparison (letter case included), and that no username can exist in two of them for different people. Do not enable `webauthn` on a firewall whose accounts are unknown to the user entity repository.
+
 ## Authentication attributes
 
 The security token returned by the firewall sets some attributes depending on the assertion and the capabilities of the authenticator. The attributes are:
