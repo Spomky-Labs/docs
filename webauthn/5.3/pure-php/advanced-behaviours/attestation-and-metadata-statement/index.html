@@ -2825,6 +2825,11 @@
 <p><strong>Changed in v5.3.13:</strong> the <code>x5c</code> entries of an attestation statement are always decoded as DER, as the specification requires (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-c9p6-r72h-rp3x">GHSA-c9p6-r72h-rp3x</a>). An entry that contained PEM text used to be passed on as it was, and pki-framework and OpenSSL do not read such text the same way: a packed or TPM attestation signed with a software key could be recorded as an attestation of a genuine model, and a <code>file://</code> entry could block a PHP worker. The packed, TPM and Android Key supports also verify the signature with the public key of the certificate they have just validated.</p>
 <p><code>CertificateToolbox::convertDERToPEM()</code> and <code>CertificateToolbox::convertAllDERToPEM()</code> now always treat their input as DER: PEM input is no longer returned unchanged. Code of your own that passes PEM to them has to pass DER instead.</p>
 </div>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p><strong>Changed in v5.3.18:</strong> the <code>x5c</code> of an attestation statement must be a CBOR array (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-3m9m-888v-4275">GHSA-3m9m-888v-4275</a>). From v5.3.14 to v5.3.17, the <code>packed</code>, <code>tpm</code>, <code>android-key</code> and <code>apple</code> formats also accepted a CBOR map, which the statement support and the certificate chain validation read differently: an attestation signed with a software key could be recorded as a chain-verified attestation of a genuine authenticator model. Such a statement is now refused, and <code>CertificateTrustPath</code> keeps its certificates as a list. Versions before v5.3.14 are not affected.</p>
+<p>If you rely on attestation, review the credentials registered with v5.3.14 to v5.3.17: a stored trust path whose <code>x5c</code> is not a list (keys other than 0 to n-1, in that order) was registered this way.</p>
+</div>
 <h2 id="ceremony-step-manager-factory">Ceremony step manager factory<a class="headerlink" href="#ceremony-step-manager-factory" title="Link to this section">&para;</a></h2>
 <p>The services described above must be set to the <a href="../../input-validation/">Ceremony Step Manager Factory</a>. The CSM you will create will verify the attestation statement sent by the authenticator.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -2880,7 +2885,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 17, 2026 20:44:56 UTC">November 17, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 10:33:56 UTC">December 4, 2026</span>
   </span>
 
     
