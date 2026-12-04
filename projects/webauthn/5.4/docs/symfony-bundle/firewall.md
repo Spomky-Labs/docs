@@ -203,6 +203,21 @@ webauthn:
                 options_path: '/login/webauthn/options'
 ```
 
+!!! info
+
+    **New in v5.4.0:** the `webauthn` authenticator of a firewall accepts the `provider` key that Symfony reads for every authenticator. The credentials of that firewall then sign in with the user provider it names, instead of the one of the firewall:
+
+    ```yaml title="config/packages/security.yaml"
+    security:
+        firewalls:
+            main:
+                provider: staff
+                webauthn:
+                    provider: passkey_accounts
+    ```
+
+    Without it, the authenticator uses the user provider of its firewall, as before. The `user_provider` key of the same node, which was never read, is deprecated: see the [migration guide](../migration/from-v5.3-to-v5.4.md#user_provider-option-of-the-webauthn-firewall). The `webauthn` firewall itself is deprecated since v5.2.0 in favor of a custom authenticator built on `WebauthnPassport`, as shown above.
+
 ## User registration
 
 TO BE WRITTEN

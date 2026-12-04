@@ -258,6 +258,24 @@ Use `isBackupEligible()` and `isBackedUp()` to read the backup flags.
 
     In 6.0.0 the serialized payload of `WebauthnToken` loses two entries, so a session created by a 5.x application cannot be unserialized by a 6.0 one. Plan to invalidate the existing sessions when you upgrade.
 
+### `user_provider` option of the `webauthn` firewall
+
+!!! warning
+
+    **Deprecated in v5.4.0**
+
+The `webauthn` node of a firewall declared a `user_provider` option that nothing read: the authenticator always received the user provider of its firewall. The node now accepts `provider`, the key Symfony reads for every authenticator, and `user_provider` is deprecated:
+
+```
+Since web-auth/webauthn-symfony-bundle 5.4.0: The child node "user_provider" at path "security.firewalls.main.webauthn" is deprecated. Please use "provider" instead.
+```
+
+Rename the key to `provider` if you want the credentials of the firewall to sign in with that user provider, or remove it to keep the user provider of the firewall.
+
+!!! danger
+
+    Until you do, the value of `user_provider` is copied to `provider`, so it is taken into account for the first time. An application that had set it, without effect until now, signs its passkeys in with the user provider it names instead of the one of the firewall, and a name that matches no user provider is refused when the container is built. When both keys are set, `provider` wins.
+
 ### Malformed serial number extension of the packed attestations
 
 !!! warning
