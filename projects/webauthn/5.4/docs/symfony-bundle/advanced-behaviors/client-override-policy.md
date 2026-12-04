@@ -76,7 +76,7 @@ webauthn:
 | `user_verification` | **disabled** | `required`, `preferred` | Whether the client can request a specific user verification level. Disabled by default to prevent downgrade attacks; `discouraged` is excluded from the defaults even when you enable the override. |
 | `authenticator_attachment` | enabled | `platform`, `cross-platform` | Whether the client can request a specific authenticator type |
 | `resident_key` | enabled | `required`, `preferred`, `discouraged` | Whether the client can request resident key behavior |
-| `attestation_conveyance` | enabled | `indirect`, `direct`, `enterprise` | Whether the client can request attestation preference. `none` is left out of the defaults since v5.3.13, see below. |
+| `attestation_conveyance` | enabled | `indirect`, `direct`, `enterprise` | Whether the client can request attestation preference. `none` is left out of the defaults since v5.3.13, and an `enterprise` conveyance of the server is never replaced, see below. |
 | `extensions` | enabled | N/A | Whether the client can add extensions to those of the profile. The extensions of the profile are never removed nor replaced. |
 | `mediation` | **disabled** | `default`, `conditional` | Whether the client can request the [Conditional Create](../../pure-php/advanced-behaviours/conditional-create.md) flow (auto-register), opt-in. |
 
@@ -100,6 +100,12 @@ webauthn:
             attestation_conveyance:
                 allowed_values: ['none', 'indirect', 'direct', 'enterprise']
     ```
+
+!!! danger
+
+    **The `enterprise` conveyance of the server is never replaced.** When the profile, the creation controller or the options helper asks for `enterprise`, the options keep it whatever the client sends and whatever the allowed values are, `none` included. The [trust anchors pinned for enterprise attestations](attestation-and-metadata-statement.md#enterprise-attestation) apply when the stored options say `enterprise`, so this choice cannot be left to the client. Up to v5.3.x, a client could replace `enterprise` with another allowed value. To offer another conveyance, use a profile, a creation controller or a helper call that does not ask for `enterprise`, selected on the server.
+
+    A custom `PublicKeyCredentialCreationOptionsBuilder` that calls `ClientOverridePolicy::getEffectiveValue()` has to pass the conveyance of the server as the third argument to get this guarantee.
 
 !!! danger
 

@@ -140,6 +140,12 @@ $certificateChainValidator = PhpCertificateChainValidator::create(
 
     `CertificateToolbox::convertDERToPEM()` and `CertificateToolbox::convertAllDERToPEM()` now always treat their input as DER: PEM input is no longer returned unchanged. Code of your own that passes PEM to them has to pass DER instead.
 
+!!! danger
+
+    **Changed in v5.3.18:** the `x5c` of an attestation statement must be a CBOR array ([GHSA-3m9m-888v-4275](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-3m9m-888v-4275)). From v5.3.14 to v5.3.17, the `packed`, `tpm`, `android-key` and `apple` formats also accepted a CBOR map, which the statement support and the certificate chain validation read differently: an attestation signed with a software key could be recorded as a chain-verified attestation of a genuine authenticator model. Such a statement is now refused, and `CertificateTrustPath` keeps its certificates as a list. Versions before v5.3.14 are not affected.
+
+    If you rely on attestation, review the credentials registered with v5.3.14 to v5.3.17: a stored trust path whose `x5c` is not a list (keys other than 0 to n-1, in that order) was registered this way.
+
 ## Ceremony step manager factory
 
 The services described above must be set to the [Ceremony Step Manager Factory](../input-validation.md). The CSM you will create will verify the attestation statement sent by the authenticator.
