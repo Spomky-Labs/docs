@@ -37,6 +37,90 @@ Framework until their release of December 2026.
 
 ## The waves at a glance
 
+Every library starts a new major version in December 2029, after Symfony 9.4 LTS. JWT Framework, WebAuthn
+Framework and Access Control Framework start their current series in December 2026, the others in December 2027.
+
+<div class="sl-roadmap-chart" style="overflow-x:auto;margin:1.5em 0"><svg viewBox="0 0 820 402" role="img" aria-labelledby="roadmap-waves-title roadmap-waves-desc" style="width:100%;min-width:640px;height:auto;font-size:14px">
+<title id="roadmap-waves-title">Every library changes its major version in December 2029, after Symfony 9.4 LTS</title>
+<desc id="roadmap-waves-desc">The series of each library from December 2026 to 2030. JWT Framework, WebAuthn Framework and Access Control Framework start theirs in December 2026; the other libraries end their previous series with fixes only and start theirs in December 2027, after Symfony 8.4 LTS. All of them start the next generation in December 2029, after Symfony 9.4 LTS.</desc>
+<line x1="212.5" x2="212.5" y1="28" y2="358" style="stroke:var(--doc-rule);stroke-width:1"/>
+<text x="212.5" y="20" text-anchor="middle" style="fill:var(--doc-text-secondary)">2027</text>
+<line x1="359.4" x2="359.4" y1="28" y2="358" style="stroke:var(--doc-rule);stroke-width:1"/>
+<text x="359.4" y="20" text-anchor="middle" style="fill:var(--doc-text-secondary)">2028</text>
+<line x1="506.6" x2="506.6" y1="28" y2="358" style="stroke:var(--doc-rule);stroke-width:1"/>
+<text x="506.6" y="20" text-anchor="middle" style="fill:var(--doc-text-secondary)">2029</text>
+<line x1="653.5" x2="653.5" y1="28" y2="358" style="stroke:var(--doc-rule);stroke-width:1"/>
+<text x="653.5" y="20" text-anchor="middle" style="fill:var(--doc-text-secondary)">2030</text>
+<line x1="200" x2="800" y1="28" y2="28" style="stroke:var(--doc-rule-strong);stroke-width:1.25"/>
+<line x1="340.4" x2="340.4" y1="36" y2="358" style="stroke:var(--doc-rule-strong);stroke-width:1.25;stroke-dasharray:5 4"/>
+<text x="335.4" y="46" text-anchor="end" font-size="12" style="fill:var(--doc-text-secondary)">Symfony 8.4 LTS</text>
+<line x1="634.6" x2="634.6" y1="36" y2="358" style="stroke:var(--doc-rule-strong);stroke-width:1.25;stroke-dasharray:5 4"/>
+<text x="629.6" y="46" text-anchor="end" font-size="12" style="fill:var(--doc-text-secondary)">Symfony 9.4 LTS</text>
+<text x="0" y="72.5" style="fill:var(--doc-text)">PKI Framework</text>
+<rect x="207.1" y="56" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="72.5" font-size="13" style="fill:var(--doc-text)">1.7, fixes only</text>
+<rect x="354.0" y="56" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="72.5" font-size="13" style="fill:var(--doc-text)">2.0 to 2.4</text>
+<rect x="648.2" y="56" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="72.5" font-size="13" style="fill:var(--doc-text)">3.x</text>
+<text x="0" y="106.5" style="fill:var(--doc-text)">CBOR PHP</text>
+<rect x="207.1" y="90" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="106.5" font-size="13" style="fill:var(--doc-text)">3.5, fixes only</text>
+<rect x="354.0" y="90" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="106.5" font-size="13" style="fill:var(--doc-text)">4.0 to 4.4</text>
+<rect x="648.2" y="90" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="106.5" font-size="13" style="fill:var(--doc-text)">5.x</text>
+<text x="0" y="140.5" style="fill:var(--doc-text)">COSE</text>
+<rect x="207.1" y="124" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="140.5" font-size="13" style="fill:var(--doc-text)">4.9, fixes only</text>
+<rect x="354.0" y="124" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="140.5" font-size="13" style="fill:var(--doc-text)">5.0 to 5.4</text>
+<rect x="648.2" y="124" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="140.5" font-size="13" style="fill:var(--doc-text)">6.x</text>
+<text x="0" y="174.5" style="fill:var(--doc-text)">JWT Framework</text>
+<rect x="207.1" y="158" width="438.1" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="215.1" y="174.5" font-size="13" style="fill:var(--doc-text)">5.0 to 5.4</text>
+<rect x="648.2" y="158" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="174.5" font-size="13" style="fill:var(--doc-text)">6.x</text>
+<text x="0" y="208.5" style="fill:var(--doc-text)">OTPHP</text>
+<rect x="207.1" y="192" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="208.5" font-size="13" style="fill:var(--doc-text)">11.6, fixes only</text>
+<rect x="354.0" y="192" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="208.5" font-size="13" style="fill:var(--doc-text)">12.0 to 12.4</text>
+<rect x="648.2" y="192" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="208.5" font-size="13" style="fill:var(--doc-text)">13.x</text>
+<text x="0" y="242.5" style="fill:var(--doc-text)">WebAuthn Framework</text>
+<rect x="207.1" y="226" width="438.1" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="215.1" y="242.5" font-size="13" style="fill:var(--doc-text)">6.0 to 6.4</text>
+<rect x="648.2" y="226" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="242.5" font-size="13" style="fill:var(--doc-text)">7.x</text>
+<text x="0" y="276.5" style="fill:var(--doc-text)">Web Push Framework</text>
+<rect x="207.1" y="260" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="276.5" font-size="13" style="fill:var(--doc-text)">3.3, fixes only</text>
+<rect x="354.0" y="260" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="276.5" font-size="13" style="fill:var(--doc-text)">4.0 to 4.4</text>
+<rect x="648.2" y="260" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="276.5" font-size="13" style="fill:var(--doc-text)">5.x</text>
+<text x="0" y="310.5" style="fill:var(--doc-text)">PWA Bundle</text>
+<rect x="207.1" y="294" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="310.5" font-size="13" style="fill:var(--doc-text)">1.6, fixes only</text>
+<rect x="354.0" y="294" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="310.5" font-size="13" style="fill:var(--doc-text)">2.0 to 2.4</text>
+<rect x="648.2" y="294" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="310.5" font-size="13" style="fill:var(--doc-text)">3.x</text>
+<text x="0" y="344.5" style="fill:var(--doc-text)">Access Control Framework</text>
+<rect x="207.1" y="328" width="438.1" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="215.1" y="344.5" font-size="13" style="fill:var(--doc-text)">1.0 to 1.4</text>
+<rect x="648.2" y="328" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="344.5" font-size="13" style="fill:var(--doc-text)">2.x</text>
+<rect x="200" y="380" width="18" height="12" rx="3" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="226" y="390" font-size="12" style="fill:var(--doc-text-secondary)">previous series, fixes only</text>
+<rect x="415" y="380" width="18" height="12" rx="3" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="441" y="390" font-size="12" style="fill:var(--doc-text-secondary)">series until Symfony 9.4 LTS</text>
+<rect x="630" y="380" width="18" height="12" rx="3" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656" y="390" font-size="12" style="fill:var(--doc-text-secondary)">next generation</text>
+</svg></div>
+
 | Library | Dec 2026 | Jun 2027 | Dec 2027 | Jun 2028 | Dec 2028 | Jun 2029 | Dec 2029 |
 |---|---|---|---|---|---|---|---|
 | [PKI Framework](#pki-framework) | 1.7 | — | **2.0** | 2.1 | 2.2 | 2.3 | 2.4 + **3.0** |
@@ -49,8 +133,7 @@ Framework until their release of December 2026.
 | [PWA Bundle](#pwa-bundle) | 1.6 | — | **2.0** | 2.1 | 2.2 | 2.3 | 2.4 + **3.0** |
 | [Access Control Framework](#access-control-framework) | 1.0 | 1.1 | 1.2 | — | 1.3 | — | 1.4 + **2.0** |
 
-Major versions are in bold. A dash is a wave without a minor version: the latest one keeps receiving fixes. Every
-library changes its major version in December 2029, after Symfony 9.4 LTS.
+Major versions are in bold. A dash is a wave without a minor version: the latest one keeps receiving fixes.
 
 ## PHP and Symfony
 
