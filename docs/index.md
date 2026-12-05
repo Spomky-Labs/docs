@@ -88,6 +88,12 @@ documentation is here for the day you read a stack trace or write a layer of you
 </a>
 </div>
 
+## Roadmap
+
+Minor versions in December and June, a new major version after each Symfony LTS, and the post-quantum steps:
+the [roadmap](roadmap.md) says when each library releases what, and the PHP and Symfony versions it supports.
+{ .sl-lead }
+
 ## Security
 
 A vulnerability is reported privately, never in a public issue. The [security page](security/index.md)
