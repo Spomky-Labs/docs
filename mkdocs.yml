@@ -169,6 +169,7 @@ extra:
 
 nav:
   - index.md
+  - roadmap.md
   - Security:
       - security/index.md
       - security/webauthn.md
