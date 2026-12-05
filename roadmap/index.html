@@ -1,0 +1,2081 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="When each library of Slabs releases its next minor and major versions, the PHP and Symfony versions each one supports, and the post-quantum steps, from December 2026 to December 2029.">
+      
+      
+        <meta name="author" content="Spomky-Labs">
+      
+      
+        <link rel="canonical" href="https://docs.spomky-labs.com/roadmap/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../security/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/brand/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Roadmap - Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M17%2013h-4v4h-2v-4H7v-2h4V7h2v4h4m-5-9A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/slabs-tokens.css">
+    
+      <link rel="stylesheet" href="../assets/stylesheets/slabs.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link rel="icon" href="../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#333334">
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Documentation">
+  <meta property="og:title" content="Roadmap · Documentation">
+  <meta property="og:description" content="When each library of Slabs releases its next minor and major versions, the PHP and Symfony versions each one supports, and the post-quantum steps, from December 2026 to December 2029.">
+  <meta property="og:url" content="https://docs.spomky-labs.com/roadmap/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slabs. Security you can build on.">
+  <meta name="twitter:card" content="summary_large_image"><script>
+    (function () {
+      var domain = new URL("/", location);
+      var get = window.__md_get, set = window.__md_set;
+      window.__md_get = function (key, storage, scope) {
+        return get(key, storage, key === "__palette" ? domain : scope);
+      };
+      window.__md_set = function (key, value, storage, scope) {
+        return set(key, value, storage, key === "__palette" ? domain : scope);
+      };
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#roadmap" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Documentation" class="md-header__button md-logo" aria-label="Documentation" data-md-component="logo">
+      <img class="sl-logo sl-logo--light" src="../assets/brand/slabs-logotype-couleur.svg" alt="" width="72" height="32">
+<img class="sl-logo sl-logo--dark" src="../assets/brand/slabs-logotype-inverse.svg" alt="" width="72" height="32">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Roadmap
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Follow the system theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Follow the system theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to the dark theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to the dark theme" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to the light theme"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to the light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Spomky-Labs/docs" title="Go to repository" class="md-source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    spomky-labs/docs
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Documentation" class="md-nav__button md-logo" aria-label="Documentation" data-md-component="logo">
+      <img class="sl-logo sl-logo--light" src="../assets/brand/slabs-logotype-couleur.svg" alt="" width="72" height="32">
+<img class="sl-logo sl-logo--dark" src="../assets/brand/slabs-logotype-inverse.svg" alt="" width="72" height="32">
+    </a>
+    Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Spomky-Labs/docs" title="Go to repository" class="md-source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    spomky-labs/docs
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open-source security libraries for PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-releases-are-planned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How releases are planned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-waves-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The waves at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#php-and-symfony" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHP and Symfony
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-quantum-cryptography" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-quantum cryptography
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The libraries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The libraries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pki-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PKI Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cbor-php" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CBOR PHP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        COSE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jwt-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JWT Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#otphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OTPHP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webauthn-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebAuthn Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-push-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Push Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pwa-bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PWA Bundle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-control-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access Control Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../security/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Security
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/webauthn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WebAuthn Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/jwt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWT Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/otphp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OTPHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/pki/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PKI Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/cbor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CBOR PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security/cose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    COSE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-releases-are-planned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How releases are planned
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-waves-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The waves at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#php-and-symfony" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHP and Symfony
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#post-quantum-cryptography" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Post-quantum cryptography
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The libraries
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The libraries">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pki-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PKI Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cbor-php" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CBOR PHP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        COSE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jwt-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JWT Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#otphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OTPHP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#webauthn-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebAuthn Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#web-push-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web Push Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pwa-bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PWA Bundle
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access-control-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access Control Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/docs/roadmap.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="roadmap">Roadmap<a class="headerlink" href="#roadmap" title="Link to this section">&para;</a></h1>
+<p>The libraries follow PHP and Symfony: minor versions in December and June, a new major version every two years
+after the Symfony LTS of November. This page is the plan as of 5 December 2026: dates are targets. The versions
+supported today are listed by each repository in <code>RELEASES.md</code>, or in <code>SECURITY.md</code> for JWT Framework and PKI
+Framework until their release of December 2026.</p>
+<h2 id="how-releases-are-planned">How releases are planned<a class="headerlink" href="#how-releases-are-planned" title="Link to this section">&para;</a></h2>
+<ol>
+<li><strong>Minor versions</strong> come in two waves a year: in December, after the Symfony release and the PHP branch of
+   November, and in June, after the Symfony release of May. A new Symfony version or PHP branch is supported from
+   the wave that follows its release; continuous integration tests it from its betas and release candidates, in
+   October and April.</li>
+<li><strong>Major versions</strong> come in December 2027 and December 2029, after Symfony 8.4 LTS and Symfony 9.4 LTS, never
+   in between. A major version has at most five minor versions, x.0 to x.4. As in Symfony, x.4 and (x+1).0 are
+   released the same day with the same features, and the major version only removes what x.4 deprecates.</li>
+<li><strong>One exception, in December 2026</strong>: WebAuthn Framework and JWT Framework release their x.4 and their next
+   major version from branches that are already open, and that series runs until December 2029. PKI Framework,
+   CBOR PHP, COSE, OTPHP, Web Push Framework and PWA Bundle, already past x.4, end their series with the minor
+   version of December 2026, which receives fixes only until their major version of December 2027.</li>
+<li><strong>PHP</strong>: a major version requires the PHP version of the latest Symfony major version. A minor version drops a
+   PHP branch only when that branch has reached its end of life on the date of the wave; Composer keeps the
+   previous minor version for applications that still run it.</li>
+<li><strong>Symfony</strong>: the previous LTS, the current LTS and the current major version. For the wave of December 2027,
+   <code>^7.4 || ^8.4 || ^9.0</code>.</li>
+<li><strong>Maintained versions</strong>: the latest minor version receives bug fixes, the one before it security fixes only. A
+   version replaced by a newer minor or major version receives security fixes for at most one year after that
+   release. Longer support is possible when it is funded, by sponsoring or by contract.</li>
+<li><strong>Release order</strong>: within a wave, a library is released after the libraries it depends on. PKI Framework comes
+   first, then CBOR PHP, COSE, JWT Framework, OTPHP, WebAuthn Framework, Web Push Framework, PWA Bundle and Access
+   Control Framework.</li>
+</ol>
+<h2 id="the-waves-at-a-glance">The waves at a glance<a class="headerlink" href="#the-waves-at-a-glance" title="Link to this section">&para;</a></h2>
+<p>Every library starts a new major version in December 2029, after Symfony 9.4 LTS. JWT Framework, WebAuthn
+Framework and Access Control Framework start their current series in December 2026, the others in December 2027.</p>
+<div class="sl-roadmap-chart" style="overflow-x:auto;margin:1.5em 0"><svg viewBox="0 0 820 402" role="img" aria-labelledby="roadmap-waves-title roadmap-waves-desc" style="width:100%;min-width:640px;height:auto;font-size:14px">
+<title id="roadmap-waves-title">Every library changes its major version in December 2029, after Symfony 9.4 LTS</title>
+<desc id="roadmap-waves-desc">The series of each library from December 2026 to 2030. JWT Framework, WebAuthn Framework and Access Control Framework start theirs in December 2026; the other libraries end their previous series with fixes only and start theirs in December 2027, after Symfony 8.4 LTS. All of them start the next generation in December 2029, after Symfony 9.4 LTS.</desc>
+<line x1="212.5" x2="212.5" y1="28" y2="358" style="stroke:var(--doc-rule);stroke-width:1"/>
+<text x="212.5" y="20" text-anchor="middle" style="fill:var(--doc-text-secondary)">2027</text>
+<line x1="359.4" x2="359.4" y1="28" y2="358" style="stroke:var(--doc-rule);stroke-width:1"/>
+<text x="359.4" y="20" text-anchor="middle" style="fill:var(--doc-text-secondary)">2028</text>
+<line x1="506.6" x2="506.6" y1="28" y2="358" style="stroke:var(--doc-rule);stroke-width:1"/>
+<text x="506.6" y="20" text-anchor="middle" style="fill:var(--doc-text-secondary)">2029</text>
+<line x1="653.5" x2="653.5" y1="28" y2="358" style="stroke:var(--doc-rule);stroke-width:1"/>
+<text x="653.5" y="20" text-anchor="middle" style="fill:var(--doc-text-secondary)">2030</text>
+<line x1="200" x2="800" y1="28" y2="28" style="stroke:var(--doc-rule-strong);stroke-width:1.25"/>
+<line x1="340.4" x2="340.4" y1="36" y2="358" style="stroke:var(--doc-rule-strong);stroke-width:1.25;stroke-dasharray:5 4"/>
+<text x="335.4" y="46" text-anchor="end" font-size="12" style="fill:var(--doc-text-secondary)">Symfony 8.4 LTS</text>
+<line x1="634.6" x2="634.6" y1="36" y2="358" style="stroke:var(--doc-rule-strong);stroke-width:1.25;stroke-dasharray:5 4"/>
+<text x="629.6" y="46" text-anchor="end" font-size="12" style="fill:var(--doc-text-secondary)">Symfony 9.4 LTS</text>
+<text x="0" y="72.5" style="fill:var(--doc-text)">PKI Framework</text>
+<rect x="207.1" y="56" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="72.5" font-size="13" style="fill:var(--doc-text)">1.7, fixes only</text>
+<rect x="354.0" y="56" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="72.5" font-size="13" style="fill:var(--doc-text)">2.0 to 2.4</text>
+<rect x="648.2" y="56" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="72.5" font-size="13" style="fill:var(--doc-text)">3.x</text>
+<text x="0" y="106.5" style="fill:var(--doc-text)">CBOR PHP</text>
+<rect x="207.1" y="90" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="106.5" font-size="13" style="fill:var(--doc-text)">3.5, fixes only</text>
+<rect x="354.0" y="90" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="106.5" font-size="13" style="fill:var(--doc-text)">4.0 to 4.4</text>
+<rect x="648.2" y="90" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="106.5" font-size="13" style="fill:var(--doc-text)">5.x</text>
+<text x="0" y="140.5" style="fill:var(--doc-text)">COSE</text>
+<rect x="207.1" y="124" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="140.5" font-size="13" style="fill:var(--doc-text)">4.9, fixes only</text>
+<rect x="354.0" y="124" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="140.5" font-size="13" style="fill:var(--doc-text)">5.0 to 5.4</text>
+<rect x="648.2" y="124" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="140.5" font-size="13" style="fill:var(--doc-text)">6.x</text>
+<text x="0" y="174.5" style="fill:var(--doc-text)">JWT Framework</text>
+<rect x="207.1" y="158" width="438.1" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="215.1" y="174.5" font-size="13" style="fill:var(--doc-text)">5.0 to 5.4</text>
+<rect x="648.2" y="158" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="174.5" font-size="13" style="fill:var(--doc-text)">6.x</text>
+<text x="0" y="208.5" style="fill:var(--doc-text)">OTPHP</text>
+<rect x="207.1" y="192" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="208.5" font-size="13" style="fill:var(--doc-text)">11.6, fixes only</text>
+<rect x="354.0" y="192" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="208.5" font-size="13" style="fill:var(--doc-text)">12.0 to 12.4</text>
+<rect x="648.2" y="192" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="208.5" font-size="13" style="fill:var(--doc-text)">13.x</text>
+<text x="0" y="242.5" style="fill:var(--doc-text)">WebAuthn Framework</text>
+<rect x="207.1" y="226" width="438.1" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="215.1" y="242.5" font-size="13" style="fill:var(--doc-text)">6.0 to 6.4</text>
+<rect x="648.2" y="226" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="242.5" font-size="13" style="fill:var(--doc-text)">7.x</text>
+<text x="0" y="276.5" style="fill:var(--doc-text)">Web Push Framework</text>
+<rect x="207.1" y="260" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="276.5" font-size="13" style="fill:var(--doc-text)">3.3, fixes only</text>
+<rect x="354.0" y="260" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="276.5" font-size="13" style="fill:var(--doc-text)">4.0 to 4.4</text>
+<rect x="648.2" y="260" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="276.5" font-size="13" style="fill:var(--doc-text)">5.x</text>
+<text x="0" y="310.5" style="fill:var(--doc-text)">PWA Bundle</text>
+<rect x="207.1" y="294" width="143.9" height="24" rx="4" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="215.1" y="310.5" font-size="13" style="fill:var(--doc-text)">1.6, fixes only</text>
+<rect x="354.0" y="294" width="291.2" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="362.0" y="310.5" font-size="13" style="fill:var(--doc-text)">2.0 to 2.4</text>
+<rect x="648.2" y="294" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="310.5" font-size="13" style="fill:var(--doc-text)">3.x</text>
+<text x="0" y="344.5" style="fill:var(--doc-text)">Access Control Framework</text>
+<rect x="207.1" y="328" width="438.1" height="24" rx="4" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="215.1" y="344.5" font-size="13" style="fill:var(--doc-text)">1.0 to 1.4</text>
+<rect x="648.2" y="328" width="150.3" height="24" rx="4" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656.2" y="344.5" font-size="13" style="fill:var(--doc-text)">2.x</text>
+<rect x="200" y="380" width="18" height="12" rx="3" style="fill:var(--doc-text-secondary);fill-opacity:.12;stroke:var(--doc-text-secondary);stroke-width:1.25"/>
+<text x="226" y="390" font-size="12" style="fill:var(--doc-text-secondary)">previous series, fixes only</text>
+<rect x="415" y="380" width="18" height="12" rx="3" style="fill:var(--slabs-orange);fill-opacity:.22;stroke:var(--slabs-orange);stroke-width:1.5"/>
+<text x="441" y="390" font-size="12" style="fill:var(--doc-text-secondary)">series until Symfony 9.4 LTS</text>
+<rect x="630" y="380" width="18" height="12" rx="3" style="fill:var(--doc-text);fill-opacity:.08;stroke:var(--doc-text);stroke-width:1.25;stroke-dasharray:4 3"/>
+<text x="656" y="390" font-size="12" style="fill:var(--doc-text-secondary)">next generation</text>
+</svg></div>
+
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Dec 2026</th>
+<th>Jun 2027</th>
+<th>Dec 2027</th>
+<th>Jun 2028</th>
+<th>Dec 2028</th>
+<th>Jun 2029</th>
+<th>Dec 2029</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#pki-framework">PKI Framework</a></td>
+<td>1.7</td>
+<td>—</td>
+<td><strong>2.0</strong></td>
+<td>2.1</td>
+<td>2.2</td>
+<td>2.3</td>
+<td>2.4 + <strong>3.0</strong></td>
+</tr>
+<tr>
+<td><a href="#cbor-php">CBOR PHP</a></td>
+<td>3.5</td>
+<td>—</td>
+<td><strong>4.0</strong></td>
+<td>4.1</td>
+<td>4.2</td>
+<td>4.3</td>
+<td>4.4 + <strong>5.0</strong></td>
+</tr>
+<tr>
+<td><a href="#cose">COSE</a></td>
+<td>4.9</td>
+<td>—</td>
+<td><strong>5.0</strong></td>
+<td>5.1</td>
+<td>5.2</td>
+<td>5.3</td>
+<td>5.4 + <strong>6.0</strong></td>
+</tr>
+<tr>
+<td><a href="#jwt-framework">JWT Framework</a></td>
+<td>4.4 + <strong>5.0</strong></td>
+<td>5.1</td>
+<td>5.2</td>
+<td>—</td>
+<td>5.3</td>
+<td>—</td>
+<td>5.4 + <strong>6.0</strong></td>
+</tr>
+<tr>
+<td><a href="#otphp">OTPHP</a></td>
+<td>11.6</td>
+<td>—</td>
+<td><strong>12.0</strong></td>
+<td>12.1</td>
+<td>12.2</td>
+<td>12.3</td>
+<td>12.4 + <strong>13.0</strong></td>
+</tr>
+<tr>
+<td><a href="#webauthn-framework">WebAuthn Framework</a></td>
+<td>5.4 + <strong>6.0</strong></td>
+<td>6.1</td>
+<td>6.2</td>
+<td>—</td>
+<td>6.3</td>
+<td>—</td>
+<td>6.4 + <strong>7.0</strong></td>
+</tr>
+<tr>
+<td><a href="#web-push-framework">Web Push Framework</a></td>
+<td>3.3</td>
+<td>—</td>
+<td><strong>4.0</strong></td>
+<td>4.1</td>
+<td>4.2</td>
+<td>4.3</td>
+<td>4.4 + <strong>5.0</strong></td>
+</tr>
+<tr>
+<td><a href="#pwa-bundle">PWA Bundle</a></td>
+<td>1.6</td>
+<td>—</td>
+<td><strong>2.0</strong></td>
+<td>2.1</td>
+<td>2.2</td>
+<td>2.3</td>
+<td>2.4 + <strong>3.0</strong></td>
+</tr>
+<tr>
+<td><a href="#access-control-framework">Access Control Framework</a></td>
+<td>1.0</td>
+<td>1.1</td>
+<td>1.2</td>
+<td>—</td>
+<td>1.3</td>
+<td>—</td>
+<td>1.4 + <strong>2.0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Major versions are in bold. A dash is a wave without a minor version: the latest one keeps receiving fixes.</p>
+<h2 id="php-and-symfony">PHP and Symfony<a class="headerlink" href="#php-and-symfony" title="Link to this section">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>PHP</th>
+<th>Released</th>
+<th>Active support until</th>
+<th>Security support until</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8.6</td>
+<td>2026-11-19</td>
+<td>2028-12-31</td>
+<td>2030-12-31</td>
+</tr>
+<tr>
+<td>8.5</td>
+<td>2025-11-20</td>
+<td>2027-12-31</td>
+<td>2029-12-31</td>
+</tr>
+<tr>
+<td>8.4</td>
+<td>2024-11-21</td>
+<td>2026-12-31</td>
+<td>2028-12-31</td>
+</tr>
+<tr>
+<td>8.3</td>
+<td>2023-11-23</td>
+<td>2025-12-31</td>
+<td>2027-12-31</td>
+</tr>
+<tr>
+<td>8.2</td>
+<td>2022-12-08</td>
+<td>2024-12-31</td>
+<td>2026-12-31</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Symfony</th>
+<th>Kind</th>
+<th>PHP</th>
+<th>Released</th>
+<th>Bug fixes until</th>
+<th>Security fixes until</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9.4</td>
+<td>LTS</td>
+<td>not published</td>
+<td>Nov 2029</td>
+<td>Nov 2032</td>
+<td>Nov 2033</td>
+</tr>
+<tr>
+<td>9.0</td>
+<td>standard</td>
+<td>not published</td>
+<td>Nov 2027</td>
+<td>Jul 2028</td>
+<td>Jul 2028</td>
+</tr>
+<tr>
+<td>8.4</td>
+<td>LTS</td>
+<td>not published</td>
+<td>Nov 2027</td>
+<td>Nov 2030</td>
+<td>Nov 2031</td>
+</tr>
+<tr>
+<td>8.3</td>
+<td>standard</td>
+<td>8.4</td>
+<td>May 2027</td>
+<td>Jan 2028</td>
+<td>Jan 2028</td>
+</tr>
+<tr>
+<td>8.2</td>
+<td>standard</td>
+<td>8.4</td>
+<td>Nov 2026</td>
+<td>Jul 2027</td>
+<td>Jul 2027</td>
+</tr>
+<tr>
+<td>8.1</td>
+<td>standard</td>
+<td>8.4</td>
+<td>May 2026</td>
+<td>Jan 2027</td>
+<td>Jan 2027</td>
+</tr>
+<tr>
+<td>7.4</td>
+<td>LTS</td>
+<td>8.2</td>
+<td>Nov 2025</td>
+<td>Nov 2028</td>
+<td>Nov 2029</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>LTS</td>
+<td>8.1</td>
+<td>Nov 2023</td>
+<td>Nov 2026</td>
+<td>Nov 2027</td>
+</tr>
+</tbody>
+</table>
+<p>Symfony 9.0 has not published its PHP requirement: the major versions of December 2027 assume PHP 8.4, the
+requirement of Symfony 8, until it does. No date is published for the PHP branch after 8.6. Sources:
+<a href="https://www.php.net/supported-versions.php">php.net, supported versions</a> and
+<a href="https://symfony.com/releases">symfony.com/releases</a>.</p>
+<h2 id="post-quantum-cryptography">Post-quantum cryptography<a class="headerlink" href="#post-quantum-cryptography" title="Link to this section">&para;</a></h2>
+<p>The French cybersecurity agency (ANSSI) includes the quantum threat in its qualification requirements from 2027
+for the most critical products and from 2028 for the others, and expects no product without post-quantum
+cryptography to be deployed after the end of 2030. Its
+<a href="https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/">advisory of 1 December 2026</a>
+asks for hybrid mechanisms, the highest parameter sets, diverse hard problems and crypto-agility. Each wave
+delivers a step.</p>
+<table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>Library</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Released</td>
+<td>JWT Framework 4.3</td>
+<td>ML-DSA-44, ML-DSA-65 and ML-DSA-87 over the AKP key type (RFC 9964)</td>
+</tr>
+<tr>
+<td>Dec 2026</td>
+<td>COSE 4.9</td>
+<td>ML-DSA-44, ML-DSA-65 and ML-DSA-87 over the AKP key type (RFC 9964)</td>
+</tr>
+<tr>
+<td>Jun 2027</td>
+<td>JWT Framework 5.1</td>
+<td>SLH-DSA (<a href="https://github.com/web-token/jwt-framework/issues/842">#842</a>) and post-quantum key management for JWE through HPKE (<a href="https://github.com/web-token/jwt-framework/issues/841">#841</a>), experimental</td>
+</tr>
+<tr>
+<td>Dec 2027</td>
+<td>PKI Framework 2.0</td>
+<td>Certificates and CRLs signed with ML-DSA, RFC 9881 (<a href="https://github.com/Spomky-Labs/pki-framework/issues/145">#145</a>)</td>
+</tr>
+<tr>
+<td>Dec 2027</td>
+<td>COSE 5.0</td>
+<td>Composite ML-DSA (<a href="https://github.com/web-auth/cose-lib/issues/247">#247</a>); SLH-DSA, experimental (<a href="https://github.com/web-auth/cose-lib/issues/248">#248</a>)</td>
+</tr>
+<tr>
+<td>Dec 2027</td>
+<td>JWT Framework 5.2</td>
+<td>Composite ML-DSA (<a href="https://github.com/web-token/jwt-framework/issues/840">#840</a>); hybrid ML-KEM key management for JWE (<a href="https://github.com/web-token/jwt-framework/issues/841">#841</a>)</td>
+</tr>
+<tr>
+<td>Jun 2028 to Jun 2029</td>
+<td>PKI Framework 2.1 to 2.3</td>
+<td>Composite ML-DSA and SLH-DSA in certificates</td>
+</tr>
+<tr>
+<td>Jun 2028 to Jun 2029</td>
+<td>COSE 5.1 to 5.3</td>
+<td>ML-KEM, as the IETF work progresses</td>
+</tr>
+<tr>
+<td>Dec 2028</td>
+<td>JWT Framework 5.3, WebAuthn Framework 6.3</td>
+<td>The post-quantum algorithms become stable once IANA registers them; WebAuthn verifies the post-quantum algorithms of authenticators once they exist</td>
+</tr>
+</tbody>
+</table>
+<p>ML-DSA requires PHP 8.4 and OpenSSL 3.5; on other platforms <code>isSupported()</code> returns <code>false</code> and the bundles do not
+register the algorithms. OTPHP is not concerned: TOTP and HOTP rest on HMAC, where only the size of the secret matters.
+The message encryption (RFC 8291) and VAPID of Web Push rest on ECDH and ECDSA P-256: their migration depends on
+browsers and push services.</p>
+<h2 id="the-libraries">The libraries<a class="headerlink" href="#the-libraries" title="Link to this section">&para;</a></h2>
+<h3 id="pki-framework">PKI Framework<a class="headerlink" href="#pki-framework" title="Link to this section">&para;</a></h3>
+<p>PKI Framework is released first in every wave, as the other libraries depend on it. 1.7 ends the 1.x series and
+2.0 brings ML-DSA certificates.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Wave</th>
+<th>PHP</th>
+<th>Symfony</th>
+<th>What it brings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.7</td>
+<td>Dec 2026</td>
+<td>≥ 8.1</td>
+<td>6.4, 7.x, 8.x</td>
+<td>Last 1.x minor version; the supported versions move to <code>RELEASES.md</code></td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>Dec 2027</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>ML-DSA in certificates and CRLs, RFC 9881 (<a href="https://github.com/Spomky-Labs/pki-framework/issues/145">#145</a>); the 1.x deprecations removed</td>
+</tr>
+<tr>
+<td>2.1 to 2.3</td>
+<td>Jun 2028 to Jun 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Composite ML-DSA and SLH-DSA in certificates</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Dec 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Last 2.x minor version, released with 3.0</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>Dec 2029</td>
+<td>as Symfony 10</td>
+<td>8.4, 9.4, 10.x</td>
+<td>Next generation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cbor-php">CBOR PHP<a class="headerlink" href="#cbor-php" title="Link to this section">&para;</a></h3>
+<p>3.5 ends the 3.x series, and 4.0 aligns its PHP requirement on the other libraries: CBOR PHP still runs on PHP 8.0.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Wave</th>
+<th>PHP</th>
+<th>Symfony</th>
+<th>What it brings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.5</td>
+<td>Dec 2026</td>
+<td>≥ 8.0</td>
+<td>6.4, 7.1+, 8.x</td>
+<td>Last 3.x minor version; the COSE countersignature tag 19 (RFC 9338); diagnostic notation (RFC 8949 §8)</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>Dec 2027</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>The 4.0.x branch; the 3.x deprecations removed</td>
+</tr>
+<tr>
+<td>4.1 to 4.3</td>
+<td>Jun 2028 to Jun 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>As needed</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Dec 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Last 4.x minor version, released with 5.0</td>
+</tr>
+<tr>
+<td>5.0</td>
+<td>Dec 2029</td>
+<td>as Symfony 10</td>
+<td>8.4, 9.4, 10.x</td>
+<td>Next generation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cose">COSE<a class="headerlink" href="#cose" title="Link to this section">&para;</a></h3>
+<p>4.9 ends the 4.x series with content encryption, key management and ML-DSA; 5.0 removes the message classes 4.8
+deprecates.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Wave</th>
+<th>PHP</th>
+<th>Symfony</th>
+<th>What it brings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.9</td>
+<td>Dec 2026</td>
+<td>≥ 8.1</td>
+<td>6.4, 7.x, 8.x</td>
+<td>Last 4.x minor version; content encryption and key management (RFC 9053); ML-DSA and AKP keys (RFC 9964); countersignatures (RFC 9338); hash envelope (RFC 9995); receipts (RFC 9942); RFC 3161 timestamps (RFC 9921); <code>typ</code> and CWT Claims (RFC 9596, RFC 9597); key thumbprints (RFC 9679)</td>
+</tr>
+<tr>
+<td>5.0</td>
+<td>Dec 2027</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Composite ML-DSA (<a href="https://github.com/web-auth/cose-lib/issues/247">#247</a>); SLH-DSA, experimental (<a href="https://github.com/web-auth/cose-lib/issues/248">#248</a>); the 4.x deprecations removed; PKI Framework 2</td>
+</tr>
+<tr>
+<td>5.1 to 5.3</td>
+<td>Jun 2028 to Jun 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>ML-KEM, as the IETF work progresses; experimental algorithms become stable once IANA registers them</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>Dec 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Last 5.x minor version, released with 6.0</td>
+</tr>
+<tr>
+<td>6.0</td>
+<td>Dec 2029</td>
+<td>as Symfony 10</td>
+<td>8.4, 9.4, 10.x</td>
+<td>Next generation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="jwt-framework">JWT Framework<a class="headerlink" href="#jwt-framework" title="Link to this section">&para;</a></h3>
+<p>4.4 and 5.0 are released together in December 2026, and the 5.x series runs until December 2029. The changes of 5.0
+are listed in <a href="https://github.com/web-token/jwt-framework/issues/717">#717</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Wave</th>
+<th>PHP</th>
+<th>Symfony</th>
+<th>What it brings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.4</td>
+<td>Dec 2026</td>
+<td>≥ 8.2</td>
+<td>7.x, 8.x</td>
+<td>Last 4.x minor version, released with 5.0: the same features, deprecations included; the supported versions move to <code>RELEASES.md</code></td>
+</tr>
+<tr>
+<td>5.0</td>
+<td>Dec 2026</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.x</td>
+<td>What 4.3 deprecates becomes an error: a second checker of the same claim, a loader factory without header checker manager, a <code>dir</code> key whose <code>key_ops</code> lacks the operation, a <code>dir</code> JWE without protected header and without <code>aad</code>; the 4.x deprecations removed</td>
+</tr>
+<tr>
+<td>5.1</td>
+<td>Jun 2027</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.x</td>
+<td>HPKE for JWE (<a href="https://github.com/web-token/jwt-framework/issues/729">#729</a>); SLH-DSA (<a href="https://github.com/web-token/jwt-framework/issues/842">#842</a>) and post-quantum key management (<a href="https://github.com/web-token/jwt-framework/issues/841">#841</a>), experimental</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>Dec 2027</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Symfony 9; composite ML-DSA (<a href="https://github.com/web-token/jwt-framework/issues/840">#840</a>); hybrid ML-KEM key management (<a href="https://github.com/web-token/jwt-framework/issues/841">#841</a>)</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>Dec 2028</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>The post-quantum algorithms become stable once IANA registers them</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>Dec 2029</td>
+<td>≥ 8.4</td>
+<td>8.4, 9.x</td>
+<td>Last 5.x minor version, released with 6.0</td>
+</tr>
+<tr>
+<td>6.0</td>
+<td>Dec 2029</td>
+<td>as Symfony 10</td>
+<td>8.4, 9.4, 10.x</td>
+<td>Next generation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="otphp">OTPHP<a class="headerlink" href="#otphp" title="Link to this section">&para;</a></h3>
+<p>11.6 ends the 11.x series, and 12.0 follows in December 2027. OTPHP uses Symfony utility components only.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Wave</th>
+<th>PHP</th>
+<th>Symfony</th>
+<th>What it brings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11.6</td>
+<td>Dec 2026</td>
+<td>≥ 8.1</td>
+<td>6.4, 7.x, 8.x</td>
+<td>Last 11.x minor version; faster code generation; PHP 8.6</td>
+</tr>
+<tr>
+<td>12.0</td>
+<td>Dec 2027</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>The 11.x deprecations removed</td>
+</tr>
+<tr>
+<td>12.1 to 12.3</td>
+<td>Jun 2028 to Jun 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>As needed</td>
+</tr>
+<tr>
+<td>12.4</td>
+<td>Dec 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Last 12.x minor version, released with 13.0</td>
+</tr>
+<tr>
+<td>13.0</td>
+<td>Dec 2029</td>
+<td>as Symfony 10</td>
+<td>8.4, 9.4, 10.x</td>
+<td>Next generation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="webauthn-framework">WebAuthn Framework<a class="headerlink" href="#webauthn-framework" title="Link to this section">&para;</a></h3>
+<p>5.4 and 6.0 are released together in December 2026, and the 6.x series runs until December 2029. <code>web-auth/ux</code>
+follows the same version numbers, in the same wave.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Wave</th>
+<th>PHP</th>
+<th>Symfony</th>
+<th>What it brings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.4</td>
+<td>Dec 2026</td>
+<td>≥ 8.2</td>
+<td>6.4, 7.x, 8.x</td>
+<td>Last 5.x minor version, released with 6.0; Secure Payment Confirmation; the credProtect, credBlob and minPinLength extensions; the signal API and the helpers of WebAuthn Level 3; enterprise attestation; the Doctrine mapping of the bundle deprecated; COSE 4.9 and its ML-DSA</td>
+</tr>
+<tr>
+<td>6.0</td>
+<td>Dec 2026</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.x</td>
+<td>The Doctrine mapping and <code>DoctrineCredentialSourceRepository</code> removed (<a href="https://github.com/web-auth/webauthn-framework/pull/1010">#1010</a>); the 5.x deprecations removed</td>
+</tr>
+<tr>
+<td>6.1</td>
+<td>Jun 2027</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.x</td>
+<td>As needed</td>
+</tr>
+<tr>
+<td>6.2</td>
+<td>Dec 2027</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Symfony 9; COSE 5</td>
+</tr>
+<tr>
+<td>6.3</td>
+<td>Dec 2028</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>The post-quantum algorithms of authenticators once they exist, composite ML-DSA through COSE</td>
+</tr>
+<tr>
+<td>6.4</td>
+<td>Dec 2029</td>
+<td>≥ 8.4</td>
+<td>8.4, 9.x</td>
+<td>Last 6.x minor version, released with 7.0</td>
+</tr>
+<tr>
+<td>7.0</td>
+<td>Dec 2029</td>
+<td>as Symfony 10</td>
+<td>8.4, 9.4, 10.x</td>
+<td>Next generation</td>
+</tr>
+</tbody>
+</table>
+<p>5.4 receives security fixes until December 2027.</p>
+<h3 id="web-push-framework">Web Push Framework<a class="headerlink" href="#web-push-framework" title="Link to this section">&para;</a></h3>
+<p>3.3 ends the 3.x series, and 4.0 follows in December 2027.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Wave</th>
+<th>PHP</th>
+<th>Symfony</th>
+<th>What it brings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.3</td>
+<td>Dec 2026</td>
+<td>≥ 8.2</td>
+<td>6.4, 7.x, 8.x</td>
+<td>Last 3.x minor version; Declarative Web Push (<a href="https://github.com/Spomky-Labs/web-push/pull/88">#88</a>); the <code>WebPush\Bundle\Service</code> classes deprecated; Symfony 6.2 and 6.3 dropped</td>
+</tr>
+<tr>
+<td>4.0</td>
+<td>Dec 2027</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>The 3.x deprecations removed; JWT Framework 5 for VAPID</td>
+</tr>
+<tr>
+<td>4.1 to 4.3</td>
+<td>Jun 2028 to Jun 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Changes of the Push specifications</td>
+</tr>
+<tr>
+<td>4.4</td>
+<td>Dec 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Last 4.x minor version, released with 5.0</td>
+</tr>
+<tr>
+<td>5.0</td>
+<td>Dec 2029</td>
+<td>as Symfony 10</td>
+<td>8.4, 9.4, 10.x</td>
+<td>Next generation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pwa-bundle">PWA Bundle<a class="headerlink" href="#pwa-bundle" title="Link to this section">&para;</a></h3>
+<p>1.6 ends the 1.x series, and 2.0 follows in December 2027. A minor version can follow a change of the manifest or
+service worker specifications without waiting for a wave.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Wave</th>
+<th>PHP</th>
+<th>Symfony</th>
+<th>What it brings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.6</td>
+<td>Dec 2026</td>
+<td>≥ 8.2</td>
+<td>6.4, 7.x, 8.x</td>
+<td>Last 1.x minor version; localized manifest members; the <code>pwa:create:config</code> command; the Workbox version, the Workbox CDN and the bundled Stimulus controllers deprecated; PHP 8.6 and Symfony 8.2</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>Dec 2027</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>The 1.x deprecations removed; Web Push Framework 4</td>
+</tr>
+<tr>
+<td>2.1 to 2.3</td>
+<td>Jun 2028 to Jun 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Changes of the browser specifications</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>Dec 2029</td>
+<td>≥ 8.4</td>
+<td>7.4, 8.4, 9.x</td>
+<td>Last 2.x minor version, released with 3.0</td>
+</tr>
+<tr>
+<td>3.0</td>
+<td>Dec 2029</td>
+<td>as Symfony 10</td>
+<td>8.4, 9.4, 10.x</td>
+<td>Next generation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="access-control-framework">Access Control Framework<a class="headerlink" href="#access-control-framework" title="Link to this section">&para;</a></h3>
+<p>1.0 is the first release. Its requirements, PHP 8.4 and Symfony 8.1, already match those of December 2027, so
+Access Control Framework has no major version that year: its next one is 2.0, in December 2029.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Wave</th>
+<th>PHP</th>
+<th>Symfony</th>
+<th>What it brings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.0</td>
+<td>Dec 2026</td>
+<td>≥ 8.4</td>
+<td>8.1+</td>
+<td>First release</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>Jun 2027</td>
+<td>≥ 8.4</td>
+<td>8.1+</td>
+<td>Feedback from the first users; migrating from Symfony Security</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>Dec 2027</td>
+<td>≥ 8.4</td>
+<td>8.4, 9.x</td>
+<td>Symfony 8.4 LTS and 9.0; Symfony 8.1 to 8.3 dropped</td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>Dec 2028</td>
+<td>≥ 8.4</td>
+<td>8.4, 9.x</td>
+<td>New features</td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>Dec 2029</td>
+<td>≥ 8.4</td>
+<td>8.4, 9.x</td>
+<td>Last 1.x minor version, released with 2.0</td>
+</tr>
+<tr>
+<td>2.0</td>
+<td>Dec 2029</td>
+<td>as Symfony 10</td>
+<td>9.4, 10.x</td>
+<td>Next generation</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 5, 2026 09:40:46 UTC">December 5, 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="Previous: Open-source security libraries for PHP">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Open-source security libraries for PHP
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../security/" class="md-footer__link md-footer__link--next" aria-label="Next: Security">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Security
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+<div class="sl-footer">
+  <a class="sl-footer__signature" href="https://spomky-labs.com/" aria-label="Slabs, Security you can build on.">
+    <img src="../assets/brand/slabs-logotype-signature-inverse.svg" alt="" width="145" height="60">
+  </a>
+  <ul class="sl-footer__links">
+    
+      <li><a href="https://github.com/Spomky-Labs">Spomky-Labs on GitHub</a></li>
+    
+      <li><a href="https://github.com/web-auth">web-auth</a></li>
+    
+      <li><a href="https://github.com/web-token">web-token</a></li>
+    
+      <li><a href="https://packagist.org/packages/spomky-labs/">Packagist</a></li>
+    
+      <li><a href="https://github.com/sponsors/Spomky">Sponsor</a></li>
+    
+  </ul>
+  <p class="sl-footer__legal">
+    SPOMKY-LABS · Florent Morselli EI
+    
+      · <a href="/legal-notice/">Legal notice</a>
+    
+      · <a href="/privacy/">Privacy</a>
+    
+      · <a href="/contact/">Contact</a>
+    
+  </p>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "content.action.edit"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
