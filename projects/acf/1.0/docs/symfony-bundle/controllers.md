@@ -35,6 +35,19 @@ Two listeners answering the same attribute would ask the requester twice for one
 
 **What is lost, and it is confined.** Security's listener fills `setAttributes()`, `setSubject()` and `setAccessDecision()` on the exception it throws; this component's exception carries none of that. Nothing in Symfony reads those three accessors, so the loss only reaches application code that reads them in an `AccessDeniedHandlerInterface` or an error template.
 
+### A subject read from the request payload
+
+Until it is mapped, a `#[MapRequestPayload]`, `#[MapQueryString]` or `#[MapUploadedFile]` argument holds the attribute, not the object. When the subject reads such an argument, the listener maps it before the vote, as Security does since Symfony 8.2, and the voters receive the object:
+
+```php
+#[IsGranted('PUBLISH', 'draft')]
+public function publish(#[MapRequestPayload] Draft $draft): Response
+```
+
+The subject reads the argument when it names it, when it is an `Expression` that uses `args`, or when it is a closure. Mapping validates the payload, so an invalid one answers `422` before the vote. A check whose subject does not read the payload is answered first, and a refused requester gets a `403` before the payload is validated.
+
+The component follows the installed Security: with Symfony 8.1, nothing is mapped before the vote, and the voters receive the attribute.
+
 ## `isGranted()` and `denyAccessUnlessGranted()` without Security
 
 `AbstractController::isGranted()` and `denyAccessUnlessGranted()` raise a `LogicException` telling you to install SecurityBundle when Security is absent, whichever other stack the application registered. That check lives in FrameworkBundle, which this project does not patch.
