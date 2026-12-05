@@ -180,6 +180,7 @@ nav:
       - common-concepts/overview.md
       - common-concepts/the-subscription.md
       - common-concepts/the-notification.md
+      - common-concepts/declarative-web-push.md
       - common-concepts/the-status-report.md
       - common-concepts/vapid.md
       - common-concepts/exceptions.md

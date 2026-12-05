@@ -221,6 +221,11 @@ self.addEventListener('push', function(event) {
 });
 ```
 
+!!! tip
+
+    With [Declarative Web Push](declarative-web-push.md), the user agent displays the notification itself,
+    without any service worker.
+
 ## Best practices
 
 ### Choose appropriate TTL values
