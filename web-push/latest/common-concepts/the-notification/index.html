@@ -12,13 +12,13 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/web-push/3.2/common-concepts/the-notification/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/web-push/3.3/common-concepts/the-notification/">
       
       
         <link rel="prev" href="../the-subscription/">
       
       
-        <link rel="next" href="../the-status-report/">
+        <link rel="next" href="../declarative-web-push/">
       
       
         
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="Web Push Framework">
   <meta property="og:title" content="The notification · Web Push Framework">
   <meta property="og:description" content="Web push notifications for PHP and Symfony, after RFC 8030, RFC 8291 and RFC 8292.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/web-push/3.2/common-concepts/the-notification/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/web-push/3.2/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/web-push/3.3/common-concepts/the-notification/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/web-push/3.3/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 3.2, which is not the latest one.
+  You are reading the documentation of version 3.3, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -461,6 +461,8 @@
   
     
     
+      
+        
       
         
       
@@ -1002,6 +1004,42 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../declarative-web-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Declarative Web Push
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--new" title="Added in this version">
+    </span>
+  
+
+  
+
+      </a>
     </li>
   
 
@@ -1885,7 +1923,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/web-push/3.2/docs/common-concepts/the-notification.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/web-push/3.3/docs/common-concepts/the-notification.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -2096,6 +2134,11 @@
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="p">);</span>
 </span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="p">});</span>
 </span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>With <a href="../declarative-web-push/">Declarative Web Push</a>, the user agent displays the notification itself,
+without any service worker.</p>
+</div>
 <h2 id="best-practices">Best practices<a class="headerlink" href="#best-practices" title="Link to this section">&para;</a></h2>
 <h3 id="choose-appropriate-ttl-values">Choose appropriate TTL values<a class="headerlink" href="#choose-appropriate-ttl-values" title="Link to this section">&para;</a></h3>
 <p>The Time-To-Live (TTL) determines how long notifications are retained if the user is offline:</p>
@@ -2428,7 +2471,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 10:43:06 UTC">December 7, 2026</span>
   </span>
 
     
@@ -2483,13 +2526,13 @@
         
         
           
-          <a href="../the-status-report/" class="md-footer__link md-footer__link--next" aria-label="Next: The status report">
+          <a href="../declarative-web-push/" class="md-footer__link md-footer__link--next" aria-label="Next: Declarative Web Push">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                The status report
+                Declarative Web Push
               </div>
             </div>
             <div class="md-footer__button md-icon">

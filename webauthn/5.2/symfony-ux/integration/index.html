@@ -2290,6 +2290,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#events-of-the-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events of the controller
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2412,6 +2423,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#events-of-the-controller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events of the controller
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2461,7 +2483,7 @@
 <div class="language-twig highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="x">&lt;form action=</span><span class="cp">{{</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'app_login'</span><span class="o">)</span> <span class="cp">}}</span><span class="x"> method="post"</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="x">    </span><span class="cp">{{</span> <span class="nv">stimulus_controller</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus'</span><span class="o">,</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>        <span class="o">{</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>             <span class="nv">requestOptionsUrl</span><span class="o">:</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'webauthn.controller.request.request.login'</span><span class="o">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>             <span class="nv">requestOptionsUrl</span><span class="o">:</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'webauthn.controller.request.request.login'</span><span class="o">),</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>             <span class="nv">requestResultField</span><span class="o">:</span> <span class="s1">'input[name="assertion"]'</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>        <span class="o">}</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="o">)</span> <span class="cp">}}</span>
@@ -2490,6 +2512,72 @@
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="o">}</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="o">)</span> <span class="cp">}}</span>
 </span></code></pre></div>
+<h2 id="events-of-the-controller">Events of the controller<a class="headerlink" href="#events-of-the-controller" title="Link to this section">&para;</a></h2>
+<p>The controller, <code>@web-auth/webauthn-stimulus</code>, dispatches the following events on its element.
+They bubble, so a listener on <code>document</code> receives them. When <code>requestResultField</code> or <code>creationResultField</code>
+is set on a form, the form is submitted with the credential instead of being sent to the result URL, so
+the <code>success</code> events and the refusals of the result URL are not dispatched.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Detail</th>
+<th>Dispatched</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>webauthn:connect</code></td>
+<td><code>options</code>: the URLs and fields the controller was given</td>
+<td>When the controller connects</td>
+</tr>
+<tr>
+<td><code>webauthn:unsupported</code></td>
+<td>none</td>
+<td>When the <code>signin</code> or <code>signup</code> action runs in a browser without WebAuthn support</td>
+</tr>
+<tr>
+<td><code>webauthn:options:request</code></td>
+<td><code>data</code>: what is sent to the options URL</td>
+<td>Before the options are requested</td>
+</tr>
+<tr>
+<td><code>webauthn:options:success</code></td>
+<td><code>data</code>: the options</td>
+<td>When the options are received</td>
+</tr>
+<tr>
+<td><code>webauthn:options:failure</code></td>
+<td><code>optionsResponse</code></td>
+<td>When the options URL answers with an error status</td>
+</tr>
+<tr>
+<td><code>webauthn:authenticator:response</code></td>
+<td><code>response</code>: the credential</td>
+<td>When the authenticator answers, before anything is sent</td>
+</tr>
+<tr>
+<td><code>webauthn:assertion:success</code></td>
+<td><code>data</code>: the answer of <code>requestResultUrl</code></td>
+<td>When the result URL accepts the assertion</td>
+</tr>
+<tr>
+<td><code>webauthn:assertion:failure</code></td>
+<td><code>exception</code>, or nothing when the result URL refuses the assertion</td>
+<td>When the sign-in fails</td>
+</tr>
+<tr>
+<td><code>webauthn:attestation:success</code></td>
+<td><code>data</code>: the answer of <code>creationResultUrl</code></td>
+<td>When the result URL accepts the new credential</td>
+</tr>
+<tr>
+<td><code>webauthn:attestation:failure</code></td>
+<td><code>exception</code>, or nothing when the result URL refuses the credential</td>
+<td>When the registration fails</td>
+</tr>
+</tbody>
+</table>
 
 
 
@@ -2510,7 +2598,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 10:42:53 UTC">December 7, 2026</span>
   </span>
 
     

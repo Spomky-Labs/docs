@@ -1,83 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/contributing/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/contributing/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/fluent-syntax/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/fluent-syntax/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/license/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/license/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/requirements/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/requirements/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/common-concepts/exceptions/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/common-concepts/declarative-web-push/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/common-concepts/overview/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/common-concepts/exceptions/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/common-concepts/the-notification/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/common-concepts/overview/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/common-concepts/the-status-report/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/common-concepts/the-notification/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/common-concepts/the-subscription/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/common-concepts/the-status-report/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/common-concepts/vapid/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/common-concepts/the-subscription/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/the-library/advanced-service/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/common-concepts/vapid/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/the-library/example/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/the-library/advanced-service/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/the-library/installation/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/the-library/example/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/the-library/the-web-push-service/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/the-library/installation/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/the-symfony-bundle/configuration/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/the-library/the-web-push-service/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/the-symfony-bundle/doctrine/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/the-symfony-bundle/configuration/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/the-symfony-bundle/example/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/the-symfony-bundle/doctrine/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/the-symfony-bundle/installation/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/the-symfony-bundle/example/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/web-push/3.2/the-symfony-bundle/the-web-push-service/</loc>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/the-symfony-bundle/installation/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.spomky-labs.com/web-push/3.3/the-symfony-bundle/the-web-push-service/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
 </urlset>

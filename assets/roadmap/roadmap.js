@@ -14,6 +14,10 @@
  * security fixes, and a version replaced by a newer one security fixes only, for six months after the release that
  * replaces it. A month that reaches the end of a period is outside it.
  *
+ * A library with rhythm: false is outside the rhythm: it has no version beyond the ones LIBRARIES gives, and its
+ * latest version is maintained with no end date planned. monthsOfSecurityFixes replaces the six months for a library
+ * whose replaced versions get fewer, none for a 0.x version.
+ *
  * The calendar shows five years, from two years before the chosen date, and never starts before 2026. Bars are placed
  * through the --from and --to custom properties, in percent of those five years; roadmap.css draws them. Material's
  * instant navigation replaces the content without reloading the page, so the calendar is set up each time Material
@@ -139,6 +143,20 @@
       ],
     },
     {
+      name: 'AES Key Wrap',
+      rhythm: false,
+      versions: [['7.0', '2021-12', '≥ 8.0', '—']],
+    },
+    {
+      name: 'DBSC Bundle',
+      rhythm: false,
+      monthsOfSecurityFixes: 0,
+      versions: [
+        ['0.3', '2026-06', '≥ 8.2', '7.4, 8.x'],
+        ['0.4', '2026-12', '≥ 8.2', '7.4, 8.x'],
+      ],
+    },
+    {
       name: 'Access Control Framework',
       versions: [
         ['1.0', '2026-12', '≥ 8.4', '8.1+'],
@@ -190,6 +208,9 @@
    */
   const versionsOf = (library, until) => {
     const versions = [...library.versions];
+    if (library.rhythm === false) {
+      return versions;
+    }
     const [lastPlanned, lastWave, php, symfony] = versions[versions.length - 1];
     const firstMajor = majorOf(lastPlanned);
     const firstYear = Number(lastWave.slice(0, 4));
@@ -208,23 +229,25 @@
     return versions;
   };
 
-  const lifecycle = (versions) =>
+  const lifecycle = (library, versions) =>
     versions.map(([version, wave, php, symfony], index) => {
       const next = versions[index + 1];
       const released = toMonth(wave);
       if (next === undefined) {
-        return { version, released, php, symfony, bugFixesUntil: null, securityFixesUntil: null };
+        const end = library.rhythm === false ? Infinity : null;
+        return { version, released, php, symfony, bugFixesUntil: end, securityFixesUntil: end };
       }
       const bugFixesUntil = toMonth(next[1]);
-      const securityFixesUntil = bugFixesUntil + MONTHS_OF_SECURITY_FIXES;
+      const securityFixesUntil = bugFixesUntil + (library.monthsOfSecurityFixes ?? MONTHS_OF_SECURITY_FIXES);
       return { version, released, php, symfony, bugFixesUntil, securityFixesUntil };
     });
 
   /*
    * One bar per major version, from its first release to the first release of the next major version. The last group
-   * has no next major version; versionsOf() places it after the calendar, so it is left out.
+   * has no next major version; versionsOf() places it after the calendar, so it is left out, unless the library is
+   * outside the rhythm: its last group then runs with no end.
    */
-  const seriesOf = (entries) => {
+  const seriesOf = (library, entries) => {
     const groups = [];
     entries.forEach((entry) => {
       const group = groups[groups.length - 1];
@@ -234,13 +257,13 @@
         groups.push([entry]);
       }
     });
-    return groups.slice(0, -1).map((group, index) => {
+    return (library.rhythm === false ? groups : groups.slice(0, -1)).map((group, index) => {
       const first = group[0];
       const last = group[group.length - 1];
       return {
         kind: minorOf(first.version) === 0 ? 'series' : 'previous',
         from: first.released,
-        to: groups[index + 1][0].released,
+        to: groups[index + 1]?.[0].released ?? Infinity,
         label: group.length === 1 ? first.version : `${first.version} to ${last.version}`,
       };
     });
@@ -264,9 +287,9 @@
    * during its five years.
    */
   const timelineOf = (library, range) => {
-    const entries = lifecycle(versionsOf(library, range.to));
+    const entries = lifecycle(library, versionsOf(library, range.to));
     return {
-      series: seriesOf(entries).filter((series) => shown(series.from, series.to, range)),
+      series: seriesOf(library, entries).filter((series) => shown(series.from, series.to, range)),
       entries: entries.filter((entry) => shown(entry.released, entry.securityFixesUntil, range)),
     };
   };
@@ -274,6 +297,9 @@
   const statusOn = (entry, month) => {
     if (month < entry.released) {
       return { kind: 'planned', text: `Planned for ${monthName(entry.released)}` };
+    }
+    if (entry.bugFixesUntil === Infinity) {
+      return { kind: 'active', text: 'Bug and security fixes, no end date planned' };
     }
     if (month < entry.bugFixesUntil) {
       return { kind: 'active', text: `Bug and security fixes until ${monthName(entry.bugFixesUntil)}` };
@@ -292,6 +318,12 @@
   };
 
   const support = (entry) => {
+    if (entry.bugFixesUntil === Infinity) {
+      return 'bug and security fixes, no end date planned';
+    }
+    if (entry.securityFixesUntil === entry.bugFixesUntil) {
+      return `bug and security fixes until ${monthName(entry.bugFixesUntil)}`;
+    }
     const bugFixes =
       entry.bugFixesUntil > entry.released ? `bug and security fixes until ${monthName(entry.bugFixesUntil)}, ` : '';
     return `${bugFixes}security fixes until ${monthName(entry.securityFixesUntil)}`;
@@ -321,9 +353,10 @@
     placed(element('span', { className: `sl-calendar__bar sl-calendar__bar--${kind}`, ...properties }), from, to, range);
 
   const versionRow = (library, entry, range) => {
+    const symfony = entry.symfony === '—' ? '' : `Symfony ${entry.symfony}, `;
     const title =
       `${library.name} ${entry.version}: released in ${monthName(entry.released)}, PHP ${entry.php}, ` +
-      `Symfony ${entry.symfony}, ${support(entry)}.`;
+      `${symfony}${support(entry)}.`;
     const bars = [];
     if (shown(entry.released, entry.bugFixesUntil, range)) {
       bars.push(bar('active', entry.released, entry.bugFixesUntil, range, { title }));
@@ -456,6 +489,9 @@
             .filter(({ status }) => status.kind === kind)
             .map(({ entry }) => {
               const end = kind === 'active' ? entry.bugFixesUntil : entry.securityFixesUntil;
+              if (withEnd && end === Infinity) {
+                return `${entry.version}, no end date planned`;
+              }
               return withEnd ? `${entry.version}, until ${monthName(end)}` : entry.version;
             })
             .join('; ') || '—';
