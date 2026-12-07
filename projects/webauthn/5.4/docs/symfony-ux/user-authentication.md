@@ -68,6 +68,31 @@ When authenticators are available on the device and the browser is aware of them
 ) }}
 ```
 
+### Events of the combined controller
+
+The combined controller, `@web-auth/webauthn-stimulus`, dispatches the following events on its element.
+They bubble, so a listener on `document` receives them. When `requestResultField` or `creationResultField`
+is set on a form, the form is submitted with the credential instead of being sent to the result URL, so
+the `success` events and the refusals of the result URL are not dispatched.
+
+| Event | Detail | Dispatched |
+|-------|--------|------------|
+| `webauthn:connect` | `options`: the URLs and fields the controller was given | When the controller connects |
+| `webauthn:unsupported` | none | When the `signin` or `signup` action runs in a browser without WebAuthn support |
+| `webauthn:options:request` | `data`: what is sent to the options URL | Before the options are requested |
+| `webauthn:options:success` | `data`: the options | When the options are received |
+| `webauthn:options:failure` | `optionsResponse` | When the options URL answers with an error status |
+| `webauthn:authenticator:response` | `response`: the credential | When the authenticator answers, before anything is sent |
+| `webauthn:assertion:success` | `data`: the answer of `requestResultUrl` | When the result URL accepts the assertion |
+| `webauthn:assertion:failure` | `exception`, or nothing when the result URL refuses the assertion | When the sign-in fails |
+| `webauthn:attestation:success` | `data`: the answer of `creationResultUrl` | When the result URL accepts the new credential |
+| `webauthn:attestation:failure` | `exception`, or nothing when the result URL refuses the credential | When the registration fails |
+
+When the options carry the [`prf` extension](../webauthn-in-a-nutshell/extensions.md#4-pseudo-random-function-prf-extension),
+the credential of the `webauthn:authenticator:response` event holds the PRF results as base64url strings.
+Read them there: the controller leaves them out of what it sends to the server, in the hidden field as in
+the request to the result URL.
+
 ## Dedicated authentication controller
 
 !!! info
