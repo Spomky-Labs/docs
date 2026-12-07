@@ -37,5 +37,5 @@ the advisories that Packagist serves. From there:
 | [CBOR PHP](cbor.md) | `spomky-labs/cbor-php` |
 | [COSE](cose.md) | `web-auth/cose-lib` |
 
-The other libraries, Access Control Framework, PWA Bundle and Web Push Framework, have no published
-advisory.
+The other libraries, Access Control Framework, AES Key Wrap, DBSC Bundle, PWA Bundle and Web Push
+Framework, have no published advisory.
