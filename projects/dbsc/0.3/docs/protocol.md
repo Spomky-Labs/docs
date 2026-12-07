@@ -1,0 +1,153 @@
+---
+description: The registration header, the two endpoints, federated and unbound sessions
+---
+
+# Protocol and endpoints
+
+The bundle implements the server side of DBSC. The browser performs the cryptography; the server
+emits one header and answers two endpoints. Header names follow the current draft
+(`Secure-Session-*` and `Sec-Secure-Session-*`); they are exposed as constants on
+`SpomkyLabs\DbscBundle\Http\SecureSessionHeaders`.
+
+## 1. Registration header (at login)
+
+When a login passport carries a `DeviceBoundSessionBadge` (see
+[Additive mode](additive-mode.md#opting-in-the-badge-and-its-conditions)), the bundle adds a header to the response:
+
+```
+Secure-Session-Registration: (ES256 RS256);challenge="<value>";path="/dbsc/main/register"
+```
+
+It lists the accepted algorithms, a single-use challenge and the registration path. The header is
+emitted only when the badge is present, never on a device-bound re-authentication, so
+registration is not re-triggered on every request. A browser that does not understand the header
+ignores it.
+
+If the `DeviceBoundSessionBadge` carries an application-defined `authorization` value, it is added
+as an `authorization="<value>"` parameter:
+
+```
+Secure-Session-Registration: (ES256 RS256);challenge="<value>";path="/dbsc/main/register";authorization="<opaque>"
+```
+
+The browser must echo it back, unchanged, in the registration proof (an `authorization` claim). The
+server checks it matches the value bound to the challenge and rejects the proof otherwise. Use it to
+tie a registration to something only your backend can vouch for. Set it from your authenticator:
+
+```php
+$passport->addBadge((new DeviceBoundSessionBadge())->enable()->setAuthorization($value));
+```
+
+## 2. Registration endpoint
+
+```
+POST /dbsc/main/register
+Secure-Session-Response: <JWS>
+```
+
+The browser sends the proof in the `Secure-Session-Response` header (the request body is empty).
+It is a JWS with `typ: dbsc+jwt`, signed by the freshly generated device key, whose public part it
+embeds in a `jwk` protected header (an older draft used a `key` payload claim, still accepted as a
+fallback). The `jti` claim carries the challenge from the registration header.
+
+The server verifies the signature against the embedded key (proof of possession) and, when the
+proof carries an `aud` claim, checks it matches the endpoint URL the request was sent to (a missing
+claim is tolerated, since the single-use challenge already binds the proof to its context). It then
+consumes the challenge, records the binding (session identifier, public key, the authenticated user,
+a rotating cookie token) and responds as shown below.
+
+Registration is only granted to the interactive login that just happened:
+
+- the request must be authenticated, and not by a remembered credential (remember-me or a
+  device-bound cookie); otherwise it is refused with a `401`;
+- the challenge must be the one issued in the registration header at the login of that same user.
+  A challenge issued for another user, or by the refresh endpoint, is rejected.
+
+An authenticated session alone, for example a copied session cookie, is therefore not enough to
+bind a device key. Of the embedded key, only the public members of a supported key type (`EC`,
+`RSA`, `OKP`) are kept; an RSA key shorter than 2048 bits is refused.
+
+
+```
+HTTP/1.1 200 OK
+Set-Cookie: dbsc_session=<token>; Max-Age=600; Path=/; Secure; HttpOnly; SameSite=Lax
+
+{
+  "session_identifier": "<opaque id>",
+  "refresh_url": "/dbsc/main/refresh",
+  "scope": {
+    "origin": "https://example.com",
+    "include_site": false,
+    "scope_specification": [
+      { "type": "include", "domain": "example.com", "path": "/" }
+    ]
+  },
+  "credentials": [
+    { "type": "cookie", "name": "dbsc_session", "attributes": "Path=/; Secure; HttpOnly; SameSite=Lax" }
+  ]
+}
+```
+
+## 3. Refresh endpoint
+
+When the bound cookie nears expiry the browser calls the refresh endpoint. The exchange is two
+steps: a challenge, then a signed proof.
+
+First request, without a proof:
+
+```
+POST /dbsc/main/refresh
+Sec-Secure-Session-Id: <session_identifier>
+```
+
+The server answers with a fresh challenge. The status is `403` (a `4xx` other than `403` would make
+the browser terminate the session), and the challenge carries the session id in an `id` parameter:
+
+```
+HTTP/1.1 403 Forbidden
+Secure-Session-Challenge: "<value>";id="<session_identifier>"
+```
+
+Second request, with the signed challenge:
+
+```
+POST /dbsc/main/refresh
+Sec-Secure-Session-Id: <session_identifier>
+Secure-Session-Response: <JWS>
+```
+
+The server verifies the signature against the stored public key, consumes the challenge, rotates
+the cookie token and responds with the same session configuration document and a new
+`Set-Cookie`. The browser then resumes the request it had deferred.
+
+An invalid or stale proof is answered with a fresh challenge (`403`) so the browser retries. A
+challenge is only ever issued for a session that has a binding, and only accepted for the session it
+was issued for; a request naming an unknown session gets no challenge and is terminated straight
+away.
+Termination comes in two flavours. An **unknown** session (revoked, or cleaned up at logout) is
+answered with a terminating `4xx` (`401`): the browser ends the session and stops refreshing, and
+the existence of the session id is not confirmed. An **expired** session (its durable
+`session_lifetime` elapsed) is ended gracefully instead, with a `200` carrying a `continue: false`
+document and a cleared bound cookie, the spec's deliberate "this session is over" signal. Either
+way the device is signed out even though it still holds the device key, because the server no longer
+issues a fresh cookie for it.
+
+## Browser-skipped sessions
+
+When a supporting browser cannot run DBSC for a session (the refresh endpoint was unreachable,
+returned a server error, or a quota was exceeded) it lets the request through without the bound
+cookie and adds a `Secure-Session-Skipped` request header naming the reason and the session. The
+spec does not require the server to react; the bundle logs the occurrence (notice level) so you can
+spot a misbehaving or unreachable refresh endpoint. No application wiring is required.
+
+## Access control
+
+The two endpoints have opposite requirements: `refresh` must be publicly reachable (it
+authenticates through the device proof, not the session), while `register` runs right after an
+interactive login and must require authentication. The access control rules to declare are given
+in [Additive mode](additive-mode.md#access-control-for-the-endpoints).
+
+## Signature algorithms
+
+Proofs are JWS signed with `ES256` or `RS256` by default. The accepted set is configurable and is
+resolved from algorithms registered as services; see [Extending the bundle](extending.md#algorithms).

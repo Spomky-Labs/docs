@@ -67,6 +67,12 @@ Bundles that hand an application a capability of the web platform, configured ra
 <span class="sl-card__excerpt">Web push notifications for PHP and Symfony.</span>
 <span class="sl-card__meta">spomky-labs/web-push-lib</span>
 </a>
+<a class="sl-card" href="/dbsc/">
+<span class="sl-card__label">Sessions</span>
+<span class="sl-card__title">DBSC Bundle</span>
+<span class="sl-card__excerpt">Device Bound Session Credentials for Symfony: a stolen session cookie stops working on another machine.</span>
+<span class="sl-card__meta">spomky-labs/dbsc-bundle</span>
+</a>
 </div>
 
 ## The building blocks
@@ -85,6 +91,11 @@ documentation is here for the day you read a stack trace or write a layer of you
 <span class="sl-card__title">COSE</span>
 <span class="sl-card__excerpt">COSE signing, encryption and key management, after RFC 9052 and RFC 9053.</span>
 <span class="sl-card__meta">web-auth/cose-lib</span>
+</a>
+<a class="sl-card sl-card--compact" href="/aes-key-wrap/">
+<span class="sl-card__title">AES Key Wrap</span>
+<span class="sl-card__excerpt">A key encrypted with another key, after RFC 3394 and RFC 5649.</span>
+<span class="sl-card__meta">spomky-labs/aes-key-wrap</span>
 </a>
 </div>
 
