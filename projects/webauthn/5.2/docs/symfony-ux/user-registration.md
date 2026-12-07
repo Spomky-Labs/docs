@@ -161,38 +161,27 @@ The registration controller accepts the following options:
 |--------|------|----------|-------------|
 | `creationOptionsUrl` | string | Yes | URL to fetch credential creation options |
 | `creationResultField` | string | Yes | CSS selector for the hidden attestation field |
-| `autoRegister` | boolean | No | Automatically trigger registration on page load (default: false) |
-
-### Auto-register example
-
-Automatically start the registration process when the page loads:
-
-```twig linenums="1"
-{{ stimulus_controller('@web-auth/webauthn-stimulus',
-    {
-        autoRegister: true,
-        creationOptionsUrl: path('webauthn.controller.creation.request.new_user'),
-        creationResultField: 'input[name="attestation"]'
-    }
-) }}
-```
-
-!!! warning
-
-    Use `autoRegister` carefully as it immediately prompts the user for biometric authentication or security key interaction.
 
 ## Error handling
 
-Handle registration errors in your custom event listeners:
+The controller reports the outcome of a registration with the `webauthn:attestation:failure` and
+`webauthn:attestation:success` events; every event it dispatches is listed under
+[User authentication](integration.md#events-of-the-controller). With `creationResultField`, as in the
+examples above, the form is submitted with the credential, so only a failure of the ceremony itself is
+reported:
 
 ```javascript linenums="1"
-document.addEventListener('webauthn:registration:error', (event) => {
-    console.error('Registration failed:', event.detail);
-    alert('Could not register authenticator: ' + event.detail.message);
+document.addEventListener('webauthn:attestation:failure', (event) => {
+    console.error('Registration failed:', event.detail.exception);
 });
+```
 
-document.addEventListener('webauthn:registration:success', (event) => {
-    console.log('Registration successful!');
+Without it, the credential is sent to `creationResultUrl`, and its answer comes with
+`webauthn:attestation:success`, or with `webauthn:attestation:failure` and no detail when it is refused:
+
+```javascript linenums="1"
+document.addEventListener('webauthn:attestation:success', (event) => {
+    console.log('Registration successful!', event.detail.data);
 });
 ```
 

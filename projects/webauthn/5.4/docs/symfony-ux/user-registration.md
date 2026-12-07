@@ -164,6 +164,8 @@ The registration controller accepts the following options:
 
 The combined controller has no `autoRegister` option: Conditional Create is only available on the [dedicated registration controller](#conditional-create).
 
+The events the combined controller dispatches are listed under [User authentication](user-authentication.md#events-of-the-combined-controller).
+
 ## Dedicated registration controller
 
 !!! info
