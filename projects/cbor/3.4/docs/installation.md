@@ -28,10 +28,10 @@ it, registers its services and adds CBOR to the Serializer.
 
 ## Versions
 
-The library follows [semantic versioning](https://semver.org/) strictly, and keeps release branches for
-the most recent minor releases. Which ones are supported today is stated in
-[RELEASES.md](https://github.com/Spomky-Labs/cbor-php/blob/HEAD/RELEASES.md); how a security report is
-handled, in [SECURITY.md](https://github.com/Spomky-Labs/cbor-php/blob/HEAD/SECURITY.md).
+The library follows [semantic versioning](https://semver.org/) strictly. The maintained versions, and
+until when each one receives bug and security fixes, are listed on the
+[roadmap](https://docs.spomky-labs.com/roadmap/#calendar); how a security report is handled, in
+[SECURITY.md](https://github.com/Spomky-Labs/cbor-php/blob/HEAD/SECURITY.md).
 
 This site publishes one version of the documentation per supported branch. The selector in the header
 switches between them.

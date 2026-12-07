@@ -20,9 +20,8 @@ and what happens next.
 
 ## The code
 
-Pull requests go to the branch of the maintained line, which
-[`RELEASES.md`](https://github.com/web-auth/cose-lib/blob/HEAD/RELEASES.md#minor-release-support-matrix)
-names.
+Pull requests go to the branch of a maintained line; the
+[roadmap](https://docs.spomky-labs.com/roadmap/#calendar) lists them.
 
 - Write or update tests. A fix without a test that fails before it is not a fix.
 - The test suite, the coding standards, the static analysis and the mutation testing all run in the
