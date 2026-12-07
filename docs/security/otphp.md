@@ -11,6 +11,7 @@ line carries every fix.
 
 | Published | Advisory | Severity | Fixed in |
 |---|---|---|---|
+| 2026-12-05 | [Zero-padded numeric parameters in a provisioning URI make the factory spend quadratic CPU time](https://github.com/Spomky-Labs/otphp/security/advisories/GHSA-69fx-fc4h-wm83) | Medium | 11.4.5, 11.5.2 |
 | 2026-11-07 | [Label validation accepts an encoded colon at the start of the account name](https://github.com/Spomky-Labs/otphp/security/advisories/GHSA-h38w-h2gf-6qv2) | Low | 11.4.4, 11.5.1 |
 | 2026-11-07 | [TOTP::expiresIn() throws an uncaught TypeError for a provisioning URI with a future epoch and a very large period](https://github.com/Spomky-Labs/otphp/security/advisories/GHSA-4v5c-4hwq-6f6m) | Medium | 11.4.4, 11.5.1 |
 | 2026-11-07 | [Unbounded counter parameter in a provisioning URI triggers an uncaught TypeError in HOTP verification](https://github.com/Spomky-Labs/otphp/security/advisories/GHSA-526c-px8p-72x8) | Medium | 11.4.4, 11.5.1 |
