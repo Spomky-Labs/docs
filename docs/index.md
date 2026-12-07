@@ -90,8 +90,9 @@ documentation is here for the day you read a stack trace or write a layer of you
 
 ## Roadmap
 
-Minor versions in December and June, a new major version after each Symfony LTS, and the post-quantum steps:
-the [roadmap](roadmap.md) says when each library releases what, and the PHP and Symfony versions it supports.
+Minor versions in December and June, and a new major version after each Symfony LTS: the [roadmap](roadmap.md)
+says when each library releases them, which versions are maintained on a given date, and the PHP and Symfony
+versions they support.
 { .sl-lead }
 
 ## Security

@@ -1,0 +1,136 @@
+/*
+ * The roadmap page of the hub: the chart of the waves, whose marks take their colours from the tokens so that it
+ * follows the colour scheme, and the status selector that roadmap.js fills.
+ */
+
+.sl-roadmap-chart {
+  margin: 1.5em 0;
+  overflow-x: auto;
+}
+
+.sl-roadmap-chart svg {
+  font-size: 14px;
+  height: auto;
+  min-width: 640px;
+  width: 100%;
+}
+
+.sl-roadmap-chart__label {
+  fill: var(--doc-text);
+}
+
+.sl-roadmap-chart__note {
+  fill: var(--doc-text-secondary);
+}
+
+.sl-roadmap-chart__year {
+  stroke: var(--doc-rule);
+  stroke-width: 1;
+}
+
+.sl-roadmap-chart__axis {
+  stroke: var(--doc-rule-strong);
+  stroke-width: 1.25;
+}
+
+.sl-roadmap-chart__lts {
+  stroke: var(--doc-rule-strong);
+  stroke-dasharray: 5 4;
+  stroke-width: 1.25;
+}
+
+.sl-roadmap-chart__bar--series {
+  fill: var(--slabs-orange);
+  fill-opacity: 0.22;
+  stroke: var(--slabs-orange);
+  stroke-width: 1.5;
+}
+
+.sl-roadmap-chart__bar--previous {
+  fill: var(--doc-text-secondary);
+  fill-opacity: 0.12;
+  stroke: var(--doc-text-secondary);
+  stroke-width: 1.25;
+}
+
+.sl-roadmap-chart__bar--next {
+  fill: var(--doc-text);
+  fill-opacity: 0.08;
+  stroke: var(--doc-text);
+  stroke-dasharray: 4 3;
+  stroke-width: 1.25;
+}
+
+.sl-roadmap-status__form {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--slabs-space-base) * 4);
+  margin: calc(var(--slabs-space-base) * 6) 0 calc(var(--slabs-space-base) * 4);
+}
+
+.sl-roadmap-status__form label {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--slabs-space-base) * 2);
+}
+
+.sl-roadmap-status__form label > span,
+.md-typeset .sl-roadmap-status__date {
+  color: var(--doc-text-secondary);
+  font-family: var(--md-code-font-family);
+  font-size: var(--slabs-caption);
+  font-weight: 600;
+  letter-spacing: var(--slabs-label-tracking);
+  text-transform: uppercase;
+}
+
+.sl-roadmap-status__form :is(select, input) {
+  background-color: var(--doc-field);
+  border: 1px solid var(--doc-rule-strong);
+  border-radius: var(--slabs-radius-control);
+  color: var(--doc-text);
+  box-sizing: border-box;
+  font: inherit;
+  height: calc(var(--slabs-space-base) * 11);
+  padding: 0 calc(var(--slabs-space-base) * 3);
+}
+
+.sl-roadmap-status__form :is(select, input):focus-visible {
+  outline: 2px solid var(--slabs-orange);
+  outline-offset: 2px;
+}
+
+.sl-roadmap-status__form input {
+  color-scheme: light;
+}
+
+[data-md-color-scheme="slate"] .sl-roadmap-status__form input {
+  color-scheme: dark;
+}
+
+.sl-status::before {
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+  content: "";
+  display: inline-block;
+  height: 0.55em;
+  margin-right: 0.5em;
+  vertical-align: 0.05em;
+  width: 0.55em;
+}
+
+.sl-status--active::before {
+  background-color: var(--slabs-orange);
+  border-color: var(--slabs-orange);
+}
+
+.sl-status--security::before {
+  background-color: var(--doc-text-secondary);
+  border-color: var(--doc-text-secondary);
+}
+
+.sl-status--ended,
+.sl-status--planned {
+  color: var(--doc-text-secondary);
+}
