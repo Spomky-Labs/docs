@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/cbor/3.4/guide/indefinite-length/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/cbor/3.5/guide/indefinite-length/">
       
       
         <link rel="prev" href="../lists-and-maps/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="CBOR PHP">
   <meta property="og:title" content="Indefinite-length objects · CBOR PHP">
   <meta property="og:description" content="Strings, lists and maps whose length is not known in advance">
-  <meta property="og:url" content="https://docs.spomky-labs.com/cbor/3.4/guide/indefinite-length/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/cbor/3.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/cbor/3.5/guide/indefinite-length/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/cbor/3.5/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 3.4, which is not the latest one.
+  You are reading the documentation of version 3.5, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -1429,6 +1429,8 @@
       
         
       
+        
+      
     
     
     
@@ -1468,6 +1470,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../diagnostic-notation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostic notation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -1679,7 +1709,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/cbor/3.4/docs/guide/indefinite-length.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/cbor/3.5/docs/guide/indefinite-length.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -1723,6 +1753,15 @@ is to write.</p>
 <p>The same holds for normalization and iteration: code that reads a decoded document does not need to know
 which of the two forms it was written in. The decoder returns the class matching what it read, and both
 classes answer the same calls.</p>
+<p>When the parts themselves matter, <code>getChunks()</code> hands back the chunks of an indefinite-length byte or text
+string as they were carried, since 3.5.0: a list of <code>ByteStringObject</code> or of <code>TextStringObject</code>.</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">$text</span> <span class="o">=</span> <span class="nx">IndefiniteLengthTextStringObject</span><span class="o">::</span><span class="na">create</span><span class="p">()</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="o">-&gt;</span><span class="na">append</span><span class="p">(</span><span class="s1">'strea'</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="o">-&gt;</span><span class="na">append</span><span class="p">(</span><span class="s1">'ming'</span><span class="p">);</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nv">$text</span><span class="o">-&gt;</span><span class="na">getValue</span><span class="p">();</span>         <span class="c1">// "streaming"</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">count</span><span class="p">(</span><span class="nv">$text</span><span class="o">-&gt;</span><span class="na">getChunks</span><span class="p">());</span> <span class="c1">// 2</span>
+</span></code></pre></div>
 
 
 
@@ -1743,7 +1782,7 @@ classes answer the same calls.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 10:41:48 UTC">December 7, 2026</span>
   </span>
 
     

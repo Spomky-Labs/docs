@@ -1,135 +1,139 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/contributing/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/contributing/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/debugging/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/debugging/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/installation/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/diagnostic-notation/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/license/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/installation/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/performance/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/license/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/quick-reference/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/performance/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/specifications/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/quick-reference/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/bundle/configuration/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/specifications/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/bundle/context/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/bundle/configuration/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/bundle/extending/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/bundle/context/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/bundle/installation/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/bundle/extending/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/bundle/serializer/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/bundle/installation/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/bundle/services/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/bundle/serializer/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/concepts/normalization/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/bundle/services/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/concepts/the-data-model/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/concepts/normalization/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/examples/api-responses/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/concepts/the-data-model/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/examples/cose/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/examples/api-responses/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/examples/sensor-data/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/examples/cose/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/examples/webauthn/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/examples/sensor-data/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/guide/decoding/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/examples/webauthn/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/guide/encoding/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/guide/decoding/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/guide/errors/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/guide/encoding/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/guide/indefinite-length/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/guide/errors/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/guide/lists-and-maps/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/guide/indefinite-length/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/guide/streams/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/guide/lists-and-maps/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/tags/built-in/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/guide/streams/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/tags/examples/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/tags/built-in/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/tags/overview/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/tags/examples/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/tags/registering/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/tags/overview/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/tags/registry-tags/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/tags/registering/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/tags/registry/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/tags/registry-tags/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
-         <loc>https://docs.spomky-labs.com/cbor/3.4/tags/writing-a-tag/</loc>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/tags/registry/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.spomky-labs.com/cbor/3.5/tags/writing-a-tag/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
 </urlset>
