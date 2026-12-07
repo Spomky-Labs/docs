@@ -37,11 +37,13 @@ points to it.
 7. **Release order**: within a wave, a library is released after the libraries it depends on. PKI Framework comes
    first, then CBOR PHP, COSE, JWT Framework, OTPHP, WebAuthn Framework, Web Push Framework, PWA Bundle and Access
    Control Framework.
-8. **Outside the rhythm**: AES Key Wrap and DBSC Bundle have no planned version. AES Key Wrap, which COSE and JWT
+8. **Outside the rhythm**: AES Key Wrap, CBOR Bundle and DBSC Bundle have no planned version. AES Key Wrap, which COSE and JWT
    Framework depend on, has no Symfony dependency: its latest version receives bug and security fixes, with no end
    date, and a new version comes when a fix or a specification needs it, before the libraries that depend on it.
    DBSC Bundle stays in 0.x while the DBSC specification is a draft: its latest version receives bug and security
-   fixes, and a 0.x version is no longer maintained once the next one is released.
+   fixes, and a 0.x version is no longer maintained once the next one is released. A CBOR Bundle version comes with
+   the version of CBOR PHP it needs, as 3.2 with CBOR PHP 3.5: its latest version receives bug and security fixes,
+   with no end date, and the version it replaces receives security fixes only for six months.
 
 ## Calendar
 

@@ -6,7 +6,7 @@ description: Installing and registering the Symfony bundle
 
 [spomky-labs/cbor-bundle](https://github.com/Spomky-Labs/cbor-bundle) wires this library into a Symfony
 application: CBOR becomes a format of the Serializer, and the encoder and decoder become services.
-Version 3.2 of the bundle is the one that pairs with versions 3.4 and 3.5 of the library.
+Version 3.2 of the bundle is the one that pairs with version 3.5 of the library.
 
 ```bash
 composer require spomky-labs/cbor-bundle
@@ -16,7 +16,7 @@ composer require spomky-labs/cbor-bundle
 
 -   PHP 8.3 or later
 -   Symfony 6.4, 7.x or 8.x
--   `spomky-labs/cbor-php` 3.4 or later, which Composer installs with it
+-   `spomky-labs/cbor-php` 3.5 or later, which Composer installs with it
 
 ## Registering it
 
