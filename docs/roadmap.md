@@ -1,6 +1,6 @@
 ---
 title: Roadmap
-description: When each library of Slabs releases its next minor and major versions, and the PHP and Symfony versions each one supports, from December 2026 to December 2029.
+description: When each library of Slabs releases its minor and major versions, which versions are maintained on a given date, and the PHP and Symfony versions each one supports.
 ---
 
 # Roadmap
@@ -17,9 +17,10 @@ points to it.
    November, and in June, after the Symfony release of May. A new Symfony version or PHP branch is supported from
    the wave that follows its release; continuous integration tests it from its betas and release candidates, in
    October and April.
-2. **Major versions** come in December 2027 and December 2029, after Symfony 8.4 LTS and Symfony 9.4 LTS, never
-   in between. A major version has at most five minor versions, x.0 to x.4. As in Symfony, x.4 and (x+1).0 are
-   released the same day with the same features, and the major version only removes what x.4 deprecates.
+2. **Major versions** come every two years, in the December after a Symfony LTS: December 2027 after Symfony 8.4
+   LTS, December 2029 after Symfony 9.4 LTS, December 2031 after Symfony 10.4 LTS, and so on, never in between. A
+   major version has at most five minor versions, x.0 to x.4. As in Symfony, x.4 and (x+1).0 are released the same
+   day with the same features, and the major version only removes what x.4 deprecates.
 3. **One exception, in December 2026**: WebAuthn Framework and JWT Framework release their x.4 and their next
    major version from branches that are already open, and that series runs until December 2029. PKI Framework,
    CBOR PHP, COSE, OTPHP, Web Push Framework and PWA Bundle, already past x.4, end their series with the minor
@@ -39,9 +40,12 @@ points to it.
 ## Calendar
 
 Each library has a row with its series. Open a library, or choose it in the selector, to see each of its versions:
-the period with bug and security fixes, then the period with security fixes only. The line marks the chosen date,
-and the table under the calendar gives the state of each version on that date, with the PHP and Symfony versions it
-supports.
+the period with bug and security fixes, then the period with security fixes only. The calendar shows five years
+around the chosen date, and a line marks that date; the table under the calendar gives the state of each version on
+that date, with the PHP and Symfony versions it supports.
+
+The rhythm repeats every two years, so any date can be chosen: past December 2029, the versions, their months and
+the PHP and Symfony versions they support follow from the rules above.
 
 <div class="sl-roadmap-status" data-roadmap-status>
 <noscript><p>The calendar needs JavaScript. The rules above say when versions come out and how long each one is

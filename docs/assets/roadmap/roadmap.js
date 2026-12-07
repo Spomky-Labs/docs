@@ -2,27 +2,33 @@
  * The calendar of the roadmap page: a library and a date in; out, the series of every library, the versions of the
  * library that is open, a line at the date, and a table of the state of each version on that date.
  *
- * LIBRARIES is the plan: for each library, its versions in order, with the month of their release, the PHP versions
- * and the Symfony versions they support. Each library starts with the versions released before December 2026 that
- * are still maintained. The rule is the one the page states under "Maintained versions": the latest
- * version receives bug and security fixes, and a version replaced by a newer one security fixes only, for six months
- * after the release that replaces it. A month that reaches the end of a period is outside it.
+ * LIBRARIES gives, for each library, its versions until December 2029 in order, with the month of their release, the
+ * PHP versions and the Symfony versions they support. Each library starts with the versions released before
+ * December 2026 that are still maintained. The later versions follow the rhythm the page describes, two years at a
+ * time from the major version of December 2029: x.1 in June, x.2 in December, x.3 in June, then x.4 and (x+1).0 in
+ * December. They support the PHP and Symfony versions of the major version of December 2029, one Symfony major
+ * version higher every two years; x.1 to x.4 support the same versions as x.0.
  *
- * Bars are placed through the --from and --to custom properties, in percent of the calendar; roadmap.css draws them.
- * Material's instant navigation replaces the content without reloading the page, so the calendar is set up each time
- * Material publishes a new document, on the element that carries data-roadmap-status.
+ * The maintenance rule is the one the page states under "Maintained versions": the latest version receives bug and
+ * security fixes, and a version replaced by a newer one security fixes only, for six months after the release that
+ * replaces it. A month that reaches the end of a period is outside it.
+ *
+ * The calendar shows five years, from two years before the chosen date, and never starts before 2026. Bars are placed
+ * through the --from and --to custom properties, in percent of those five years; roadmap.css draws them. Material's
+ * instant navigation replaces the content without reloading the page, so the calendar is set up each time Material
+ * publishes a new document, on the element that carries data-roadmap-status.
  */
 (function () {
   'use strict';
 
   const PLAN_START = '2026-12-01';
-  const PLAN_END = '2030-12-31';
+  const LAST_DATE = '9999-12-31';
+  const FIRST_YEAR = 2026;
+  const YEARS_SHOWN = 5;
+  const YEARS_SHOWN_BEFORE = 2;
   const MONTHS_OF_SECURITY_FIXES = 6;
-  const LTS = [
-    ['Symfony 8.4 LTS', '2027-11'],
-    ['Symfony 9.4 LTS', '2029-11'],
-  ];
-  const YEARS = [2026, 2027, 2028, 2029, 2030];
+  const FIRST_LTS = { year: 2027, symfony: 8 };
+  const NOVEMBER = 10;
 
   const LIBRARIES = [
     {
@@ -153,12 +159,6 @@
     return year * 12 + month - 1 + (day - 1) / 31;
   };
 
-  const CALENDAR_FROM = toMonth('2026-01-01');
-  const CALENDAR_TO = toMonth('2030-10-01');
-
-  const position = (point) =>
-    ((Math.min(Math.max(point, CALENDAR_FROM), CALENDAR_TO) - CALENDAR_FROM) / (CALENDAR_TO - CALENDAR_FROM)) * 100;
-
   const monthName = (month) =>
     new Date(Math.floor(month / 12), month % 12, 1).toLocaleDateString('en', { month: 'long', year: 'numeric' });
 
@@ -169,18 +169,51 @@
 
   const minorOf = (version) => Number(version.split('.')[1]);
 
+  const laterPhp = (php, cycles) =>
+    php.replace(/Symfony (\d+)/, (text, major) => `Symfony ${Number(major) + cycles}`);
+
+  const laterSymfony = (symfony, cycles) => symfony.replace(/\d+(?=\.)/g, (major) => String(Number(major) + cycles));
+
+  /*
+   * The planned versions of the library, then the versions its rhythm gives, until one is released after the month
+   * until: every version released before that month then has a successor.
+   */
+  const versionsOf = (library, until) => {
+    const versions = [...library.versions];
+    const [lastPlanned, lastWave, php, symfony] = versions[versions.length - 1];
+    const firstMajor = majorOf(lastPlanned);
+    const firstYear = Number(lastWave.slice(0, 4));
+    for (let cycle = 0; toMonth(versions[versions.length - 1][1]) <= until; cycle += 1) {
+      const major = firstMajor + cycle;
+      const year = firstYear + 2 * cycle;
+      const supported = [laterPhp(php, cycle), laterSymfony(symfony, cycle)];
+      versions.push(
+        [`${major}.1`, `${year + 1}-06`, ...supported],
+        [`${major}.2`, `${year + 1}-12`, ...supported],
+        [`${major}.3`, `${year + 2}-06`, ...supported],
+        [`${major}.4`, `${year + 2}-12`, ...supported],
+        [`${major + 1}.0`, `${year + 2}-12`, laterPhp(php, cycle + 1), laterSymfony(symfony, cycle + 1)],
+      );
+    }
+    return versions;
+  };
+
   const lifecycle = (versions) =>
     versions.map(([version, wave, php, symfony], index) => {
       const next = versions[index + 1];
-      const released = toMonth(`${wave}-01`);
+      const released = toMonth(wave);
       if (next === undefined) {
         return { version, released, php, symfony, bugFixesUntil: null, securityFixesUntil: null };
       }
-      const bugFixesUntil = toMonth(`${next[1]}-01`);
+      const bugFixesUntil = toMonth(next[1]);
       const securityFixesUntil = bugFixesUntil + MONTHS_OF_SECURITY_FIXES;
       return { version, released, php, symfony, bugFixesUntil, securityFixesUntil };
     });
 
+  /*
+   * One bar per major version, from its first release to the first release of the next major version. The last group
+   * has no next major version; versionsOf() places it after the calendar, so it is left out.
+   */
   const seriesOf = (entries) => {
     const groups = [];
     entries.forEach((entry) => {
@@ -191,28 +224,46 @@
         groups.push([entry]);
       }
     });
-    return groups
-      .map((group, index) => {
-        const first = group[0];
-        const last = group[group.length - 1];
-        const following = groups[index + 1];
-        const open = last.bugFixesUntil === null;
-        return {
-          kind: open ? 'next' : minorOf(first.version) !== 0 ? 'previous' : 'series',
-          from: first.released,
-          to: open ? CALENDAR_TO : following[0].released,
-          label: group.length === 1 ? first.version : `${first.version} to ${last.version}`,
-        };
-      })
-      .filter((series) => series.to > series.from);
+    return groups.slice(0, -1).map((group, index) => {
+      const first = group[0];
+      const last = group[group.length - 1];
+      return {
+        kind: minorOf(first.version) === 0 ? 'series' : 'previous',
+        from: first.released,
+        to: groups[index + 1][0].released,
+        label: group.length === 1 ? first.version : `${first.version} to ${last.version}`,
+      };
+    });
+  };
+
+  const rangeOf = (isoDate) => {
+    const first = Math.max(FIRST_YEAR, Number(isoDate.slice(0, 4)) - YEARS_SHOWN_BEFORE);
+    const years = Array.from({ length: YEARS_SHOWN }, (unused, index) => first + index);
+    return { years, from: first * 12, to: (first + YEARS_SHOWN) * 12 };
+  };
+
+  const ltsOf = (range) =>
+    range.years
+      .filter((year) => year >= FIRST_LTS.year && (year - FIRST_LTS.year) % 2 === 0)
+      .map((year) => [`Symfony ${FIRST_LTS.symfony + (year - FIRST_LTS.year) / 2}.4 LTS`, year * 12 + NOVEMBER]);
+
+  const shown = (from, to, range) => to > from && to > range.from && from < range.to;
+
+  /*
+   * The series and the versions of the library that the calendar shows: those that are released or maintained
+   * during its five years.
+   */
+  const timelineOf = (library, range) => {
+    const entries = lifecycle(versionsOf(library, range.to));
+    return {
+      series: seriesOf(entries).filter((series) => shown(series.from, series.to, range)),
+      entries: entries.filter((entry) => shown(entry.released, entry.securityFixesUntil, range)),
+    };
   };
 
   const statusOn = (entry, month) => {
     if (month < entry.released) {
       return { kind: 'planned', text: `Planned for ${monthName(entry.released)}` };
-    }
-    if (entry.bugFixesUntil === null) {
-      return { kind: 'active', text: 'Bug and security fixes' };
     }
     if (month < entry.bugFixesUntil) {
       return { kind: 'active', text: `Bug and security fixes until ${monthName(entry.bugFixesUntil)}` };
@@ -231,9 +282,6 @@
   };
 
   const support = (entry) => {
-    if (entry.bugFixesUntil === null) {
-      return 'bug and security fixes';
-    }
     const bugFixes =
       entry.bugFixesUntil > entry.released ? `bug and security fixes until ${monthName(entry.bugFixesUntil)}, ` : '';
     return `${bugFixes}security fixes until ${monthName(entry.securityFixesUntil)}`;
@@ -245,36 +293,36 @@
     return node;
   };
 
-  const placed = (node, from, to) => {
-    node.style.setProperty('--from', String(position(from)));
-    node.style.setProperty('--to', String(position(to)));
+  const position = (point, range) =>
+    ((Math.min(Math.max(point, range.from), range.to) - range.from) / (range.to - range.from)) * 100;
+
+  const placed = (node, from, to, range) => {
+    node.style.setProperty('--from', String(position(from, range)));
+    node.style.setProperty('--to', String(position(to, range)));
     return node;
   };
 
-  const at = (node, point) => {
-    node.style.setProperty('--at', String(position(point)));
+  const at = (node, point, range) => {
+    node.style.setProperty('--at', String(position(point, range)));
     return node;
   };
 
-  const bar = (kind, from, to, properties = {}) =>
-    placed(element('span', { className: `sl-calendar__bar sl-calendar__bar--${kind}`, ...properties }), from, to);
+  const bar = (kind, from, to, range, properties = {}) =>
+    placed(element('span', { className: `sl-calendar__bar sl-calendar__bar--${kind}`, ...properties }), from, to, range);
 
-  const versionRow = (library, entry) => {
+  const versionRow = (library, entry, range) => {
     const title =
       `${library.name} ${entry.version}: released in ${monthName(entry.released)}, PHP ${entry.php}, ` +
       `Symfony ${entry.symfony}, ${support(entry)}.`;
     const bars = [];
-    if (entry.bugFixesUntil === null) {
-      bars.push(bar('active sl-calendar__bar--open', entry.released, CALENDAR_TO, { title }));
-    } else {
-      if (entry.bugFixesUntil > entry.released) {
-        bars.push(bar('active', entry.released, entry.bugFixesUntil, { title }));
-      }
-      bars.push(bar('security', entry.bugFixesUntil, entry.securityFixesUntil, { title }));
+    if (shown(entry.released, entry.bugFixesUntil, range)) {
+      bars.push(bar('active', entry.released, entry.bugFixesUntil, range, { title }));
     }
-    const end = entry.securityFixesUntil ?? CALENDAR_TO;
+    if (shown(entry.bugFixesUntil, entry.securityFixesUntil, range)) {
+      bars.push(bar('security', entry.bugFixesUntil, entry.securityFixesUntil, range, { title }));
+    }
     const version = element('span', { className: 'sl-calendar__version', textContent: entry.version });
-    bars.push(placed(version, entry.released, end));
+    bars.push(placed(version, entry.released, entry.securityFixesUntil, range));
     const label = element('span', { className: 'sl-status' });
     const row = element('div', { className: 'sl-calendar__row sl-calendar__row--version' }, [
       element('div', { className: 'sl-calendar__label' }, [label]),
@@ -286,10 +334,11 @@
   const tick = (modifier, text) =>
     element('span', { className: `sl-calendar__tick ${modifier}`.trim(), textContent: text });
 
-  const calendar = () => {
+  const calendar = (range) => {
+    const lts = ltsOf(range);
     const libraries = LIBRARIES.map((library, index) => {
-      const entries = lifecycle(library.versions);
-      const versions = entries.map((entry) => versionRow(library, entry));
+      const timeline = timelineOf(library, range);
+      const versions = timeline.entries.map((entry) => versionRow(library, entry, range));
       const panel = element('div', { className: 'sl-calendar__versions', id: `sl-calendar-versions-${index}` }, [
         ...versions.map(({ row }) => row),
       ]);
@@ -297,20 +346,27 @@
       const toggle = element('button', { type: 'button', className: 'sl-calendar__toggle', textContent: library.name });
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-controls', panel.id);
-      const bars = seriesOf(entries).map((series) =>
-        bar(series.kind, series.from, series.to, { textContent: series.label }),
+      const bars = timeline.series.map((series) =>
+        bar(series.kind, series.from, series.to, range, { textContent: series.label }),
       );
       const row = element('div', { className: 'sl-calendar__row sl-calendar__row--library' }, [
         element('div', { className: 'sl-calendar__label' }, [toggle]),
         element('div', { className: 'sl-calendar__track' }, bars),
       ]);
-      return { toggle, panel, versions, group: element('div', { className: 'sl-calendar__group' }, [row, panel]) };
+      return {
+        library,
+        entries: timeline.entries,
+        toggle,
+        panel,
+        versions,
+        group: element('div', { className: 'sl-calendar__group' }, [row, panel]),
+      };
     });
     const marker = element('span', { className: 'sl-calendar__line sl-calendar__line--date' });
     const overlay = element('div', { className: 'sl-calendar__overlay' }, [
-      ...YEARS.slice(1).map((year) => at(element('span', { className: 'sl-calendar__line' }), year * 12)),
-      ...LTS.map(([, month]) =>
-        at(element('span', { className: 'sl-calendar__line sl-calendar__line--lts' }), toMonth(`${month}-01`)),
+      ...range.years.slice(1).map((year) => at(element('span', { className: 'sl-calendar__line' }), year * 12, range)),
+      ...lts.map(([, month]) =>
+        at(element('span', { className: 'sl-calendar__line sl-calendar__line--lts' }), month, range),
       ),
     ]);
     const markerLayer = element('div', { className: 'sl-calendar__overlay sl-calendar__overlay--date' }, [marker]);
@@ -326,7 +382,6 @@
       [
         ['previous', 'previous series'],
         ['series', 'series'],
-        ['next', 'next generation'],
         ['active', 'bug and security fixes'],
         ['security', 'security fixes only'],
       ].map(([kind, text]) =>
@@ -335,8 +390,8 @@
     );
     const root = element('div', { className: 'sl-calendar' }, [
       element('div', { className: 'sl-calendar__inner' }, [
-        head(YEARS.map((year) => at(tick('', String(year)), year * 12 + 6))),
-        head(LTS.map(([name, month]) => at(tick('sl-calendar__tick--lts', name), toMonth(`${month}-01`)))),
+        head(range.years.map((year) => at(tick('', String(year)), year * 12 + 6, range))),
+        head(lts.map(([name, month]) => at(tick('sl-calendar__tick--lts', name), month, range))),
         element('div', { className: 'sl-calendar__body' }, [
           overlay,
           ...libraries.map(({ group }) => group),
@@ -346,7 +401,7 @@
       ]),
       legend,
     ]);
-    return { root, libraries, marker, markerLabel };
+    return { range, root, libraries, marker, markerLabel };
   };
 
   const expand = (library, open) => {
@@ -368,7 +423,7 @@
   const libraryTable = (library, month) =>
     table(
       ['Version', 'Release', 'PHP', 'Symfony', 'Status'],
-      lifecycle(library.versions)
+      [...library.entries]
         .reverse()
         .map((entry) =>
           element('tr', {}, [
@@ -381,17 +436,17 @@
         ),
     );
 
-  const overviewTable = (month) =>
+  const overviewTable = (libraries, month) =>
     table(
       ['Library', 'Bug and security fixes', 'Security fixes only', 'No longer maintained'],
-      LIBRARIES.map((library) => {
-        const entries = lifecycle(library.versions).map((entry) => ({ entry, status: statusOn(entry, month) }));
+      libraries.map(({ library, entries }) => {
+        const states = entries.map((entry) => ({ entry, status: statusOn(entry, month) }));
         const list = (kind, withEnd) =>
-          entries
+          states
             .filter(({ status }) => status.kind === kind)
             .map(({ entry }) => {
               const end = kind === 'active' ? entry.bugFixesUntil : entry.securityFixesUntil;
-              return withEnd && end !== null ? `${entry.version}, until ${monthName(end)}` : entry.version;
+              return withEnd ? `${entry.version}, until ${monthName(end)}` : entry.version;
             })
             .join('; ') || '—';
         return element('tr', {}, [
@@ -420,37 +475,50 @@
       element('option', { value: '', textContent: 'All libraries' }),
       ...LIBRARIES.map((entry, index) => element('option', { value: String(index), textContent: entry.name })),
     ]);
-    const date = element('input', { type: 'date', name: 'date', min: PLAN_START, max: PLAN_END, value: today() });
+    const date = element('input', { type: 'date', name: 'date', min: PLAN_START, max: LAST_DATE, value: today() });
     const form = element('form', { className: 'sl-roadmap-status__form' }, [
       element('label', {}, [element('span', { textContent: 'Library' }), library]),
       element('label', {}, [element('span', { textContent: 'Date' }), date]),
     ]);
-    const chart = calendar();
+    const expanded = new Set();
     const result = element('div', { className: 'sl-roadmap-status__result' });
     result.setAttribute('aria-live', 'polite');
 
+    const build = (range) => {
+      const built = calendar(range);
+      built.libraries.forEach((entry, index) => {
+        expand(entry, expanded.has(index));
+        entry.toggle.addEventListener('click', () => {
+          if (expanded.has(index)) {
+            expanded.delete(index);
+          } else {
+            expanded.add(index);
+          }
+          expand(entry, expanded.has(index));
+        });
+      });
+      return built;
+    };
+
+    let chart = build(rangeOf(date.value));
+
     const showDate = () => {
       const isoDate = date.value;
-      const valid = /^\d{4}-\d{2}-\d{2}$/.test(isoDate);
+      const valid = /^\d{4}-\d{2}-\d{2}$/.test(isoDate) && isoDate >= PLAN_START;
+      if (valid && rangeOf(isoDate).from !== chart.range.from) {
+        const next = build(rangeOf(isoDate));
+        chart.root.replaceWith(next.root);
+        chart = next;
+      }
       chart.marker.hidden = !valid;
       chart.markerLabel.hidden = !valid;
       if (!valid) {
-        result.replaceChildren(element('p', { textContent: 'Choose a date.' }));
+        result.replaceChildren(element('p', { textContent: `Choose a date from ${dayName(PLAN_START)}.` }));
         return;
       }
-      at(chart.marker, toPoint(isoDate));
-      at(chart.markerLabel, toPoint(isoDate));
+      at(chart.marker, toPoint(isoDate), chart.range);
+      at(chart.markerLabel, toPoint(isoDate), chart.range);
       chart.markerLabel.textContent = dayName(isoDate);
-      if (isoDate < PLAN_START) {
-        result.replaceChildren(
-          element('p', {
-            textContent:
-              'The plan starts in December 2026. Before that date, each repository lists its maintained versions ' +
-              'in RELEASES.md, or in SECURITY.md.',
-          }),
-        );
-        return;
-      }
       const month = toMonth(isoDate);
       chart.libraries.forEach(({ versions }) =>
         versions.forEach(({ label, entry }) => {
@@ -460,20 +528,22 @@
         }),
       );
       const heading = element('p', { className: 'sl-roadmap-status__date', textContent: `On ${dayName(isoDate)}` });
-      const body = library.value === '' ? overviewTable(month) : libraryTable(LIBRARIES[Number(library.value)], month);
-      const notes =
-        isoDate > PLAN_END ? [element('p', { textContent: 'The plan ends with the waves of December 2029.' })] : [];
-      result.replaceChildren(heading, body, ...notes);
+      const body =
+        library.value === ''
+          ? overviewTable(chart.libraries, month)
+          : libraryTable(chart.libraries[Number(library.value)], month);
+      result.replaceChildren(heading, body);
     };
 
     const showLibrary = () => {
-      chart.libraries.forEach((entry, index) => expand(entry, String(index) === library.value));
+      expanded.clear();
+      if (library.value !== '') {
+        expanded.add(Number(library.value));
+      }
+      chart.libraries.forEach((entry, index) => expand(entry, expanded.has(index)));
       showDate();
     };
 
-    chart.libraries.forEach((entry) =>
-      entry.toggle.addEventListener('click', () => expand(entry, entry.panel.hidden)),
-    );
     form.addEventListener('submit', (event) => event.preventDefault());
     library.addEventListener('change', showLibrary);
     date.addEventListener('input', showDate);
