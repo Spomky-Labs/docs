@@ -29,7 +29,8 @@ points to it.
    PHP branch only when that branch has reached its end of life on the date of the wave; Composer keeps the
    previous minor version for applications that still run it.
 5. **Symfony**: the previous LTS, the current LTS and the current major version. For the wave of December 2027,
-   `^7.4 || ^8.4 || ^9.0`.
+   `^7.4 || ^8.4 || ^9.0`. The x.4 released with the next major version drops the LTS that has reached its end of
+   life: the x.4 of December 2029 no longer supports Symfony 7.4.
 6. **Maintained versions**: the latest version receives bug and security fixes. A version replaced by a newer minor
    or major version receives security fixes only, for six months after that release. Longer support is possible
    when it is funded, by sponsoring or by contract.

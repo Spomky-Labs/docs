@@ -7,7 +7,8 @@
  * December 2026 that are still maintained. The later versions follow the rhythm the page describes, two years at a
  * time from the major version of December 2029: x.1 in June, x.2 in December, x.3 in June, then x.4 and (x+1).0 in
  * December. They support the PHP and Symfony versions of the major version of December 2029, one Symfony major
- * version higher every two years; x.1 to x.4 support the same versions as x.0.
+ * version higher every two years; x.1 to x.3 support the same versions as x.0, and x.4 drops the Symfony LTS that
+ * reaches its end of life in the November before it, four years after its release.
  *
  * The maintenance rule is the one the page states under "Maintained versions": the latest version receives bug and
  * security fixes, and a version replaced by a newer one security fixes only, for six months after the release that
@@ -28,6 +29,7 @@
   const YEARS_SHOWN_BEFORE = 2;
   const MONTHS_OF_SECURITY_FIXES = 6;
   const FIRST_LTS = { year: 2027, symfony: 8 };
+  const YEARS_OF_LTS_SUPPORT = 4;
   const NOVEMBER = 10;
 
   const LIBRARIES = [
@@ -40,7 +42,7 @@
         ['2.1', '2028-06', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['2.2', '2028-12', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['2.3', '2029-06', '≥ 8.4', '7.4, 8.4, 9.x'],
-        ['2.4', '2029-12', '≥ 8.4', '7.4, 8.4, 9.x'],
+        ['2.4', '2029-12', '≥ 8.4', '8.4, 9.x'],
         ['3.0', '2029-12', 'as Symfony 10', '8.4, 9.4, 10.x'],
       ],
     },
@@ -53,7 +55,7 @@
         ['4.1', '2028-06', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['4.2', '2028-12', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['4.3', '2029-06', '≥ 8.4', '7.4, 8.4, 9.x'],
-        ['4.4', '2029-12', '≥ 8.4', '7.4, 8.4, 9.x'],
+        ['4.4', '2029-12', '≥ 8.4', '8.4, 9.x'],
         ['5.0', '2029-12', 'as Symfony 10', '8.4, 9.4, 10.x'],
       ],
     },
@@ -66,7 +68,7 @@
         ['5.1', '2028-06', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['5.2', '2028-12', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['5.3', '2029-06', '≥ 8.4', '7.4, 8.4, 9.x'],
-        ['5.4', '2029-12', '≥ 8.4', '7.4, 8.4, 9.x'],
+        ['5.4', '2029-12', '≥ 8.4', '8.4, 9.x'],
         ['6.0', '2029-12', 'as Symfony 10', '8.4, 9.4, 10.x'],
       ],
     },
@@ -93,7 +95,7 @@
         ['12.1', '2028-06', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['12.2', '2028-12', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['12.3', '2029-06', '≥ 8.4', '7.4, 8.4, 9.x'],
-        ['12.4', '2029-12', '≥ 8.4', '7.4, 8.4, 9.x'],
+        ['12.4', '2029-12', '≥ 8.4', '8.4, 9.x'],
         ['13.0', '2029-12', 'as Symfony 10', '8.4, 9.4, 10.x'],
       ],
     },
@@ -119,7 +121,7 @@
         ['4.1', '2028-06', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['4.2', '2028-12', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['4.3', '2029-06', '≥ 8.4', '7.4, 8.4, 9.x'],
-        ['4.4', '2029-12', '≥ 8.4', '7.4, 8.4, 9.x'],
+        ['4.4', '2029-12', '≥ 8.4', '8.4, 9.x'],
         ['5.0', '2029-12', 'as Symfony 10', '8.4, 9.4, 10.x'],
       ],
     },
@@ -132,7 +134,7 @@
         ['2.1', '2028-06', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['2.2', '2028-12', '≥ 8.4', '7.4, 8.4, 9.x'],
         ['2.3', '2029-06', '≥ 8.4', '7.4, 8.4, 9.x'],
-        ['2.4', '2029-12', '≥ 8.4', '7.4, 8.4, 9.x'],
+        ['2.4', '2029-12', '≥ 8.4', '8.4, 9.x'],
         ['3.0', '2029-12', 'as Symfony 10', '8.4, 9.4, 10.x'],
       ],
     },
@@ -174,6 +176,14 @@
 
   const laterSymfony = (symfony, cycles) => symfony.replace(/\d+(?=\.)/g, (major) => String(Number(major) + cycles));
 
+  const withoutLtsEndingIn = (symfony, year) => {
+    const ended = `${FIRST_LTS.symfony + (year - YEARS_OF_LTS_SUPPORT - FIRST_LTS.year) / 2}.4`;
+    return symfony
+      .split(', ')
+      .filter((version) => version !== ended)
+      .join(', ');
+  };
+
   /*
    * The planned versions of the library, then the versions its rhythm gives, until one is released after the month
    * until: every version released before that month then has a successor.
@@ -191,7 +201,7 @@
         [`${major}.1`, `${year + 1}-06`, ...supported],
         [`${major}.2`, `${year + 1}-12`, ...supported],
         [`${major}.3`, `${year + 2}-06`, ...supported],
-        [`${major}.4`, `${year + 2}-12`, ...supported],
+        [`${major}.4`, `${year + 2}-12`, supported[0], withoutLtsEndingIn(supported[1], year + 2)],
         [`${major + 1}.0`, `${year + 2}-12`, laterPhp(php, cycle + 1), laterSymfony(symfony, cycle + 1)],
       );
     }
