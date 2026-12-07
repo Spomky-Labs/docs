@@ -24,9 +24,8 @@ Two exceptions:
 
 ## Maintained versions
 
-Release branches are maintained for the three most recent minor releases; fixes, security fixes included,
-may be backported to them depending on severity and feasibility. The current list is in
-[RELEASES.md](https://github.com/Spomky-Labs/otphp/blob/HEAD/RELEASES.md), and the security policy in
+The maintained versions, and until when each one receives bug and security fixes, are listed on the
+[roadmap](https://docs.spomky-labs.com/roadmap/#calendar). The security policy is in
 [SECURITY.md](https://github.com/Spomky-Labs/otphp/blob/HEAD/SECURITY.md).
 
 Older versions are not maintained. A pull request against one may be considered, without any guarantee.

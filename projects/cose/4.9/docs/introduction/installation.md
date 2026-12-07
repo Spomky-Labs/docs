@@ -73,7 +73,6 @@ identifier, so `phpunit --display-skipped` lists what is left.
 
 ## The versions that receive fixes
 
-The maintained branches are listed in
-[`RELEASES.md`](https://github.com/web-auth/cose-lib/blob/HEAD/RELEASES.md#minor-release-support-matrix),
-which the [security policy](https://github.com/web-auth/cose-lib/security/policy) refers to rather than
+The maintained versions, and until when each one receives bug and security fixes, are listed on the
+[roadmap](https://docs.spomky-labs.com/roadmap/#calendar), which the [security policy](https://github.com/web-auth/cose-lib/security/policy) refers to rather than
 restating. The version selector at the top of this site carries one entry per documented line.
