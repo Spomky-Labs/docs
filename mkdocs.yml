@@ -69,6 +69,11 @@ theme:
 extra_css:
   - assets/stylesheets/slabs-tokens.css
   - assets/stylesheets/slabs.css
+  - assets/roadmap/roadmap.css
+
+# The status selector of the roadmap page; it does nothing on the other pages.
+extra_javascript:
+  - assets/roadmap/roadmap.js
 
 plugins:
   - search
