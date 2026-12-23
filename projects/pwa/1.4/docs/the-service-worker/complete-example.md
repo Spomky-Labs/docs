@@ -9,7 +9,8 @@ The simplest configuration that enables basic offline functionality:
 ```yaml title="/config/packages/pwa.yaml" linenums="1"
 pwa:
     manifest: "/manifest.json"
-    serviceworker: "sw.js"  # Create an empty assets/sw.js file
+    serviceworker:
+        enabled: true
 ```
 
 This gives you:
@@ -22,7 +23,7 @@ This gives you:
 
 !!! info
 
-    The `sw.js` file in your `/assets/` folder can be empty. The bundle generates all the necessary code automatically.
+    No file has to be created: the bundle generates all the necessary code automatically. Set `src` only to append a script of your own, such as `src: "sw.js"` for `/assets/sw.js`.
 
 ## Intermediate: Custom cache settings
 

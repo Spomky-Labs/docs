@@ -104,7 +104,7 @@ php bin/console translation:extract fr --force --domain=pwa --no-fill
 php bin/console translation:extract en --force --domain=pwa --prefix=
 ```
 
-`--prefix` replaces the `__` the new messages are filled with. An empty one fills each of them with itself, which suits the locale the plain texts are written in.
+`--prefix` replaces the `__` the new messages are filled with. An empty one fills each of them with itself, which suits the locale the plain texts are written in. `--no-fill` comes with Symfony 7.2: on Symfony 6.4, `translation:extract` does not know it.
 
 !!! warning
 

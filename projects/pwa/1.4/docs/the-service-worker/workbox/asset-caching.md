@@ -299,10 +299,10 @@ To see which assets match your regex before deploying:
 
 ```bash
 # List all AssetMapper assets
-php bin/console debug:asset-mapper
+php bin/console debug:asset-map
 
-# Filter by your regex pattern manually
-php bin/console debug:asset-mapper | grep -E "\.(css|js)$"
+# Filter by your regex pattern manually (each path is followed by spaces in the table)
+php bin/console debug:asset-map | grep -E "\.(css|js) "
 ```
 
 ### Common issues

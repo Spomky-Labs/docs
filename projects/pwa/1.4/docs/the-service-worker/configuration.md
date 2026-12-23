@@ -2,11 +2,19 @@
 
 The Service Worker is a JavaScript file that acts as a proxy between your web application and the network. It enables advanced features like offline functionality, background sync, and push notifications.
 
-The PWA Bundle automatically generates and serves your service worker based on your configuration. You simply need to provide a source file (which can be empty to start) and configure the desired features.
+The PWA Bundle automatically generates and serves your service worker based on your configuration. No file has to be created: you only configure the desired features.
 
 ## Basic configuration
 
-The simplest configuration requires only specifying the source file:
+The simplest configuration only enables the service worker:
+
+```yaml title="/config/packages/pwa.yaml" linenums="1"
+pwa:
+    serviceworker:
+        enabled: true
+```
+
+A string is a shorthand that also sets the optional [source](#source-src), a script of your own:
 
 ```yaml title="/config/packages/pwa.yaml" linenums="1"
 pwa:
@@ -15,12 +23,12 @@ pwa:
 
 This shorthand configuration:
 - Enables the service worker
-- Uses `sw.js` from your `/assets/` folder as the source
+- Appends the content of `sw.js` from your `/assets/` folder to the generated service worker, when that file exists
 - Serves it publicly at `/sw.js`
 
 !!! info
 
-    The `sw.js` file can start empty. The bundle will automatically populate it with functionality based on your configuration (Workbox, caching strategies, etc.).
+    The bundle never writes to the `sw.js` file. It generates the service worker from your configuration (Workbox, caching strategies, etc.), and the file only holds code of your own.
 
 ### Expanded configuration
 
@@ -60,9 +68,9 @@ pwa:
 ### Source (src)
 
 **Type**: `string`
-**Required**: Yes
+**Required**: No
 
-Path to your source service worker file. This file is processed by Asset Mapper and can contain custom JavaScript that will be merged with the bundle's generated code.
+Path to a script of your own, either an Asset Mapper logical path or an absolute path to a file. Its content is appended as it is to the end of the service worker the bundle generates. An Asset Mapper path whose file does not exist adds nothing; an absolute path must point to an existing file.
 
 ```yaml
 pwa:
@@ -73,9 +81,9 @@ pwa:
 ```
 
 The source file can:
-- Be completely empty (bundle generates everything)
+- Be left out (the bundle generates everything)
 - Contain custom service worker logic
-- Import additional modules
+- Load additional scripts with `importScripts()`: it runs as a classic service worker script, so `import` statements fail
 
 ### Destination (dest)
 

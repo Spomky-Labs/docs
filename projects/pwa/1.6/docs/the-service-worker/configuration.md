@@ -1,25 +1,27 @@
 # Configuration
 
-The Service Worker is a Javascript file you can declare in the configuration file. It will be automatically served by the bundle as long as your template file uses the [Twig `pwa` method](../installation.md).
+The bundle generates the Service Worker from the configuration file and serves it, as long as your template file uses the [Twig `pwa` method](../installation.md). Enabling it is enough:
 
 ```yaml title="/config/packages/pwa.yaml" linenums="1"
 pwa:
-    serviceworker: "sw.js"
+    serviceworker:
+        enabled: true
 ```
 
-`"sw.js"` is served by Asset Mapper and refers to the file in `/assets/sw.js` folder of your project. It can be stored elsewhere if needed.
-
-!!! info
-
-    To start, just put an empty file. It will be automatically populated by the bundle and will evolves depending on your application needs.
-
-The following example is exactly the same:
+No file has to be created. The optional `src` option points to a script of your own, whose content the bundle appends to the service worker it generates. `"sw.js"` is an Asset Mapper logical path: the file `/assets/sw.js` of your project. An absolute path to a file works too. See [Service worker creation](workbox/service-worker-creation.md).
 
 ```yaml title="/config/packages/pwa.yaml" linenums="1"
 pwa:
     serviceworker:
         enabled: true
         src: "sw.js"
+```
+
+A string is a shorthand for the same configuration:
+
+```yaml title="/config/packages/pwa.yaml" linenums="1"
+pwa:
+    serviceworker: "sw.js"
 ```
 
 !!! warning
@@ -38,13 +40,9 @@ pwa:
 
 ### Service worker initialization
 
-The Service Worker initialization script uses either Workbox Window if enabled or a smiliar Vanilla JS script.
+The Service Worker initialization script uses either Workbox Window if enabled or a similar Vanilla JS script.
 
-When Workbox is enabled, its initialization script typically loads from an external URL. However, for improved performance and security, we advise installing it via Asset Mapper instead of relying on remote loading.
-
-```sh
-symfony console importmap:require workbox-window
-```
+When Workbox is enabled, the script loads `workbox-window.prod.umd.js` from `workbox_public_url` (`/workbox` by default), where the bundle serves it with the other Workbox files. There is nothing to install: the script does not use the importmap, so `importmap:require workbox-window` is not needed.
 
 The two other options are also available:
 

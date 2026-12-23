@@ -117,6 +117,10 @@ Static resources are cached with long expiration times for instant loading:
 
 ## Combining with push notifications
 
+The snippets below go in a script of your own, which the bundle appends to the service worker it generates once
+`src` points to it: add `src: sw.js` to the configuration above for `assets/sw.js`. See
+[Service worker creation](workbox/service-worker-creation.md).
+
 Add push notification support alongside caching:
 
 ```javascript title="assets/sw.js" linenums="1"

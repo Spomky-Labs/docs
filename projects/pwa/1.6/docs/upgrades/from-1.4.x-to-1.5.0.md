@@ -178,10 +178,10 @@ The bundle now automatically injects the `<meta name="mobile-web-app-capable" co
 
 ### Cache strategy listing command
 
-A new console command lists all registered cache strategies:
+`pwa:cache:list-strategies` lists all registered cache strategies. It is not new in 1.5.0: it has been available since 1.1.0.
 
 ```bash
-php bin/console pwa:cache:list
+php bin/console pwa:cache:list-strategies
 ```
 
 ### PreloadUrl attribute

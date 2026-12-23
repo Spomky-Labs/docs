@@ -989,8 +989,8 @@ php -m | grep -i imagick
 # ✅ Check 2: Verify file permissions
 ls -la assets/images/screenshots/
 
-# ✅ Check 3: Check logs for conversion errors
-php bin/console debug:container pwa
+# ✅ Check 3: Check that an image processor is configured
+php bin/console debug:config pwa image_processor
 ```
 
 ### 5. File size too large
