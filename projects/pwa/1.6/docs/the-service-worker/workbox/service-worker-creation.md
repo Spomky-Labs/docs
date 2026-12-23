@@ -50,9 +50,13 @@ the same. An absolute path must point to an existing file.
 
 To generate code from PHP instead, write a [service worker rule](../custom-service-worker-rule.md).
 
-## The file named by `pwa:create:config`
+## With `pwa:create:config`
 
 When [`pwa:create:config`](../../installation.md#creating-the-configuration-file) enables the service worker,
-it writes `src: sw.js`, or the value of `--serviceworker-src`. With an Asset Mapper path such as `sw.js`, the
-file is optional all the same: without it, the generated service worker is the same. In 1.6.0, the command also
-created it, empty, in `assets/`. An empty script adds nothing: delete it, or keep it for your own code.
+it writes `enabled: true` and creates no file. It writes `src` only when you give a script, with
+`--serviceworker-src` or in answer to the question, which can be left empty.
+
+!!! note
+
+    In 1.6.0, the command wrote `src: sw.js` by default and created an empty `assets/sw.js`. An empty script adds
+    nothing to the service worker: delete the file, or keep it for your own code.
