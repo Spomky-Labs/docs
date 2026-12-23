@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/brand/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/slabs.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -4889,11 +4889,15 @@
 <h2 id="translation-workflow">Translation workflow<a class="headerlink" href="#translation-workflow" title="Link to this section">&para;</a></h2>
 <h3 id="1-extract-translation-keys">1. Extract translation keys<a class="headerlink" href="#1-extract-translation-keys" title="Link to this section">&para;</a></h3>
 <p>Use Symfony's translation extraction command to find untranslated keys:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># Extract all translation keys to YAML files</span>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>translation:extract</code> and <code>debug:translation</code> read the PHP code and the Twig templates, not the bundle configuration: the keys written in <code>config/packages/pwa.yaml</code> are not extracted, and <code>debug:translation</code> reports their translations as unused. Add these keys to the <code>pwa</code> catalogues yourself.</p>
+</div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c1"># Extract all translation keys to XLIFF files, the default format</span>
 </span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>php<span class="w"> </span>bin/console<span class="w"> </span>translation:extract<span class="w"> </span>--force<span class="w"> </span>en<span class="w"> </span>--domain<span class="o">=</span>pwa
 </span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a>
-</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="c1"># Extract to XLIFF format</span>
-</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>php<span class="w"> </span>bin/console<span class="w"> </span>translation:extract<span class="w"> </span>--force<span class="w"> </span>--format<span class="o">=</span>xlf<span class="w"> </span>en<span class="w"> </span>--domain<span class="o">=</span>pwa
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="c1"># Extract to YAML files</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>php<span class="w"> </span>bin/console<span class="w"> </span>translation:extract<span class="w"> </span>--force<span class="w"> </span>--format<span class="o">=</span>yaml<span class="w"> </span>en<span class="w"> </span>--domain<span class="o">=</span>pwa
 </span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a>
 </span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="c1"># Extract for multiple locales</span>
 </span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a>php<span class="w"> </span>bin/console<span class="w"> </span>translation:extract<span class="w"> </span>--force<span class="w"> </span>en<span class="w"> </span>--domain<span class="o">=</span>pwa
@@ -4917,8 +4921,8 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1"># List missing translations</span>
 </span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>php<span class="w"> </span>bin/console<span class="w"> </span>translation:extract<span class="w"> </span>--dump-messages<span class="w"> </span>en<span class="w"> </span>--domain<span class="o">=</span>pwa
 </span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a>
-</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="c1"># Check all locales</span>
-</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>php<span class="w"> </span>bin/console<span class="w"> </span>debug:translation<span class="w"> </span>--domain<span class="o">=</span>pwa
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="c1"># Check a locale (one at a time, the locale is required)</span>
+</span><span id="__span-28-5"><a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a>php<span class="w"> </span>bin/console<span class="w"> </span>debug:translation<span class="w"> </span>fr<span class="w"> </span>--domain<span class="o">=</span>pwa
 </span></code></pre></div>
 <h3 id="4-clear-cache">4. Clear cache<a class="headerlink" href="#4-clear-cache" title="Link to this section">&para;</a></h3>
 <p>After updating translations, clear the cache:</p>
@@ -5197,7 +5201,7 @@
 </span><span id="__span-52-5"><a id="__codelineno-52-5" name="__codelineno-52-5" href="#__codelineno-52-5"></a>php<span class="w"> </span>bin/console<span class="w"> </span>translation:extract<span class="w"> </span>--force<span class="w"> </span>en<span class="w"> </span>--domain<span class="o">=</span>pwa
 </span><span id="__span-52-6"><a id="__codelineno-52-6" name="__codelineno-52-6" href="#__codelineno-52-6"></a>
 </span><span id="__span-52-7"><a id="__codelineno-52-7" name="__codelineno-52-7" href="#__codelineno-52-7"></a><span class="c1"># Test manifest generation</span>
-</span><span id="__span-52-8"><a id="__codelineno-52-8" name="__codelineno-52-8" href="#__codelineno-52-8"></a>php<span class="w"> </span>bin/console<span class="w"> </span>cache:warmup
+</span><span id="__span-52-8"><a id="__codelineno-52-8" name="__codelineno-52-8" href="#__codelineno-52-8"></a>php<span class="w"> </span>bin/console<span class="w"> </span>pwa:compile
 </span><span id="__span-52-9"><a id="__codelineno-52-9" name="__codelineno-52-9" href="#__codelineno-52-9"></a>ls<span class="w"> </span>-la<span class="w"> </span>public/*.webmanifest
 </span></code></pre></div>
 <h2 id="troubleshooting-checklist">Troubleshooting checklist<a class="headerlink" href="#troubleshooting-checklist" title="Link to this section">&para;</a></h2>
@@ -5254,7 +5258,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 19:49:48 UTC">December 23, 2026</span>
   </span>
 
     

@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/brand/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,7 @@
     
       <link rel="stylesheet" href="../assets/stylesheets/slabs.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -3715,7 +3715,7 @@
 <p>To install the bundle, the recommended way is using Composer:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>composer<span class="w"> </span>require<span class="w"> </span>spomky-labs/pwa-bundle
 </span></code></pre></div>
-<p>No Flex recipe exists for this bundle. The configuration file is yours to create, and it grows as you integrate the features. The <a href="#creating-the-configuration-file"><code>pwa:create:config</code> command</a> writes a first one for you; an empty one is enough to start with:</p>
+<p>A community recipe exists in <code>symfony/recipes-contrib</code>. When your project accepts contrib recipes, Symfony Flex applies it: it writes a starter <code>config/packages/pwa.yaml</code> with <code>asset_compiler: false</code>, adds <code>{{ pwa() }}</code> after the <code>&lt;title&gt;</code> of <code>templates/base.html.twig</code>, and adds the compiled files to <code>.gitignore</code>. Otherwise, the configuration file is yours to create, and it grows as you integrate the features. The <a href="#creating-the-configuration-file"><code>pwa:create:config</code> command</a> writes a first one for you; an empty one is enough to start with:</p>
 <div class="language-yaml highlight"><span class="filename">/config/packages/pwa.yaml</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">pwa</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~</span>
 </span></code></pre></div>
 <p>The integration in your application is very simple. You are only required to add a Twig function inside the end of the <code>&lt;head&gt;</code> tag of your HTML pages.</p>
@@ -3761,7 +3761,7 @@
 </span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a> &gt;
 </span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a> Enable the service worker (offline support, caching, push notifications)? (yes/no) [yes]:
 </span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a> &gt;
-</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a> Path to the service worker source file [sw.js]:
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a> Script appended to the service worker (leave empty to skip):
 </span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a> &gt;
 </span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27" href="#__codelineno-4-27"></a>
 </span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a> [OK] The configuration file "config/packages/pwa.yaml" has been created.
@@ -3799,7 +3799,6 @@
 </span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24"></a><a href="#__codelineno-6-24"><span class="linenos" data-linenos="24 "></span></a><span class="w">        </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25"></a><a href="#__codelineno-6-25"><span class="linenos" data-linenos="25 "></span></a><span class="w">    </span><span class="nt">serviceworker</span><span class="p">:</span>
 </span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26"></a><a href="#__codelineno-6-26"><span class="linenos" data-linenos="26 "></span></a><span class="w">        </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27"></a><a href="#__codelineno-6-27"><span class="linenos" data-linenos="27 "></span></a><span class="w">        </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sw.js</span>
 </span></code></pre></div>
 <table>
 <thead>
@@ -3851,7 +3850,7 @@
 </tr>
 <tr>
 <td><code>--serviceworker-src</code></td>
-<td>The service worker source file, <code>sw.js</code> by default</td>
+<td>An optional script of your own appended to the generated service worker (<code>src</code>): an Asset Mapper logical path or a path to a file. Written only when given</td>
 </tr>
 <tr>
 <td><code>--image-processor</code></td>
@@ -3875,8 +3874,8 @@
 <ul>
 <li><strong>The image processor</strong>, when <code>--image-processor</code> is omitted, is detected and only written when an icon is given. Imagick is preferred, being the only one able to read an SVG source, then GD. Asking for <code>imagick</code> or <code>gd</code> without its PHP extension fails, rather than writing a configuration that breaks the container.</li>
 <li><strong>The favicons</strong> need a source image: <code>--favicons</code> without <code>--icon</code> fails. When the favicons are enabled, <code>startup_images.enabled: true</code> is written next to them, so the iOS <a href="../favicons/startup-images/">startup images</a> are kept without the deprecation of their implicit default.</li>
-<li><strong>The service worker source file</strong> is created empty in <code>assets/</code> when it does not exist, as Asset Mapper needs a file to serve. The bundle populates it.</li>
-<li><strong>An existing file</strong> is never overwritten without <code>--force</code>, or a confirmation in interactive mode.</li>
+<li><strong>The service worker</strong> is generated by the bundle from the configuration: the command writes <code>serviceworker.enabled: true</code> and creates no file. <code>src</code>, a script of your own appended to the generated service worker, is written only when <code>--serviceworker-src</code> or the answer to the question gives one. See <a href="../the-service-worker/workbox/service-worker-creation/">Service worker creation</a>. In 1.6.0, the command wrote <code>src: sw.js</code> by default and created an empty <code>assets/sw.js</code>: that file can be deleted.</li>
+<li><strong>An existing file</strong> is never overwritten without <code>--force</code>, or a confirmation in interactive mode. That includes the file the Flex recipe writes.</li>
 </ul>
 <p><code>--dry-run</code> writes the configuration and nothing else on the standard output, so it can be redirected:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>php<span class="w"> </span>bin/console<span class="w"> </span>pwa:create:config<span class="w"> </span>--no-interaction<span class="w"> </span>--dry-run<span class="w"> </span>&gt;<span class="w"> </span>config/packages/pwa.yaml
@@ -3973,7 +3972,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 28, 2026 16:10:02 UTC">November 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 23, 2026 19:49:48 UTC">December 23, 2026</span>
   </span>
 
     
