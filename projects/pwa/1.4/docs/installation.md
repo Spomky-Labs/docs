@@ -12,7 +12,7 @@ composer require spomky-labs/pwa-bundle
 
 !!! info
 
-    This bundle does not have a Symfony Flex recipe, so you'll need to create the configuration file manually in the next step.
+    A community recipe exists in `symfony/recipes-contrib`. When your project accepts contrib recipes, Symfony Flex applies it: it writes a starter `config/packages/pwa.yaml` with `asset_compiler: false`, adds `{{ pwa() }}` after the `<title>` of `templates/base.html.twig`, and adds the compiled files to `.gitignore`. Otherwise, create the configuration file in the next step.
 
 ## Step 2: Create configuration file
 

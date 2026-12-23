@@ -427,7 +427,7 @@ services:
 Use the console command to list all registered cache strategies:
 
 ```bash
-php bin/console pwa:cache:list
+php bin/console pwa:cache:list-strategies
 ```
 
 This displays all strategies (from YAML config and custom services) with their configuration details.

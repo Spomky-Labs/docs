@@ -2,11 +2,11 @@
 
 !!! warning
 
-    **Deprecated**: The command `pwa:create:icons` is deprecated and has been removed. Use modern icon generation tools and configure icons directly in your manifest.
+    **Deprecated**: The command `pwa:create:icons` is deprecated. It is still available in 1.4 when an image processor is configured (`pwa.image_processor`). Use modern icon generation tools and configure icons directly in your manifest.
 
 ## Overview
 
-PWA icons are configured in your manifest file and served through AssetMapper or absolute paths. The bundle no longer provides icon generation commands - instead, use dedicated tools or services.
+PWA icons are configured in your manifest file and served through AssetMapper or absolute paths. The icon generation command is deprecated: instead, use dedicated tools or services.
 
 ## Icon configuration
 
@@ -236,8 +236,8 @@ See [Symfony UX Icons](https://ux.symfony.com/icons) for available icons.
 ### Old approach (deprecated)
 
 ```bash
-# This no longer works
-php bin/console pwa:create:icons
+# Deprecated: needs an image processor (pwa.image_processor) and a source image
+php bin/console pwa:create:icons images/logo.png
 ```
 
 ### New approach

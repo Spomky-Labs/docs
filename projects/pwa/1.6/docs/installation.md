@@ -6,7 +6,7 @@ To install the bundle, the recommended way is using Composer:
 composer require spomky-labs/pwa-bundle
 ```
 
-No Flex recipe exists for this bundle. The configuration file is yours to create, and it grows as you integrate the features. The [`pwa:create:config` command](#creating-the-configuration-file) writes a first one for you; an empty one is enough to start with:
+A community recipe exists in `symfony/recipes-contrib`. When your project accepts contrib recipes, Symfony Flex applies it: it writes a starter `config/packages/pwa.yaml` with `asset_compiler: false`, adds `{{ pwa() }}` after the `<title>` of `templates/base.html.twig`, and adds the compiled files to `.gitignore`. Otherwise, the configuration file is yours to create, and it grows as you integrate the features. The [`pwa:create:config` command](#creating-the-configuration-file) writes a first one for you; an empty one is enough to start with:
 
 ```yaml title="/config/packages/pwa.yaml" linenums="1"
 pwa: ~
@@ -122,7 +122,7 @@ pwa:
 | `--icon` | The source image of the icons and the favicons: an Asset Mapper logical path or a path to a file |
 | `--favicons` / `--no-favicons` | Whether the favicons are generated. Defaults to yes when `--icon` is given |
 | `--serviceworker` / `--no-serviceworker` | Whether the service worker is enabled, yes by default |
-| `--serviceworker-src` | The service worker source file, `sw.js` by default |
+| `--serviceworker-src` | The optional script of your own appended to the generated service worker (`src`), `sw.js` by default |
 | `--image-processor` | `imagick`, `gd` or `none`. Detected when omitted |
 | `--path` | The file to write, `config/packages/pwa.yaml` by default |
 | `-f`, `--force` | Overwrite the file if it already exists |
@@ -132,8 +132,8 @@ A few things the command does on its own:
 
 * **The image processor**, when `--image-processor` is omitted, is detected and only written when an icon is given. Imagick is preferred, being the only one able to read an SVG source, then GD. Asking for `imagick` or `gd` without its PHP extension fails, rather than writing a configuration that breaks the container.
 * **The favicons** need a source image: `--favicons` without `--icon` fails. When the favicons are enabled, `startup_images.enabled: true` is written next to them, so the iOS [startup images](favicons/startup-images.md) are kept without the deprecation of their implicit default.
-* **The service worker source file** is created empty in `assets/` when it does not exist, as Asset Mapper needs a file to serve. The bundle populates it.
-* **An existing file** is never overwritten without `--force`, or a confirmation in interactive mode.
+* **The service worker source file** (`src`) is optional: the bundle generates the service worker, and appends that script to it when there is one. An Asset Mapper path such as `sw.js` may point to no file at all; an absolute path must point to an existing one. In 1.6.0, the command also created the file, empty, in `assets/`: delete it, or keep it for your own code. See [Service worker creation](the-service-worker/workbox/service-worker-creation.md).
+* **An existing file** is never overwritten without `--force`, or a confirmation in interactive mode. That includes the file the Flex recipe writes.
 
 `--dry-run` writes the configuration and nothing else on the standard output, so it can be redirected:
 

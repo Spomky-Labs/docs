@@ -43,26 +43,33 @@ Web Push Notifications allow you to send timely, relevant updates to users even 
 
 Before using Web Push Notifications, you need to:
 
-1. **Install and configure the Web Push Bundle**:
+1. **Install and configure the Web Push Bundle**, with `web-token/jwt-library` to sign the VAPID header:
 
 ```bash
-composer require spomky-labs/web-push
+composer require spomky-labs/web-push-bundle web-token/jwt-library
 ```
 
-2. **Configure VAPID keys** in your `config/packages/web_push.yaml`:
+2. **Configure VAPID keys** in your `config/packages/webpush.yaml`:
 
-```yaml title="config/packages/web_push.yaml" linenums="1"
-web_push:
+```yaml title="config/packages/webpush.yaml" linenums="1"
+webpush:
     vapid:
+        enabled: true
         subject: 'mailto:your-email@example.com'
-        public_key: '%env(VAPID_PUBLIC_KEY)%'
-        private_key: '%env(VAPID_PRIVATE_KEY)%'
+        web_token:
+            enabled: true
+            public_key: '%env(VAPID_PUBLIC_KEY)%'
+            private_key: '%env(VAPID_PRIVATE_KEY)%'
 ```
 
-3. **Generate VAPID keys** using the Web Push Bundle command:
+3. **Generate VAPID keys**. The Web Push Bundle has no console command for it: create a P-256 key pair with
+OpenSSL, as described in [VAPID](https://docs.spomky-labs.com/web-push/latest/common-concepts/vapid/), then put
+the content of `public_key.txt` in `VAPID_PUBLIC_KEY` and that of `private_key.txt` in `VAPID_PRIVATE_KEY`:
 
 ```bash
-php bin/console web-push:generate:keys
+openssl ecparam -genkey -name prime256v1 -out private_key.pem
+openssl ec -in private_key.pem -pubout -outform DER | tail -c 65 | openssl base64 -A | tr -d '=' | tr '/+' '_-' > public_key.txt
+openssl ec -in private_key.pem -outform DER | tail -c +8 | head -c 32 | openssl base64 -A | tr -d '=' | tr '/+' '_-' > private_key.txt
 ```
 
 4. **Enable Service Worker** in your PWA configuration as Web Push requires an active service worker.

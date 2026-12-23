@@ -2,7 +2,7 @@
 
 !!! warning
 
-    **Deprecated**: The command `pwa:create:screenshot` is deprecated and has been removed. Create screenshots manually or use screen capture tools.
+    **Deprecated**: The command `pwa:create:screenshot` is deprecated. It is still available in 1.4 when an image processor is configured (`pwa.image_processor`). Create screenshots manually or use screen capture tools.
 
 ## Overview
 
@@ -491,8 +491,8 @@ screenshots:
 ### Old approach (deprecated)
 
 ```bash
-# This no longer works
-php bin/console pwa:create:screenshot
+# Deprecated: needs an image processor (pwa.image_processor), Symfony Panther and a browser
+php bin/console pwa:create:screenshot https://example.com
 ```
 
 ### New approach

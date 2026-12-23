@@ -6,7 +6,7 @@ To install the bundle, the recommended way is using Composer:
 composer require spomky-labs/pwa-bundle
 ```
 
-No Flex recipe exists for this bundle, but you can create a configuration file that will be modified as you progress in the integration of the features.
+A community recipe exists in `symfony/recipes-contrib`. When your project accepts contrib recipes, Symfony Flex applies it: it writes a starter `config/packages/pwa.yaml` with `asset_compiler: false`, adds `{{ pwa() }}` after the `<title>` of `templates/base.html.twig`, and adds the compiled files to `.gitignore`. Otherwise, you can create a configuration file that will be modified as you progress in the integration of the features.
 
 ```yaml title="/config/packages/pwa.yaml" linenums="1"
 pwa: ~

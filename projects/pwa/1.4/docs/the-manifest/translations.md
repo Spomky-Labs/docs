@@ -482,12 +482,16 @@ public/
 
 Use Symfony's translation extraction command to find untranslated keys:
 
+!!! warning
+
+    `translation:extract` and `debug:translation` read the PHP code and the Twig templates, not the bundle configuration: the keys written in `config/packages/pwa.yaml` are not extracted, and `debug:translation` reports their translations as unused. Add these keys to the `pwa` catalogues yourself.
+
 ```bash
-# Extract all translation keys to YAML files
+# Extract all translation keys to XLIFF files, the default format
 php bin/console translation:extract --force en --domain=pwa
 
-# Extract to XLIFF format
-php bin/console translation:extract --force --format=xlf en --domain=pwa
+# Extract to YAML files
+php bin/console translation:extract --force --format=yaml en --domain=pwa
 
 # Extract for multiple locales
 php bin/console translation:extract --force en --domain=pwa
@@ -519,8 +523,8 @@ Check for missing translations:
 # List missing translations
 php bin/console translation:extract --dump-messages en --domain=pwa
 
-# Check all locales
-php bin/console debug:translation --domain=pwa
+# Check a locale (one at a time, the locale is required)
+php bin/console debug:translation fr --domain=pwa
 ```
 
 ### 4. Clear cache
@@ -889,7 +893,7 @@ php bin/console cache:clear
 php bin/console translation:extract --force en --domain=pwa
 
 # Test manifest generation
-php bin/console cache:warmup
+php bin/console pwa:compile
 ls -la public/*.webmanifest
 ```
 

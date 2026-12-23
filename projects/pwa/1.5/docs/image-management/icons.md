@@ -30,7 +30,7 @@ pwa:
 
 ### Resizing icons
 
-From your shell, you can use the following command line to convert an image to a preset of sizes and using the same format as the input:
+From your shell, you can use the following command line to convert an image to a preset of sizes, in PNG unless `--format` says otherwise:
 
 ```sh
 symfony console pwa:create:icons /path/to/the/image.png
@@ -42,7 +42,7 @@ This will create a folder in `assets/icons` with icons of sizes 16x16, 32x32, 48
 pwa:
     manifest:
         icons:
-            - src: icons/icon-16x16.jpg
+            - src: icons/icon-16x16.png
               sizes:
                 - 16
               type: image/png
