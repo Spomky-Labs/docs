@@ -17,14 +17,14 @@ This framework provides full implementation of the following RFCs:
 * **JWT** - [JSON Web Token (RFC 7519)](https://tools.ietf.org/html/rfc7519) - Create and validate token claims
 * **JSON Web Key Thumbprint** - [RFC 7638](https://tools.ietf.org/html/rfc7638) - Generate unique key identifiers
 * **JWK Thumbprint URI** - [RFC 9278](https://www.rfc-editor.org/rfc/rfc9278.html) - Name a key by its thumbprint, as DPoP, SIOP v2 and OpenID for Verifiable Credentials do
-* **ML-DSA for JOSE** - [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) - Post-quantum signatures (FIPS 204) with the `AKP` key type; needs PHP 8.4 and OpenSSL 3.5
-* **SD-JWT** - [Selective Disclosure for JSON Web Tokens (RFC 9901)](https://www.rfc-editor.org/rfc/rfc9901.html) - Issue, present and verify SD-JWTs and their Key Binding JWTs, the credential format of SD-JWT VC and of the EU Digital Identity Wallet
+* **ML-DSA for JOSE** - [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) - Post-quantum signatures (FIPS 204) with the `AKP` key type; needs an OpenSSL 3.5 runtime
+* **SD-JWT** - [Selective Disclosure for JSON Web Tokens (RFC 9901)](https://www.rfc-editor.org/rfc/rfc9901.html) - Issue, present and verify SD-JWTs and their Key Binding JWTs, the credential format of SD-JWT VC
 * **Unencoded Payload Option** - [RFC 7797](https://tools.ietf.org/html/rfc7797) - Support for unencoded payloads in JWS
 
 ## Key features
 
 ### 🔐 comprehensive security
-- Support for all standard signature algorithms (HMAC, RSA, ECDSA, EdDSA)
+- Support for all standard signature algorithms (HMAC, RSA, ECDSA, Ed25519 and Ed448, ML-DSA)
 - Support for all standard encryption algorithms (AES-GCM, AES-CBC, RSA-OAEP, ECDH-ES)
 - Built-in header and claim validation
 - Protection against common JWT vulnerabilities
@@ -75,10 +75,10 @@ $algorithmManager = new AlgorithmManager([new HS256()]);
 // Create a JWS Builder
 $jwsBuilder = new JWSBuilder($algorithmManager);
 
-// Create a key
+// Create a key: HS256 needs at least 256 bits
 $jwk = new JWK([
     'kty' => 'oct',
-    'k' => 'your-secret-key-here',
+    'k' => 'lX2B8De7F0jmDDlg52fp-Exeen2OUMxKxt2pZG7JMcI',
 ]);
 
 // Build and sign your token
@@ -101,14 +101,15 @@ This documentation is organized to help you get started quickly and dive deep wh
 * **[The Symfony Bundle](the-symfony-bundle/symfony-bundle.md)** - Integration guide for Symfony applications
 * **[Console Commands](console-command/console.md)** - CLI tools for key and token management
 * **[Advanced Topics](advanced-topics/nested-tokens.md)** - Nested tokens, custom algorithms, and advanced features
-* **[Migration Guides](migration/from-v4.3-to-v4.4.md)** - Upgrade guides for major versions
+* **[Migration Guides](migration/from-v4.4-to-v5.0.md)** - Upgrade guides for major versions
 
 ## Requirements
 
-* PHP 8.2 or higher
+* PHP 8.4 or higher
 * OpenSSL extension
+* Symfony 7.4 or 8 for the bundle and the console commands
 * Recommended: GMP or BCMath for better performance
-* Recommended: Sodium extension for the Ed25519 and X25519 curves (PHP 8.4 can use OpenSSL instead; the Ed448 and X448 curves need PHP 8.4)
+* Optional: Sodium extension, used for the Ed25519 and X25519 curves when it is loaded (OpenSSL is used otherwise)
 
 ## Get help
 
@@ -122,4 +123,4 @@ Contributions are welcome! Please read the [contributing guidelines](introductio
 
 ## License
 
-This project is released under the [MIT license](https://github.com/web-token/jwt-framework/blob/4.4.x/LICENSE).
+This project is released under the [MIT license](https://github.com/web-token/jwt-framework/blob/5.0.x/LICENSE).

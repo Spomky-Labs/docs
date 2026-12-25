@@ -259,3 +259,4 @@ nav:
       - migration/from-v4.1-to-v4.2.md
       - migration/from-v4.2-to-v4.3.md
       - migration/from-v4.3-to-v4.4.md
+      - migration/from-v4.4-to-v5.0.md
