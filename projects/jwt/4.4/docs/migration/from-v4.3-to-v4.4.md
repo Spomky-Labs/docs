@@ -1,6 +1,6 @@
 # From v4.3 to v4.4
 
-This is a minor version upgrade: **your code keeps working**. Version 4.4 is the last minor version of the 4.x series, and 5.0 only removes what 4.4 deprecates: an application that runs 4.4 without a deprecation notice is ready for 5.0. Each deprecation below names its replacement, and the [summary table](#deprecation-summary) at the end lists them all.
+This is a minor version upgrade: **your code keeps working**. Version 4.4 is the last minor version of the 4.x series, and 5.0 only removes what 4.4 deprecates. Each deprecation below names its replacement, and the [summary table](#deprecation-summary) at the end lists them all, with the few changes of 5.0 that no notice announces: an application that runs 4.4 without a deprecation notice and has prepared those is ready for 5.0.
 
 The requirements do not change: PHP 8.2 or later, and Symfony 7 or 8 for the bundle.
 
@@ -157,7 +157,8 @@ Everything below still works in 4.4 and is removed or refused in 5.0. The deprec
 | Extending `Jose\Unsecured\Signature\None`, `Jose\Rsa15\KeyEncryption\RSA15` or `Jose\Component\Signature\Algorithm\ES256K` | Implement `SignatureAlgorithm` or `KeyEncryption` |
 | `MissingPayloadLogicException` and `MissingPayloadRuntimeException` | Catch `MissingPayloadException` |
 
-Two changes of 5.0 trigger no notice in 4.4. Prepare them too:
+Some changes of 5.0 trigger no notice in 4.4. Prepare them too:
 
 * `JWEBuilder` and `JWEDecrypter` take the [two algorithm managers](#two-algorithm-managers-for-the-jwe-builder-and-decrypter) in 5.0, and no longer a single one;
-* the `create()` methods of the factory services of the bundle return the interfaces in 5.0.
+* the `create()` methods of the factory services of the bundle return the interfaces in 5.0;
+* the interfaces of the encryption algorithms and `TokenTypeSupport` change in 5.0, as [announced in 4.3](from-v4.2-to-v4.3.md#announced-for-50): only the code that implements them is concerned.
