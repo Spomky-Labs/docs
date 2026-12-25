@@ -213,7 +213,7 @@ This command will generate a octet key (oct). Recommended size is 128 bits or mo
 This command will generate a octet key pair key (OKP). Supported curves are `X25519` and `X448` (for encryption only) and `Ed25519` and `Ed448` (signature only). The `448` curves need PHP 8.4 or later.
 
 ```bash
-./jose.phar key:generate:okp 256
+./jose.phar key:generate:okp X25519
 
 {"kty":"OKP","crv":"X25519","x":"TgTD7RS0KF3eU8HdTM6ACxu365uco3x2Cee9SBXiu2I","d":"BypCXV7KUai-zrwrdoAmgnHX6Kosw0sVpDVPwrXoNKY"}
 ```

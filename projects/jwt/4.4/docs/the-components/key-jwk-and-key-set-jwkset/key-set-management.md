@@ -83,7 +83,7 @@ $jwkset->get('key-1'); // The first key registered with that ID
 ```
 
 * `get()` and `has()` look the key ID up and return the first key carrying it.
-* `without('key-1')` removes **every** key carrying that ID.
+* `without('key-1')` removes the first key carrying that ID, and leaves the others in the key set.
 
 !!! info
 
@@ -107,11 +107,11 @@ use Symfony\Component\HttpClient\HttpClient;
 $httpClient = HttpClient::create();
 
 $jkuFactory = new JKUFactory($httpClient, false); // false: redirects are refused, see below
-$jwkset = $jkuFactory->loadFromUrl('https://login.microsoftonline.com/common/discovery/keys');
+$jwkset = $jkuFactory->loadFromUrl('https://auth.example.com/keys');
 
 $x5uFactory = new X5UFactory($httpClient, false);
 $jwkset = $x5uFactory->loadFromUrl(
-    'https://www.googleapis.com/oauth2/v1/certs',
+    'https://auth.example.com/certs',
     ['X-Api-Key' => $apiKey] // Optional headers of the request
 );
 ```

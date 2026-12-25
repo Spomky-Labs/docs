@@ -159,10 +159,12 @@ This framework provides a Claim Checker Manager Factory. This factory is able to
 use Jose\Component\Checker\ClaimCheckerManagerFactory;
 use Jose\Component\Checker;
 
+$clock = // PSR-20
+
 $claimCheckerManagerFactory = new ClaimCheckerManagerFactory();
-$claimCheckerManagerFactory->add('iat', new Checker\IssuedAtChecker());
-$claimCheckerManagerFactory->add('nbf', new Checker\NotBeforeChecker());
-$claimCheckerManagerFactory->add('exp', new Checker\ExpirationTimeChecker());
+$claimCheckerManagerFactory->add('iat', new Checker\IssuedAtChecker($clock));
+$claimCheckerManagerFactory->add('nbf', new Checker\NotBeforeChecker($clock));
+$claimCheckerManagerFactory->add('exp', new Checker\ExpirationTimeChecker($clock));
 $claimCheckerManagerFactory->add('aud1', new Checker\AudienceChecker('Audience for service #1'));
 $claimCheckerManagerFactory->add('aud2', new Checker\AudienceChecker('Audience for service #2'));
 

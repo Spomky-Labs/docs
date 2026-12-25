@@ -2,7 +2,7 @@
 
 [RFC 9901](https://www.rfc-editor.org/rfc/rfc9901.html) defines Selective Disclosure for JWTs. The Issuer replaces the claims it wants to make selectively disclosable by salted digests, signs the result and hands the Holder the signed JWT together with the *Disclosures*, the salted claims themselves. The Holder later presents the signed JWT with the Disclosures of the claims it chooses to reveal, optionally bound to its own key by a *Key Binding JWT*. The Verifier checks the signature, recomputes the digests of the presented Disclosures and gets back the claims that were disclosed, and only those.
 
-SD-JWT is the credential format of SD-JWT VC, of the EU Digital Identity Wallet and of OpenID for Verifiable Credentials. This page describes the three roles of the RFC as the `web-token/jwt-selective-disclosure` package implements them, in the `Jose\SelectiveDisclosure` namespace. It is available since 4.3.
+SD-JWT is the credential format of SD-JWT VC and of OpenID for Verifiable Credentials. This page describes the three roles of the RFC as the `web-token/jwt-selective-disclosure` package implements them, in the `Jose\SelectiveDisclosure` namespace. It is available since 4.3.
 
 The package is not part of `web-token/jwt-library`, on which it depends: SD-JWT is a layer on top of the JWS services, installed when it is needed.
 

@@ -6,36 +6,29 @@ description: How to use Symfony events
 
 With the Symfony Bundle, you will be able to listen or subscribe to events.
 
-All events can be found in the class `Jose\Bundle\JoseFramework\Event\Events`.
+The services the bundle creates, from the configuration or with its factory services, dispatch an event object after each operation. The events are in the `Jose\Bundle\JoseFramework\Event` namespace, and each one is dispatched under its class name:
 
 * **JWS:**
-  * Events::JWS\_BUILT\_SUCCESS
-  * Events::JWS\_BUILT\_FAILURE
-  * Events::JWS\_VERIFICATION\_SUCCESS
-  * Events::JWS\_VERIFICATION\_FAILURE
-  * Events::JWS\_LOADING\_SUCCESS
-  * Events::JWS\_LOADING\_FAILURE
+  * `JWSBuiltSuccessEvent`, `JWSBuiltFailureEvent`
+  * `JWSVerificationSuccessEvent`, `JWSVerificationFailureEvent`
+  * `JWSLoadingSuccessEvent`, `JWSLoadingFailureEvent`
 * **JWE:**
-  * Events::JWE\_BUILT\_SUCCESS
-  * Events::JWE\_BUILT\_FAILURE
-  * Events::JWE\_DECRYPTION\_SUCCESS
-  * Events::JWE\_DECRYPTION\_FAILURE
-  * Events::JWE\_LOADING\_SUCCESS
-  * Events::JWE\_LOADING\_FAILURE
+  * `JWEBuiltSuccessEvent`, `JWEBuiltFailureEvent`
+  * `JWEDecryptionSuccessEvent`, `JWEDecryptionFailureEvent`
+  * `JWELoadingSuccessEvent`, `JWELoadingFailureEvent`
 * **Nested Tokens:**
-  * Events::NESTED\_TOKEN\_ISSUED Events::NESTED\_TOKEN\_LOADING\_SUCCESS Events::NESTED\_TOKEN\_LOADING\_FAILURE
+  * `NestedTokenIssuedEvent`
+  * `NestedTokenLoadingSuccessEvent`, `NestedTokenLoadingFailureEvent`
 * **Checked Header:**
-  * Events::HEADER\_CHECK\_SUCCESS
-  * Events::HEADER\_CHECK\_FAILURE
+  * `HeaderCheckedSuccessEvent`, `HeaderCheckedFailureEvent`
 * **Checked Claim:**
-  * Events::CLAIM\_CHECK\_SUCCESS
-  * Events::CLAIM\_CHECK\_FAILURE
+  * `ClaimCheckedSuccessEvent`, `ClaimCheckedFailureEvent`
 
 !!! info
 
-    Since 4.3, the services that dispatch these events are **decorators** wrapping the plain services, where they used to be subclasses. They keep their class names, their service ids and their behaviour: no configuration change is needed and the events you listen to are unchanged.
+    In 4.4, the services that dispatch these events are the classes of the `Jose\Bundle\JoseFramework\Services` namespace that extend the services of the library, such as `Jose\Bundle\JoseFramework\Services\JWSBuilder`. They are deprecated since 4.3, as the classes they extend are final in 5.0. The bundle also ships the decorators that replace them in 5.0, the `EventDispatching*` classes of the same namespace: they implement the interface of the library and wrap its service. The service ids and the events you listen to do not change.
 
-    One thing did change for the better: the event dispatching verifier and decrypter used to drop the callable the loaders pass to observe the keys discarded along the way, so the reason of a failure was lost as soon as the bundle services were used. They forward it now.
+    The event dispatching verifier and decrypter forward the callable the loaders pass to observe the keys discarded along the way, so the reason of a failure is kept when the bundle services are used.
 
 ## Example:
 
@@ -46,21 +39,21 @@ declare(strict_types=1);
 
 namespace App\EventSubscriber;
 
-use Jose\Bundle\JoseFramework\Event\Events;
+use Jose\Bundle\JoseFramework\Event\JWSBuiltFailureEvent;
 use Jose\Bundle\JoseFramework\Event\JWSBuiltSuccessEvent;
 use Jose\Bundle\JoseFramework\Event\JWSVerificationFailureEvent;
 use Jose\Bundle\JoseFramework\Event\JWSVerificationSuccessEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
-class JwsSubscriber implements EventSubscriberInterface
+final class JwsSubscriber implements EventSubscriberInterface
 {
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
-            Events::JWS_VERIFICATION_SUCCESS => ['onJwsVerificationSuccess'],
-            Events::JWS_VERIFICATION_FAILURE => ['onJwsVerificationFailure'],
-            Events::JWS_BUILT_SUCCESS => ['onJwsBuiltSuccess'],
-            Events::JWS_BUILT_FAILURE => ['onJwsBuiltFailure'],
+            JWSVerificationSuccessEvent::class => ['onJwsVerificationSuccess'],
+            JWSVerificationFailureEvent::class => ['onJwsVerificationFailure'],
+            JWSBuiltSuccessEvent::class => ['onJwsBuiltSuccess'],
+            JWSBuiltFailureEvent::class => ['onJwsBuiltFailure'],
         ];
     }
 

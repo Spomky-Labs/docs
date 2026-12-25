@@ -21,7 +21,7 @@ $algorithmManager = new AlgorithmManager([
 
 !!! warning
 
-    It is not possible to set the same algorithm twice in the same algorithm manager.
+    An algorithm manager holds one algorithm per name: an algorithm given twice is kept once, the last one replacing the first.
 
 ## Deriving a manager
 
@@ -66,12 +66,10 @@ use Jose\Component\Encryption\Algorithm\KeyEncryption\PBES2HS512A256KW;
 use Jose\Component\Encryption\Algorithm\ContentEncryption\A128CBCHS256;
 
 $algorithmManagerFactory = new AlgorithmManagerFactory();
-$algorithmManagerFactory 
-    ->add('PS256', new PS256())
-    ->add('A128CBC-HS256', new A128CBCHS256())
-    ->add('PBES2-HS512+A256KW', new PBES2HS512A256KW())
-    ->add('PBES2-HS512+A256KW with custom configuration', new PBES2HS512A256KW(128, 8192))
-;
+$algorithmManagerFactory->add('PS256', new PS256());
+$algorithmManagerFactory->add('A128CBC-HS256', new A128CBCHS256());
+$algorithmManagerFactory->add('PBES2-HS512+A256KW', new PBES2HS512A256KW());
+$algorithmManagerFactory->add('PBES2-HS512+A256KW with custom configuration', new PBES2HS512A256KW(128, 8192));
 ```
 
 The first argument of the method `add` is the alias for the algorithm. **It must be unique**. In general, this alias corresponds to the algorithm name.

@@ -11,93 +11,73 @@ declare(strict_types=1);
 
 namespace Acme\Algorithm;
 
-use Base64Url\Base64Url;
+use Jose\Component\Core\Exception\DecryptionFailedException;
+use Jose\Component\Core\Exception\InvalidArgumentException;
+use Jose\Component\Core\Exception\InvalidKeyException;
 use Jose\Component\Core\JWK;
-use const Sodium\CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES;
+use Jose\Component\Encryption\Algorithm\KeyEncryption\KeyEncryption;
+use SensitiveParameter;
 
 /**
- * This algorithm is a custom algorithm that use the ChaCha20 + Poly 1305 with a 192 bits nonce (IETF variant).
+ * This algorithm is a custom algorithm that uses ChaCha20 + Poly 1305 with a 96-bit nonce (IETF variant).
  */
-final class ChaCha20Poly1305IETF implements KeyEncryption //The algorithm acts as a Key Encryption algorithm
+final class ChaCha20Poly1305IETF implements KeyEncryption // The algorithm acts as a Key Encryption algorithm
 {
-    /**
-     * {@inheritdoc}
-     */
     public function name(): string
     {
         return 'ChaCha20+Poly1305+IETF'; // The name of our algorithm. This name will be used in our JWE headers
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function allowedKeyTypes(): array
     {
         return ['oct']; // Key types for this algorithm are octet keys
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function encryptKey(JWK $key, string $cek, array $completeHeader, array &$additionalHeader): string
-    {
-        $this->checkKey($key); // We check the key
-        $kek = Base64Url::decode($key->get('k')); // We retrieve the secret
-        $nonce = random_bytes(CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES); // We create a nonce
-        $additionalHeader['nonce'] = Base64Url::encode($nonce); // We add the nonce to the header
+    public function encryptKey(
+        JWK $key,
+        #[SensitiveParameter] string $cek,
+        array $completeHeader,
+        array &$additionalHeader
+    ): string {
+        $kek = $this->getKek($key); // We retrieve the secret
+        $nonce = random_bytes(SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES); // We create a nonce
+        $additionalHeader['nonce'] = sodium_bin2base64($nonce, SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING); // We add the nonce to the header
 
         return sodium_crypto_aead_chacha20poly1305_ietf_encrypt($cek, '', $nonce, $kek); // We return the encrypted CEK
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function decryptKey(JWK $key, string $encrypted_cek, array $header): string
     {
-        $this->checkKey($key); // We check the key
-        $this->checkAdditionalParameters($header); // We verify the nonce is in the headers
-        $nonce = Base64Url::decode($header['nonce']); // We retrieve the nonce
-        $kek = Base64Url::decode($key->get('k')); // an the secret
+        $kek = $this->getKek($key); // We retrieve the secret
+        if (! is_string($header['nonce'] ?? null)) { // We verify the nonce is in the header
+            throw new InvalidArgumentException('Parameter "nonce" is missing.');
+        }
+        $nonce = sodium_base642bin($header['nonce'], SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING);
 
         $decrypted = sodium_crypto_aead_chacha20poly1305_ietf_decrypt($encrypted_cek, '', $nonce, $kek); // We try to decrypt the CEK
-        if (false === $decrypted) { // If it fails we throw an exception
-            throw new \RuntimeException('Unable to decrypt.');
+        if ($decrypted === false) { // If it fails we throw an exception
+            throw new DecryptionFailedException('Unable to decrypt.');
         }
 
         return $decrypted; // Otherwise we return the decrypted CEK
     }
 
-    /**
-     * @param JWK $key
-     */
-    protected function checkKey(JWK $key)
-    {
-        if (!in_array($key->get('kty'), $this->allowedKeyTypes())) {
-            throw new \InvalidArgumentException('Wrong key type.');
-        }
-        if (!$key->has('k')) {
-            throw new \InvalidArgumentException('The key parameter "k" is missing.');
-        }
-    }
-
-    /**
-     * @param array $header
-     */
-    protected function checkAdditionalParameters(array $header)
-    {
-        foreach (['nonce'] as $k) {
-            if (!array_key_exists($k, $header)) {
-                throw new \InvalidArgumentException(sprintf('Parameter "%s" is missing.', $k));
-            }
-        }
-    }
-
-    /**
-     * {@inheritdoc}
-     */
     public function getKeyManagementMode(): string
     {
-        return self::MODE_ENCRYPT; //Key Management Mode is 'enc'.
+        return self::MODE_ENCRYPT; // Key Management Mode is 'enc'.
+    }
+
+    private function getKek(JWK $key): string
+    {
+        if (! in_array($key->get('kty'), $this->allowedKeyTypes(), true)) {
+            throw new InvalidKeyException('Wrong key type.');
+        }
+        $k = $key->has('k') ? $key->get('k') : null;
+        if (! is_string($k)) {
+            throw new InvalidKeyException('The key parameter "k" is missing.');
+        }
+
+        return sodium_base642bin($k, SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING);
     }
 }
 ```
@@ -157,7 +137,7 @@ public function verify(JWK $key, #[SensitiveParameter] string $input, string $si
 
 The algorithm interfaces are implemented by third-party code, so they cannot change without breaking it. 4.3 documents the signature they will have in 5.0 and **ships the objects they will return**, so an implementation can be prepared today.
 
-Nothing changes in 4.3: the interfaces are untouched and your algorithm keeps working.
+Nothing changes in 4.x: the interfaces are untouched and your algorithm keeps working.
 
 ### `WrappedKey`
 
@@ -177,15 +157,14 @@ Taking the example above, the `encryptKey()` of 5.0 becomes:
 
 use Jose\Component\Encryption\Algorithm\KeyEncryption\WrappedKey;
 
-public function encryptKey(JWK $key, string $cek, array $completeHeader): WrappedKey
+public function encryptKey(JWK $key, #[SensitiveParameter] string $cek, array $completeHeader): WrappedKey
 {
-    $this->checkKey($key);
-    $kek = Base64Url::decode($key->get('k'));
-    $nonce = random_bytes(CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES);
+    $kek = $this->getKek($key);
+    $nonce = random_bytes(SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES);
 
     return new WrappedKey(
         sodium_crypto_aead_chacha20poly1305_ietf_encrypt($cek, '', $nonce, $kek),
-        ['nonce' => Base64Url::encode($nonce)] // What used to be written into $additionalHeader
+        ['nonce' => sodium_bin2base64($nonce, SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING)] // What used to be written into $additionalHeader
     );
 }
 ```

@@ -218,7 +218,7 @@ final readonly class LoggingJwsLoader implements JWSLoaderInterface
 
 !!! warning
 
-    Extending the concrete classes (`JWSLoader`, `JWEDecrypter`…) is deprecated since 4.3 and raises a notice. Implement the interface and decorate instead. The bundle itself did the same: its event dispatching services are decorators now, and the inheritance based ones are deprecated. They keep their class names, their service ids and their behaviour, so **no configuration change is needed**.
+    Extending the concrete classes (`JWSLoader`, `JWEDecrypter`…) is deprecated since 4.3 and raises a notice. Implement the interface and decorate instead. The bundle ships such decorators, the `EventDispatching*` classes of the `Jose\Bundle\JoseFramework\Services` namespace, and the services it creates in 4.4 are still the classes of that namespace that extend the services of the library, which are deprecated. 5.0 creates the decorators instead, under the same service ids, so **no configuration change is needed**: type the arguments with the interfaces.
 
 ## Configuration split across several files
 

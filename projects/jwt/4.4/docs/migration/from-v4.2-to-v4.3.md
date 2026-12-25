@@ -333,7 +333,7 @@ The `ConfigurationHelper::addHeaderChecker()` helper accepts the same list as an
 
 ### Selective Disclosure for JWTs (SD-JWT)
 
-[RFC 9901](https://www.rfc-editor.org/rfc/rfc9901.html) lets an Issuer sign a JWT whose claims the Holder discloses one by one to each Verifier, optionally bound to the key of the Holder. It is the credential format of SD-JWT VC, of the EU Digital Identity Wallet and of OpenID for Verifiable Credentials.
+[RFC 9901](https://www.rfc-editor.org/rfc/rfc9901.html) lets an Issuer sign a JWT whose claims the Holder discloses one by one to each Verifier, optionally bound to the key of the Holder. It is the credential format of SD-JWT VC and of OpenID for Verifiable Credentials.
 
 The new `web-token/jwt-selective-disclosure` package (`composer require web-token/jwt-selective-disclosure`) implements the three roles of the RFC on top of the JWS services of the library, in the `Jose\SelectiveDisclosure` namespace:
 

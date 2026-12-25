@@ -35,7 +35,7 @@ jose:
 
 ### Distant key sets
 
-You can load key sets shared by a distant service (e.g. Google, Microsoft, Okta...). You must install and enable the [Symfony Http Client](https://symfony.com/doc/current/http_client.html).
+You can load key sets shared by a distant service, such as the identity provider of your users. You must install and enable the [Symfony Http Client](https://symfony.com/doc/current/http_client.html).
 
 When done, you have to create a client and enable the JKU Factory service by indicating the request factory service to use:
 
@@ -65,7 +65,7 @@ jose:
     key_sets:
         key_name:
             jku: # Method
-                url: 'https://login.microsoftonline.com/common/discovery/keys'
+                url: 'https://auth.example.com/keys'
 ```
 
 The `jku` and `x5u` methods accept a `headers` option: the headers added to the request, for instance `headers: { X-Api-Key: '%env(KEY_SET_API_KEY)%' }`.
@@ -79,7 +79,7 @@ jose:
     key_sets:
         key_name:
             x5u: # Method
-                url: 'https://www.googleapis.com/oauth2/v1/certs'
+                url: 'https://auth.example.com/certs'
 ```
 
 Each entry of the document is a certificate, PEM encoded or as the base64 body of its PEM form. Since 4.2.7, an entry that starts with `file://` is never read as the path of a local file: it fails to load like any other invalid certificate.
@@ -139,7 +139,7 @@ jose:
     key_sets:
         key_name:
             jku: # Method
-                url: 'https://login.microsoftonline.com/common/discovery/keys'
+                url: 'https://auth.example.com/keys'
                 tags:
                     tag_name1: ~
                     tag_name2: {attribute1: 'foo'}
