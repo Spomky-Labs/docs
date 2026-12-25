@@ -32,7 +32,7 @@ Neither of them is shipped or installed by the main library: they live in the de
 A small key size is as secure as a password like `123456789`.
 
 * RSA keys: 2048 bits at least. A key beyond the limits of OpenSSL is refused.
-* HMAC keys (`HS256`, `HS384`, `HS512`): at least as long as the output of the hash function, that is 256, 384 and 512 bits ([RFC 7518 section 3.2](https://datatracker.ietf.org/doc/html/rfc7518#section-3.2)). The library does not check it: make sure of it when you create the key.
+* HMAC keys (`HS256`, `HS384`, `HS512`): at least as long as the output of the hash function, that is 256, 384 and 512 bits ([RFC 7518 section 3.2](https://datatracker.ietf.org/doc/html/rfc7518#section-3.2)). The library refuses a shorter key with an `InvalidKeyException` (`Invalid key length.`), to sign and to verify.
 * Encryption keys (`dir`, `A*KW`, `A*GCMKW`): exactly the size the algorithm needs. The library checks it; see the [key requirements](../the-components/encrypted-tokens-jwe/encryption-algorithms.md#key-requirements).
 
 In any case, you MUST use a true random number generator. Never build a key from a text secret, or from an environment variable that may be empty: the `PBES2-*` algorithms are the ones made for passwords.
