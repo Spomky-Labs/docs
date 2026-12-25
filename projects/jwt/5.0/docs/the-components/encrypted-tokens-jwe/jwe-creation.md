@@ -24,11 +24,11 @@ $contentEncryptionAlgorithmManager = new AlgorithmManager([
 $jweBuilder = new JWEBuilder($keyEncryptionAlgorithmManager, $contentEncryptionAlgorithmManager);
 ```
 
-A manager that holds an algorithm of the other kind is rejected with an `InvalidArgumentException`.
+A manager that holds an algorithm of the other kind is rejected with an `InvalidArgumentException` that names it, for instance `The key encryption algorithm manager given to "Jose\Component\Encryption\JWEBuilder" contains algorithms that are not key encryption algorithms: A256CBC-HS512.`
 
 !!! info
 
-    The two managers are accepted since 4.4. The builder still accepts a single manager holding the algorithms of both kinds, which it splits, but 5.0 keeps only the two-manager form. See the [migration guide](../../migration/from-v4.3-to-v4.4.md#two-algorithm-managers-for-the-jwe-builder-and-decrypter).
+    In 4.x, the builder took a single manager holding the algorithms of both kinds. 5.0 takes the two managers only. The `JWEBuilderFactory` still takes one list of aliases: it splits it, and refuses an alias that is neither a key encryption nor a content encryption algorithm. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#builders-and-managers).
 
 !!! danger
 
@@ -88,7 +88,7 @@ The sender key does not add a recipient, so it may be set before or after `addRe
 
 !!! info
 
-    The decryption side needs both keys too. See [JWE Loading](jwe-loading.md#static-key-agreement) for the order in which to pass them: since 4.2.7, both orders work.
+    The decryption side needs both keys too. See [JWE Loading](jwe-loading.md#static-key-agreement) for the order in which to pass them: both orders work.
 
 ## The builder is immutable
 
@@ -96,9 +96,9 @@ Every `with*()` and `addRecipient()` call returns a **new** builder and leaves t
 
 `build()` performs every check that spans several calls: the key and content encryption algorithms are read from the complete header of each recipient, and the disjoint header requirement is verified for the three headers. **The order of the calls therefore does not matter**: a recipient may be added before the shared headers carrying its `alg` and `enc`.
 
-!!! warning
+Since there is no state to reset, the builder has no `create()` method: the one of 4.x, which reset the builder, was removed in 5.0. `JWEBuilder` is a final class: implement `JWEBuilderInterface` to decorate it.
 
-    Until 4.2 the builder accumulated its state on the receiver, which is why `create()` existed: not as a named constructor, but as a reset. Since 4.3 there is no state to reset and `create()` is deprecated: remove the call. It is removed in 5.0.
+`build()` throws a `Jose\Component\Core\Exception\MissingPayloadException` (`Payload not set.`) when no payload was set.
 
 ## Header parameters
 
@@ -106,7 +106,7 @@ Every `with*()` and `addRecipient()` call returns a **new** builder and leaves t
 
 The parameters computed by the key encryption algorithm itself (`epk`, `iv`, `tag`, `p2s`, `p2c`…) are filtered out of the per-recipient header when you already set them in a shared header, so setting e.g. `p2c` in the shared protected header of a multi-recipient `PBES2` token is safe.
 
-Keep `alg` and `enc` in the shared protected header. With `dir`, a token that has neither a protected header nor an AAD is deprecated since 4.3, to build and to decrypt, and 5.0 refuses it: see [direct encryption](encryption-algorithms.md#direct-encryption-dir).
+Keep `alg` and `enc` in the shared protected header. With `dir`, a token that has neither a protected header nor an AAD is refused, to build and to decrypt: see [direct encryption](encryption-algorithms.md#direct-encryption-dir).
 
 ## Serialization
 

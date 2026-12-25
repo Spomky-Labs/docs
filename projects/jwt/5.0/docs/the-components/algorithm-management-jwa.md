@@ -21,7 +21,7 @@ $algorithmManager = new AlgorithmManager([
 
 !!! warning
 
-    It is not possible to set the same algorithm twice in the same algorithm manager.
+    An algorithm manager holds one algorithm per name: an algorithm given twice is kept once, the last one replacing the first.
 
 ## Deriving a manager
 
@@ -40,9 +40,9 @@ $algorithmManager->has('ES256'); // false: the original is unchanged
 $extended->has('ES256');         // true
 ```
 
-!!! warning
+!!! info
 
-    `AlgorithmManager::add()` mutated the manager in place. It is deprecated since 4.3 and removed in 5.0: use `with()` instead. Note that this concerns the *manager*; the `add()` method of the algorithm manager **factory** below is a different one and is not deprecated.
+    The manager has no method that changes it: `AlgorithmManager::add()`, which widened it in place, was removed in 5.0. The `add()` method of the algorithm manager **factory** below is a different one: it registers an algorithm under an alias before any manager is created. See the [migration guide](../migration/from-v4.4-to-v5.0.md#builders-and-managers).
 
 ## Algorithm manager factory
 
@@ -66,12 +66,10 @@ use Jose\Component\Encryption\Algorithm\KeyEncryption\PBES2HS512A256KW;
 use Jose\Component\Encryption\Algorithm\ContentEncryption\A128CBCHS256;
 
 $algorithmManagerFactory = new AlgorithmManagerFactory();
-$algorithmManagerFactory 
-    ->add('PS256', new PS256())
-    ->add('A128CBC-HS256', new A128CBCHS256())
-    ->add('PBES2-HS512+A256KW', new PBES2HS512A256KW())
-    ->add('PBES2-HS512+A256KW with custom configuration', new PBES2HS512A256KW(128, 8192))
-;
+$algorithmManagerFactory->add('PS256', new PS256());
+$algorithmManagerFactory->add('A128CBC-HS256', new A128CBCHS256());
+$algorithmManagerFactory->add('PBES2-HS512+A256KW', new PBES2HS512A256KW());
+$algorithmManagerFactory->add('PBES2-HS512+A256KW with custom configuration', new PBES2HS512A256KW(128, 8192));
 ```
 
 The first argument of the method `add` is the alias for the algorithm. **It must be unique**. In general, this alias corresponds to the algorithm name.
@@ -87,7 +85,10 @@ Now our algorithm manager factory is ready. We can create several algorithm mana
 <?php
 
 $signatureAlgorithmManager = $algorithmManagerFactory->create(['PS256']);
-$encryptionAlgorithmManager = $algorithmManagerFactory->create(['A128CBC-HS256', 'PBES2-HS512+A256KW']);
-$encryptionAlgorithmManagerForParanoid = $algorithmManagerFactory->create(['A128CBC-HS256', 'PBES2-HS512+A256KW with custom configuration']);
+$keyEncryptionAlgorithmManager = $algorithmManagerFactory->create(['PBES2-HS512+A256KW']);
+$keyEncryptionAlgorithmManagerForParanoid = $algorithmManagerFactory->create(['PBES2-HS512+A256KW with custom configuration']);
+$contentEncryptionAlgorithmManager = $algorithmManagerFactory->create(['A128CBC-HS256']);
 ```
+
+The JWE builder and decrypter take a key encryption algorithm manager and a content encryption algorithm manager, so the encryption algorithms are grouped by kind. See [JWE creation](encrypted-tokens-jwe/jwe-creation.md).
 

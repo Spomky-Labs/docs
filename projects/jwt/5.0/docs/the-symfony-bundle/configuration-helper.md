@@ -38,8 +38,8 @@ ConfigurationHelper::addKey(
     'acme_my_key',
     'jwk', [
         'value' => '{"kty":"oct","k":"dzI6nbW4OcNF-AtfxGAmuyz7IpHRudBI0WgGjZWgaRJt6prBn3DARXgUR8NVwKhfL43QBIU2Un3AvCGCHRgY4TbEqhOi8-i98xxmCggNjde4oaW6wkJ2NgM3Ss9SOX9zS3lcVzdCMdum-RwVJ301kbin4UtGztuzJBeg5oVN00MGxjC2xWwyI0tgXVs-zJs5WlafCuGfX1HrVkIf5bvpE0MQCSjdJpSeVao6-RSTYDajZf7T88a2eVjeW31mMAg-jzAWfUrii61T_bYPJFOXW8kkRWoa1InLRdG6bKB9wQs9-VdXZP60Q4Yuj_WZ-lO7qV9AEFrUkkjpaDgZT86w2g"}',
-        'is_public' => true,
     ],
+    true, // The service is public
     [
         'tag_name1' => [],
         'tag_name2' => ['attribute1' => 'foo'],
@@ -53,6 +53,7 @@ For the key configuration, the arguments are:
 * The name of the service (`acme_my_key`)
 * The key type (`jwk`)
 * An array with the expected values
+* Whether the service is public (optional, `true` by default)
 * An array with the custom tags (optional)
 
 Now a key service named `jose.key.acme_my_key` will be created. This service is public so you will be able to get it from your container or inject it to your services.
@@ -71,26 +72,33 @@ jose:
                     tag_name2: {attribute1: 'foo'}
 ```
 
-The helper prepends its configuration, so the `jose` configuration of the application comes after it. When both configure the same service, the lists are merged as described in [Configuration split across several files](symfony-bundle.md#configuration-split-across-several-files): since 4.2.7, a checker added with `addClaimChecker()` or `addHeaderChecker()` is kept next to the checkers the application lists, and the algorithm and serializer lists of the application replace those of the helper.
+The helper prepends its configuration, so the `jose` configuration of the application comes after it. When both configure the same service, the lists are merged as described in [Configuration split across several files](symfony-bundle.md#configuration-split-across-several-files): a checker added with `addClaimChecker()` or `addHeaderChecker()` is kept next to the checkers the application lists, and the algorithm and serializer lists of the application replace those of the helper.
 
 Other methods are:
 
 * For the `jws` section:
-  * `public static function addJWSBuilder(ContainerBuilder $container, string $name, array $signatureAlgorithms, bool $is_public = true, array $tags = [])`
-  * `public static function addJWSVerifier(ContainerBuilder $container, string $name, array $signatureAlgorithms, bool $is_public = true, array $tags = [])`
-  * `public static function addJWSSerializer(ContainerBuilder $container, string $name, array $serializers, bool $is_public = true, array $tags = [])`
+  * `public static function addJWSBuilder(ContainerBuilder $container, string $name, array $signatureAlgorithms, bool $isPublic = true, array $tags = [])`
+  * `public static function addJWSVerifier(ContainerBuilder $container, string $name, array $signatureAlgorithms, bool $isPublic = true, array $tags = [])`
+  * `public static function addJWSSerializer(ContainerBuilder $container, string $name, array $serializers, bool $isPublic = true, array $tags = [])`
+  * `public static function addJWSLoader(ContainerBuilder $container, string $name, array $serializers, array $signatureAlgorithms, array $header_checkers, bool $isPublic = true, array $tags = [])`
 * For the `jwe` section:
-  * `public static function addJWEBuilder(ContainerBuilder $container, string $name, array $encryptionAlgorithm, bool $is_public = true, array $tags = [])`
-  * `public static function addJWEDecrypter(ContainerBuilder $container, string $name, array $encryptionAlgorithm, bool $is_public = true, array $tags = [])`
-  * `public static function addJWESerializer(ContainerBuilder $container, string $name, array $serializers, bool $is_public = true, array $tags = [])`
+  * `public static function addJWEBuilder(ContainerBuilder $container, string $name, array $encryptionAlgorithm, bool $isPublic = true, array $tags = [])`
+  * `public static function addJWEDecrypter(ContainerBuilder $container, string $name, array $encryptionAlgorithm, bool $isPublic = true, array $tags = [])`
+  * `public static function addJWESerializer(ContainerBuilder $container, string $name, array $serializers, bool $isPublic = true, array $tags = [])`
+  * `public static function addJWELoader(ContainerBuilder $container, string $name, array $serializers, array $encryptionAlgorithms, array $header_checkers, bool $isPublic = true, array $tags = [])`
+* For the `nested_token` section:
+  * `public static function addNestedTokenBuilder(ContainerBuilder $container, string $name, array $jweSerializers, array $encryptionAlgorithms, array $jwsSerializers, array $signatureAlgorithms, bool $isPublic = true, array $tags = [])`
+  * `public static function addNestedTokenLoader(ContainerBuilder $container, string $name, array $jweSerializers, array $encryptionAlgorithms, array $jweHeaderCheckers, array $jwsSerializers, array $signatureAlgorithms, array $jwsHeaderCheckers, bool $isPublic = true, array $tags = [])`
 * For the `checker` section:
-  * `public static function addClaimChecker(ContainerBuilder $container, string $name, array  $claimCheckers, bool $is_public = true, array $tags = [])`
-  * `public static function addHeaderChecker(ContainerBuilder $container, string $name, array  $headerCheckers, bool $is_public = true, array $tags = [])`
+  * `public static function addClaimChecker(ContainerBuilder $container, string $name, array $claimCheckers, bool $isPublic = true, array $tags = [])`
+  * `public static function addHeaderChecker(ContainerBuilder $container, string $name, array $headerCheckers, bool $isPublic = true, array $tags = [], array $types = [])`: the last argument lists the media types accepted for the [`typ` header parameter](header-and-claim-checker-management.md#explicit-typing)
 * For the `keys` section:
-  * `public static function addKey(ContainerBuilder $container, string $name, string $type, array  $parameters, array $tags = [])`
+  * `public static function addKey(ContainerBuilder $container, string $name, string $type, array $parameters, bool $isPublic = true, array $tags = [])`
 * For the `key_sets` section:
-  * `public static function addKeyset(ContainerBuilder $container, string $name, string $type, array  $parameters, array $tags = [])`
+  * `public static function addKeyset(ContainerBuilder $container, string $name, string $type, array $parameters, bool $isPublic = true, array $tags = [])`
 * For the `jwk_uris` section:
-  * `public static function addKeyUri(ContainerBuilder $container, string $name, array $parameters, array $tags = [])`
+  * `public static function addKeyUri(ContainerBuilder $container, string $name, array $parameters, bool $isPublic = true, array $tags = [])`
+
+A nested token loader created by `addNestedTokenLoader()` refuses a token whose `cty` header parameter is outside the protected header: the helper does not set the [`allow_unprotected_content_type`](../advanced-topics/nested-tokens.md#symfony-bundle) option.
 
 Have a look at [the `spomky-labs/lexik-jose-bridge` extension](https://github.com/Spomky-Labs/lexik-jose-bridge/blob/v2.0/DependencyInjection/SpomkyLabsLexikJoseExtension.php#L78) to see how we configure the Jose Bundle without dedicated configuration

@@ -35,7 +35,7 @@ jose:
 
 ### Distant key sets
 
-You can load key sets shared by a distant service (e.g. Google, Microsoft, Okta...). You must install and enable the [Symfony Http Client](https://symfony.com/doc/current/http_client.html).
+You can load key sets shared by a distant service, such as the identity provider of your users. You must install and enable the [Symfony Http Client](https://symfony.com/doc/current/http_client.html).
 
 When done, you have to create a client and enable the JKU Factory service by indicating the request factory service to use:
 
@@ -52,9 +52,9 @@ jose:
 * The **connection must be secured** and certificate verification should not be disabled.
 * When the endpoint picks the key set from a request header (see the `headers` option below), the caching layer must tell those requests apart: Symfony's `CachingHttpClient` separates the responses of one URL by the request headers that their `Vary` header names, so the endpoint must list that header in `Vary`.
 
-!!! warning
+!!! info
 
-    The `UrlKeySetFactory::enabledCache()` method is deprecated since v4.1 and will be removed in v5.0. Please configure caching at the HTTP client level instead.
+    The key set factories cache nothing themselves: the cache is the one of the HTTP client. The `enabledCache()` method of 4.x, which stored the key sets in a cache pool, is removed in 5.0. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#key-management).
 
 #### From a JKU (JWK URL)
 
@@ -65,7 +65,7 @@ jose:
     key_sets:
         key_name:
             jku: # Method
-                url: 'https://login.microsoftonline.com/common/discovery/keys'
+                url: 'https://auth.example.com/keys'
 ```
 
 The `jku` and `x5u` methods accept a `headers` option: the headers added to the request, for instance `headers: { X-Api-Key: '%env(KEY_SET_API_KEY)%' }`.
@@ -79,14 +79,14 @@ jose:
     key_sets:
         key_name:
             x5u: # Method
-                url: 'https://www.googleapis.com/oauth2/v1/certs'
+                url: 'https://auth.example.com/certs'
 ```
 
-Each entry of the document is a certificate, PEM encoded or as the base64 body of its PEM form. Since 4.2.7, an entry that starts with `file://` is never read as the path of a local file: it fails to load like any other invalid certificate.
+Each entry of the document is a certificate, PEM encoded or as the base64 body of its PEM form. An entry that starts with `file://` is never read as the path of a local file: it fails to load like any other invalid certificate.
 
 #### Redirects
 
-Since 4.3, the `follow_redirects` option sets how the key set factories handle a redirect of the key set URL. It applies to the `jku` and the `x5u` methods.
+The `follow_redirects` option sets how the key set factories handle a redirect of the key set URL. It applies to the `jku` and the `x5u` methods.
 
 ```yaml
 jose:
@@ -96,11 +96,24 @@ jose:
         follow_redirects: false
 ```
 
-* `false`: redirects are refused. The request a redirect points to is never sent, and the loading of the key set fails.
-* `true`: redirects are followed by the HTTP client, as before.
-* not set: redirects are followed, but a key set fetched through a redirect triggers a deprecation, as 5.0 refuses redirects by default.
+* `false`, the default: redirects are refused. The request a redirect points to is never sent, and the loading of the key set fails with `Unable to get the key set: redirects are refused.`
+* `true`: redirects are followed by the HTTP client.
 
-Prefer `false`, and write in the configuration the URL the redirect leads to. See [Redirects](../../the-components/key-jwk-and-key-set-jwkset/key-set-management.md#redirects) for the behaviour of the factories.
+Keep the default, and write in the configuration the URL the redirect leads to. See [Redirects](../../the-components/key-jwk-and-key-set-jwkset/key-set-management.md#redirects) for the behaviour of the factories.
+
+#### Large key sets
+
+A key set of more than 4,096 JSON values is refused with a `JsonBoundExceededException`, the bound the serializers apply to a token. The `allow_large_key_sets` option, `false` by default, loads such a key set. It applies to the `jku` and the `x5u` methods.
+
+```yaml
+jose:
+    jku_factory:
+        enabled: true
+        client: 'http_client'
+        allow_large_key_sets: true
+```
+
+Set it only for an endpoint you trust to publish that many keys.
 
 ## Shared key sets
 
@@ -139,7 +152,7 @@ jose:
     key_sets:
         key_name:
             jku: # Method
-                url: 'https://login.microsoftonline.com/common/discovery/keys'
+                url: 'https://auth.example.com/keys'
                 tags:
                     tag_name1: ~
                     tag_name2: {attribute1: 'foo'}

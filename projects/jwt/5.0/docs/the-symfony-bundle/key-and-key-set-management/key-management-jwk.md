@@ -78,6 +78,8 @@ jose:
                     alg: 'RS256'
 ```
 
+The `value` is the content of the certificate. A value that starts with `file://`, which OpenSSL would read as the path of a local file, is refused: use the `certificate` method above to load a file.
+
 ### From a PKCS#1/PKCS#8 key file
 
 This method will load a key from a PKCS#1 or PKCS#8 key file.

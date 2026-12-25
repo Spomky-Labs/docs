@@ -3,13 +3,15 @@
 You can create a JWK object using two methods:
 
 * `new JWK(array $values)`: creates a JWK using direct values.
-* `JWK::createFromJson(string $json)`: creates a JWK from a JSON string.
+* `JWK::createFromJson(string $json, bool $unbounded = false)`: creates a JWK from a JSON string.
+
+`createFromJson()` refuses a document of more than 4,096 JSON values with a `JsonBoundExceededException` (`The JSON document holds more JSON values than the 4096 that are decoded.`), the bound the serializers apply to a token. Pass `true` as the second argument to decode a larger document you trust, such as one from your own configuration.
 
 Below are all methods available for a JWK object. The variable `$jwk` is a valid JWK object.
 
 !!! warning
 
-    Please note a JWK object is an immutable object. If you change a value using a setter, it will return a new object.
+    A JWK object is immutable: `JWK` is a `final readonly` class, and the methods that derive a key, such as `toPublic()`, return a new object.
 
 ```php
 <?php
@@ -61,10 +63,6 @@ The `<hash-alg>` component is a name from the IANA [Named Information Hash Algor
 
 On the verifier side, a key set [can be searched by thumbprint URI](key-set-management.md#lookup-by-thumbprint-uri).
 
-!!! info
-
-    Available since 4.3.
-
 ## Typed accessors
 
 `get()` returns an undeclared `mixed` and throws when the parameter is absent, so reading a parameter meant writing the same three steps every time: `has()`, `get()`, then a type assertion. The typed accessors do it for you:
@@ -86,13 +84,9 @@ $jwk->getString('kid'); // string, throws if absent or not a string
 $jwk->find('kid');      // mixed|null
 ```
 
-!!! info
-
-    These accessors are available since 4.3.
-
 !!! warning
 
-    `JWK` becomes `final readonly` in 5.0, and extending it raises a deprecation notice since 4.3. A key is a value object: it carries no behaviour to change, and the state a subclass adds to it cannot survive the constructor becoming the only way to populate it. Build the key with its constructor and keep your own state in the object that uses it:
+    `JWK` is a `final readonly` class: it cannot be extended. A key is a value object, built by its constructor and carrying no behaviour to change. Keep your own state in the object that uses the key:
 
     ```php
     final readonly class ManagedKey
@@ -121,7 +115,7 @@ This framework is able to create private and public keys on the fly using the ke
 
     The `none` algorithm needs a key of type `none`. This is a specific key type that must only be used with this algorithm.
 
-The factory is a service implementing `JWKFactoryInterface`. Inject it where you need to build keys. The Symfony Bundle autowires it, and a decorator can be put in its place to audit, cache or delegate the generation to a hardware backed implementation:
+The factory is a service implementing `JWKFactoryInterface`. Inject it where you need to build keys. The Symfony Bundle autowires it, and a decorator can be put in its place to audit, cache or delegate the generation to a hardware backed implementation. `JWKFactory` itself is a `final readonly` class: decorate the interface rather than extending it.
 
 ```php
 <?php
@@ -138,7 +132,7 @@ public function __construct(private JWKFactoryInterface $jwkFactory) {}
 
 !!! warning
 
-    Until 4.2, the factory was a set of static methods: `JWKFactory::createRSAKey()`, `JWKFactory::createFromKeyFile()`… They still work, but are deprecated since 4.3 and removed in 5.0. The instance methods drop the `create` prefix: see the [migration guide](../../migration/from-v4.2-to-v4.3.md#the-key-factory-is-an-injectable-service) for the full correspondence table.
+    The static methods of 4.x, `JWKFactory::createRSAKey()`, `JWKFactory::createFromKeyFile()`…, are removed in 5.0. Each one is an instance method without the `create` prefix: `rsa()`, `fromKeyFile()`… See the [migration guide](../../migration/from-v4.4-to-v5.0.md#key-management) for the full correspondence table.
 
 ### Octet string
 
@@ -224,10 +218,10 @@ $key = $jwkFactory->okp('X25519');
 
 The supported curves are:
 
-* `Ed25519` and `Ed448` for signature/verification only (`Ed25519` and `Ed448` algorithms; `EdDSA` for `Ed25519`),
+* `Ed25519` and `Ed448` for signature/verification only (`Ed25519` and `Ed448` algorithms; `EdDSA`, which only verifies, for `Ed25519`),
 * `X25519` and `X448` for encryption/decryption only (`ECDH-ES*` and `ECDH-SS*` algorithms).
 
-`Ed25519` and `X25519` keys are generated with the `sodium` extension when it is loaded and with OpenSSL otherwise; `Ed448` and `X448` with OpenSSL only. The OpenSSL paths need PHP 8.4 or later: on PHP 8.2 and 8.3, `sodium` is required and the `448` curves are not available.
+`Ed25519` and `X25519` keys are generated with the `sodium` extension when it is loaded and with OpenSSL otherwise; `Ed448` and `X448` with OpenSSL only.
 
 #### Algorithm key pair (ML-DSA)
 
@@ -249,7 +243,7 @@ The key loader reads the PEM forms of [RFC 9881](https://www.rfc-editor.org/rfc/
 
 !!! warning
 
-    The `both` choice is the untagged sequence of the seed and the expanded key that `openssl genpkey` writes by default, read since 4.3.2. 4.3.0 and 4.3.1 expected it under a context-specific tag `[2]`, which no RFC 9881 encoder writes. Loading that tagged form is deprecated since 4.4 and refused in 5.0: write the key again in its seed form, or in the untagged `both` form.
+    The `both` choice is the untagged sequence of the seed and the expanded key that `openssl genpkey` writes by default. The same sequence under a context-specific tag `[2]`, which no RFC 9881 encoder writes but which 4.3 and 4.4 read, is refused with an `InvalidKeyException`: `The ML-DSA private key holds its seed and its expanded key under a context-specific tag [2], which is not a valid encoding. Write the key again in its seed form, or as the untagged sequence "openssl genpkey" writes.`
 
 ### None key
 
@@ -278,6 +272,15 @@ $key = $jwkFactory->fromValues([
     'n' => 'vnMTRCMvsS04M1yaKR112aB8RxOkWHFixZO68wCRlVLxK4ugckXVD_Ebcq-kms1T2XpoWntVfBuX40r2GvcD9UsTFt_MZlgd1xyGwGV6U_tfQUll5mKxCPjr60h83LXKJ_zmLXIqkV8tAoIg78a5VRWoms_0Bn09DKT3-RBWFjk=',
     'e' => 'AQAB',
 ]);
+```
+
+A value holding a `keys` member gives a `JWKSet` instead. `fromJsonObject()` does the same from a JSON document. Like `JWK::createFromJson()`, it refuses a document of more than 4,096 JSON values unless its second argument, `$unbounded`, is `true`:
+
+```php
+<?php
+
+$key = $jwkFactory->fromJsonObject($json);       // A JWK, or a JWKSet for a document with "keys"
+$key = $jwkFactory->fromJsonObject($json, true); // A trusted document of any size
 ```
 
 ### From a key file
@@ -344,4 +347,4 @@ $key = $jwkFactory->fromCertificate($certificate, ['use' => 'sig']);
 
 !!! warning
 
-    OpenSSL reads a string that starts with `file://` as the path of a local file. Since 4.4, passing such a string to `fromKey()` or `fromCertificate()` is deprecated, and 5.0 refuses it: load a file with `fromKeyFile()` or `fromCertificateFile()`, and never pass a value received from outside the application to these methods without checking it.
+    OpenSSL reads a string that starts with `file://` as the path of a local file. `fromKey()` and `fromCertificate()` refuse such a string with an `InvalidArgumentException`, `A string that starts with "file://" cannot be given to "Jose\Component\KeyManagement\JWKFactory::fromCertificate()": OpenSSL reads it as the path of a local file. Call "fromCertificateFile()" to load a file.`, and `fromKey()` points to `fromKeyFile()`. Only the lowercase prefix at the start of the string is refused: OpenSSL reads the other spellings as content, which then fails to load. Load a file with `fromKeyFile()` or `fromCertificateFile()`, and never pass a value received from outside the application to these methods without checking it.

@@ -11,11 +11,13 @@ use Jose\Bundle\JoseFramework\Services\HeaderCheckerManagerFactory;
 use Jose\Bundle\JoseFramework\Services\ClaimCheckerManagerFactory;
 
 $headerCheckerManagerFactory = $container->get(HeaderCheckerManagerFactory::class);
-$headerCheckerManager = $headerCheckerManagerFactory->create([...]);
+$headerCheckerManager = $headerCheckerManagerFactory->create([...]); // A HeaderCheckerManagerInterface
 
 $claimCheckerManagerFactory = $container->get(ClaimCheckerManagerFactory::class);
-$claimCheckerManager = $claimCheckerManagerFactory->create([...]);
+$claimCheckerManager = $claimCheckerManagerFactory->create([...]); // A ClaimCheckerManagerInterface
 ```
+
+`create()` returns the interface of the library: the manager it builds is an `EventDispatchingHeaderCheckerManager` or an `EventDispatchingClaimCheckerManager`, which dispatches the [events](events.md) of each check.
 
 ## Checker manager services
 
@@ -34,17 +36,17 @@ jose:
                 headers: [...]
 ```
 
-With the previous configuration, the bundle will create public Header and Claim Checker Managers named `jose.header_checker.checker1` and `jose.claim_checker.checker1` with selected checkers.
+With the previous configuration, the bundle will create public Header and Claim Checker Managers named `jose.header_checker.checker1` and `jose.claim_checker.checker1` with selected checkers. They are autowired as `HeaderCheckerManagerInterface $checker1HeaderCheckerManager` and `ClaimCheckerManagerInterface $checker1ClaimCheckerManager`.
 
 When a manager is configured in more than one place, for instance in a `when@prod` block or by another bundle, its checker lists add up: see [Configuration split across several files](symfony-bundle.md#configuration-split-across-several-files).
 
 !!! warning
 
-    A manager holds one checker per claim or header parameter. Since 4.3, a manager that receives two different checkers of the same claim or header parameter triggers a deprecation, and it is not possible in 5.0: only the last one is kept, the other one never runs. The bundle lists aliases, so the notice names the claim or header parameter and the classes of the two checkers. This happens, for instance, with `claims: ['exp', 'max_lifetime']` when `max_lifetime` is a `CallableChecker` of the `exp` claim, or when `headers:` lists a `typ` checker next to the `typ:` option described below. Combine the rules in a single checker, see [One checker per claim](../the-components/claim-checker.md#one-checker-per-claim).
+    A manager holds one checker per claim or header parameter. A manager that receives two different checkers of the same claim or header parameter throws an `InvalidArgumentException` when the service is built, so the application fails on first use instead of running without one of its rules. The bundle lists aliases, so the message names the claim or header parameter and the classes of the two checkers. This happens, for instance, with `claims: ['exp', 'max_lifetime']` when `max_lifetime` is a `CallableChecker` of the `exp` claim, or when `headers:` lists a `typ` checker next to the `typ:` option described below. Combine the rules in a single checker, see [One checker per claim](../the-components/claim-checker.md#one-checker-per-claim). The same service listed under two aliases is accepted.
 
 ### Explicit typing
 
-Since 4.3, a header checker manager can declare the media types accepted for the `typ` header parameter (see [Explicit Typing](../the-components/header-checker.md#explicit-typing-with-the-typ-header)). The bundle registers a `TypeChecker` service with the alias `typ.<name>` and adds it to the manager.
+A header checker manager can declare the media types accepted for the `typ` header parameter (see [Explicit Typing](../the-components/header-checker.md#explicit-typing-with-the-typ-header)). The bundle registers a `TypeChecker` service with the alias `typ.<name>` and adds it to the manager.
 
 ```yaml
 jose:
@@ -81,11 +83,17 @@ These checkers will be loaded by the factories and you will be able to create a 
 
 ### One service per alias
 
-An alias names one service. When two services are tagged with the same alias, the factory keeps the one tagged last, and the other one is never used. The services of the application are defined before those of the bundle, so an application checker tagged with an alias the bundle already uses (`exp`, `iat`, `nbf`) is replaced by the checker of the bundle.
+An alias names one service. Two services tagged with the same alias stop the compilation of the container with an `InvalidArgumentException`:
 
-!!! warning
+```text
+The services "app.protected_exp_header_checker" and "Jose\Component\Checker\ExpirationTimeChecker" are both tagged "jose.checker.header" with the alias "exp", but an alias names a single service. Give each service an alias of its own.
+```
 
-    Since 4.3, tagging two services with the same alias is deprecated, and it is not possible in 5.0. This applies to the `jose.checker.header`, `jose.checker.claim` and [`jose.algorithm`](algorithm-management.md#custom-algorithm) tags. The service tagged last is still the one kept. The notice is triggered while the container is compiled: in debug mode, `debug:container --deprecations` and the profiler show it. One service tagged twice with the same alias, or under several aliases, triggers nothing.
+This applies to the `jose.checker.header`, `jose.checker.claim` and [`jose.algorithm`](algorithm-management.md#custom-algorithm) tags. The bundle already uses the standard aliases (`exp`, `iat`, `nbf`...), so an application checker tagged with one of them fails the compilation. One service tagged twice with the same alias, or under several aliases, is accepted.
+
+!!! info
+
+    4.x kept the service tagged last, with a deprecation notice since 4.3, and the services of the application were replaced by those of the bundle. See the [migration guide](../migration/from-v4.4-to-v5.0.md#symfony-bundle).
 
 Give each service an alias of its own:
 

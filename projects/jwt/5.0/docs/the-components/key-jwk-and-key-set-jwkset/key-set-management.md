@@ -1,16 +1,18 @@
 # Key set (JWKSet)
 
-You can create a JWKSet object using three static methods:
+You can create a JWKSet object with its constructor or two static methods:
 
 * `new JWKSet(array $keys)`: creates a JWKSet using a list of JWK objects.
-* `JWKSet::createFromJson(string $json)`: creates a JWKSet using a JSON object.
+* `JWKSet::createFromJson(string $json, bool $unbounded = false)`: creates a JWKSet using a JSON object.
 * `JWKSet::createFromKeyData(array $values)`: creates a JWKSet using a decoded JSON object.
+
+`createFromJson()` refuses a document of more than 4,096 JSON values with a `JsonBoundExceededException`, as [`JWK::createFromJson()`](key-management.md) does. Pass `true` as the second argument to decode a larger document you trust.
 
 Below are all methods available for a JWKSet object. The variable `$jwkset` is a valid JWKSet object.
 
 !!! warning
 
-    Please note a JWKSet object is an immutable object. When you add keys, you get a new JWKSet object.
+    A JWKSet object is immutable: `JWKSet` is a `final readonly` class, and when you add or remove keys, you get a new JWKSet object.
 
 ```php
 <?php
@@ -60,10 +62,6 @@ $key = $jwkset->selectKeyByThumbprintUri('urn:ietf:params:oauth:jwk-thumbprint:s
 
 A malformed URI or an unsupported hash function throws; a key whose thumbprint cannot be computed is skipped, as `selectKey()` does with malformed keys.
 
-!!! info
-
-    Available since 4.3.
-
 ## Duplicate key IDs
 
 [RFC 7517 section 4.5](https://datatracker.ietf.org/doc/html/rfc7517#section-4.5) explicitly allows a key set to hold several keys sharing the same `kid`, typically an RSA key and an EC key that the application considers as equivalent alternatives.
@@ -83,15 +81,13 @@ $jwkset->get('key-1'); // The first key registered with that ID
 ```
 
 * `get()` and `has()` look the key ID up and return the first key carrying it.
-* `without('key-1')` removes **every** key carrying that ID.
+* `without('key-1')` removes the first key carrying that ID, and leaves the others in the key set.
 
 !!! info
 
     When several keys share a `kid`, prefer `selectKey()` over `get()`: it also takes the key usage and the algorithm into account, which is precisely what tells those keys apart.
 
-!!! warning
-
-    Before 4.2, the keys were indexed by `kid` and the last key registered with a given ID silently replaced the previous one. See the [migration guide](../../migration/from-v4.1-to-v4.2.md#duplicate-key-ids-in-a-key-set).
+The keys keep their position when other keys are added or removed: `get()` and `has()` also accept that position as an integer.
 
 ## Distant key sets
 
@@ -106,12 +102,12 @@ use Symfony\Component\HttpClient\HttpClient;
 
 $httpClient = HttpClient::create();
 
-$jkuFactory = new JKUFactory($httpClient, false); // false: redirects are refused, see below
-$jwkset = $jkuFactory->loadFromUrl('https://login.microsoftonline.com/common/discovery/keys');
+$jkuFactory = new JKUFactory($httpClient); // Redirects are refused, see below
+$jwkset = $jkuFactory->loadFromUrl('https://auth.example.com/keys');
 
-$x5uFactory = new X5UFactory($httpClient, false);
+$x5uFactory = new X5UFactory($httpClient);
 $jwkset = $x5uFactory->loadFromUrl(
-    'https://www.googleapis.com/oauth2/v1/certs',
+    'https://auth.example.com/certs',
     ['X-Api-Key' => $apiKey] // Optional headers of the request
 );
 ```
@@ -122,41 +118,49 @@ $jwkset = $x5uFactory->loadFromUrl(
 
 ### Redirects
 
-Symfony's HTTP clients follow up to 20 redirects by default, to any host, and the body of the last response becomes the key set. Since 4.3, the second argument of the constructor of `JKUFactory` and `X5UFactory` sets their redirect policy:
+Symfony's HTTP clients follow up to 20 redirects by default, to any host, and the body of the last response becomes the key set. The second argument of the constructor of `JKUFactory` and `X5UFactory`, `bool $followRedirects = false`, sets their redirect policy:
 
 | Second argument | Redirects |
 |---|---|
-| `false` | Refused. The request carries `max_redirects: 0`, so the request a redirect points to is never sent. A redirect answer, or a response the client reached through a redirect anyway, makes `loadFromUrl()` throw `Unable to get the key set: redirects are refused.`, with the status code as the code of the exception. |
-| `true` | Followed by the HTTP client, as before. |
-| absent or `null` | Followed by the HTTP client, but a key set fetched through a redirect triggers a deprecation. |
+| `false`, the default | Refused. The request carries `max_redirects: 0`, so the request a redirect points to is never sent. A redirect answer, or a response the client reached through a redirect anyway, makes `loadFromUrl()` throw `Unable to get the key set: redirects are refused.`, with the status code as the code of the exception. |
+| `true` | Followed by the HTTP client. |
 
-Any other value makes the constructor throw an `InvalidArgumentException`. With the bundle, set the [`follow_redirects`](../../the-symfony-bundle/key-and-key-set-management/key-set-management-jwkset.md#redirects) option.
+With the bundle, set the [`follow_redirects`](../../the-symfony-bundle/key-and-key-set-management/key-set-management-jwkset.md#redirects) option.
 
 !!! warning
 
-    Fetching a key set through a redirect without a redirect policy is deprecated since 4.3, and 5.0 refuses redirects by default. Use the URL the redirect leads to, or pass `false` to refuse redirects, or `true` to keep following them. The argument is read with `func_num_args()`/`func_get_arg(1)` until 5.0 declares it.
+    4.x followed the redirects when no policy was given, with a deprecation notice for a key set fetched through a redirect. 5.0 refuses them by default: use the URL the redirect leads to, or pass `true` to keep following them. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#refused-by-default).
+
+### Large key sets
+
+A key set fetched from a URL is bounded like a token: a document of more than 4,096 JSON values is refused with a `JsonBoundExceededException`. The third argument of the constructor, `bool $allowLargeKeySets = false`, loads such a key set when it is `true`:
+
+```php
+<?php
+
+$jkuFactory = new JKUFactory($httpClient, false, true); // Redirects refused, large key sets loaded
+```
+
+With the bundle, set the `allow_large_key_sets` option of `jose.jku_factory`.
 
 ### Certificates of a `x5u` document
 
-Each entry of a `x5u` document is a certificate, PEM encoded or as the base64 body of its PEM form. Since 4.2.7, an entry that starts with `file://` is wrapped between PEM markers like any other base64 entry: OpenSSL never receives it as a path, so the document cannot make the application read a local file, and such an entry fails to load.
+Each entry of a `x5u` document is a certificate, PEM encoded or as the base64 body of its PEM form. An entry that starts with `file://` is wrapped between PEM markers like any other base64 entry: OpenSSL never receives it as a path, so the document cannot make the application read a local file, and such an entry fails to load.
 
 ### Cache
 
-`enabledCache()` stores the fetched documents in a PSR-6 cache pool. It is deprecated since 4.1, and triggers a deprecation notice since 4.3: give the factory an HTTP client that caches the responses instead, such as Symfony's `CachingHttpClient`.
-
-Since 4.2.7, the cache key covers the URL **and the headers** of the request: two calls for the same URL with other headers, for instance another tenant or other credentials, fetch their own document. Before, the second call got the document fetched with the first headers until the entry expired. The entries stored by an earlier version are not read any more, so the first call after the upgrade fetches the document again. A request whose headers cannot be serialized, such as an anonymous `Stringable` object, bypasses the cache: it is sent on every call and never stored. A factory that refuses redirects does not read the entries of a factory that follows them, even in a shared pool.
+The factories cache nothing: each call to `loadFromUrl()` sends its request, with its own headers. To cache the key sets, give the factory an HTTP client that caches the responses, such as Symfony's `CachingHttpClient`, which honours the cache directives of the endpoint. `enabledCache()`, which stored the documents in a PSR-6 cache pool for a fixed lifetime, was removed in 5.0.
 
 !!! info
 
-    A caching HTTP client must tell those requests apart too. Symfony's `CachingHttpClient` separates the responses of one URL by the request headers that their `Vary` header names: an endpoint that picks the key set from a custom header must list that header in `Vary`.
+    A caching HTTP client must tell apart the requests sent to one URL with other headers, for instance for another tenant or with other credentials. Symfony's `CachingHttpClient` separates the responses of one URL by the request headers that their `Vary` header names: an endpoint that picks the key set from a custom header must list that header in `Vary`.
 
-## Sealed helpers
+!!! info
 
-Two methods carried an `@internal` annotation that did not match what they are:
+    `JKUFactory` and `X5UFactory` extend no class: type-hint them, or your own implementation, where a key set has to be fetched. `UrlKeySetFactory`, their base class in 4.x, was removed in 5.0.
 
-* `sortKeys()` was public only because the comparison was passed to `usort()` as a callable. It is a closure now, nothing in the library calls the method any more, and calling it is deprecated since 4.3.
-* `getIterator()` carried the same annotation although it is the `IteratorAggregate` contract, which wrongly told users not to iterate over a key set. Iterating is supported, as the example above shows.
+## A sealed value object
 
-!!! warning
+`JWKSet` is a `final readonly` class. Like the [key](key-management.md#typed-accessors), it is a value object with no interface to decorate: build the key set with its constructor and keep your own state in the object that uses it.
 
-    `JWKSet` becomes `final readonly` in 5.0, and extending it raises a deprecation notice since 4.3. Like the [key](key-management.md#typed-accessors), it is a value object with no interface to decorate. Move to composition now: build the key set with its constructor and keep your own state in the object that uses it.
+The order in which `selectKey()` ranks the candidate keys is an implementation detail: `JWKSet::sortKeys()`, which exposed it, was removed in 5.0. Iterating over a key set is supported, as the example above shows.

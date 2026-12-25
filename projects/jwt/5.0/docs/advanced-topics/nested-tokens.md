@@ -2,11 +2,11 @@
 
 JWT can be signed or encrypted and both. A nested token is a signed token enclosed in an encrypted one. This order is very important: signed then encrypted.
 
-The `NestedTokenLoader` and `NestedTokenBuilder` classes will help you to create nested tokens with ease. Just install the package `web-token/jwt-nested-token`. It contains all the classes and dependencies will be directly managed by composer. You can install it if needed.
+The `NestedTokenLoader` and `NestedTokenBuilder` classes will help you to create nested tokens with ease. They are part of `web-token/jwt-library`.
 
 ## Nested token loading
 
-To instantiate the `NestedTokenLoader`, you need a `JWSLoader` and a `JWELoader`.
+To instantiate the `NestedTokenLoader`, you need a JWE loader and a JWS loader (`JWELoaderInterface` and `JWSLoaderInterface`).
 
 ```php
 use Jose\Component\NestedToken\NestedTokenLoader;
@@ -23,37 +23,33 @@ $jws       = $result->getJws();
 $signature = $result->getSignatureIndex(); // Useful when multiple signatures are used
 ```
 
-!!! warning
-
-    `load()` wrote the signature index into a variable of the caller. Passing that `$signature` argument is deprecated since 4.3 and the argument is removed in 5.0: use `loadAndVerify()`, which carries the index in its result. Calling `load($token, $encryptionKeySet, $signatureKeySet)` without it stays valid.
+`load($token, $encryptionKeySet, $signatureKeySet)` returns the JWS only. The `$signature` argument that 4.x wrote by reference is removed: see [the migration guide](../migration/from-v4.4-to-v5.0.md#output-parameters).
 
 ### The `cty` header parameter
 
-A JWE carries a nested token when its `cty` header parameter is `JWT`. The `NestedTokenBuilder` writes it in the protected header, the only header covered by the authentication tag. In the JSON serializations, the loader also finds it in the shared unprotected header or in the header of the recipient, where it can be added to a token without any key.
+A JWE carries a nested token when its `cty` header parameter is `JWT`. The `NestedTokenBuilder` writes it in the protected header, the only header covered by the authentication tag. In the JSON serializations, `cty` can also sit in the shared unprotected header or in the header of the recipient, where it can be added to a token without any key.
 
-Since 4.3, loading a nested token whose `cty` is outside the protected header is deprecated. A third argument of the constructor sets what the loader does with such a token:
+The loader refuses a token whose `cty` is outside the protected header, once the JWE is decrypted and before its payload is read. It throws an `InvalidHeaderParameterException`: `The "cty" header parameter must be in the protected header.` A token whose `cty` is in the protected header, every compact token among them, is not concerned.
 
-| Third argument | Token whose `cty` is outside the protected header |
-| -------------- | ------------------------------------------------- |
-| absent or `null` | loaded, with a deprecation notice |
-| `true` | loaded |
-| `false` | refused before the inner JWS is verified: `The "cty" header parameter must be in the protected header.` |
+Have the issuer put `cty` in the protected header. To load the tokens of an issuer you cannot change, pass `true` as the third argument of the constructor:
 
 ```php
-$nestedTokenLoader = new NestedTokenLoader($jweLoader, $jwsLoader, false);
+$nestedTokenLoader = new NestedTokenLoader($jweLoader, $jwsLoader, true);
 ```
 
-5.0 refuses such a token by default. Have the issuer put `cty` in the protected header, and pass `false` to refuse the other tokens now; pass `true` to keep loading the tokens of an issuer you cannot change. A token whose `cty` is in the protected header, every compact token among them, loads whatever the value.
+`NestedTokenLoaderFactory::create()` takes the same value as a seventh argument, after the JWS header checkers. Both are `false` by default.
 
-`NestedTokenLoaderFactory::create()` takes the same value as a seventh argument, after the JWS header checkers.
+!!! info
+
+    4.x loaded such a token by default. See [the migration guide](../migration/from-v4.4-to-v5.0.md#refused-by-default).
 
 ## Nested token building
 
 To instantiate the `NestedTokenBuilder`, you will need the following components:
 
-* a `JWSBuilder`,
-* a `JWEBuilder`,&#x20;
+* a JWE builder (`JWEBuilderInterface`),
 * a `JWESerializerManager`,
+* a JWS builder (`JWSBuilderInterface`),
 * a `JWSSerializerManager`
 
 ```php
@@ -123,9 +119,19 @@ This configuration will create two public services:
 * `jose.nested_token_loader.loader_1`
 * `jose.nested_token_builder.builder_1`
 
-These services can be called from the container (unless private) or injected in your services.
+These services can be called from the container (unless private) or injected in your services. They are an `EventDispatchingNestedTokenLoader` and an `EventDispatchingNestedTokenBuilder`, which dispatch the [events](../the-symfony-bundle/events.md) of the bundle, and are autowired with their interface only:
 
-Since 4.3, the `allow_unprotected_content_type` option of a loader sets what it does with a token whose [`cty` header parameter](#the-cty-header-parameter) is outside the protected header: `true` loads it, `false` refuses it. When the option is not set, such a token loads with a deprecation notice.
+```php
+use Jose\Component\NestedToken\NestedTokenBuilderInterface;
+use Jose\Component\NestedToken\NestedTokenLoaderInterface;
+
+public function __construct(
+    private NestedTokenLoaderInterface $loader1NestedTokenLoader,
+    private NestedTokenBuilderInterface $builder1NestedTokenBuilder,
+) {}
+```
+
+The `allow_unprotected_content_type` option of a loader sets what it does with a token whose [`cty` header parameter](#the-cty-header-parameter) is outside the protected header: `true` loads it; `false`, or no value, refuses it.
 
 ```yaml
 jose:
@@ -133,12 +139,12 @@ jose:
         loaders:
             loader_1:
                 # ...
-                allow_unprotected_content_type: false
+                allow_unprotected_content_type: true
 ```
 
 ### Configuration helper
 
-As any other services, you can create a nested token loader or builder from another bundle extension. The following bundle extension class will create the same configuration and services as above.
+As any other services, you can create a nested token loader or builder from another bundle extension. The following bundle extension class will create the same configuration and services as above. The helper does not set `allow_unprotected_content_type`: its loaders refuse a token whose `cty` is outside the protected header.
 
 ```php
 class AcmeExtension extends Extension implements PrependExtensionInterface

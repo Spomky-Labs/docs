@@ -17,7 +17,7 @@ With this factory, you will be able to create the JWSVerifier you need:
 $jwsVerifier = $jwsVerifierFactory->create(['HS256']);
 ```
 
-You can now use the JWSVerifier as explained in the JWS Creation section.
+`create()` returns a `JWSVerifierInterface`, implemented by an `EventDispatchingJWSVerifier`. You can now use it as explained in the [JWS loading](../../the-components/signed-tokens-jws/jws-loading.md) section.
 
 !!! info
 
@@ -36,7 +36,7 @@ jose:
                 is_public: true
 ```
 
-With the previous configuration, the bundle will create a public JWS Verifier service named `jose.jws_verifier.verifier1` with selected signature algorithms.
+With the previous configuration, the bundle will create a public JWS Verifier service named `jose.jws_verifier.verifier1` with selected signature algorithms. It is autowired as `JWSVerifierInterface $verifier1JwsVerifier`.
 
 ```php
 <?php
@@ -60,7 +60,7 @@ jose:
 
 ## JWS loader service
 
-The [`JWSLoaderFactory`](../../the-components/signed-tokens-jws/jws-loading.md) is available as a public service. You can retrieve it using the container or inject it into your services. It will help you to create `JWSLoader` objects on demand.
+The [`JWSLoaderFactory`](../../the-components/signed-tokens-jws/jws-loading.md) is available as a public service. You can retrieve it using the container or inject it into your services. Its `create()` method returns a `JWSLoaderInterface` on demand.
 
 ```php
 <?php
@@ -71,9 +71,9 @@ $jwsLoaderFactory = $container->get(JWSLoaderFactory::class);
 
 !!! warning
 
-    The factory services of the bundle are the classes of the `Jose\Bundle\JoseFramework\Services` namespace. Do not register the factories of the library, such as `Jose\Component\Signature\JWSLoaderFactory`, as services of your own: autowiring gives them no header checker manager factory, because the one of the bundle is another class, and the loaders they create check no header parameter. Since 4.2.7, they throw when header checkers are requested, and since 4.3 creating them that way is deprecated, see [Without a header checker manager factory](../../the-components/signed-tokens-jws/jws-loading.md#without-a-header-checker-manager-factory). The factory services of the bundle always have a header checker manager factory.
+    The factory services of the bundle are the classes of the `Jose\Bundle\JoseFramework\Services` namespace: they always have a header checker manager factory, and the loaders they create dispatch the [events](../events.md) of the bundle. Do not register the factories of the library, such as `Jose\Component\Signature\JWSLoaderFactory`, as services of your own. They require a `Jose\Component\Checker\HeaderCheckerManagerFactory`, and the bundle registers no service of that class: with autowiring, the container fails to build them (`Cannot autowire service`).
 
-You can also create `JWSLoader` objects as services using the configuration of the bundle.
+You can also create loaders as services using the configuration of the bundle. The loader below is the `jose.jws_loader.jws_loader1` service, autowired as `JWSLoaderInterface $jwsLoader1JwsLoader`.
 
 ```yaml
 jose:
@@ -88,7 +88,7 @@ jose:
 
 ### Maximum number of signatures
 
-Since 4.3, a loader accepts a `max_signatures` option: a token with more signatures is rejected before any of them is processed.
+A loader accepts a `max_signatures` option: a token with more signatures is rejected before any of them is processed. It is 10 by default.
 
 ```yaml
 jose:
@@ -101,7 +101,7 @@ jose:
                 max_signatures: 10
 ```
 
-Without it, the number of signatures is not limited, but loading a token with more than 10 signatures triggers a deprecation: 10 becomes the default maximum in 5.0. See [Maximum number of signatures](../../the-components/signed-tokens-jws/jws-loading.md#maximum-number-of-signatures).
+Raise it when the tokens you accept carry more signatures. Only the JSON General serialization carries more than one. See [Maximum number of signatures](../../the-components/signed-tokens-jws/jws-loading.md#maximum-number-of-signatures).
 
 ### Configuration helper
 

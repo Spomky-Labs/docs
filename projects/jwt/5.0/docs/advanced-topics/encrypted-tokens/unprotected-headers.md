@@ -23,7 +23,7 @@ The variable `$jwe` will be a valid JWE object built for two recipients. The unp
 
 ## Disjoint header parameters
 
-[RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1) requires the header parameter names of the three locations to be **disjoint**: a given parameter must appear in exactly one of them. The builder refuses to produce such a token, and since 4.2 the `JWEDecrypter` refuses to read one.
+[RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1) requires the header parameter names of the three locations to be **disjoint**: a given parameter must appear in exactly one of them. The builder refuses to produce such a token, and the `JWEDecrypter` refuses to read one.
 
 Keep in mind that only the shared **protected** header is covered by the AAD:
 

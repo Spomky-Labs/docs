@@ -17,7 +17,7 @@ With this factory, you will be able to create the JWEBuilder you need:
 $jweBuilder = $jweBuilderFactory->create(['A256GCMKW', 'A256CBC-HS256']);
 ```
 
-You can now use the JWEBuilder as explained in the JWE Creation section.
+`create()` returns a `JWEBuilderInterface`, implemented by an `EventDispatchingJWEBuilder`. The list holds the key encryption and the content encryption algorithms together: the factory gives each kind to its own algorithm manager, and refuses an alias that names neither kind. You can now use the builder as explained in the [JWE creation](../../the-components/encrypted-tokens-jwe/jwe-creation.md) section.
 
 ## JWE builder as service
 
@@ -32,7 +32,7 @@ jose:
                 is_public: true
 ```
 
-With the previous configuration, the bundle will create a public JWE Builder service named `jose.jwe_builder.builder1` with selected encryption algorithms.
+With the previous configuration, the bundle will create a public JWE Builder service named `jose.jwe_builder.builder1` with selected encryption algorithms. It is autowired as `JWEBuilderInterface $builder1JweBuilder`.
 
 ```php
 <?php

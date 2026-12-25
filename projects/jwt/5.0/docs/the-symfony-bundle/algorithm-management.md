@@ -30,7 +30,7 @@ Your algorithm will be available through the algorithm manager factory service a
 
 !!! warning
 
-    An alias names one algorithm service: give your algorithm an alias that no other service uses. Since 4.3, tagging two services with the same alias is deprecated, and it is not possible in 5.0: the service tagged last replaces the other one, and the algorithms of the bundle are tagged after those of the application. See [One service per alias](header-and-claim-checker-management.md#one-service-per-alias).
+    An alias names one algorithm service: give your algorithm an alias that no other service uses. Two services tagged with the same alias stop the compilation of the container with an `InvalidArgumentException`, and the algorithms of the bundle already use the standard aliases. See [One service per alias](header-and-claim-checker-management.md#one-service-per-alias).
 
 ## PBES2-\* algorithms
 

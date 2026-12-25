@@ -28,7 +28,7 @@ $jweDecrypter = new JWEDecrypter($keyEncryptionAlgorithmManager, $contentEncrypt
 
 !!! info
 
-    The two managers are accepted since 4.4. The decrypter still accepts a single manager holding the algorithms of both kinds, which it splits, but 5.0 keeps only the two-manager form. See the [migration guide](../../migration/from-v4.3-to-v4.4.md#two-algorithm-managers-for-the-jwe-builder-and-decrypter).
+    In 4.x, the decrypter took a single manager holding the algorithms of both kinds. 5.0 takes the two managers only, and rejects a manager that holds an algorithm of the other kind with an `InvalidArgumentException`. The `JWEDecrypterFactory` still takes one list of aliases, which it splits. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#builders-and-managers).
 
 Now we can try to deserialize and decrypt the input we receive. We will continue with the result we got during the JWE creation section.
 
@@ -77,9 +77,11 @@ $payload = $result->getJwe()->getPayload();
 
 The second argument accepts a `JWK` as well as a `JWKSet`. JWE objects are immutable, so **the JWE you pass is left untouched**: read the decrypted one from the result.
 
-!!! warning
+!!! info
 
-    `decryptUsingKey()` and `decryptUsingKeySet()` wrote the payload into the JWE passed by reference. They are deprecated since 4.3 and removed in 5.0: use `decrypt()`. See the [migration guide](../../migration/from-v4.2-to-v4.3.md#result-objects-instead-of-output-parameters).
+    `decryptUsingKey()` and `decryptUsingKeySet()` of 4.x, which wrote the payload into the JWE passed by reference, were removed in 5.0: use `decrypt()`. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#output-parameters).
+
+`JWEDecrypter` is a final class: implement `JWEDecrypterInterface` to decorate it.
 
 ## JWELoader object
 
@@ -107,13 +109,13 @@ $payload   = $jwe->getPayload();
 
 `loadAndDecrypt()` accepts a `JWK` as well as a `JWKSet`, and throws when the token cannot be loaded or decrypted.
 
-!!! warning
+!!! info
 
-    `loadAndDecryptWithKey()` and `loadAndDecryptWithKeySet()` wrote the recipient index into a variable of the caller. They are deprecated since 4.3 and removed in 5.0: use `loadAndDecrypt()`.
+    `loadAndDecryptWithKey()` and `loadAndDecryptWithKeySet()` of 4.x, which wrote the recipient index into a variable of the caller, were removed in 5.0: use `loadAndDecrypt()`. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#output-parameters).
 
 ### Maximum number of recipients
 
-A token in the JSON General serialization carries as many recipients as its sender wants, and the loader tries them one after the other. The loader accepts the maximum number of recipients of a token as a fourth argument of its constructor (since 4.2.6): a token with more recipients is rejected before any of them is processed.
+A token in the JSON General serialization carries as many recipients as its sender wants, and the loader tries them one after the other. The fourth argument of the constructor, `int $maxRecipients = JWELoader::DEFAULT_MAX_RECIPIENTS`, is the maximum number of recipients of a token: a token with more recipients is rejected before any of them is processed. The default value is 10.
 
 ```php
 <?php
@@ -124,19 +126,19 @@ $jweLoader = new JWELoader(
     $serializerManager,
     $jweDecrypter,
     $headerCheckerManager,
-    JWELoader::DEFAULT_MAX_RECIPIENTS // 10
+    20 // Tokens with up to 20 recipients are processed
 );
 ```
 
-The value must be a positive integer. The compact and JSON Flattened serializations always carry exactly one recipient, so the limit matters when the loader accepts the JSON General serialization (`jwe_json_general`). A token with too many recipients fails like any other token: `loadAndDecrypt()` throws, and the previous exception says that the token has too many recipients.
+The value must be a positive integer. The compact and JSON Flattened serializations always carry exactly one recipient, so the limit matters when the loader accepts the JSON General serialization (`jwe_json_general`). A token with too many recipients fails like any other token: `loadAndDecrypt()` throws, and the previous exception says `The token has too many recipients. The maximum allowed number is 10.`
 
 `JWELoaderFactory::create()` takes the same value as a fourth argument (see [below](#jweloaderfactory-object)), and the bundle as the [`max_recipients`](../../the-symfony-bundle/encrypted-tokens/jwe-decryption.md#maximum-number-of-recipients) option of a loader.
 
 !!! warning
 
-    Without that argument, the number of recipients is not limited. Since 4.3, loading a token with more than 10 recipients without a maximum is deprecated: in 5.0, such a token is rejected unless a higher maximum is set. Setting a maximum, higher or lower than 10, silences the notice. The argument is read with `func_num_args()`/`func_get_arg(3)` until 5.0 declares it, with `JWELoader::DEFAULT_MAX_RECIPIENTS` (10) as its default value.
+    In 4.x, a loader created without that argument did not limit the number of recipients, and a token with more than 10 recipients was loaded with a deprecation notice. 5.0 rejects it unless a higher maximum is set. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#refused-by-default).
 
-Since 4.2.6, the recipients of a token also share the iteration count cap of the `PBES2-*` algorithms: in a token with N recipients, a PBES2 recipient may request at most `max_count / N` iterations, `max_count` being the third argument of the constructor of the algorithm (1,000,000 by default). A recipient that requests more is not decrypted. Tokens with a single recipient are not affected, and tokens built with the default count of 4,096 iterations are still decrypted up to 244 recipients. Since 4.3, the passwords of the key set tried for one recipient share that part as well: see [The iteration count cap of PBES2](encryption-algorithms.md#the-iteration-count-cap-of-pbes2).
+The recipients of a token also share the iteration count cap of the `PBES2-*` algorithms: in a token with N recipients, a PBES2 recipient may request at most `max_count / N` iterations, `max_count` being the third argument of the constructor of the algorithm (1,000,000 by default). A recipient that requests more is not decrypted. Tokens with a single recipient are not affected, and tokens built with the default count of 4,096 iterations are still decrypted up to 244 recipients. The passwords of the key set tried for one recipient share that part as well: see [The iteration count cap of PBES2](encryption-algorithms.md#the-iteration-count-cap-of-pbes2).
 
 ## JWELoaderFactory object
 
@@ -144,7 +146,7 @@ The `JWELoaderFactory` object is able to create `JWELoader` objects on demand. I
 
 * `JWESerializerManagerFactory`
 * `JWEDecrypterFactory`
-* `HeaderCheckerManagerFactory` (required in 5.0, see below)
+* `HeaderCheckerManagerFactory`
 
 ```php
 <?php
@@ -161,17 +163,17 @@ $jweLoader = $jweLoaderFactory->create(
     ['jwe_compact'],           // List of serializer aliases
     ['A256KW', 'A256CBCHS512'], // List of encryption algorithm aliases (both key and content)
     ['alg', 'enc'],            // Optional list of header checker aliases
-    10                         // Optional maximum number of recipients of a token
+    10                         // Optional maximum number of recipients of a token, 10 by default
 );
 ```
 
 ### Without a header checker manager factory
 
-A factory created with `null` instead of a `HeaderCheckerManagerFactory` can only create loaders that check no header parameter, not even those listed in `crit`. Since 4.2.7, its `create()` method throws an `InvalidArgumentException` (`Header checkers were requested, but no header checker manager factory is available.`) when header checker aliases are given, instead of ignoring them. With an empty list, it still returns a loader without header checker manager.
+A `JWELoaderFactory` cannot be created without a header checker manager factory. Pass a `HeaderCheckerManagerFactory` that has the `JWETokenSupport` [token type support](../header-checker.md#header-checker-manager-factory): without it, the loaders refuse every token (`Unsupported token type.`). Every loader the factory creates has a header checker manager, even with an empty list of aliases, so a token with a `crit` parameter that no checker covers is refused.
 
 !!! warning
 
-    Since 4.3, creating a `JWELoaderFactory` without a header checker manager factory is deprecated, and the argument is required in 5.0. Pass a `HeaderCheckerManagerFactory` that has the `JWETokenSupport` [token type support](../header-checker.md#header-checker-manager-factory): without it, the loaders refuse every token (`Unsupported token type.`). With the Symfony bundle, use the [factory services of the bundle](../../the-symfony-bundle/encrypted-tokens/jwe-decryption.md#jwe-loader-service): registering the library factories with autowiring leaves this argument `null`.
+    In 4.x, the factory accepted `null` instead of a `HeaderCheckerManagerFactory`, with a deprecation notice, and created loaders that checked no header parameter. 5.0 requires it. With the Symfony bundle, use the [factory services of the bundle](../../the-symfony-bundle/encrypted-tokens/jwe-decryption.md#jwe-loader-service): a container that registers the factories of the library with autowiring no longer compiles, as no service is a `Jose\Component\Checker\HeaderCheckerManagerFactory`. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#refused-by-default).
 
 ## Header validation
 
@@ -184,7 +186,7 @@ Two consequences are worth knowing:
 
 !!! warning
 
-    This is enforced since 4.2. Tokens built like the [RFC 7520](https://datatracker.ietf.org/doc/html/rfc7520) sections 5.11 and 5.12 vectors are still parsed, but are no longer decrypted. See the [migration guide](../../migration/from-v4.1-to-v4.2.md#stricter-header-validation-on-decryption).
+    Tokens built like the [RFC 7520](https://datatracker.ietf.org/doc/html/rfc7520) sections 5.11 and 5.12 vectors are parsed, but are not decrypted.
 
 This validation is not a substitute for the [Header Checker](../header-checker.md): it only checks where the parameters are, not what they contain.
 
@@ -203,7 +205,7 @@ $result = $jweDecrypter->decrypt(
 );
 ```
 
-Since 4.2.7, the other order works too: your private key as the key used to decrypt, and the public key of the sender as the additional key. Before 4.2.7, that order did not decrypt genuine tokens. The agreement is computed from the two static keys only, whichever of them is the private one, and an `epk` header parameter found in an `ECDH-SS*` token is never read.
+The other order works too: your private key as the key used to decrypt, and the public key of the sender as the additional key. The agreement is computed from the two static keys only, whichever of them is the private one, and an `epk` header parameter found in an `ECDH-SS*` token is never read.
 
 ## Understanding failures
 
@@ -225,7 +227,7 @@ try {
 }
 ```
 
-Every exception thrown by the framework implements `JoseException`, so a single catch block handles any failure. Each of them extends the SPL exception that was thrown at that place before 4.3, hence catch blocks written for previous versions keep matching.
+Every exception thrown by the framework implements `JoseException`, so a single catch block handles any failure. Each of them also extends an SPL exception, `InvalidArgumentException`, `RuntimeException` or `LogicException` for instance.
 
 A token rejected for its size or its depth has a `JsonBoundExceededException` further down the chain, whose message names the bound: see [Rejections for a bound](../../advanced-topics/serialization.md#rejections-for-a-bound).
 

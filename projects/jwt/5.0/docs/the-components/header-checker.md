@@ -64,15 +64,21 @@ $headerCheckerManager->check($jwt, 0, ['alg', 'enc', 'crit']);
 
 !!! info
 
-    Since 4.3, the manager implements `HeaderCheckerManagerInterface`. Type-hint the interface rather than the concrete class: it is what the loaders expect, and it lets you decorate the manager. Extending `HeaderCheckerManager` is deprecated.
+    The manager implements `HeaderCheckerManagerInterface`. Type-hint the interface rather than the concrete class: it is what the loaders expect, and it lets you decorate the manager. `HeaderCheckerManager` is a final class.
 
 ### One checker per header parameter
 
-A manager holds one checker per header parameter: when two checkers of the list cover the same parameter, the last one replaces the other, which never runs. The rules of the replaced checker are lost, a protected header requirement included: an `AudienceChecker('api', true)` followed by an `AudienceChecker('api')` accepts an unprotected `aud`.
+A manager holds one checker per header parameter. If two checkers of the list covered the same parameter, one of them would never run and its rules would be lost, a protected header requirement included: with an `AudienceChecker('api', true)` and an `AudienceChecker('api')`, an unprotected `aud` could be accepted. The constructor therefore refuses two different checkers of the same header parameter with an `InvalidArgumentException`:
+
+```text
+The header parameter "aud" is given two checkers, "Jose\Component\Checker\AudienceChecker" and "Jose\Component\Checker\AudienceChecker", but a header checker manager takes a single checker per header parameter. Combine the rules of a header parameter in a single checker.
+```
+
+Combine the rules of a parameter in a single checker. The same checker instance listed twice is accepted.
 
 !!! warning
 
-    Since 4.3, building a header checker manager with two different checkers of the same header parameter is deprecated, and it is not possible in 5.0. The last checker is still the one kept. Combine the rules of a parameter in a single checker. The same checker instance listed twice triggers nothing.
+    4.x kept the last checker and triggered a deprecation notice. In 5.0, such a list throws when the manager is built. See the [migration guide](../migration/from-v4.4-to-v5.0.md#refused-by-default).
 
 ## Provided header checker objects
 
@@ -85,7 +91,7 @@ The library provides several header checker classes you can instantiate and use 
 | Class | Header | Time-based |
 |---|---|---|
 | AlgorithmChecker | `alg` | No |
-| TypeChecker | `typ`<br>Explicit typing, see [below](#explicit-typing-with-the-typ-header). Since 4.3. | No |
+| TypeChecker | `typ`<br>Explicit typing, see [below](#explicit-typing-with-the-typ-header) | No |
 | AudienceChecker | `aud`<br>This is a replicated claim as per the [RFC7516 section 5.3](https://tools.ietf.org/html/rfc7519#section-5.3) | No |
 | ExpirationTimeChecker | `exp` | **Yes** |
 | IssuedAtChecker | `iat` | **Yes** |
@@ -207,27 +213,28 @@ public function supports(JWT $jwt): bool;
 
 public function retrieveTokenHeaders(
     JWT $jwt,
-    int $index,                 // The signature or recipient index
-    array &$protectedHeader,
-    array &$unprotectedHeader
-): void;
+    int $index                  // The signature or recipient index
+): TokenHeaders;
 ```
 
 The `$index` matters with the JSON General serialization mode, which allows several signatures or recipients. For a JWE, the unprotected header is the shared unprotected header merged with the header of the selected recipient.
 
+`retrieveTokenHeaders()` returns a `Jose\Component\Checker\TokenHeaders` object carrying the two headers:
+
+```php
+use Jose\Component\Checker\TokenHeaders;
+
+// In the token type support
+return new TokenHeaders($protectedHeader, $unprotectedHeader);
+
+// On the reading side
+$headers->getProtectedHeader();   // array
+$headers->getUnprotectedHeader(); // array
+```
+
+A support given a token it does not handle returns `new TokenHeaders()`, which carries two empty headers.
+
 !!! warning
 
-    `retrieveTokenHeaders()` is the last public interface of the library built on output parameters. In 5.0 it returns a `Jose\Component\Checker\TokenHeaders` object and the two `array &$header` parameters are removed:
-
-    ```php
-    public function retrieveTokenHeaders(JWT $jwt, int $index): TokenHeaders;
-    ```
-
-    Nothing changes in 4.3 (the interface is untouched) but the object already ships, so an implementation can be prepared today:
-
-    ```php
-    return new TokenHeaders($protectedHeader, $unprotectedHeader);
-    ```
-
-    A support given a token it does not handle returns an object carrying two empty headers, which is what it does today by leaving the two output parameters untouched.
+    In 4.x, `retrieveTokenHeaders()` wrote the two headers into two `array &$header` arguments and returned `void`. An implementation of 4.x returns a `TokenHeaders` in 5.0 and drops those arguments. See the [migration guide](../migration/from-v4.4-to-v5.0.md#changed-contracts).
 

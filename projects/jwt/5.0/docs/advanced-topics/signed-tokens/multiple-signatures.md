@@ -31,6 +31,4 @@ $flattenedTokenWithSignatureAtIndex2 = $manager->serialize('jws_json_flattened',
 
 ## Loading a token with several signatures
 
-A `JWSLoader` tries the signatures of a token one after the other, until one of them is verified, and the sender of the token decides how many there are. Since 4.2.6, the loader can reject a token that carries more signatures than you expect before trying any of them: see [Maximum number of signatures](../../the-components/signed-tokens-jws/jws-loading.md#maximum-number-of-signatures).
-
-Since 4.3, loading a token with more than 10 signatures without setting a maximum is deprecated: 10 becomes the default maximum in 5.0.
+A `JWSLoader` tries the signatures of a token one after the other, until one of them is verified, and the sender of the token decides how many there are. The loader rejects a token that carries more signatures than its maximum, 10 by default, before trying any of them: see [Maximum number of signatures](../../the-components/signed-tokens-jws/jws-loading.md#maximum-number-of-signatures).

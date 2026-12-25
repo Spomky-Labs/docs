@@ -35,7 +35,7 @@ The core library contains all the essential components for working with JWTs:
 - Token inspection and validation tools
 - Key conversion utilities
 
-Every service (builders, verifiers, decrypters, loaders and checker managers) is described by an interface (`JWSBuilderInterface`, `JWELoaderInterface`, `HeaderCheckerManagerInterface`…). Type-hint the interface rather than the concrete class: it is what the library itself expects internally, so a decorator can be injected anywhere a service is used.
+Every service (builders, verifiers, decrypters, loaders and checker managers) is described by an interface (`JWSBuilderInterface`, `JWELoaderInterface`, `HeaderCheckerManagerInterface`…). Type-hint the interface rather than the concrete class: it is what the library itself expects internally, so a decorator can be injected anywhere a service is used. The services are `final`: decorate them through their interface instead of extending them.
 
 ### Symfony bundle (`web-token/jwt-bundle`)
 
@@ -50,12 +50,16 @@ The Symfony bundle provides seamless integration with Symfony applications:
 
 ### Dangerous algorithms (`web-token/jwt-unsecured`, `web-token/jwt-rsa15`)
 
-Two standard but dangerous algorithms are shipped separately since 4.3, so that enabling them is an explicit and auditable decision rather than a one-line change:
+Two standard but dangerous algorithms are shipped separately, so that enabling them is an explicit and auditable decision rather than a one-line change:
 
 * **`web-token/jwt-unsecured`**: the `none` signature algorithm (`Jose\Unsecured\Signature\None`), which disables signature verification altogether.
 * **`web-token/jwt-rsa15`**: the `RSA1_5` key encryption algorithm (`Jose\Rsa15\KeyEncryption\RSA15`), whose padding is vulnerable to the Bleichenbacher adaptive chosen-ciphertext attack.
 
-They are deliberately not part of `web-token/jwt-experimental`: both are perfectly standard, and an application asking for `Blake2b` should not get `none` in the bargain.
+`web-token/jwt-library` does not install them: require them yourself if you need them. They are deliberately not part of `web-token/jwt-experimental` either: both are perfectly standard, and an application asking for `Blake2b` should not get `none` in the bargain.
+
+### Selective disclosure (`web-token/jwt-selective-disclosure`)
+
+The issuer, holder and verifier of Selective Disclosure JWTs (SD-JWT, RFC 9901), built on top of the JWS services of the library. See [Selective Disclosure](../advanced-topics/selective-disclosure.md).
 
 ### Experimental features (`web-token/jwt-experimental`)
 
@@ -76,7 +80,7 @@ The framework is built on several key principles:
 
 ### 1. **Security first**
 - Follows RFC specifications strictly
-- Implements security best practices by default
+- Implements security best practices by default: risky inputs, such as an unprotected `cty` header parameter in a nested token or a key set URL that redirects, are refused unless you allow them
 - Provides clear warnings about weak or deprecated algorithms
 - Mandatory validation steps prevent common vulnerabilities
 
@@ -98,7 +102,7 @@ The framework is built on several key principles:
 - Lazy loading of algorithms and services
 - Efficient serialization/deserialization
 - Optional GMP/BCMath for faster cryptographic operations
-- Caching support for remote key sets
+- Remote key sets fetched through the HTTP client you provide, which can cache them
 
 ## Package selection guide
 
@@ -108,13 +112,14 @@ Choose the right package for your needs:
 |---------|----------|
 | `web-token/jwt-library` | **Standalone** - You need the core library without Symfony integration |
 | `web-token/jwt-bundle` | **Symfony** - You're building a Symfony application (includes the library) |
+| `web-token/jwt-selective-disclosure` | **SD-JWT** - You issue, hold or verify Selective Disclosure JWTs |
 | `web-token/jwt-experimental` | **Advanced** - You need experimental algorithms or features |
 | `web-token/jwt-unsecured` | **Only if you need `none`** - Read [Security Recommendations](security-recommendations.md#avoid-weak-algorithms) first |
 | `web-token/jwt-rsa15` | **Only if you need `RSA1_5`** - Read [Security Recommendations](security-recommendations.md#avoid-weak-algorithms) first |
 
 !!! info
 
-    You may come across `web-token/jwt-framework` in older instructions. It is the root package of the monorepo and `replace`s the packages above, so requiring it installs everything at once, including the experimental and the dangerous algorithms. Prefer `web-token/jwt-library` or `web-token/jwt-bundle` so your dependencies only contain what you actually use.
+    You may come across `web-token/jwt-framework` in older instructions. It is the root package of the monorepo and `replace`s the packages above, so requiring it installs everything at once, including the selective disclosure package, the experimental and the dangerous algorithms. Prefer `web-token/jwt-library` or `web-token/jwt-bundle` so your dependencies only contain what you actually use.
 
 ## Installation
 

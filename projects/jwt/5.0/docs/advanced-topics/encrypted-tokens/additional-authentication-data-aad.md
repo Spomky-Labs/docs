@@ -20,12 +20,10 @@ $jwe = $jweBuilder
 
 ## AES-CBC-HMAC tokens with an AAD
 
-When a token has an AAD, the data authenticated by the content encryption is the encoded protected header, a period and the encoded AAD ([RFC 7516 section 5.1](https://datatracker.ietf.org/doc/html/rfc7516#section-5.1)). The authentication tag of `A128CBC-HS256`, `A192CBC-HS384` and `A256CBC-HS512` also covers the length of that data, AL ([RFC 7518 section 5.2.2.1](https://datatracker.ietf.org/doc/html/rfc7518#section-5.2.2.1)). Versions before 4.3 computed AL over the protected header only: other implementations refused these tokens, and the library refused theirs.
+When a token has an AAD, the data authenticated by the content encryption is the encoded protected header, a period and the encoded AAD ([RFC 7516 section 5.1](https://datatracker.ietf.org/doc/html/rfc7516#section-5.1)). The authentication tag of `A128CBC-HS256`, `A192CBC-HS384` and `A256CBC-HS512` also covers the length of that data, AL ([RFC 7518 section 5.2.2.1](https://datatracker.ietf.org/doc/html/rfc7518#section-5.2.2.1)). The library computes AL over the whole authenticated data, as other implementations do.
 
-Since 4.3, AL covers the whole authenticated data:
+!!! warning
 
-* the tokens issued by 4.3 are accepted by other implementations, and theirs by 4.3;
-* tokens issued by earlier versions still decrypt, with a deprecation notice. 5.0 refuses them: encrypt the stored ones again;
-* earlier versions cannot decrypt the tokens issued by 4.3. Upgrade the applications that decrypt such tokens before the ones that issue them.
+    Versions before 4.3 computed AL over the protected header only. 4.3 and 4.4 still decrypted such tokens, with a deprecation notice. 5.0 refuses them (`Unable to decrypt or to verify the tag.`): encrypt the stored ones again with 4.4 before upgrading. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#refused-by-default).
 
 Tokens without an AAD, every compact token among them, and AES-GCM tokens are not affected.

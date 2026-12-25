@@ -45,15 +45,21 @@ $claimCheckerManager->check($claims, ['iss', 'sub', 'aud']);
 
 !!! info
 
-    Since 4.3, the manager implements `ClaimCheckerManagerInterface`. Type-hint the interface rather than the concrete class, and decorate it instead of extending it: extending `ClaimCheckerManager` is deprecated.
+    The manager implements `ClaimCheckerManagerInterface`. Type-hint the interface rather than the concrete class, and decorate it to change its behaviour: `ClaimCheckerManager` is a final class.
 
 ### One checker per claim
 
-A manager holds one checker per claim: when two checkers of the list cover the same claim, the last one replaces the other, which never runs. With `new ExpirationTimeChecker($clock)` followed by a `CallableChecker('exp', …)` that limits the lifetime of the token, an expired token is accepted. In the other order, a token valid for ten years is accepted.
+A manager holds one checker per claim. If two checkers of the list covered the same claim, one of them would never run: with `new ExpirationTimeChecker($clock)` and a `CallableChecker('exp', …)` that limits the lifetime of the token, either an expired token or a token valid for ten years would be accepted. The constructor therefore refuses two different checkers of the same claim with an `InvalidArgumentException`:
+
+```text
+The claim "exp" is given two checkers, "Jose\Component\Checker\ExpirationTimeChecker" and "Jose\Component\Checker\CallableChecker", but a claim checker manager takes a single checker per claim. Combine the rules of a claim in a single checker.
+```
+
+The same checker instance listed twice is accepted.
 
 !!! warning
 
-    Since 4.3, building a claim checker manager with two different checkers of the same claim is deprecated, and it is not possible in 5.0. The last checker is still the one kept. The same checker instance listed twice triggers nothing.
+    4.x kept the last checker and triggered a deprecation notice. In 5.0, such a list throws when the manager is built: an application that has one fails on first use instead of running without one of its rules. See the [migration guide](../migration/from-v4.4-to-v5.0.md#refused-by-default).
 
 Combine the rules of a claim in a single checker. The provided checkers are final, so wrap the one you need in a [custom claim checker](#custom-claim-checker):
 
@@ -159,10 +165,12 @@ This framework provides a Claim Checker Manager Factory. This factory is able to
 use Jose\Component\Checker\ClaimCheckerManagerFactory;
 use Jose\Component\Checker;
 
+$clock = // PSR-20
+
 $claimCheckerManagerFactory = new ClaimCheckerManagerFactory();
-$claimCheckerManagerFactory->add('iat', new Checker\IssuedAtChecker());
-$claimCheckerManagerFactory->add('nbf', new Checker\NotBeforeChecker());
-$claimCheckerManagerFactory->add('exp', new Checker\ExpirationTimeChecker());
+$claimCheckerManagerFactory->add('iat', new Checker\IssuedAtChecker($clock));
+$claimCheckerManagerFactory->add('nbf', new Checker\NotBeforeChecker($clock));
+$claimCheckerManagerFactory->add('exp', new Checker\ExpirationTimeChecker($clock));
 $claimCheckerManagerFactory->add('aud1', new Checker\AudienceChecker('Audience for service #1'));
 $claimCheckerManagerFactory->add('aud2', new Checker\AudienceChecker('Audience for service #2'));
 

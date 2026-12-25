@@ -87,13 +87,15 @@ $second = $base->addSignature($key2, ['alg' => 'RS256'])->build(); // $base is u
 
 The checks that span several calls (the `b64` consistency in particular) are performed by `build()`, so **the order of the calls does not matter**.
 
-!!! warning
-
-    Until 4.2 the builder accumulated its state on the receiver, which is why `create()` existed: not as a named constructor, but as a reset. Since 4.3 there is no state to reset and `create()` is deprecated: remove the call. It is removed in 5.0.
+Since there is no state to reset, the builder has no `create()` method: the one of 4.x, which reset the builder, was removed in 5.0. Start again from the builder you were given. `JWSBuilder` is a final class: implement `JWSBuilderInterface` to decorate it.
 
 ## A builder without a payload
 
-`build()` throws a `Jose\Component\Core\Exception\MissingPayloadException` when no payload was set. Catch that type: in 4.4 the builder throws a `MissingPayloadRuntimeException` that implements it, deprecated since 4.4, and in 5.0 `MissingPayloadException` is a class that extends `LogicException`, so a `catch (\RuntimeException)` no longer catches it.
+`build()` throws a `Jose\Component\Core\Exception\MissingPayloadException` when no payload was set. It extends `LogicException` and implements `JoseException`.
+
+!!! warning
+
+    In 4.x the JWS builder threw a `MissingPayloadRuntimeException`, which extended `RuntimeException`. A `catch (\RuntimeException)` around `build()` no longer catches the missing payload in 5.0: catch `MissingPayloadException`. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#exceptions).
 
 ## Serialization
 

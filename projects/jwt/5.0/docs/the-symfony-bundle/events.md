@@ -6,36 +6,33 @@ description: How to use Symfony events
 
 With the Symfony Bundle, you will be able to listen or subscribe to events.
 
-All events can be found in the class `Jose\Bundle\JoseFramework\Event\Events`.
+The services the bundle creates, from the configuration or with its factory services, dispatch an event object after each operation. The events are in the `Jose\Bundle\JoseFramework\Event` namespace, and each one is dispatched under its class name:
 
 * **JWS:**
-  * Events::JWS\_BUILT\_SUCCESS
-  * Events::JWS\_BUILT\_FAILURE
-  * Events::JWS\_VERIFICATION\_SUCCESS
-  * Events::JWS\_VERIFICATION\_FAILURE
-  * Events::JWS\_LOADING\_SUCCESS
-  * Events::JWS\_LOADING\_FAILURE
+  * `JWSBuiltSuccessEvent`, `JWSBuiltFailureEvent`
+  * `JWSVerificationSuccessEvent`, `JWSVerificationFailureEvent`
+  * `JWSLoadingSuccessEvent`, `JWSLoadingFailureEvent`
 * **JWE:**
-  * Events::JWE\_BUILT\_SUCCESS
-  * Events::JWE\_BUILT\_FAILURE
-  * Events::JWE\_DECRYPTION\_SUCCESS
-  * Events::JWE\_DECRYPTION\_FAILURE
-  * Events::JWE\_LOADING\_SUCCESS
-  * Events::JWE\_LOADING\_FAILURE
+  * `JWEBuiltSuccessEvent`, `JWEBuiltFailureEvent`
+  * `JWEDecryptionSuccessEvent`, `JWEDecryptionFailureEvent`
+  * `JWELoadingSuccessEvent`, `JWELoadingFailureEvent`
 * **Nested Tokens:**
-  * Events::NESTED\_TOKEN\_ISSUED Events::NESTED\_TOKEN\_LOADING\_SUCCESS Events::NESTED\_TOKEN\_LOADING\_FAILURE
+  * `NestedTokenIssuedEvent`
+  * `NestedTokenLoadingSuccessEvent`, `NestedTokenLoadingFailureEvent`
 * **Checked Header:**
-  * Events::HEADER\_CHECK\_SUCCESS
-  * Events::HEADER\_CHECK\_FAILURE
+  * `HeaderCheckedSuccessEvent`, `HeaderCheckedFailureEvent`
 * **Checked Claim:**
-  * Events::CLAIM\_CHECK\_SUCCESS
-  * Events::CLAIM\_CHECK\_FAILURE
+  * `ClaimCheckedSuccessEvent`, `ClaimCheckedFailureEvent`
 
 !!! info
 
-    Since 4.3, the services that dispatch these events are **decorators** wrapping the plain services, where they used to be subclasses. They keep their class names, their service ids and their behaviour: no configuration change is needed and the events you listen to are unchanged.
+    The services that dispatch these events are the `EventDispatching*` classes of the `Jose\Bundle\JoseFramework\Services` namespace: `EventDispatchingJWSBuilder`, `EventDispatchingJWSVerifier`, `EventDispatchingJWSLoader`, `EventDispatchingJWEBuilder`, `EventDispatchingJWEDecrypter`, `EventDispatchingJWELoader`, `EventDispatchingNestedTokenBuilder`, `EventDispatchingNestedTokenLoader`, `EventDispatchingClaimCheckerManager` and `EventDispatchingHeaderCheckerManager`. Each one is a **decorator**: it implements the interface of the library and wraps the service of the library. A loader of the bundle holds a decorated verifier or decrypter and a decorated header checker manager, so loading a token dispatches their events too.
 
-    One thing did change for the better: the event dispatching verifier and decrypter used to drop the callable the loaders pass to observe the keys discarded along the way, so the reason of a failure was lost as soon as the bundle services were used. They forward it now.
+    The decorators forward the callable that the loaders pass to observe the keys discarded along the way, so the reason of a failure is kept.
+
+    The same decorators are available for the services you build yourself: wrap a service of the library and give it an event dispatcher.
+
+`JWSBuiltFailureEvent` and `JWEBuiltFailureEvent` describe what was given to the builder: the payload, then the key and the headers of each signature (`signature_key`, `protected_header`, `header`) or of each recipient, and for a JWE the shared headers and the AAD.
 
 ## Example:
 
@@ -46,21 +43,21 @@ declare(strict_types=1);
 
 namespace App\EventSubscriber;
 
-use Jose\Bundle\JoseFramework\Event\Events;
+use Jose\Bundle\JoseFramework\Event\JWSBuiltFailureEvent;
 use Jose\Bundle\JoseFramework\Event\JWSBuiltSuccessEvent;
 use Jose\Bundle\JoseFramework\Event\JWSVerificationFailureEvent;
 use Jose\Bundle\JoseFramework\Event\JWSVerificationSuccessEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
-class JwsSubscriber implements EventSubscriberInterface
+final class JwsSubscriber implements EventSubscriberInterface
 {
-    public static function getSubscribedEvents()
+    public static function getSubscribedEvents(): array
     {
         return [
-            Events::JWS_VERIFICATION_SUCCESS => ['onJwsVerificationSuccess'],
-            Events::JWS_VERIFICATION_FAILURE => ['onJwsVerificationFailure'],
-            Events::JWS_BUILT_SUCCESS => ['onJwsBuiltSuccess'],
-            Events::JWS_BUILT_FAILURE => ['onJwsBuiltFailure'],
+            JWSVerificationSuccessEvent::class => ['onJwsVerificationSuccess'],
+            JWSVerificationFailureEvent::class => ['onJwsVerificationFailure'],
+            JWSBuiltSuccessEvent::class => ['onJwsBuiltSuccess'],
+            JWSBuiltFailureEvent::class => ['onJwsBuiltFailure'],
         ];
     }
 

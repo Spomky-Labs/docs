@@ -8,18 +8,15 @@ The simplest approach: a shared secret key is used to both sign and verify the t
 <?php
 
 use Jose\Component\Core\AlgorithmManager;
-use Jose\Component\Core\JWK;
+use Jose\Component\KeyManagement\JWKFactory;
 use Jose\Component\Signature\Algorithm\HS256;
 use Jose\Component\Signature\JWSBuilder;
 use Jose\Component\Signature\Serializer\CompactSerializer;
 
 require_once 'vendor/autoload.php';
 
-// Create a symmetric key (shared secret)
-$jwk = new JWK([
-    'kty' => 'oct',
-    'k' => base64_encode(random_bytes(32)), // 256-bit key
-]);
+// Create a symmetric key (shared secret): 256 bits at least for HS256
+$jwk = (new JWKFactory())->oct(256, ['alg' => 'HS256', 'use' => 'sig']);
 
 $algorithmManager = new AlgorithmManager([new HS256()]);
 $jwsBuilder = new JWSBuilder($algorithmManager);
@@ -194,7 +191,7 @@ $isValid = $jwsVerifier->verifyWithKey($jws, $publicKey, 0);
 
 ## Sign a token with ed25519
 
-Ed25519 provides high performance and strong security. Since 4.3, the fully-specified `Ed25519` algorithm of RFC 9864 replaces the deprecated `EdDSA`; the key is the same, only the `alg` value differs. Requires the `sodium` extension, or PHP 8.4 (OpenSSL).
+Ed25519 provides high performance and strong security. The fully-specified `Ed25519` algorithm of RFC 9864 replaces `EdDSA`, which only verifies tokens: the key is the same, only the `alg` value differs. Requires the OpenSSL or the `sodium` extension.
 
 ```php
 <?php

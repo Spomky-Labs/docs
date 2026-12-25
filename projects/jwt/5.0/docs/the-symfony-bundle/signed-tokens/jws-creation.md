@@ -17,7 +17,7 @@ With this factory, you will be able to create the JWSBuilder you need:
 $jwsBuilder = $jwsBuilderFactory->create(['HS256']);
 ```
 
-You can now use the JWSBuilder as explained in the JWS Creation section.
+`create()` returns a `JWSBuilderInterface`, implemented by an `EventDispatchingJWSBuilder`. You can now use it as explained in the [JWS creation](../../the-components/signed-tokens-jws/jws-creation.md) section.
 
 ## JWS builder as service
 
@@ -32,7 +32,7 @@ jose:
                 is_public: true
 ```
 
-With the previous configuration, the bundle will create a public JWS Builder service named `jose.jws_builder.builder1` with selected signature algorithms.
+With the previous configuration, the bundle will create a public JWS Builder service named `jose.jws_builder.builder1` with selected signature algorithms. It is autowired as `JWSBuilderInterface $builder1JwsBuilder`.
 
 ```php
 <?php

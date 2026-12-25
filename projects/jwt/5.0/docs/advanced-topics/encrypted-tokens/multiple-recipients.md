@@ -2,7 +2,7 @@
 
 When you need to encrypt the same payload for several audiences, you may want to do it at once. The JWE Builder supports multiple recipients.
 
-With the example below, we will create an encrypted token for three different recipients using three different key encryption algorithms.
+With the example below, we will create an encrypted token for two different recipients using two different key encryption algorithms.
 
 **Important notes:**
 

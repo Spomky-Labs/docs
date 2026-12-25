@@ -98,9 +98,9 @@ The detached payload is given as is: the verifier encodes it when the signature 
 
 ## Empty payload or detached payload
 
-In the JSON serializations, the payload is detached when the `payload` member is **absent**. Since 4.2.5, a token whose `payload` member is present but empty (`"payload":""`) carries an empty payload, not a detached one:
+In the JSON serializations, the payload is detached when the `payload` member is **absent**. A token whose `payload` member is present but empty (`"payload":""`) carries an empty payload, not a detached one:
 
 * it is verified against that empty payload;
-* giving it a detached payload throws an `InvalidPayloadException` (`A detached payload is set, but the JWS already has a payload.`). Before 4.2.5, the detached payload was ignored and the token was verified against its empty payload.
+* giving it a detached payload throws an `InvalidPayloadException` (`A detached payload is set, but the JWS already has a payload.`).
 
 In the compact serialization, an empty payload segment (`header..signature`) still means a detached payload. The JSON serializers write the tokens the same way: the JSON Flattened serializer writes an empty attached payload as `"payload":""` instead of dropping the member, and the JSON General serializer leaves the member out for a detached payload instead of writing `"payload":null`.

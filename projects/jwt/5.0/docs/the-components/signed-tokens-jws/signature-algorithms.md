@@ -6,17 +6,17 @@ This framework comes with several signature algorithms. These algorithms are in 
 |---|---|
 | HS256<br>HS384<br>HS512 | HMAC with SHA-2 Functions |
 | ES256<br>ES384<br>ES512 | Elliptic Curve Digital Signature Algorithm (ECDSA) |
-| ES256K | ECDSA over the secp256k1 curve with SHA-256 (RFC 8812). Since 4.3, see below |
+| ES256K | ECDSA over the secp256k1 curve with SHA-256 (RFC 8812), see below |
 | RS256<br>RS384<br>RS512 | RSASSA-PKCS1 v1_5 |
 | PS256<br>PS384<br>PS512 | RSASSA-PSS |
-| Ed25519<br>Ed448 | Edwards-curve Digital Signature Algorithm (EdDSA), fully-specified per RFC 9864. Since 4.3; `Ed448` needs PHP 8.4 |
-| ML-DSA-44<br>ML-DSA-65<br>ML-DSA-87 | Module-Lattice-Based Digital Signature Algorithm (ML-DSA, FIPS 204), post-quantum, per RFC 9964. Since 4.3; needs PHP 8.4 and OpenSSL 3.5 |
-| EdDSA (*only with the* Ed25519 *curve*) | Deprecated by RFC 9864, use `Ed25519`. See below |
+| Ed25519<br>Ed448 | Edwards-curve Digital Signature Algorithm (EdDSA), fully-specified per RFC 9864 |
+| ML-DSA-44<br>ML-DSA-65<br>ML-DSA-87 | Module-Lattice-Based Digital Signature Algorithm (ML-DSA, FIPS 204), post-quantum, per RFC 9964. Needs OpenSSL 3.5 |
+| EdDSA (*only with the* Ed25519 *curve*) | Verification only: deprecated by RFC 9864, sign with `Ed25519`. See below |
 | none | **Not a secure algorithm. Please use with caution** |
 
 ### The `ES256K` algorithm
 
-`ES256K` (ECDSA over the secp256k1 curve with SHA-256, [RFC 8812](https://www.rfc-editor.org/rfc/rfc8812.html)) is a standard algorithm that lived in the experimental package for historical reasons. Since 4.3 it is `Jose\Component\Signature\Algorithm\ES256K`, next to `ES256`, and the Symfony Bundle registers it under the `ES256K` alias like any other algorithm. Keys are `EC` keys with `crv: secp256k1`; an `ES256KKeyAnalyzer` checks them.
+`ES256K` (ECDSA over the secp256k1 curve with SHA-256, [RFC 8812](https://www.rfc-editor.org/rfc/rfc8812.html)) is `Jose\Component\Signature\Algorithm\ES256K`, next to `ES256`, and the Symfony Bundle registers it under the `ES256K` alias like any other algorithm. Keys are `EC` keys with `crv: secp256k1`; an `ES256KKeyAnalyzer` checks them.
 
 ```php
 <?php
@@ -24,23 +24,23 @@ This framework comes with several signature algorithms. These algorithms are in 
 use Jose\Component\Signature\Algorithm\ES256K;
 ```
 
+The class is final: extend `ECDSA` or implement `SignatureAlgorithm` for an algorithm of your own.
+
 !!! warning
 
-    `Jose\Experimental\Signature\ES256K` still works (it is a deprecated subclass of the new class, and the bundle keeps its service for the applications that inject it) but it is removed in 5.0. Change the `use` statement.
+    `Jose\Experimental\Signature\ES256K`, the class of the experimental package that 4.x kept as a deprecated subclass, and its service in the bundle are removed in 5.0. Change the `use` statement. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#algorithms).
 
-    `Jose\Component\Signature\Algorithm\ES256K` becomes `final` in 5.0 and carries a `@final` annotation since 4.4: Symfony's `DebugClassLoader` reports a class of yours that extends it. Extend `ECDSA` or implement `SignatureAlgorithm` instead.
-
-    Known limitation, unchanged: a secp256k1 key exported to PEM cannot be loaded back through the key loader on some OpenSSL builds. Keep such keys as JWK.
+    Known limitation: a secp256k1 key exported to PEM cannot be loaded back through the key loader on some OpenSSL builds. Keep such keys as JWK.
 
 ### RSA keys
 
-Since 4.2.6, the `RS*` and `PS*` algorithms refuse an RSA key beyond the limits of OpenSSL, as the encryption algorithms do: see [RSA keys](../encrypted-tokens-jwe/encryption-algorithms.md#rsa-keys). When `JWSVerifier` is given such a key, the verification with that key fails and the next key of the key set is tried.
+The `RS*` and `PS*` algorithms refuse an RSA key beyond the limits of OpenSSL, as the encryption algorithms do: see [RSA keys](../encrypted-tokens-jwe/encryption-algorithms.md#rsa-keys). When `JWSVerifier` is given such a key, the verification with that key fails and the next key of the key set is tried.
 
-Since 4.3, the verification of `PS256`, `PS384` and `PS512` signatures computes the RSA public operation with OpenSSL when the extension is loaded: its cost no longer depends on the GMP or BCMath extension. Signing with these algorithms is still computed in PHP, where GMP remains recommended.
+The verification of `PS256`, `PS384` and `PS512` signatures computes the RSA public operation with OpenSSL: its cost does not depend on the GMP or BCMath extension. Signing with these algorithms is computed in PHP, where GMP remains recommended.
 
 ### The `Ed25519` and `Ed448` algorithms
 
-[RFC 9864](https://www.rfc-editor.org/rfc/rfc9864.html) registers the fully-specified `Ed25519` and `Ed448` algorithms and deprecates the polymorphic `EdDSA`: the name of the algorithm alone must say which curve is in use. The keys are unchanged (an `OKP` key with `crv: Ed25519` or `crv: Ed448`) only the `alg` value differs.
+[RFC 9864](https://www.rfc-editor.org/rfc/rfc9864.html) registers the fully-specified `Ed25519` and `Ed448` algorithms and deprecates the polymorphic `EdDSA`: the name of the algorithm alone must say which curve is in use. The keys are the same as for `EdDSA` (an `OKP` key with `crv: Ed25519` or `crv: Ed448`): only the `alg` value differs.
 
 ```php
 <?php
@@ -54,12 +54,14 @@ $algorithmManager = new AlgorithmManager([new Ed25519(), new Ed448()]);
 
 Each algorithm accepts its own curve only: `Ed25519` refuses a key on `Ed448` and `Ed448` a key on `Ed25519`, with an `InvalidKeyException`.
 
-* `Ed25519` runs on the `sodium` extension when it is loaded, as `EdDSA` always did, and on OpenSSL otherwise (PHP 8.4 or later).
-* `Ed448` runs on OpenSSL only, and needs PHP 8.4 or later: before that version PHP cannot ask OpenSSL for the digest-less signature the Edwards curves require. `Ed448::isSupported()` tells whether the platform can run it; the constructor throws a `MissingDependencyException` when it cannot, and the Symfony Bundle registers the algorithm only when it can run.
+* `Ed25519` runs on the `sodium` extension when it is loaded, and on OpenSSL otherwise.
+* `Ed448` runs on OpenSSL only. `Ed448::isSupported()` tells whether the platform can run it; the constructor throws a `MissingDependencyException` when it cannot, and the Symfony Bundle registers the algorithm only when it can run.
 
 !!! warning
 
-    **`EdDSA` is deprecated since 4.3.** It keeps working (the tokens already in circulation still verify) and signing with it raises a deprecation notice. Migrate the issuer first, then the verifiers:
+    **`EdDSA` verifies only.** RFC 9864 deprecates the polymorphic identifier, so `EdDSA::sign()` throws a `LogicException`: `Signing with the "EdDSA" algorithm is not possible. Use the fully-specified "Ed25519" algorithm instead: the key is unchanged, only the "alg" value differs.` Verification is unchanged, so the tokens already in circulation still verify: keep `EdDSA` in the algorithm manager of the verifiers as long as such tokens must be accepted.
+
+    When tokens signed with `EdDSA` are still issued, for instance by an issuer that runs 4.x, which signed with a deprecation notice, migrate in this order:
 
     1. register `Ed25519` next to `EdDSA` on the verifiers, so that both `alg` values are accepted;
     2. switch the issuer to `Ed25519`: same key, `alg: Ed25519` in the header;
@@ -92,11 +94,11 @@ Before OpenSSL sees a key, the algorithm checks it as section 7.3 requires: `alg
 
 !!! warning
 
-    **Platform requirement.** The computation is OpenSSL's, and needs **PHP 8.4** (the first version able to sign without a digest through OpenSSL) and an **OpenSSL 3.5** runtime. The OpenSSL check is a runtime probe (`OPENSSL_VERSION_TEXT` reports the headers PHP was built against, not the library it loaded), so `MLDSA44::isSupported()` tells whether the platform can run the algorithms; the constructors throw a `MissingDependencyException` naming the missing piece, and the Symfony Bundle registers the algorithms only when they can run.
+    **Platform requirement.** The computation is OpenSSL's, and needs an **OpenSSL 3.5** runtime. The OpenSSL check is a runtime probe (`OPENSSL_VERSION_TEXT` reports the headers PHP was built against, not the library it loaded), so `MLDSA44::isSupported()` tells whether the platform can run the algorithms; the constructors throw a `MissingDependencyException` naming the missing piece, and the Symfony Bundle registers the algorithms only when they can run.
 
 ### The `none` algorithm
 
-Since 4.3, `none` lives in its own package, so that enabling it is an explicit and auditable decision:
+`none` lives in its own package, so that enabling it is an explicit and auditable decision:
 
 ```bash
 composer require web-token/jwt-unsecured
@@ -110,11 +112,11 @@ use Jose\Unsecured\Signature\None;
 
 It is deliberately **not** part of `web-token/jwt-experimental`: `none` is perfectly standard, and an application asking for `Blake2b` should not get it in the bargain.
 
+`Jose\Unsecured\Signature\None` is a final class: implement `SignatureAlgorithm` for an algorithm of your own. In the Symfony Bundle, the configuration alias is `none`.
+
 !!! warning
 
-    `Jose\Component\Signature\Algorithm\None` still works (it is an empty subclass of the new class) but it is deprecated since 4.3 and removed in 5.0. In the Symfony Bundle, the configuration alias is unchanged: `none` still names the algorithm.
-
-    `Jose\Unsecured\Signature\None` becomes `final` in 5.0 and carries a `@final` annotation since 4.4: implement `SignatureAlgorithm` instead of extending it.
+    `Jose\Component\Signature\Algorithm\None`, the deprecated subclass 4.x kept in the library, is removed in 5.0, and `web-token/jwt-library` no longer requires `web-token/jwt-unsecured`: require the package yourself. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#algorithms).
 
 !!! danger
 
@@ -154,7 +156,7 @@ Example:
 use Jose\Component\Core\AlgorithmManager;
 use Jose\Component\Signature\Algorithm\PS256;
 use Jose\Component\Signature\Algorithm\ES512;
-use Jose\Component\Signature\Algorithm\None;
+use Jose\Unsecured\Signature\None; // web-token/jwt-unsecured
 
 $algorithm_manager = new AlgorithmManager([
     new PS256(),

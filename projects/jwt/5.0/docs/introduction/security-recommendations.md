@@ -23,7 +23,7 @@ Some algorithms are not recommended as there are known security issues:
 * `none`: this algorithm is not a real algorithm. It should only be used when other security means exist. An encrypted connection is certainly not enough!
 * `RSA1_5`: there are known attacks using this algorithm. If you can avoid its use, then do it.
 
-Since 4.3, neither of them is shipped by the main library: they live in the dedicated `web-token/jwt-unsecured` and `web-token/jwt-rsa15` packages. Enabling one is therefore a decision recorded in your `composer.json`, which an audit can see. If one of these packages is installed in your project, make sure you know why.
+Neither of them is shipped or installed by the main library: they live in the dedicated `web-token/jwt-unsecured` and `web-token/jwt-rsa15` packages. Enabling one is therefore a decision recorded in your `composer.json`, which an audit can see. If one of these packages is installed in your project, make sure you know why.
 
 ## Keys and key sets
 
@@ -31,7 +31,7 @@ Since 4.3, neither of them is shipped by the main library: they live in the dedi
 
 A small key size is as secure as a password like `123456789`.
 
-* RSA keys: 2048 bits at least. Since 4.2.6, a key beyond the limits of OpenSSL is refused.
+* RSA keys: 2048 bits at least. A key beyond the limits of OpenSSL is refused.
 * HMAC keys (`HS256`, `HS384`, `HS512`): at least as long as the output of the hash function, that is 256, 384 and 512 bits ([RFC 7518 section 3.2](https://datatracker.ietf.org/doc/html/rfc7518#section-3.2)). The library does not check it: make sure of it when you create the key.
 * Encryption keys (`dir`, `A*KW`, `A*GCMKW`): exactly the size the algorithm needs. The library checks it; see the [key requirements](../the-components/encrypted-tokens-jwe/encryption-algorithms.md#key-requirements).
 
@@ -51,11 +51,11 @@ A key is fine but may be cracked e.g. by bruteforce. Changing your keys after se
 
 ### Key sets fetched from a URL
 
-Fetch a key set only from a URL your application trusts, such as one written in its configuration. The `jku` and `x5u` header parameters of a token are chosen by its sender: never fetch them unless they are in an exact list of trusted URLs. Refuse the redirects too: pass `false` as the second argument of `JKUFactory` and `X5UFactory`, or set the `follow_redirects` option of the bundle to `false`. See [Distant key sets](../the-components/key-jwk-and-key-set-jwkset/key-set-management.md#redirects).
+Fetch a key set only from a URL your application trusts, such as one written in its configuration. The `jku` and `x5u` header parameters of a token are chosen by its sender: never fetch them unless they are in an exact list of trusted URLs. `JKUFactory` and `X5UFactory` refuse the redirects and the key sets of more than 4,096 JSON values by default: allow them (the second and third arguments of the factories, or the `follow_redirects` and `allow_large_key_sets` options of the bundle) only for a URL you trust that needs it. See [Distant key sets](../the-components/key-jwk-and-key-set-jwkset/key-set-management.md#redirects).
 
 ### Key material in logs
 
-Since 4.2.6, the library marks the parameters that carry key material with `#[\SensitiveParameter]`, so that they are not written in stack traces. A custom algorithm should do the same: see [Custom algorithm](../advanced-topics/custom-algorithm.md#keeping-key-material-out-of-stack-traces). In production, also set `zend.exception_ignore_args = On`, as the `php.ini-production` file of PHP does.
+The library marks the parameters that carry key material with `#[\SensitiveParameter]`, so that they are not written in stack traces. A custom algorithm should do the same: see [Custom algorithm](../advanced-topics/custom-algorithm.md#keeping-key-material-out-of-stack-traces). In production, also set `zend.exception_ignore_args = On`, as the `php.ini-production` file of PHP does.
 
 ## Token creation
 
@@ -63,7 +63,7 @@ Since 4.2.6, the library marks the parameters that carry key material with `#[\S
 
 Broadly speaking, you should set your header parameter in the protected header. The use of the unprotected header should be limited to specific use cases.
 
-With encrypted tokens, a header parameter must appear in **exactly one** of the three header locations (shared protected, shared unprotected and per-recipient), as required by [RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1). The framework enforces it in both directions since 4.2, when the token is written and when it is read. Always put `alg` and `enc` in the shared protected header: it is the only one covered by the AAD, and they are not read from the shared unprotected header.
+With encrypted tokens, a header parameter must appear in **exactly one** of the three header locations (shared protected, shared unprotected and per-recipient), as required by [RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1). The framework enforces it in both directions, when the token is written and when it is read. Always put `alg` and `enc` in the shared protected header: it is the only one covered by the AAD, and they are not read from the shared unprotected header.
 
 When using encrypted tokens, the claims `iss` and `aud` should be duplicated into the header. This will avoid unwanted decryption when tokens are sent to a wrong audience.
 
@@ -122,8 +122,8 @@ You should only use the serialization mode(s) you need. If you intend to use you
 A token is read before anything about it is verified, so whoever sends it chooses its size and its shape:
 
 * Limit the size of the request bodies and headers at the web server. Some servers accept request headers of about 1 MB by default.
-* Since 4.2.6, the serializers decode at most 4,096 JSON values per token: see [Bounded JSON decoding](../advanced-topics/serialization.md#bounded-json-decoding). This budget does not replace a size limit: the claims and the key sets are not bounded. Since 4.3, a token rejected for this budget or for its depth has a `JsonBoundExceededException` in the chain of the exception, so your logs can count these tokens apart from the malformed ones.
-* If you accept the JSON General serialization, set the maximum number of [signatures](../the-components/signed-tokens-jws/jws-loading.md#maximum-number-of-signatures) or [recipients](../the-components/encrypted-tokens-jwe/jwe-loading.md#maximum-number-of-recipients) of your loaders, or do not register `jws_json_general` and `jwe_json_general`. Since 4.3, loading a token with more than 10 of them without a maximum is deprecated, and 5.0 sets 10 by default.
+* The serializers decode at most 4,096 JSON values per token: see [Bounded JSON decoding](../advanced-topics/serialization.md#bounded-json-decoding). `JsonConverter::decode()`, `JWK::createFromJson()` and `JWKSet::createFromJson()` apply the same bound by default: decode the claims with `JsonConverter::decode()` rather than `json_decode()`. This budget counts values, not bytes: it does not replace a size limit. A token rejected for this budget or for its depth has a `JsonBoundExceededException` in the chain of the exception, so your logs can count these tokens apart from the malformed ones.
+* If you accept the JSON General serialization, keep the maximum number of [signatures](../the-components/signed-tokens-jws/jws-loading.md#maximum-number-of-signatures) or [recipients](../the-components/encrypted-tokens-jwe/jwe-loading.md#maximum-number-of-recipients) of your loaders as low as your tokens allow: it is 10 by default. If you do not need that serialization, do not register `jws_json_general` and `jwe_json_general`.
 * Accept the `PBES2-*` algorithms only from senders you trust: each recipient asks for its own iteration count, up to the `max_count` of the algorithm, and each password of the key set is derived with that count. Keep few passwords in the key sets you decrypt with, and size `max_count` for them: see [The iteration count cap of PBES2](../the-components/encrypted-tokens-jwe/encryption-algorithms.md#the-iteration-count-cap-of-pbes2).
 
 ### Check the header
@@ -134,7 +134,7 @@ Please note that unknown header parameters must be ignored. If your token is ver
 
 When used, unprotected header parameters should be handled with care. They are not covered by the signature or the AAD: never let them drive a cryptographic decision, and never trust a value you only found there.
 
-This applies to the `cty` header parameter of a nested token: since 4.3, pass `false` as the third argument of `NestedTokenLoader`, or set the `allow_unprotected_content_type` option of the bundle to `false`, to refuse a nested token whose `cty` is outside the protected header of the JWE. See [Nested tokens](../advanced-topics/nested-tokens.md#the-cty-header-parameter).
+This applies to the `cty` header parameter of a nested token: a nested token whose `cty` is outside the protected header of the JWE is refused by default. Pass `true` as the third argument of `NestedTokenLoader`, or set the `allow_unprotected_content_type` option of the bundle to `true`, only for a sender that cannot do otherwise. See [Nested tokens](../advanced-topics/nested-tokens.md#the-cty-header-parameter).
 
 ### Signature verification / payload decryption
 

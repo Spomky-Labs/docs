@@ -76,7 +76,7 @@ The second argument accepts a `JWK` as well as a `JWKSet`; when a key set is giv
 
 !!! info
 
-    `verifyWithKey()` still exists and is not deprecated: it takes a single key and returns a boolean, with no output parameter. `verifyWithKeySet()`, which wrote the successful key into a variable of the caller, is deprecated since 4.3 in favour of `verify()`.
+    `verifyWithKey()` takes a single key and returns a boolean. `verifyWithKeySet()`, which wrote the successful key into a variable of the caller, was removed in 5.0: use `verify()`. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#output-parameters).
 
 ## JWSLoader object
 
@@ -106,11 +106,11 @@ $key       = $result->getKey();            // The key that verified the signatur
 
 !!! warning
 
-    `loadAndVerifyWithKey()` and `loadAndVerifyWithKeySet()` wrote the signature index into a variable of the caller. They are deprecated since 4.3 and removed in 5.0: use `loadAndVerify()`, which carries that index in its result. See the [migration guide](../../migration/from-v4.2-to-v4.3.md#result-objects-instead-of-output-parameters).
+    `loadAndVerifyWithKey()` and `loadAndVerifyWithKeySet()`, which wrote the signature index into a variable of the caller, were removed in 5.0: `loadAndVerify()` carries that index in its result. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#output-parameters).
 
 ### Maximum number of signatures
 
-A token in the JSON General serialization carries as many signatures as its sender wants, and the loader tries them one after the other. The loader accepts the maximum number of signatures of a token as a fourth argument of its constructor (since 4.2.6): a token with more signatures is rejected before any of them is processed.
+A token in the JSON General serialization carries as many signatures as its sender wants, and the loader tries them one after the other. The fourth argument of the constructor of the loader, `int $maxSignatures = JWSLoader::DEFAULT_MAX_SIGNATURES`, is the maximum number of signatures of a token: a token with more signatures is rejected before any of them is processed. The default is 10.
 
 ```php
 <?php
@@ -121,7 +121,7 @@ $jwsLoader = new JWSLoader(
     $serializerManager,
     $jwsVerifier,
     $headerCheckerManager,
-    JWSLoader::DEFAULT_MAX_SIGNATURES // 10
+    20 // A token may carry up to 20 signatures
 );
 ```
 
@@ -131,7 +131,7 @@ The value must be a positive integer. The compact and JSON Flattened serializati
 
 !!! warning
 
-    Without that argument, the number of signatures is not limited. Since 4.3, loading a token with more than 10 signatures without a maximum is deprecated: in 5.0, such a token is rejected unless a higher maximum is set. Setting a maximum, higher or lower than 10, silences the notice. The argument is read with `func_num_args()`/`func_get_arg(3)` until 5.0 declares it, with `JWSLoader::DEFAULT_MAX_SIGNATURES` (10) as its default value.
+    4.x did not limit the number of signatures when no maximum was given, and loaded a token with more than 10 signatures with a deprecation notice. In 5.0 such a token is rejected unless a higher maximum is set. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#refused-by-default).
 
 ## JWSLoaderFactory object
 
@@ -139,7 +139,7 @@ The `JWSLoaderFactory` object is able to create `JWSLoader` objects on demand. I
 
 * `JWSSerializerManagerFactory`
 * `JWSVerifierFactory`
-* `HeaderCheckerManagerFactory` (required in 5.0, see below)
+* `HeaderCheckerManagerFactory`
 
 ```php
 <?php
@@ -156,17 +156,19 @@ $jwsLoader = $jwsLoaderFactory->create(
     ['jws_compact'], // List of serializer aliases
     ['HS256'],       // List of signature algorithm aliases
     ['alg'],         // Optional list of header checker aliases
-    10               // Optional maximum number of signatures of a token
+    10               // Optional maximum number of signatures of a token, 10 by default
 );
 ```
 
 ### Without a header checker manager factory
 
-A factory created with `null` instead of a `HeaderCheckerManagerFactory` can only create loaders that check no header parameter, not even those listed in `crit`. Since 4.2.7, its `create()` method throws an `InvalidArgumentException` (`Header checkers were requested, but no header checker manager factory is available.`) when header checker aliases are given, instead of ignoring them. With an empty list, it still returns a loader without header checker manager.
+A loader factory cannot be created without a header checker manager factory. Give it one that has the `JWSTokenSupport` [token type support](../header-checker.md#header-checker-manager-factory): without it, the loaders refuse every token (`Unsupported token type.`).
+
+Every loader the factory creates has a header checker manager, even when no header checker alias is given. It refuses a token whose `crit` header parameter lists a parameter that nothing checks, and a token that gives a header parameter both in its protected and in its unprotected header.
 
 !!! warning
 
-    Since 4.3, creating a `JWSLoaderFactory` without a header checker manager factory is deprecated, and the argument is required in 5.0. Pass a `HeaderCheckerManagerFactory` that has the `JWSTokenSupport` [token type support](../header-checker.md#header-checker-manager-factory): without it, the loaders refuse every token (`Unsupported token type.`). With the Symfony bundle, use the [factory services of the bundle](../../the-symfony-bundle/signed-tokens/jws-verification.md#jws-loader-service): registering the library factories with autowiring leaves this argument `null`.
+    4.x accepted `null` instead of a header checker manager factory, with a deprecation notice, and the loaders it created checked no header parameter, not even those listed in `crit`. In 5.0 the argument is required. With the Symfony bundle, use the [factory services of the bundle](../../the-symfony-bundle/signed-tokens/jws-verification.md#jws-loader-service): a container that registers the factories of the library with autowiring no longer compiles, as no service is a `Jose\Component\Checker\HeaderCheckerManagerFactory`. See the [migration guide](../../migration/from-v4.4-to-v5.0.md#refused-by-default).
 
 ## Understanding failures
 
@@ -188,7 +190,7 @@ try {
 }
 ```
 
-Every exception thrown by the framework implements `JoseException`, so a single catch block handles any failure. Each of them extends the SPL exception that was thrown at that place before 4.3, hence catch blocks written for previous versions keep matching.
+Every exception thrown by the framework implements `JoseException`, so a single catch block handles any failure. Each of them also extends an SPL exception, such as `InvalidArgumentException` or `RuntimeException`.
 
 A token rejected for its size or its depth has a `JsonBoundExceededException` further down the chain, whose message names the bound: see [Rejections for a bound](../../advanced-topics/serialization.md#rejections-for-a-bound).
 

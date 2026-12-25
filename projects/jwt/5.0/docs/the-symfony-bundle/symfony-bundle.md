@@ -35,7 +35,7 @@ The bundle offers several advantages for Symfony developers:
 
 !!! info
 
-    The bundle supports Symfony 7.0 and Symfony 8.0.
+    The bundle supports Symfony 7.4 (LTS) and Symfony 8, on PHP 8.4 or later.
 
 ### With Symfony Flex (Recommended)
 
@@ -130,7 +130,7 @@ The bundle provides comprehensive support for all JWT Framework components. Expl
 
 ## Service auto-wiring
 
-All services created through the bundle configuration are automatically available for auto-wiring. You can inject them by type or by name:
+All services created through the bundle configuration are automatically available for auto-wiring. The factory services are injected by type:
 
 ```php
 use Jose\Bundle\JoseFramework\Services\JWSBuilderFactory;
@@ -146,6 +146,8 @@ class MyService
     }
 }
 ```
+
+The `create()` method of each factory service returns the interface of the library: `JWSBuilderFactory::create()` a `JWSBuilderInterface`, `JWSVerifierFactory::create()` a `JWSVerifierInterface`, and so on for the loaders, the decrypters, the nested token builders and loaders and the checker managers. The object behind it is the matching `EventDispatching*` decorator, which dispatches the [events](events.md) of the bundle.
 
 ### Auto-wiring by interface
 
@@ -178,9 +180,11 @@ class MyService
 
 The argument name is the service name in camel case followed by the kind of service: `builder1` + `JwsBuilder`. The same convention applies to `JwsLoader`, `JweBuilder`, `JweDecrypter`, `JweLoader`, `NestedTokenBuilder`, `NestedTokenLoader`, `ClaimCheckerManager` and `HeaderCheckerManager`.
 
-!!! warning
+The services are aliased with their interface only. The object behind `jose.jws_builder.builder1` is an `EventDispatchingJWSBuilder`, not a `Jose\Component\Signature\JWSBuilder`: an argument typed with the class of the library is not autowired. The interfaces are also what the library type-hints internally, so a decorator can be injected in place of any service.
 
-    The services are also aliased with the concrete class they extend in 4.4: `Jose\Component\Signature\JWSBuilder $builder1JwsBuilder`, and so on. Since 4.4 these aliases are deprecated, and the container triggers a deprecation when a service receives one of them: in 5.0 the bundle creates services that only implement the interface, and the aliases are removed. Type the arguments with the interfaces, which are what the library type-hints internally, so a decorator can be injected in place of any service. See the [migration guide](../migration/from-v4.3-to-v4.4.md#bundle-the-autowiring-aliases-typed-with-the-concrete-classes).
+!!! info
+
+    4.x also aliased the services with the class of the library they extended, and 4.4 deprecated those aliases. See the [migration guide](../migration/from-v4.4-to-v5.0.md#symfony-bundle).
 
 The key factory is aliased the same way:
 
@@ -218,11 +222,11 @@ final readonly class LoggingJwsLoader implements JWSLoaderInterface
 
 !!! warning
 
-    Extending the concrete classes (`JWSLoader`, `JWEDecrypter`…) is deprecated since 4.3 and raises a notice. Implement the interface and decorate instead. The bundle itself did the same: its event dispatching services are decorators now, and the inheritance based ones are deprecated. They keep their class names, their service ids and their behaviour, so **no configuration change is needed**.
+    The services of the library (`JWSLoader`, `JWEDecrypter`...) are `final`: implement the interface and decorate instead. The bundle does the same: its `EventDispatching*` services are decorators that wrap the services of the library.
 
 ## Configuration split across several files
 
-A service may be configured in more than one place: a `when@prod` block, a second file such as `config/packages/prod/jose.yaml`, or another bundle through the [`ConfigurationHelper`](configuration-helper.md). Since 4.2.7, Symfony merges the alias lists of such a service as follows:
+A service may be configured in more than one place: a `when@prod` block, a second file such as `config/packages/prod/jose.yaml`, or another bundle through the [`ConfigurationHelper`](configuration-helper.md). Symfony merges the alias lists of such a service as follows:
 
 * **checker lists add up**: the checkers of a later list are added to the earlier ones, and an alias listed twice is kept once. This applies to the `claims` and `headers` lists of `checkers`, to the `header_checkers` of the JWS and JWE loaders, and to the `jws_header_checkers` and `jwe_header_checkers` of the nested token loaders;
 * **algorithm and serializer lists are replaced**: the last list wins, so that a later configuration cannot widen what a service accepts by accident. This applies to the `signature_algorithms` and `encryption_algorithms` lists of the builders, verifiers, decrypters and loaders, to the `serializers` of the loaders, and to the `jws_serializers` and `jwe_serializers` of the nested token builders and loaders. An empty list replaces nothing;
@@ -253,9 +257,9 @@ jose:
                 signature_algorithms: ['ES256'] # In prod, the verifier only accepts ES256
 ```
 
-!!! warning
+!!! tip
 
-    Before 4.2.7, these lists were merged position by position. With the configuration above, `aud_api` replaced `exp` in the claim checker manager, and the verifier kept accepting `HS256`. If your configuration is split, check the result with `php bin/console debug:config jose`.
+    If your configuration is split, check the result with `php bin/console debug:config jose`.
 
 Aliases given under a name, as a mapping rather than a list, are merged by name as before.
 

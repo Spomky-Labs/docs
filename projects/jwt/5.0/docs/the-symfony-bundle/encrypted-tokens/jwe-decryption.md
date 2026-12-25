@@ -17,7 +17,7 @@ With this factory, you will be able to create the JWEDecrypter you need:
 $jweDecrypter = $jweDecrypterFactory->create(['A256GCMKW', 'A256CBC-HS256']);
 ```
 
-You can now use the JWEDecrypter as explained in the JWE Creation section.
+`create()` returns a `JWEDecrypterInterface`, implemented by an `EventDispatchingJWEDecrypter`. As for the builder, the list holds the algorithms of both kinds, and an alias that names neither kind is refused. You can now use the decrypter as explained in the [JWE loading](../../the-components/encrypted-tokens-jwe/jwe-loading.md) section.
 
 !!! info
 
@@ -36,7 +36,7 @@ jose:
                 is_public: true
 ```
 
-With the previous configuration, the bundle will create a public JWE Decrypter service named `jose.jwe_decrypter.decrypter1` with selected encryption algorithms.
+With the previous configuration, the bundle will create a public JWE Decrypter service named `jose.jwe_decrypter.decrypter1` with selected encryption algorithms. It is autowired as `JWEDecrypterInterface $decrypter1JweDecrypter`.
 
 ```php
 <?php
@@ -60,7 +60,7 @@ jose:
 
 ## JWE loader service
 
-The [`JWELoaderFactory`](../../the-components/encrypted-tokens-jwe/jwe-loading.md) is available as a public service. You can retrieve it using the container or inject it into your services. It will help you to create `JWELoader` objects on demand.
+The [`JWELoaderFactory`](../../the-components/encrypted-tokens-jwe/jwe-loading.md) is available as a public service. You can retrieve it using the container or inject it into your services. Its `create()` method returns a `JWELoaderInterface` on demand.
 
 ```php
 <?php
@@ -71,9 +71,9 @@ $jweLoaderFactory = $container->get(JWELoaderFactory::class);
 
 !!! warning
 
-    The factory services of the bundle are the classes of the `Jose\Bundle\JoseFramework\Services` namespace. Do not register the factories of the library, such as `Jose\Component\Encryption\JWELoaderFactory`, as services of your own: autowiring gives them no header checker manager factory, because the one of the bundle is another class, and the loaders they create check no header parameter. Since 4.2.7, they throw when header checkers are requested, and since 4.3 creating them that way is deprecated, see [Without a header checker manager factory](../../the-components/encrypted-tokens-jwe/jwe-loading.md#without-a-header-checker-manager-factory). The factory services of the bundle always have a header checker manager factory.
+    The factory services of the bundle are the classes of the `Jose\Bundle\JoseFramework\Services` namespace: they always have a header checker manager factory, and the loaders they create dispatch the [events](../events.md) of the bundle. Do not register the factories of the library, such as `Jose\Component\Encryption\JWELoaderFactory`, as services of your own. They require a `Jose\Component\Checker\HeaderCheckerManagerFactory`, and the bundle registers no service of that class: with autowiring, the container fails to build them (`Cannot autowire service`).
 
-You can also create `JWELoader` objects as services using the configuration of the bundle.
+You can also create loaders as services using the configuration of the bundle. The loader below is the `jose.jwe_loader.jwe_loader1` service, autowired as `JWELoaderInterface $jweLoader1JweLoader`.
 
 ```yaml
 jose:
@@ -88,7 +88,7 @@ jose:
 
 ### Maximum number of recipients
 
-Since 4.3, a loader accepts a `max_recipients` option: a token with more recipients is rejected before any of them is processed.
+A loader accepts a `max_recipients` option: a token with more recipients is rejected before any of them is processed. It is 10 by default.
 
 ```yaml
 jose:
@@ -101,7 +101,7 @@ jose:
                 max_recipients: 10
 ```
 
-Without it, the number of recipients is not limited, but loading a token with more than 10 recipients triggers a deprecation: 10 becomes the default maximum in 5.0. See [Maximum number of recipients](../../the-components/encrypted-tokens-jwe/jwe-loading.md#maximum-number-of-recipients).
+Raise it when the tokens you accept carry more recipients. Only the JSON General serialization carries more than one. See [Maximum number of recipients](../../the-components/encrypted-tokens-jwe/jwe-loading.md#maximum-number-of-recipients).
 
 ### Configuration helper
 
