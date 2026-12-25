@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-components/encrypted-tokens-jwe/jwe-loading/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/the-components/encrypted-tokens-jwe/jwe-loading/">
       
       
         <link rel="prev" href="../jwe-creation/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="JWE loading · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-components/encrypted-tokens-jwe/jwe-loading/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/the-components/encrypted-tokens-jwe/jwe-loading/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2962,6 +2962,8 @@
       
         
       
+        
+      
     
     
     
@@ -3198,6 +3200,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3339,7 +3369,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-components/encrypted-tokens-jwe/jwe-loading.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/the-components/encrypted-tokens-jwe/jwe-loading.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3372,7 +3402,7 @@
 </span></code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p>The two managers are accepted since 4.4. The decrypter still accepts a single manager holding the algorithms of both kinds, which it splits, but 5.0 keeps only the two-manager form. See the <a href="../../../migration/from-v4.3-to-v4.4/#two-algorithm-managers-for-the-jwe-builder-and-decrypter">migration guide</a>.</p>
+<p>In 4.x, the decrypter took a single manager holding the algorithms of both kinds. 5.0 takes the two managers only, and rejects a manager that holds an algorithm of the other kind with an <code>InvalidArgumentException</code>. The <code>JWEDecrypterFactory</code> still takes one list of aliases, which it splits. See the <a href="../../../migration/from-v4.4-to-v5.0/#builders-and-managers">migration guide</a>.</p>
 </div>
 <p>Now we can try to deserialize and decrypt the input we receive. We will continue with the result we got during the JWE creation section.</p>
 <div class="admonition danger">
@@ -3414,10 +3444,11 @@
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nv">$result</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">();</span>
 </span></code></pre></div>
 <p>The second argument accepts a <code>JWK</code> as well as a <code>JWKSet</code>. JWE objects are immutable, so <strong>the JWE you pass is left untouched</strong>: read the decrypted one from the result.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><code>decryptUsingKey()</code> and <code>decryptUsingKeySet()</code> wrote the payload into the JWE passed by reference. They are deprecated since 4.3 and removed in 5.0: use <code>decrypt()</code>. See the <a href="../../../migration/from-v4.2-to-v4.3/#result-objects-instead-of-output-parameters">migration guide</a>.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p><code>decryptUsingKey()</code> and <code>decryptUsingKeySet()</code> of 4.x, which wrote the payload into the JWE passed by reference, were removed in 5.0: use <code>decrypt()</code>. See the <a href="../../../migration/from-v4.4-to-v5.0/#output-parameters">migration guide</a>.</p>
 </div>
+<p><code>JWEDecrypter</code> is a final class: implement <code>JWEDecrypterInterface</code> to decorate it.</p>
 <h2 id="jweloader-object">JWELoader object<a class="headerlink" href="#jweloader-object" title="Link to this section">&para;</a></h2>
 <p>To avoid duplication of code lines, you can create a <code>JWELoader</code> object. This object contains a serializer, a decrypter and an optional header checker (highly recommended).</p>
 <p>In the following example, the <code>JWELoader</code> object will try to unserialize the token <code>$token</code>, check the header parameters and decrypt with the key <code>$key</code>.</p>
@@ -3438,12 +3469,12 @@
 </span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="nv">$payload</span>   <span class="o">=</span> <span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">();</span>
 </span></code></pre></div>
 <p><code>loadAndDecrypt()</code> accepts a <code>JWK</code> as well as a <code>JWKSet</code>, and throws when the token cannot be loaded or decrypted.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><code>loadAndDecryptWithKey()</code> and <code>loadAndDecryptWithKeySet()</code> wrote the recipient index into a variable of the caller. They are deprecated since 4.3 and removed in 5.0: use <code>loadAndDecrypt()</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p><code>loadAndDecryptWithKey()</code> and <code>loadAndDecryptWithKeySet()</code> of 4.x, which wrote the recipient index into a variable of the caller, were removed in 5.0: use <code>loadAndDecrypt()</code>. See the <a href="../../../migration/from-v4.4-to-v5.0/#output-parameters">migration guide</a>.</p>
 </div>
 <h3 id="maximum-number-of-recipients">Maximum number of recipients<a class="headerlink" href="#maximum-number-of-recipients" title="Link to this section">&para;</a></h3>
-<p>A token in the JSON General serialization carries as many recipients as its sender wants, and the loader tries them one after the other. The loader accepts the maximum number of recipients of a token as a fourth argument of its constructor (since 4.2.6): a token with more recipients is rejected before any of them is processed.</p>
+<p>A token in the JSON General serialization carries as many recipients as its sender wants, and the loader tries them one after the other. The fourth argument of the constructor, <code>int $maxRecipients = JWELoader::DEFAULT_MAX_RECIPIENTS</code>, is the maximum number of recipients of a token: a token with more recipients is rejected before any of them is processed. The default value is 10.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\JWELoader</span><span class="p">;</span>
@@ -3452,22 +3483,22 @@
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="nv">$serializerManager</span><span class="p">,</span>
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="nv">$jweDecrypter</span><span class="p">,</span>
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="nv">$headerCheckerManager</span><span class="p">,</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="nx">JWELoader</span><span class="o">::</span><span class="na">DEFAULT_MAX_RECIPIENTS</span> <span class="c1">// 10</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="mi">20</span> <span class="c1">// Tokens with up to 20 recipients are processed</span>
 </span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">);</span>
 </span></code></pre></div>
-<p>The value must be a positive integer. The compact and JSON Flattened serializations always carry exactly one recipient, so the limit matters when the loader accepts the JSON General serialization (<code>jwe_json_general</code>). A token with too many recipients fails like any other token: <code>loadAndDecrypt()</code> throws, and the previous exception says that the token has too many recipients.</p>
+<p>The value must be a positive integer. The compact and JSON Flattened serializations always carry exactly one recipient, so the limit matters when the loader accepts the JSON General serialization (<code>jwe_json_general</code>). A token with too many recipients fails like any other token: <code>loadAndDecrypt()</code> throws, and the previous exception says <code>The token has too many recipients. The maximum allowed number is 10.</code></p>
 <p><code>JWELoaderFactory::create()</code> takes the same value as a fourth argument (see <a href="#jweloaderfactory-object">below</a>), and the bundle as the <a href="../../../the-symfony-bundle/encrypted-tokens/jwe-decryption/#maximum-number-of-recipients"><code>max_recipients</code></a> option of a loader.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Without that argument, the number of recipients is not limited. Since 4.3, loading a token with more than 10 recipients without a maximum is deprecated: in 5.0, such a token is rejected unless a higher maximum is set. Setting a maximum, higher or lower than 10, silences the notice. The argument is read with <code>func_num_args()</code>/<code>func_get_arg(3)</code> until 5.0 declares it, with <code>JWELoader::DEFAULT_MAX_RECIPIENTS</code> (10) as its default value.</p>
+<p>In 4.x, a loader created without that argument did not limit the number of recipients, and a token with more than 10 recipients was loaded with a deprecation notice. 5.0 rejects it unless a higher maximum is set. See the <a href="../../../migration/from-v4.4-to-v5.0/#refused-by-default">migration guide</a>.</p>
 </div>
-<p>Since 4.2.6, the recipients of a token also share the iteration count cap of the <code>PBES2-*</code> algorithms: in a token with N recipients, a PBES2 recipient may request at most <code>max_count / N</code> iterations, <code>max_count</code> being the third argument of the constructor of the algorithm (1,000,000 by default). A recipient that requests more is not decrypted. Tokens with a single recipient are not affected, and tokens built with the default count of 4,096 iterations are still decrypted up to 244 recipients. Since 4.3, the passwords of the key set tried for one recipient share that part as well: see <a href="../encryption-algorithms/#the-iteration-count-cap-of-pbes2">The iteration count cap of PBES2</a>.</p>
+<p>The recipients of a token also share the iteration count cap of the <code>PBES2-*</code> algorithms: in a token with N recipients, a PBES2 recipient may request at most <code>max_count / N</code> iterations, <code>max_count</code> being the third argument of the constructor of the algorithm (1,000,000 by default). A recipient that requests more is not decrypted. Tokens with a single recipient are not affected, and tokens built with the default count of 4,096 iterations are still decrypted up to 244 recipients. The passwords of the key set tried for one recipient share that part as well: see <a href="../encryption-algorithms/#the-iteration-count-cap-of-pbes2">The iteration count cap of PBES2</a>.</p>
 <h2 id="jweloaderfactory-object">JWELoaderFactory object<a class="headerlink" href="#jweloaderfactory-object" title="Link to this section">&para;</a></h2>
 <p>The <code>JWELoaderFactory</code> object is able to create <code>JWELoader</code> objects on demand. It requires the following factories:</p>
 <ul>
 <li><code>JWESerializerManagerFactory</code></li>
 <li><code>JWEDecrypterFactory</code></li>
-<li><code>HeaderCheckerManagerFactory</code> (required in 5.0, see below)</li>
+<li><code>HeaderCheckerManagerFactory</code></li>
 </ul>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
@@ -3483,14 +3514,14 @@
 </span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="p">[</span><span class="s1">'jwe_compact'</span><span class="p">],</span>           <span class="c1">// List of serializer aliases</span>
 </span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    <span class="p">[</span><span class="s1">'A256KW'</span><span class="p">,</span> <span class="s1">'A256CBCHS512'</span><span class="p">],</span> <span class="c1">// List of encryption algorithm aliases (both key and content)</span>
 </span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="p">[</span><span class="s1">'alg'</span><span class="p">,</span> <span class="s1">'enc'</span><span class="p">],</span>            <span class="c1">// Optional list of header checker aliases</span>
-</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="mi">10</span>                         <span class="c1">// Optional maximum number of recipients of a token</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="mi">10</span>                         <span class="c1">// Optional maximum number of recipients of a token, 10 by default</span>
 </span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="p">);</span>
 </span></code></pre></div>
 <h3 id="without-a-header-checker-manager-factory">Without a header checker manager factory<a class="headerlink" href="#without-a-header-checker-manager-factory" title="Link to this section">&para;</a></h3>
-<p>A factory created with <code>null</code> instead of a <code>HeaderCheckerManagerFactory</code> can only create loaders that check no header parameter, not even those listed in <code>crit</code>. Since 4.2.7, its <code>create()</code> method throws an <code>InvalidArgumentException</code> (<code>Header checkers were requested, but no header checker manager factory is available.</code>) when header checker aliases are given, instead of ignoring them. With an empty list, it still returns a loader without header checker manager.</p>
+<p>A <code>JWELoaderFactory</code> cannot be created without a header checker manager factory. Pass a <code>HeaderCheckerManagerFactory</code> that has the <code>JWETokenSupport</code> <a href="../../header-checker/#header-checker-manager-factory">token type support</a>: without it, the loaders refuse every token (<code>Unsupported token type.</code>). Every loader the factory creates has a header checker manager, even with an empty list of aliases, so a token with a <code>crit</code> parameter that no checker covers is refused.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Since 4.3, creating a <code>JWELoaderFactory</code> without a header checker manager factory is deprecated, and the argument is required in 5.0. Pass a <code>HeaderCheckerManagerFactory</code> that has the <code>JWETokenSupport</code> <a href="../../header-checker/#header-checker-manager-factory">token type support</a>: without it, the loaders refuse every token (<code>Unsupported token type.</code>). With the Symfony bundle, use the <a href="../../../the-symfony-bundle/encrypted-tokens/jwe-decryption/#jwe-loader-service">factory services of the bundle</a>: registering the library factories with autowiring leaves this argument <code>null</code>.</p>
+<p>In 4.x, the factory accepted <code>null</code> instead of a <code>HeaderCheckerManagerFactory</code>, with a deprecation notice, and created loaders that checked no header parameter. 5.0 requires it. With the Symfony bundle, use the <a href="../../../the-symfony-bundle/encrypted-tokens/jwe-decryption/#jwe-loader-service">factory services of the bundle</a>: a container that registers the factories of the library with autowiring no longer compiles, as no service is a <code>Jose\Component\Checker\HeaderCheckerManagerFactory</code>. See the <a href="../../../migration/from-v4.4-to-v5.0/#refused-by-default">migration guide</a>.</p>
 </div>
 <h2 id="header-validation">Header validation<a class="headerlink" href="#header-validation" title="Link to this section">&para;</a></h2>
 <p><a href="https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1">RFC 7516 section 7.2.1</a> requires the header parameter names of the three locations (shared protected header, shared unprotected header and per-recipient header) to be <strong>disjoint</strong>. The <code>JWEDecrypter</code> enforces it and rejects a token that repeats a parameter across two locations.</p>
@@ -3501,7 +3532,7 @@
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>This is enforced since 4.2. Tokens built like the <a href="https://datatracker.ietf.org/doc/html/rfc7520">RFC 7520</a> sections 5.11 and 5.12 vectors are still parsed, but are no longer decrypted. See the <a href="../../../migration/from-v4.1-to-v4.2/#stricter-header-validation-on-decryption">migration guide</a>.</p>
+<p>Tokens built like the <a href="https://datatracker.ietf.org/doc/html/rfc7520">RFC 7520</a> sections 5.11 and 5.12 vectors are parsed, but are not decrypted.</p>
 </div>
 <p>This validation is not a substitute for the <a href="../../header-checker/">Header Checker</a>: it only checks where the parameters are, not what they contain.</p>
 <h2 id="static-key-agreement">Static key agreement<a class="headerlink" href="#static-key-agreement" title="Link to this section">&para;</a></h2>
@@ -3514,7 +3545,7 @@
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="nv">$recipientPrivateKey</span>  <span class="c1">// Your own private key</span>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">);</span>
 </span></code></pre></div>
-<p>Since 4.2.7, the other order works too: your private key as the key used to decrypt, and the public key of the sender as the additional key. Before 4.2.7, that order did not decrypt genuine tokens. The agreement is computed from the two static keys only, whichever of them is the private one, and an <code>epk</code> header parameter found in an <code>ECDH-SS*</code> token is never read.</p>
+<p>The other order works too: your private key as the key used to decrypt, and the public key of the sender as the additional key. The agreement is computed from the two static keys only, whichever of them is the private one, and an <code>epk</code> header parameter found in an <code>ECDH-SS*</code> token is never read.</p>
 <h2 id="understanding-failures">Understanding failures<a class="headerlink" href="#understanding-failures" title="Link to this section">&para;</a></h2>
 <p>When a token cannot be loaded or decrypted, the loaders and the serializer manager chain the last error met along the way as the previous exception:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -3531,7 +3562,7 @@
 </span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="k">throw</span> <span class="nv">$throwable</span><span class="p">;</span>
 </span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Every exception thrown by the framework implements <code>JoseException</code>, so a single catch block handles any failure. Each of them extends the SPL exception that was thrown at that place before 4.3, hence catch blocks written for previous versions keep matching.</p>
+<p>Every exception thrown by the framework implements <code>JoseException</code>, so a single catch block handles any failure. Each of them also extends an SPL exception, <code>InvalidArgumentException</code>, <code>RuntimeException</code> or <code>LogicException</code> for instance.</p>
 <p>A token rejected for its size or its depth has a <code>JsonBoundExceededException</code> further down the chain, whose message names the bound: see <a href="../../../advanced-topics/serialization/#rejections-for-a-bound">Rejections for a bound</a>.</p>
 <p><code>JWEDecrypter</code> reports a failure through its result rather than an exception, so the per-key failures it meets while trying a key set are reported through an optional callable. It is called once per key that failed:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nv">$result</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decrypt</span><span class="p">(</span>
@@ -3564,7 +3595,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:32:00 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:01:13 UTC">December 25, 2026</span>
   </span>
 
     

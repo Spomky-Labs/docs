@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/introduction/provided-features/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/introduction/provided-features/">
       
       
         <link rel="prev" href="../..">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Provided features · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/introduction/provided-features/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/introduction/provided-features/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2970,6 +2970,8 @@
       
         
       
+        
+      
     
     
     
@@ -3206,6 +3208,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3357,7 +3387,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/introduction/provided-features.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/introduction/provided-features.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3403,7 +3433,7 @@
 <h2 id="supported-compression-methods">Supported compression methods<a class="headerlink" href="#supported-compression-methods" title="Link to this section">&para;</a></h2>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p>Compression is not recommended. Since version 4.0, compression support has been removed. See <a href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.6">RFC 8725</a> for more information.</p>
+<p>Compression is not recommended, and the library does not support it. See <a href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.6">RFC 8725</a> for more information.</p>
 </div>
 <h2 id="supported-key-types-jwk">Supported key types (JWK)<a class="headerlink" href="#supported-key-types-jwk" title="Link to this section">&para;</a></h2>
 <table>
@@ -3438,7 +3468,7 @@
 <tr>
 <td>AKP</td>
 <td>YES</td>
-<td>Algorithm Key Pair (RFC 9964): the ML-DSA keys. <code>alg</code> is required, <code>pub</code> is the public key, <code>priv</code> the 32-byte seed. Since 4.3</td>
+<td>Algorithm Key Pair (RFC 9964): the ML-DSA keys. <code>alg</code> is required, <code>pub</code> is the public key, <code>priv</code> the 32-byte seed</td>
 </tr>
 </tbody>
 </table>
@@ -3480,25 +3510,25 @@
 <td>OKP</td>
 <td>Ed25519</td>
 <td>YES</td>
-<td><code>Ed25519</code> signatures (and the deprecated <code>EdDSA</code>). SODIUM extension, or OpenSSL on PHP 8.4+</td>
+<td><code>Ed25519</code> signatures (and the verification of <code>EdDSA</code> signatures). SODIUM extension when it is loaded, OpenSSL otherwise</td>
 </tr>
 <tr>
 <td>OKP</td>
 <td>X25519</td>
 <td>YES</td>
-<td><code>ECDH-ES*</code>/<code>ECDH-SS*</code> key agreement. SODIUM extension, or OpenSSL on PHP 8.4+</td>
+<td><code>ECDH-ES*</code>/<code>ECDH-SS*</code> key agreement. SODIUM extension when it is loaded, OpenSSL otherwise</td>
 </tr>
 <tr>
 <td>OKP</td>
 <td>Ed448</td>
 <td>YES</td>
-<td><code>Ed448</code> signatures. PHP 8.4+ is required (OpenSSL)</td>
+<td><code>Ed448</code> signatures. OpenSSL only</td>
 </tr>
 <tr>
 <td>OKP</td>
 <td>X448</td>
 <td>YES</td>
-<td><code>ECDH-ES*</code>/<code>ECDH-SS*</code> key agreement. PHP 8.4+ is required (OpenSSL)</td>
+<td><code>ECDH-ES*</code>/<code>ECDH-SS*</code> key agreement. OpenSSL only</td>
 </tr>
 </tbody>
 </table>
@@ -3531,7 +3561,7 @@
 <tr>
 <td>ES256K</td>
 <td>YES</td>
-<td>ECDSA over secp256k1 (RFC 8812). In the library since 4.3, in <code>Jose\Experimental</code> before</td>
+<td>ECDSA over secp256k1 (RFC 8812)</td>
 </tr>
 <tr>
 <td>RS256<br>RS384<br>RS512</td>
@@ -3546,22 +3576,22 @@
 <tr>
 <td>Ed25519</td>
 <td>YES</td>
-<td>SODIUM extension, or OpenSSL on PHP 8.4+. Fully-specified algorithm of RFC 9864, since 4.3</td>
+<td>SODIUM extension when it is loaded, OpenSSL otherwise. Fully-specified algorithm of RFC 9864</td>
 </tr>
 <tr>
 <td>ML-DSA-44<br>ML-DSA-65<br>ML-DSA-87</td>
 <td>YES</td>
-<td>Post-quantum (FIPS 204, RFC 9964). PHP 8.4+ and an OpenSSL 3.5+ runtime are required, see <code>MLDSA44::isSupported()</code>. Since 4.3</td>
+<td>Post-quantum (FIPS 204, RFC 9964). An OpenSSL 3.5+ runtime is required, see <code>MLDSA44::isSupported()</code></td>
 </tr>
 <tr>
 <td>Ed448</td>
 <td>YES</td>
-<td>PHP 8.4+ is required (OpenSSL). Fully-specified algorithm of RFC 9864, since 4.3</td>
+<td>OpenSSL only. Fully-specified algorithm of RFC 9864</td>
 </tr>
 <tr>
 <td>EdDSA with Ed25519 curve</td>
-<td>YES</td>
-<td>Deprecated by RFC 9864: use <code>Ed25519</code>. SODIUM extension, or OpenSSL on PHP 8.4+</td>
+<td>Verification only</td>
+<td>Deprecated by RFC 9864: sign with <code>Ed25519</code>. Kept to verify the tokens already issued</td>
 </tr>
 <tr>
 <td>EdDSA with Ed448 curve</td>
@@ -3632,12 +3662,12 @@
 <tr>
 <td>ECDH-ES with X25519 curve</td>
 <td>YES</td>
-<td>SODIUM extension, or OpenSSL on PHP 8.4+</td>
+<td>SODIUM extension when it is loaded, OpenSSL otherwise</td>
 </tr>
 <tr>
 <td>ECDH-ES with X448 curve</td>
 <td>YES</td>
-<td>PHP 8.4+ is required (OpenSSL). Since 4.3</td>
+<td>OpenSSL only</td>
 </tr>
 </tbody>
 </table>
@@ -3647,8 +3677,8 @@
 </div>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p>The algorithms <code>RSA1_5</code> and <code>RSA-OAEP</code> are now deprecated. Please use with caution.</p>
-<p>Since 4.3, <code>RSA1_5</code> is shipped by the dedicated <code>web-token/jwt-rsa15</code> package and <code>none</code> by <code>web-token/jwt-unsecured</code>, so enabling either of them is an explicit decision recorded in your dependencies.</p>
+<p>The algorithms <code>RSA1_5</code> and <code>RSA-OAEP</code> are not recommended. Please use with caution.</p>
+<p><code>RSA1_5</code> is shipped by the dedicated <code>web-token/jwt-rsa15</code> package and <code>none</code> by <code>web-token/jwt-unsecured</code>, so enabling either of them is an explicit decision recorded in your dependencies. <code>web-token/jwt-library</code> does not install them.</p>
 </div>
 <h2 id="supported-content-encryption-algorithms">Supported content encryption algorithms<a class="headerlink" href="#supported-content-encryption-algorithms" title="Link to this section">&para;</a></h2>
 <table>
@@ -3693,7 +3723,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:23:33 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:01:13 UTC">December 25, 2026</span>
   </span>
 
     

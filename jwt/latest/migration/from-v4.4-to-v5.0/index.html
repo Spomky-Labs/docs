@@ -1,0 +1,4773 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
+      
+      
+        <meta name="author" content="Spomky-Labs">
+      
+      
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/migration/from-v4.4-to-v5.0/">
+      
+      
+        <link rel="prev" href="../from-v4.3-to-v4.4/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/brand/favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>From v4.4 to v5.0 - JWT Framework</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M17%2013h-4v4h-2v-4H7v-2h4V7h2v4h4m-5-9A10%2010%200%200%200%202%2012a10%2010%200%200%200%2010%2010%2010%2010%200%200%200%2010-10A10%2010%200%200%200%2012%202%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/slabs-tokens.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/slabs.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link rel="icon" href="../../assets/brand/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="../../assets/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#333334">
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JWT Framework">
+  <meta property="og:title" content="From v4.4 to v5.0 · JWT Framework">
+  <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/migration/from-v4.4-to-v5.0/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Slabs. Security you can build on.">
+  <meta name="twitter:card" content="summary_large_image"><script>
+    (function () {
+      var domain = new URL("/", location);
+      var get = window.__md_get, set = window.__md_set;
+      window.__md_get = function (key, storage, scope) {
+        return get(key, storage, key === "__palette" ? domain : scope);
+      };
+      window.__md_set = function (key, value, storage, scope) {
+        return set(key, value, storage, key === "__palette" ? domain : scope);
+      };
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#from-v44-to-v50" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  
+  You are reading the documentation of version 5.0, which is not the latest one.
+  <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
+  version menu in the header.
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../..",location),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="JWT Framework" class="md-header__button md-logo" aria-label="JWT Framework" data-md-component="logo">
+      <img class="sl-logo sl-logo--mark sl-logo--light" src="../../assets/brand/marque-jwt-framework-couleur.svg" alt="" width="211" height="32">
+<img class="sl-logo sl-logo--mark sl-logo--dark" src="../../assets/brand/marque-jwt-framework-inverse.svg" alt="" width="211" height="32">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            JWT Framework
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              From v4.4 to v5.0
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Follow the system theme"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Follow the system theme" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to the dark theme"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to the dark theme" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to the light theme"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to the light theme" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/web-token/jwt-framework" title="Go to repository" class="md-source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    web-token/jwt-framework
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="JWT Framework" class="md-nav__button md-logo" aria-label="JWT Framework" data-md-component="logo">
+      <img class="sl-logo sl-logo--mark sl-logo--light" src="../../assets/brand/marque-jwt-framework-couleur.svg" alt="" width="211" height="32">
+<img class="sl-logo sl-logo--mark sl-logo--dark" src="../../assets/brand/marque-jwt-framework-inverse.svg" alt="" width="211" height="32">
+    </a>
+    JWT Framework
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/web-token/jwt-framework" title="Go to repository" class="md-source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    web-token/jwt-framework
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWT Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Introduction
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduction/provided-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provided features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduction/security-recommendations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security recommendations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduction/the-framework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduction/pre-requisite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../introduction/contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The components
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The components
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/algorithm-management-jwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm management (JWA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../the-components/key-jwk-and-key-set-jwkset/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key (JWK) and key set (JWKSet)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Key (JWK) and key set (JWKSet)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/key-jwk-and-key-set-jwkset/key-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key (JWK)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/key-jwk-and-key-set-jwkset/key-set-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key set (JWKSet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/header-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Header checker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/claim-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Claim checker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../the-components/signed-tokens-jws/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signed tokens (JWS)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signed tokens (JWS)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/signed-tokens-jws/signature-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signature algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/signed-tokens-jws/jws-creation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWS creation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/signed-tokens-jws/jws-loading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWS loading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../the-components/encrypted-tokens-jwe/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encrypted tokens (JWE)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Encrypted tokens (JWE)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption algorithms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/encrypted-tokens-jwe/jwe-creation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWE creation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/encrypted-tokens-jwe/jwe-loading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWE loading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../the-components/examples/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/examples/signed-tokens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signed tokens (JWS) examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/examples/encrypted-tokens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encrypted tokens (JWE) examples
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-components/examples/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Claim and header validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Symfony bundle
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    The Symfony bundle
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/symfony-bundle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Symfony bundle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/algorithm-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../the-symfony-bundle/key-and-key-set-management/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key and key set management
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Key and key set management
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/key-and-key-set-management/key-management-jwk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key management (JWK)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/key-and-key-set-management/key-set-management-jwkset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Key set management (JWKSet)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/header-and-claim-checker-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Header and claim checker management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../the-symfony-bundle/signed-tokens/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signed tokens
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signed tokens
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/signed-tokens/jws-serializers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWS serializers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/signed-tokens/jws-creation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWS creation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/signed-tokens/jws-verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWS verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../the-symfony-bundle/encrypted-tokens/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encrypted tokens
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Encrypted tokens
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/encrypted-tokens/jwe-serializers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWE serializers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/encrypted-tokens/jwe-creation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWE creation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/encrypted-tokens/jwe-decryption/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JWE decryption
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/configuration-helper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration helper
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../the-symfony-bundle/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Console commands
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Console commands
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console-command/console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Console commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console-command/standalone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standalone application
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console-command/phar-application/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PHAR application
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../console-command/symfony-console/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Symfony Console
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/nested-tokens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nested tokens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/selective-disclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Selective Disclosure (SD-JWT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/serialization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Serialization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/custom-algorithm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom algorithm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../advanced-topics/signed-tokens/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signed tokens
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signed tokens
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/signed-tokens/unprotected-header/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unprotected header
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/signed-tokens/multiple-signatures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple signatures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/signed-tokens/detached-payload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detached payload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/signed-tokens/unencoded-payload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unencoded payload
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../advanced-topics/encrypted-tokens/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encrypted tokens
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Encrypted tokens
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/encrypted-tokens/unprotected-headers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unprotected headers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/encrypted-tokens/multiple-recipients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multiple recipients
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced-topics/encrypted-tokens/additional-authentication-data-aad/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Additional authentication data (AAD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Benchmarks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How to
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmark/result-table/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Result table
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Migration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-v1.x-to-v2.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration guide: From v1.x to v2.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-v2.x-to-v3.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v2.x to v3.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-v3.x-to-v4.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v3.x to v4.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-v4.0-to-v4.1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.0 to v4.1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-v4.1-to-v4.2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.1 to v4.2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-v4.2-to-v4.3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.2 to v4.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-v4.3-to-v4.4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.3 to v4.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removed-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Removed API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#builders-and-managers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Builders and managers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#symfony-bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Symfony bundle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sealed-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sealed classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changed-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed contracts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Changed contracts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-management-algorithms-return-a-wrappedkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key management algorithms return a WrappedKey
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-expected-cek-size-is-declared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The expected CEK size is declared
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#content-encryption-algorithms-return-an-encryptedcontent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content encryption algorithms return an EncryptedContent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#token-type-supports-return-a-tokenheaders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Token type supports return a TokenHeaders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-jwe-builder-and-decrypter-take-two-algorithm-managers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The JWE builder and decrypter take two algorithm managers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tokens-are-built-with-all-their-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tokens are built with all their parts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arguments-that-are-declared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arguments that are declared
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refused-by-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refused by default
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Refused by default">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-without-a-notice-in-44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes without a notice in 4.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removed-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Removed API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#output-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#builders-and-managers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Builders and managers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#key-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#symfony-bundle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Symfony bundle
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sealed-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sealed classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changed-contracts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changed contracts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Changed contracts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#key-management-algorithms-return-a-wrappedkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key management algorithms return a WrappedKey
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-expected-cek-size-is-declared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The expected CEK size is declared
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#content-encryption-algorithms-return-an-encryptedcontent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content encryption algorithms return an EncryptedContent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#token-type-supports-return-a-tokenheaders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Token type supports return a TokenHeaders
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-jwe-builder-and-decrypter-take-two-algorithm-managers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The JWE builder and decrypter take two algorithm managers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tokens-are-built-with-all-their-parts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tokens are built with all their parts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#arguments-that-are-declared" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arguments that are declared
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#refused-by-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refused by default
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Refused by default">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#changes-without-a-notice-in-44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Changes without a notice in 4.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/migration/from-v4.4-to-v5.0.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="from-v44-to-v50">From v4.4 to v5.0<a class="headerlink" href="#from-v44-to-v50" title="Link to this section">&para;</a></h1>
+<p>This is a major version upgrade. Version 5.0 is 4.4 minus its deprecations: it adds no feature, removes every API that 4.4 deprecates, makes final the classes that 4.3 and 4.4 announced as final, changes the contracts that 4.3 and 4.4 announced, and refuses by default what 4.x accepted with a deprecation notice.</p>
+<p>The way through is 4.4:</p>
+<ol>
+<li>upgrade to 4.4 and read <a href="../from-v4.3-to-v4.4/">From v4.3 to v4.4</a> (and the earlier guides if you come from an older version);</li>
+<li>run your application and your tests with the deprecation notices displayed (the profiler of the Symfony bundle, <code>debug:container --deprecations</code>, or the deprecation report of PHPUnit), and fix every notice that comes from the library: each one names its replacement;</li>
+<li>prepare the few changes that no notice announces, listed in <a href="#changes-without-a-notice-in-44">Changes without a notice in 4.4</a>;</li>
+<li>upgrade to 5.0.</li>
+</ol>
+<p>Update the packages together: <code>composer require "web-token/jwt-library:^5.0"</code> (or <code>web-token/jwt-bundle</code>, or <code>web-token/jwt-framework</code>), then <code>composer update "web-token/*" --with-all-dependencies</code>. The packages of 5.0 require each other in 5.0.</p>
+<p>The sections below follow the inventory of the major version: <a href="#requirements">requirements</a>, <a href="#removed-api">removed API</a>, <a href="#sealed-classes">sealed classes</a>, <a href="#changed-contracts">changed contracts</a> and <a href="#refused-by-default">behaviours refused by default</a>. The <a href="#summary">summary</a> at the end lists every item with its replacement.</p>
+<h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Link to this section">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>4.4</th>
+<th>5.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PHP</td>
+<td>8.2 or later</td>
+<td><strong>8.4 or later</strong></td>
+</tr>
+<tr>
+<td>Symfony components (bundle, console commands)</td>
+<td><code>^7.0 \|\| ^8.0</code></td>
+<td><strong><code>^7.4 \|\| ^8.0</code></strong></td>
+</tr>
+<tr>
+<td><code>brick/math</code></td>
+<td>0.12 or later</td>
+<td><strong>0.18 or later</strong></td>
+</tr>
+<tr>
+<td><code>web-token/jwt-unsecured</code>, <code>web-token/jwt-rsa15</code></td>
+<td>required by <code>web-token/jwt-library</code></td>
+<td><strong>suggested</strong> by <code>web-token/jwt-library</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>PHP 8.4 is the version required by the latest Symfony major version. The <code>Ed448</code> and <code>X448</code> curves and the OpenSSL fallback of <code>Ed25519</code> and <code>X25519</code>, which needed PHP 8.4 in 4.x, no longer depend on the PHP version. The ML-DSA algorithms still need an OpenSSL 3.5 runtime.</li>
+<li>Symfony 7.4 is the current LTS. The bundle no longer installs with Symfony 7.0 to 7.3.</li>
+<li><code>brick/math</code> 0.18 is the first version whose <code>gcd()</code> and <code>modInverse()</code> do not exhaust the memory without GMP. Composer upgrades it, unless another package of your application caps it below 0.18.</li>
+<li><code>web-token/jwt-library</code> no longer requires the two packages of the dangerous algorithms. If your application uses <code>none</code> or <code>RSA1_5</code> and requires the packages one by one, require them yourself: <code>composer require web-token/jwt-unsecured</code> or <code>composer require web-token/jwt-rsa15</code>. <code>web-token/jwt-framework</code> still replaces both, so installing the whole framework still brings them. With the split packages, the bundle registers the <code>none</code> and <code>RSA1_5</code> aliases only when their package is installed.</li>
+</ul>
+<h2 id="removed-api">Removed API<a class="headerlink" href="#removed-api" title="Link to this section">&para;</a></h2>
+<p>Everything in this section is deprecated in 4.4. Most items raise a deprecation notice that names the replacement; the few that 4.4 announces without a notice say so below, and are listed again in <a href="#changes-without-a-notice-in-44">Changes without a notice in 4.4</a>.</p>
+<h3 id="output-parameters">Output parameters<a class="headerlink" href="#output-parameters" title="Link to this section">&para;</a></h3>
+<p>The methods and arguments that wrote their results into variables of the caller are removed. The methods that return a result object, available since 4.3, replace them:</p>
+<table>
+<thead>
+<tr>
+<th>Removed</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JWSVerifier::verifyWithKeySet()</code></td>
+<td><code>verify()</code>, which returns a <code>VerificationResult</code></td>
+</tr>
+<tr>
+<td><code>JWSLoader::loadAndVerifyWithKey()</code>, <code>loadAndVerifyWithKeySet()</code></td>
+<td><code>loadAndVerify()</code>, which returns a <code>LoadingResult</code></td>
+</tr>
+<tr>
+<td><code>JWEDecrypter::decryptUsingKey()</code>, <code>decryptUsingKeySet()</code></td>
+<td><code>decrypt()</code>, which returns a <code>DecryptionResult</code></td>
+</tr>
+<tr>
+<td><code>JWELoader::loadAndDecryptWithKey()</code>, <code>loadAndDecryptWithKeySet()</code></td>
+<td><code>loadAndDecrypt()</code>, which returns a <code>LoadingResult</code></td>
+</tr>
+<tr>
+<td>The same seven methods on <code>EventDispatchingJWSVerifier</code>, <code>EventDispatchingJWSLoader</code>, <code>EventDispatchingJWEDecrypter</code> and <code>EventDispatchingJWELoader</code></td>
+<td>The same replacements</td>
+</tr>
+<tr>
+<td>The <code>$signature</code> argument of <code>NestedTokenLoader::load()</code>, <code>NestedTokenLoaderInterface::load()</code> and <code>EventDispatchingNestedTokenLoader::load()</code></td>
+<td><code>loadAndVerify()</code>, whose result carries the index of the signature</td>
+</tr>
+<tr>
+<td>The <code>$name</code> argument of <code>JWSSerializerManager::unserialize()</code> and <code>JWESerializerManager::unserialize()</code></td>
+<td><code>unserializeToken()</code>, whose result carries the name of the serializer</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Before:</strong></p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">$jws</span> <span class="o">=</span> <span class="nv">$jwsLoader</span><span class="o">-&gt;</span><span class="na">loadAndVerifyWithKeySet</span><span class="p">(</span><span class="nv">$token</span><span class="p">,</span> <span class="nv">$jwkset</span><span class="p">,</span> <span class="nv">$signature</span><span class="p">);</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nv">$isDecrypted</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decryptUsingKeySet</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="nv">$jwkset</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">$usedKey</span><span class="p">);</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">();</span>
+</span></code></pre></div>
+<p><strong>After:</strong></p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">$result</span> <span class="o">=</span> <span class="nv">$jwsLoader</span><span class="o">-&gt;</span><span class="na">loadAndVerify</span><span class="p">(</span><span class="nv">$token</span><span class="p">,</span> <span class="nv">$jwkset</span><span class="p">);</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">$jws</span> <span class="o">=</span> <span class="nv">$result</span><span class="o">-&gt;</span><span class="na">getJws</span><span class="p">();</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nv">$signature</span> <span class="o">=</span> <span class="nv">$result</span><span class="o">-&gt;</span><span class="na">getSignatureIndex</span><span class="p">();</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">$result</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decrypt</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="nv">$jwkset</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">if</span> <span class="p">(</span><span class="nv">$result</span><span class="o">-&gt;</span><span class="na">isDecrypted</span><span class="p">())</span> <span class="p">{</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="nv">$usedKey</span> <span class="o">=</span> <span class="nv">$result</span><span class="o">-&gt;</span><span class="na">getKey</span><span class="p">();</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="nv">$payload</span> <span class="o">=</span> <span class="nv">$result</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">()</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">();</span> <span class="c1">// $jwe itself is not modified</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li><code>verify()</code>, <code>loadAndVerify()</code>, <code>decrypt()</code> and <code>loadAndDecrypt()</code> accept a <code>JWK</code> or a <code>JWKSet</code>.</li>
+<li><code>decrypt()</code> does not replace the JWE it is given: read the decrypted token from <code>getJwe()</code>. A failure is <code>isDecrypted() === false</code>, as <code>decryptUsingKey()</code> returned <code>false</code>.</li>
+<li><code>loadAndVerify()</code> and <code>loadAndDecrypt()</code> throw on failure, as the removed methods did.</li>
+<li><code>JWSVerifier::verifyWithKey()</code> stays: it takes a single key and returns a boolean.</li>
+<li><code>NestedTokenLoader::load()</code> keeps its three other arguments and still returns the JWS. <code>unserialize($token)</code> without the second argument stays too.</li>
+<li>A call left over that still passes <code>$signature</code> to <code>load()</code> or <code>$name</code> to <code>unserialize()</code> does not fail: PHP ignores an argument that a method does not declare. The variable is no longer written: it keeps the value it had before the call, and a variable not defined before the call raises an <code>Undefined variable</code> warning. 4.4 reports these calls with a deprecation notice: fix them before the upgrade.</li>
+</ul>
+<h3 id="builders-and-managers">Builders and managers<a class="headerlink" href="#builders-and-managers" title="Link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Removed</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JWSBuilder::create()</code>, <code>JWEBuilder::create()</code></td>
+<td>Nothing: the builders are immutable, so there is no state to reset. Remove the call</td>
+</tr>
+<tr>
+<td><code>AlgorithmManager::add()</code></td>
+<td><code>with()</code>, which returns a new manager and leaves the current one untouched</td>
+</tr>
+<tr>
+<td><code>JWSSerializerManagerFactory::names()</code>, <code>JWESerializerManagerFactory::names()</code></td>
+<td><code>aliases()</code>, which returns the same list</td>
+</tr>
+</tbody>
+</table>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gd">-$jws = $jwsBuilder-&gt;create()-&gt;withPayload($payload)-&gt;addSignature($jwk, ['alg' =&gt; 'ES256'])-&gt;build();</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="gi">+$jws = $jwsBuilder-&gt;withPayload($payload)-&gt;addSignature($jwk, ['alg' =&gt; 'ES256'])-&gt;build();</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="gd">-$algorithmManager-&gt;add(new ES384());</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="gi">+$algorithmManager = $algorithmManager-&gt;with(new ES384());</span>
+</span></code></pre></div>
+<p>Code that kept a builder and called <code>create()</code> to start a new token starts from the builder again: nothing modifies it. A manager shared by several services is no longer widened for all of them. <code>JWSSerializerManager::names()</code> and <code>JWESerializerManager::names()</code> are not concerned and stay.</p>
+<h3 id="key-management">Key management<a class="headerlink" href="#key-management" title="Link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Removed</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The sixteen static methods of <code>JWKFactory</code></td>
+<td>The instance methods of <code>JWKFactoryInterface</code>, on an injected factory, or on <code>new JWKFactory()</code> outside a container</td>
+</tr>
+<tr>
+<td><code>Jose\Component\KeyManagement\UrlKeySetFactory</code></td>
+<td><code>JKUFactory</code> and <code>X5UFactory</code>, which no longer extend it: type against them</td>
+</tr>
+<tr>
+<td><code>JKUFactory::enabledCache()</code>, <code>X5UFactory::enabledCache()</code></td>
+<td>An HTTP client that caches the responses, given to the constructor, such as Symfony's <code>CachingHttpClient</code></td>
+</tr>
+<tr>
+<td><code>JWKSet::sortKeys()</code></td>
+<td><code>selectKey()</code>: the sort was an implementation detail of it</td>
+</tr>
+</tbody>
+</table>
+<p>The static methods lose their <code>create</code> prefix:</p>
+<table>
+<thead>
+<tr>
+<th>Removed static method</th>
+<th>Instance method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JWKFactory::createRSAKey()</code></td>
+<td><code>rsa()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createECKey()</code></td>
+<td><code>ec()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createOctKey()</code></td>
+<td><code>oct()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createOKPKey()</code></td>
+<td><code>okp()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createNoneKey()</code></td>
+<td><code>none()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromJsonObject()</code></td>
+<td><code>fromJsonObject()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromValues()</code></td>
+<td><code>fromValues()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromSecret()</code></td>
+<td><code>fromSecret()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromCertificateFile()</code></td>
+<td><code>fromCertificateFile()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromCertificate()</code></td>
+<td><code>fromCertificate()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromX509Resource()</code></td>
+<td><code>fromX509Resource()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromX5C()</code></td>
+<td><code>fromX5C()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromKeyFile()</code></td>
+<td><code>fromKeyFile()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromKey()</code></td>
+<td><code>fromKey()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromPKCS12CertificateFile()</code></td>
+<td><code>fromPKCS12CertificateFile()</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::createFromKeySet()</code></td>
+<td><code>fromKeySet()</code></td>
+</tr>
+</tbody>
+</table>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gd">-$key = JWKFactory::createECKey('P-256', ['use' =&gt; 'sig']);</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="gi">+$key = $this-&gt;jwkFactory-&gt;ec('P-256', ['use' =&gt; 'sig']); // JWKFactoryInterface, autowired by the bundle</span>
+</span></code></pre></div>
+<p><code>JKUFactory</code> and <code>X5UFactory</code> no longer cache anything themselves: every call sends its request through the HTTP client.</p>
+<h3 id="algorithms">Algorithms<a class="headerlink" href="#algorithms" title="Link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Removed</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Jose\Component\Signature\Algorithm\None</code></td>
+<td><code>Jose\Unsecured\Signature\None</code>, in <code>web-token/jwt-unsecured</code></td>
+</tr>
+<tr>
+<td><code>Jose\Component\Encryption\Algorithm\KeyEncryption\RSA15</code></td>
+<td><code>Jose\Rsa15\KeyEncryption\RSA15</code>, in <code>web-token/jwt-rsa15</code></td>
+</tr>
+<tr>
+<td><code>Jose\Experimental\Signature\ES256K</code></td>
+<td><code>Jose\Component\Signature\Algorithm\ES256K</code></td>
+</tr>
+<tr>
+<td>Signing with <code>EdDSA</code></td>
+<td><code>Ed25519</code> or <code>Ed448</code>, with the same key</td>
+</tr>
+</tbody>
+</table>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gd">-use Jose\Component\Signature\Algorithm\None;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="gi">+use Jose\Unsecured\Signature\None;</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="gd">-use Jose\Component\Encryption\Algorithm\KeyEncryption\RSA15;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="gi">+use Jose\Rsa15\KeyEncryption\RSA15;</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="gd">-use Jose\Experimental\Signature\ES256K;</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="gi">+use Jose\Component\Signature\Algorithm\ES256K;</span>
+</span></code></pre></div>
+<p>Remember to require <code>web-token/jwt-unsecured</code> or <code>web-token/jwt-rsa15</code> if you use the split packages: see <a href="#requirements">Requirements</a>.</p>
+<p><strong><code>EdDSA</code> verifies only.</strong> <a href="https://www.rfc-editor.org/rfc/rfc9864.html">RFC 9864</a> deprecates the polymorphic <code>EdDSA</code> identifier. The class stays, so that the tokens in circulation still verify, but <code>EdDSA::sign()</code> throws a <code>LogicException</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Signing with the "EdDSA" algorithm is not possible. Use the fully-specified "Ed25519" algorithm instead: the key is unchanged, only the "alg" value differs.
+</span></code></pre></div>
+<p>Sign with <code>Ed25519</code> (or <code>Ed448</code>), and keep <code>EdDSA</code> in the algorithm manager of the verifiers as long as tokens signed with it must be accepted. The class no longer carries <code>@deprecated</code>, so registering it to verify raises nothing. The key analyzer still reports a key whose <code>alg</code> is <code>EdDSA</code>. See <a href="../../the-components/signed-tokens-jws/signature-algorithms/#the-ed25519-and-ed448-algorithms">the Ed25519 and Ed448 algorithms</a>.</p>
+<h3 id="exceptions">Exceptions<a class="headerlink" href="#exceptions" title="Link to this section">&para;</a></h3>
+<p><code>MissingPayloadRuntimeException</code> and <code>MissingPayloadLogicException</code> are removed. <code>MissingPayloadException</code>, an interface they implemented since 4.3, is now a final class that extends <code>Jose\Component\Core\Exception\LogicException</code>, hence <code>\LogicException</code> and <code>JoseException</code>. Both builders throw it, with their messages unchanged.</p>
+<p>A <code>catch (MissingPayloadException)</code> keeps working. A <code>catch (\RuntimeException)</code> around <code>JWSBuilder::build()</code> no longer catches a missing payload: catch <code>MissingPayloadException</code> or <code>\LogicException</code>.</p>
+<p>4.4 marks the two removed classes <code>@deprecated</code> without a deprecation notice: catching them raises nothing, so search your code for their names.</p>
+<h3 id="symfony-bundle">Symfony bundle<a class="headerlink" href="#symfony-bundle" title="Link to this section">&para;</a></h3>
+<p><strong>The services of the configuration are the event dispatching decorators.</strong> The ten deprecated classes of the <code>Jose\Bundle\JoseFramework\Services</code> namespace that extended a service of the library are removed: <code>JWSBuilder</code>, <code>JWSVerifier</code>, <code>JWSLoader</code>, <code>JWEBuilder</code>, <code>JWEDecrypter</code>, <code>JWELoader</code>, <code>NestedTokenBuilder</code>, <code>NestedTokenLoader</code>, <code>ClaimCheckerManager</code> and <code>HeaderCheckerManager</code>. The bundle creates the matching <code>EventDispatching*</code> decorator under the same service id, wrapping the service of the library, with no configuration change. The events are the same, with the same data. <code>$container-&gt;get('jose.jws_builder.foo')</code> is an <code>EventDispatchingJWSBuilder</code>, not a <code>Jose\Component\Signature\JWSBuilder</code>.</p>
+<p>4.4 marks the ten classes <code>@deprecated</code>, but raises a deprecation notice only for a service autowired by its class. A service fetched by its id, wired explicitly, or checked with <code>instanceof</code> raises none. Look for these cases in your code: an <code>instanceof Jose\Component\Signature\JWSBuilder</code> on a service of the bundle is <code>false</code> in 5.0, test the interface instead.</p>
+<p><strong>The autowiring aliases typed with the classes are removed</strong>, as announced by 4.4. Type the arguments with the interfaces and keep their names:</p>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gd">-use Jose\Component\Signature\JWSBuilder;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="gi">+use Jose\Component\Signature\JWSBuilderInterface;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w"> </span>public function __construct(
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="gd">-    private JWSBuilder $fooJwsBuilder,</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="gi">+    private JWSBuilderInterface $fooJwsBuilder,</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w"> </span>) {
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w"> </span>}
+</span></code></pre></div>
+<p>The same holds for <code>JWSVerifierInterface $&lt;name&gt;JwsVerifier</code>, <code>JWSLoaderInterface $&lt;name&gt;JwsLoader</code>, <code>JWEBuilderInterface $&lt;name&gt;JweBuilder</code>, <code>JWEDecrypterInterface $&lt;name&gt;JweDecrypter</code>, <code>JWELoaderInterface $&lt;name&gt;JweLoader</code>, <code>NestedTokenBuilderInterface $&lt;name&gt;NestedTokenBuilder</code>, <code>NestedTokenLoaderInterface $&lt;name&gt;NestedTokenLoader</code>, <code>ClaimCheckerManagerInterface $&lt;name&gt;ClaimCheckerManager</code> and <code>HeaderCheckerManagerInterface $&lt;name&gt;HeaderCheckerManager</code>.</p>
+<p><strong>The factory services return the interfaces.</strong> The <code>create()</code> method of the ten factories of the bundle declares the interface the decorator implements. 4.4 announces it in the docblock of each <code>create()</code> method, without a deprecation notice:</p>
+<table>
+<thead>
+<tr>
+<th>Factory service</th>
+<th><code>create()</code> returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JWSBuilderFactory</code></td>
+<td><code>JWSBuilderInterface</code></td>
+</tr>
+<tr>
+<td><code>JWSVerifierFactory</code></td>
+<td><code>JWSVerifierInterface</code></td>
+</tr>
+<tr>
+<td><code>JWSLoaderFactory</code></td>
+<td><code>JWSLoaderInterface</code></td>
+</tr>
+<tr>
+<td><code>JWEBuilderFactory</code></td>
+<td><code>JWEBuilderInterface</code></td>
+</tr>
+<tr>
+<td><code>JWEDecrypterFactory</code></td>
+<td><code>JWEDecrypterInterface</code></td>
+</tr>
+<tr>
+<td><code>JWELoaderFactory</code></td>
+<td><code>JWELoaderInterface</code></td>
+</tr>
+<tr>
+<td><code>NestedTokenBuilderFactory</code></td>
+<td><code>NestedTokenBuilderInterface</code></td>
+</tr>
+<tr>
+<td><code>NestedTokenLoaderFactory</code></td>
+<td><code>NestedTokenLoaderInterface</code></td>
+</tr>
+<tr>
+<td><code>ClaimCheckerManagerFactory</code></td>
+<td><code>ClaimCheckerManagerInterface</code></td>
+</tr>
+<tr>
+<td><code>HeaderCheckerManagerFactory</code></td>
+<td><code>HeaderCheckerManagerInterface</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The services of the removed algorithm classes are removed.</strong> The services whose ids were <code>Jose\Component\Signature\Algorithm\None</code>, <code>Jose\Component\Encryption\Algorithm\KeyEncryption\RSA15</code> and <code>Jose\Experimental\Signature\ES256K</code> are gone. The <code>none</code>, <code>RSA1_5</code> and <code>ES256K</code> aliases are unchanged: use them through the algorithm manager factory, or reference the service of the new class.</p>
+<h2 id="sealed-classes">Sealed classes<a class="headerlink" href="#sealed-classes" title="Link to this section">&para;</a></h2>
+<p>A class that extends one of the classes below no longer loads. 4.3 or 4.4 announces each change:</p>
+<ul>
+<li>the services, <code>JWKFactory</code> and the value objects carry a <code>@final</code> annotation, and raise a deprecation notice when a subclass of theirs is instantiated;</li>
+<li><code>None</code>, <code>ES256K</code> and <code>RSA15</code> carry the <code>@final</code> annotation only, which only a debug class loader reports, such as the <code>DebugClassLoader</code> of Symfony;</li>
+<li><code>MissingPayloadException</code> is an interface in 4.4, whose docblock announces the class of 5.0.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>In 5.0</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JWSBuilder</code>, <code>JWSVerifier</code>, <code>JWSLoader</code>, <code>JWEBuilder</code>, <code>JWEDecrypter</code>, <code>JWELoader</code>, <code>NestedTokenBuilder</code>, <code>NestedTokenLoader</code>, <code>ClaimCheckerManager</code>, <code>HeaderCheckerManager</code></td>
+<td><code>final</code>, and <code>readonly</code> for those without a mutable state</td>
+<td>Implement the interface (<code>JWSBuilderInterface</code>... <code>HeaderCheckerManagerInterface</code>) and decorate the service, as the <code>EventDispatching*</code> services of the bundle do</td>
+</tr>
+<tr>
+<td><code>JWKFactory</code></td>
+<td><code>final readonly</code></td>
+<td>Decorate <code>JWKFactoryInterface</code></td>
+</tr>
+<tr>
+<td><code>JWK</code>, <code>JWKSet</code>, <code>JWS</code>, <code>JWE</code>, <code>Signature</code></td>
+<td><code>final readonly</code></td>
+<td>Build the object with its constructor, and keep the state your subclass added in an object of yours that holds it</td>
+</tr>
+<tr>
+<td><code>Jose\Unsecured\Signature\None</code>, <code>Jose\Component\Signature\Algorithm\ES256K</code></td>
+<td><code>final</code></td>
+<td>Implement <code>SignatureAlgorithm</code> (for <code>ES256K</code>, you may also extend <code>ECDSA</code>)</td>
+</tr>
+<tr>
+<td><code>Jose\Rsa15\KeyEncryption\RSA15</code></td>
+<td><code>final</code></td>
+<td>Implement <code>KeyEncryption</code></td>
+</tr>
+<tr>
+<td><code>MissingPayloadException</code></td>
+<td><code>final</code> class, an interface in 4.4</td>
+<td>Catch it, see <a href="#exceptions">Exceptions</a></td>
+</tr>
+</tbody>
+</table>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">// Instead of extending JWK to carry your own metadata:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">final</span> <span class="k">readonly</span> <span class="k">class</span> <span class="nc">ManagedKey</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">{</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        <span class="k">public</span> <span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>        <span class="k">public</span> <span class="nx">DateTimeImmutable</span> <span class="nv">$rotatedAt</span><span class="p">,</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="p">)</span> <span class="p">{</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="p">}</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<p><code>JWKSet::with()</code> and <code>without()</code> build a new set instead of changing a clone; the other keys keep their index, as before.</p>
+<h2 id="changed-contracts">Changed contracts<a class="headerlink" href="#changed-contracts" title="Link to this section">&para;</a></h2>
+<p>These interfaces and constructors change their signature. Most applications only call them through the services of the library and have nothing to do; a class of yours that implements one of these interfaces must be updated.</p>
+<h3 id="key-management-algorithms-return-a-wrappedkey">Key management algorithms return a <code>WrappedKey</code><a class="headerlink" href="#key-management-algorithms-return-a-wrappedkey" title="Link to this section">&para;</a></h3>
+<p>The four key management methods return a <code>WrappedKey</code> instead of writing the header parameters they add (<code>iv</code> and <code>tag</code>, <code>p2s</code> and <code>p2c</code>, <code>epk</code>...) into an array of the caller:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>4.4</th>
+<th>5.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KeyEncryption::encryptKey()</code></td>
+<td><code>(JWK $key, string $cek, array $completeHeader, array &amp;$additionalHeader): string</code></td>
+<td><code>(JWK $key, string $cek, array $completeHeader): WrappedKey</code></td>
+</tr>
+<tr>
+<td><code>KeyWrapping::wrapKey()</code></td>
+<td><code>(JWK $key, string $cek, array $completeHeader, array &amp;$additionalHeader): string</code></td>
+<td><code>(JWK $key, string $cek, array $completeHeader): WrappedKey</code></td>
+</tr>
+<tr>
+<td><code>KeyAgreement::getAgreementKey()</code></td>
+<td><code>(int $encryptionKeyLength, string $algorithm, JWK $recipientKey, ?JWK $senderKey, array $completeHeader = [], array &amp;$additionalHeaderValues = []): string</code></td>
+<td><code>(int $encryptionKeyLength, string $algorithm, JWK $recipientKey, ?JWK $senderKey, array $completeHeader = []): WrappedKey</code></td>
+</tr>
+<tr>
+<td><code>KeyAgreementWithKeyWrapping::wrapAgreementKey()</code></td>
+<td><code>(JWK $recipientKey, ?JWK $senderKey, string $cek, int $encryption_key_length, array $complete_header, array &amp;$additional_header_values): string</code></td>
+<td><code>(JWK $recipientKey, ?JWK $senderKey, string $cek, int $encryption_key_length, array $complete_header): WrappedKey</code></td>
+</tr>
+</tbody>
+</table>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\WrappedKey</span><span class="p">;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">return</span> <span class="k">new</span> <span class="nx">WrappedKey</span><span class="p">(</span><span class="nv">$encryptedKey</span><span class="p">,</span> <span class="p">[</span><span class="s1">'iv'</span> <span class="o">=&gt;</span> <span class="nv">$iv</span><span class="p">,</span> <span class="s1">'tag'</span> <span class="o">=&gt;</span> <span class="nv">$tag</span><span class="p">]);</span>
+</span></code></pre></div>
+<p><code>WrappedKey::getKey()</code> is the encrypted, wrapped or agreed key, <code>getAdditionalHeader()</code> the parameters to add to the header of the recipient. A caller of <code>getAgreementKey()</code> reads the key with <code>getKey()</code>. The protected <code>AbstractECDH::getKeysFromPublicKey()</code> loses its output parameter too.</p>
+<h3 id="the-expected-cek-size-is-declared">The expected CEK size is declared<a class="headerlink" href="#the-expected-cek-size-is-declared" title="Link to this section">&para;</a></h3>
+<p><code>KeyEncryption::decryptKey()</code> and <code>KeyWrapping::unwrapKey()</code> declare a fourth argument, the size in bits of the key expected by the content encryption algorithm, as returned by <code>ContentEncryptionAlgorithm::getCEKSize()</code>. <code>JWEDecrypter</code> has passed it since 4.2:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">decryptKey</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$encrypted_cek</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$header</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$encryptionKeyLength</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span><span class="p">;</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">unwrapKey</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$encrypted_cek</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$completeHeader</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$encryptionKeyLength</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span><span class="p">;</span>
+</span></code></pre></div>
+<p>An implementation that does not need the size ignores it; code that calls these methods directly passes it. <code>Jose\Rsa15\KeyEncryption\RSA15</code> no longer has its table of CEK sizes: it reads the argument, and always answers an invalid padding with a random key of the expected size. See <a href="../../advanced-topics/custom-algorithm/#the-expected-cek-size">The expected CEK size</a>.</p>
+<h3 id="content-encryption-algorithms-return-an-encryptedcontent">Content encryption algorithms return an <code>EncryptedContent</code><a class="headerlink" href="#content-encryption-algorithms-return-an-encryptedcontent" title="Link to this section">&para;</a></h3>
+<p><code>ContentEncryptionAlgorithm::encryptContent()</code> returns the ciphertext and the authentication tag instead of writing the tag into an argument of the caller:</p>
+<table>
+<thead>
+<tr>
+<th>4.4</th>
+<th>5.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>encryptContent(string $data, string $cek, string $iv, ?string $aad, string $encoded_protected_header, ?string &amp;$tag = null): string</code></td>
+<td><code>encryptContent(string $data, string $cek, string $iv, ?string $aad, string $encoded_protected_header): EncryptedContent</code></td>
+</tr>
+</tbody>
+</table>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\EncryptedContent</span><span class="p">;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">return</span> <span class="k">new</span> <span class="nx">EncryptedContent</span><span class="p">(</span><span class="nv">$ciphertext</span><span class="p">,</span> <span class="nv">$tag</span><span class="p">);</span>
+</span></code></pre></div>
+<p>Callers read <code>getCiphertext()</code> and <code>getTag()</code>. <code>decryptContent()</code> does not change.</p>
+<h3 id="token-type-supports-return-a-tokenheaders">Token type supports return a <code>TokenHeaders</code><a class="headerlink" href="#token-type-supports-return-a-tokenheaders" title="Link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>4.4</th>
+<th>5.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>retrieveTokenHeaders(JWT $jwt, int $index, array &amp;$protectedHeader, array &amp;$unprotectedHeader): void</code></td>
+<td><code>retrieveTokenHeaders(JWT $jwt, int $index): TokenHeaders</code></td>
+</tr>
+</tbody>
+</table>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\TokenHeaders</span><span class="p">;</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">return</span> <span class="k">new</span> <span class="nx">TokenHeaders</span><span class="p">(</span><span class="nv">$protectedHeader</span><span class="p">,</span> <span class="nv">$unprotectedHeader</span><span class="p">);</span>
+</span></code></pre></div>
+<p>A support given a token it does not handle returns <code>new TokenHeaders()</code>, two empty headers. Callers read <code>getProtectedHeader()</code> and <code>getUnprotectedHeader()</code>.</p>
+<h3 id="the-jwe-builder-and-decrypter-take-two-algorithm-managers">The JWE builder and decrypter take two algorithm managers<a class="headerlink" href="#the-jwe-builder-and-decrypter-take-two-algorithm-managers" title="Link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>4.4</th>
+<th>5.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new JWEBuilder(AlgorithmManager $algorithmManager)</code></td>
+<td><code>new JWEBuilder(AlgorithmManager $keyEncryptionAlgorithmManager, AlgorithmManager $contentEncryptionAlgorithmManager)</code></td>
+</tr>
+<tr>
+<td><code>new JWEDecrypter(AlgorithmManager $algorithmManager)</code></td>
+<td><code>new JWEDecrypter(AlgorithmManager $keyEncryptionAlgorithmManager, AlgorithmManager $contentEncryptionAlgorithmManager)</code></td>
+</tr>
+</tbody>
+</table>
+<div class="language-diff highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="gd">-$jweBuilder = new JWEBuilder(new AlgorithmManager([new A256KW(), new A256GCM()]));</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="gi">+$jweBuilder = new JWEBuilder(new AlgorithmManager([new A256KW()]), new AlgorithmManager([new A256GCM()]));</span>
+</span></code></pre></div>
+<p>An algorithm of the other kind in either manager is rejected with an <code>InvalidArgumentException</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>The content encryption algorithm manager given to "Jose\Component\Encryption\JWEBuilder" contains algorithms that are not content encryption algorithms: A256KW.
+</span></code></pre></div>
+<p>4.4 accepts the same two-manager call, so the change can be made before the upgrade. <code>JWEBuilderFactory</code>, <code>JWEDecrypterFactory</code> and the bundle still take one list of algorithm names: they split it, and reject a name that is neither a key encryption nor a content encryption algorithm.</p>
+<h3 id="tokens-are-built-with-all-their-parts">Tokens are built with all their parts<a class="headerlink" href="#tokens-are-built-with-all-their-parts" title="Link to this section">&para;</a></h3>
+<p><code>JWS</code>, <code>JWE</code> and <code>Signature</code> are built by their constructor, in one go:</p>
+<ul>
+<li><code>JWS::addSignature()</code> is removed. The signatures are the fourth argument of the constructor: <code>new JWS($payload, $encodedPayload, $isPayloadDetached, $signatures)</code>. A list holding anything but <code>Signature</code> objects is refused with an <code>InvalidArgumentException</code>.</li>
+<li><code>JWE::withPayload()</code> is removed. The decrypted payload is the ninth argument of the constructor, <code>?string $payload = null</code>. A decrypted token comes from <code>JWEDecrypter</code>.</li>
+<li><code>new Signature()</code> throws an <code>InvalidArgumentException</code> when a protected header comes without its encoded form, where 4.x discarded that header with a deprecation notice: <code>A protected header cannot be given without its encoded form: a signature that does not cover an encoded protected header has no protected header.</code></li>
+<li><code>JWE::getIV()</code> and <code>JWE::getTag()</code> return <code>string</code>, as the constructor already required.</li>
+</ul>
+<p>Code that goes through <code>JWSBuilder</code>, <code>JWEDecrypter</code> or a serializer is not concerned. A custom JWS serializer builds the <code>JWS</code> with its signatures.</p>
+<h3 id="arguments-that-are-declared">Arguments that are declared<a class="headerlink" href="#arguments-that-are-declared" title="Link to this section">&para;</a></h3>
+<p>Several arguments were read with <code>func_get_arg()</code> in 4.x, so that they could be added in a minor version. They are declared in 5.0, with the default that 4.x announced. Passing <code>null</code> or a value of another type, which 4.x reported with a notice or an <code>InvalidArgumentException</code>, is now a <code>TypeError</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Declared argument</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>JWSLoader::__construct()</code>, <code>JWSLoaderFactory::create()</code> (library and bundle)</td>
+<td><code>int $maxSignatures = 10</code></td>
+</tr>
+<tr>
+<td><code>JWELoader::__construct()</code>, <code>JWELoaderFactory::create()</code> (library and bundle)</td>
+<td><code>int $maxRecipients = 10</code></td>
+</tr>
+<tr>
+<td><code>JWSLoaderFactory::__construct()</code>, <code>JWELoaderFactory::__construct()</code> (library and bundle)</td>
+<td><code>HeaderCheckerManagerFactory $headerCheckerManagerFactory</code>, no longer nullable</td>
+</tr>
+<tr>
+<td><code>NestedTokenLoader::__construct()</code></td>
+<td><code>bool $allowUnprotectedContentType = false</code></td>
+</tr>
+<tr>
+<td><code>NestedTokenLoaderFactory::create()</code> (library and bundle)</td>
+<td><code>bool $allowUnprotectedContentType = false</code></td>
+</tr>
+<tr>
+<td><code>JKUFactory::__construct()</code>, <code>X5UFactory::__construct()</code></td>
+<td><code>bool $followRedirects = false</code>, <code>bool $allowLargeKeySets = false</code></td>
+</tr>
+<tr>
+<td><code>JWK::createFromJson()</code>, <code>JWKSet::createFromJson()</code></td>
+<td><code>bool $unbounded = false</code></td>
+</tr>
+<tr>
+<td><code>JWKFactory::fromJsonObject()</code></td>
+<td><code>bool $unbounded = false</code>. <code>JWKFactoryInterface::fromJsonObject()</code> keeps the signature of 4.4, so an implementation of the interface written for 4.4 still loads</td>
+</tr>
+<tr>
+<td><code>JsonConverter::decode()</code></td>
+<td><code>bool $unbounded = false</code></td>
+</tr>
+<tr>
+<td><code>ConfigurationHelper::addHeaderChecker()</code></td>
+<td><code>array $types = []</code></td>
+</tr>
+</tbody>
+</table>
+<p>The defaults are the behaviours described below.</p>
+<h2 id="refused-by-default">Refused by default<a class="headerlink" href="#refused-by-default" title="Link to this section">&para;</a></h2>
+<p>Each of these inputs triggers a deprecation notice in 4.4 and is refused in 5.0. When the behaviour of 4.x can be kept, the option that keeps it is given.</p>
+<h3 id="tokens">Tokens<a class="headerlink" href="#tokens" title="Link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Refused</th>
+<th>Since 5.0</th>
+<th>To accept it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A token with more than 10 signatures or recipients</td>
+<td>The loader rejects it before any signature or recipient is processed (<code>The token has too many signatures. The maximum allowed number is 10.</code>, chained by the loader)</td>
+<td>A higher maximum: argument of the loader or of the factory, <code>max_signatures</code> or <code>max_recipients</code> with the bundle. See <a href="../../the-components/signed-tokens-jws/jws-loading/#maximum-number-of-signatures">JWS loading</a></td>
+</tr>
+<tr>
+<td>A nested token whose <code>cty</code> is outside the protected header</td>
+<td><code>InvalidHeaderParameterException</code>: <code>The "cty" header parameter must be in the protected header.</code></td>
+<td><code>true</code> as the third argument of <code>NestedTokenLoader</code> or the last argument of <code>NestedTokenLoaderFactory::create()</code>, <code>allow_unprotected_content_type: true</code> with the bundle. See <a href="../../advanced-topics/nested-tokens/#the-cty-header-parameter">The cty header parameter</a></td>
+</tr>
+<tr>
+<td>A <code>dir</code> JWE with neither a protected header nor an <code>aad</code> member</td>
+<td>The builder throws an <code>InvalidArgumentException</code>; the decrypter skips every key and passes the refusal to the error callback</td>
+<td>None: put <code>alg</code> and <code>enc</code> in the shared protected header</td>
+</tr>
+<tr>
+<td>An AES-CBC-HMAC token with an <code>aad</code> member whose tag was computed by a version before 4.3</td>
+<td><code>DecryptionFailedException</code>: <code>Unable to decrypt or to verify the tag.</code></td>
+<td>None: encrypt the token again with 4.3 or later. See <a href="../../advanced-topics/encrypted-tokens/additional-authentication-data-aad/#aes-cbc-hmac-tokens-with-an-aad">AES-CBC-HMAC tokens with an AAD</a></td>
+</tr>
+<tr>
+<td>An <code>RSA-OAEP</code> or <code>RSA-OAEP-256</code> encrypted key shorter than the modulus</td>
+<td>The recipient is not decrypted</td>
+<td>None: conforming senders produce an encrypted key as long as the modulus</td>
+</tr>
+<tr>
+<td>A <code>PBES2-*</code> recipient whose passwords, tried one after the other, go beyond its share of <code>max_count</code></td>
+<td>The next keys of the key set are not tried, and the error callback receives <code>The maximum iteration count of "PBES2-HS256+A128KW" for one recipient (1000000) is reached: the next keys of the key set are not tried.</code></td>
+<td>A higher <code>max_count</code> (third argument of the PBES2 algorithms), or the expected password first in the key set. See <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/#the-iteration-count-cap-of-pbes2">The iteration count cap of PBES2</a></td>
+</tr>
+<tr>
+<td>Signing with <code>EdDSA</code></td>
+<td><code>LogicException</code>, see <a href="#algorithms">Algorithms</a></td>
+<td>None: sign with <code>Ed25519</code> or <code>Ed448</code></td>
+</tr>
+<tr>
+<td>A <code>Signature</code> with a protected header and no encoded form</td>
+<td><code>InvalidArgumentException</code>, see <a href="#tokens-are-built-with-all-their-parts">Tokens are built with all their parts</a></td>
+<td>None: pass the encoded protected header</td>
+</tr>
+</tbody>
+</table>
+<h3 id="keys">Keys<a class="headerlink" href="#keys" title="Link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Refused</th>
+<th>Since 5.0</th>
+<th>To accept it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A <code>dir</code> key longer than the content encryption key</td>
+<td><code>InvalidArgumentException</code>: <code>Invalid CEK size</code></td>
+<td>None: a key of exactly that size, whose bytes are the first bytes of the former key, decrypts the tokens already issued. See <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/#direct-encryption-dir">Direct encryption</a></td>
+</tr>
+<tr>
+<td>An AES key wrapping key (<code>A*KW</code>, <code>A*GCMKW</code>) longer than its algorithm key size</td>
+<td><code>InvalidKeyException</code>: <code>Invalid key length.</code></td>
+<td>None: a key of exactly 128, 192 or 256 bits, the first bytes of the former key. See <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/#aes-key-wrapping-keys">AES key wrapping keys</a></td>
+</tr>
+<tr>
+<td>A <code>dir</code> key whose <code>key_ops</code> lacks <code>encrypt</code> (to build) or <code>decrypt</code> (to decrypt)</td>
+<td><code>InvalidKeyException</code>: <code>Key cannot be used to encrypt the content: its "key_ops" parameter does not contain "encrypt".</code> The decrypter skips such a key</td>
+<td>None: add both operations, or remove <code>key_ops</code>. See <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/#key-operations-key_ops">Key operations</a></td>
+</tr>
+<tr>
+<td>A string that starts with <code>file://</code> given to <code>JWKFactory::fromCertificate()</code> or <code>fromKey()</code></td>
+<td><code>InvalidArgumentException</code>: <code>A string that starts with "file://" cannot be given to "Jose\Component\KeyManagement\JWKFactory::fromCertificate()": OpenSSL reads it as the path of a local file. Call "fromCertificateFile()" to load a file.</code></td>
+<td>None: call <code>fromCertificateFile()</code> or <code>fromKeyFile()</code></td>
+</tr>
+<tr>
+<td>An ML-DSA private key whose <code>both</code> form is tagged <code>[2]</code></td>
+<td><code>InvalidKeyException</code>: <code>The ML-DSA private key holds its seed and its expanded key under a context-specific tag [2], which is not a valid encoding. Write the key again in its seed form, or as the untagged sequence "openssl genpkey" writes.</code></td>
+<td>None: write the key again</td>
+</tr>
+<tr>
+<td>An experimental <code>A128CTR</code>, <code>A192CTR</code>, <code>A256CTR</code> or <code>chacha20-poly1305</code> key longer than its algorithm key size</td>
+<td><code>InvalidKeyException</code>: <code>Invalid key length.</code></td>
+<td>None: a key of exactly 128, 192 or 256 bits (256 bits for <code>chacha20-poly1305</code>). See <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/#aes-key-wrapping-keys">AES key wrapping keys</a></td>
+</tr>
+<tr>
+<td>A JSON key or key set of more than 4,096 JSON values given to <code>JWK::createFromJson()</code>, <code>JWKSet::createFromJson()</code> or <code>JWKFactory::fromJsonObject()</code>, or a document given to <code>JsonConverter::decode()</code></td>
+<td><code>JsonBoundExceededException</code></td>
+<td><code>true</code> as the second argument, for a document you trust</td>
+</tr>
+<tr>
+<td>A <code>jku</code> or <code>x5u</code> key set fetched through a redirect</td>
+<td><code>RuntimeException</code>: <code>Unable to get the key set: redirects are refused.</code></td>
+<td><code>true</code> as the second argument of <code>JKUFactory</code> or <code>X5UFactory</code>, <code>jose.jku_factory.follow_redirects: true</code> with the bundle. Better: the URL the redirect leads to. See <a href="../../the-components/key-jwk-and-key-set-jwkset/key-set-management/#redirects">Redirects</a></td>
+</tr>
+<tr>
+<td>A <code>jku</code> or <code>x5u</code> key set of more than 4,096 JSON values</td>
+<td><code>JsonBoundExceededException</code></td>
+<td><code>true</code> as the third argument of <code>JKUFactory</code> or <code>X5UFactory</code>, <code>jose.jku_factory.allow_large_key_sets: true</code> with the bundle</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this section">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Refused</th>
+<th>Since 5.0</th>
+<th>To accept it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two different checkers of the same claim or header parameter in one <code>ClaimCheckerManager</code> or <code>HeaderCheckerManager</code></td>
+<td><code>InvalidArgumentException</code> when the manager is built: <code>The claim "exp" is given two checkers, "Jose\Component\Checker\ExpirationTimeChecker" and "Jose\Component\Checker\CallableChecker", but a claim checker manager takes a single checker per claim. Combine the rules of a claim in a single checker.</code></td>
+<td>None: one checker per <a href="../../the-components/claim-checker/#one-checker-per-claim">claim</a> or <a href="../../the-components/header-checker/#one-checker-per-header-parameter">header parameter</a>. The same instance listed twice is still accepted</td>
+</tr>
+<tr>
+<td>Bundle: two services tagged <code>jose.algorithm</code>, <code>jose.checker.header</code> or <code>jose.checker.claim</code> with the same alias</td>
+<td>The container no longer compiles: <code>The services "..." and "..." are both tagged "jose.checker.header" with the alias "exp", but an alias names a single service. Give each service an alias of its own.</code></td>
+<td>None: give your service an alias of its own, or redefine or decorate the service of the bundle. See <a href="../../the-symfony-bundle/header-and-claim-checker-management/#one-service-per-alias">One service per alias</a></td>
+</tr>
+<tr>
+<td><code>JWSLoaderFactory</code> or <code>JWELoaderFactory</code> without a header checker manager factory</td>
+<td>A <code>TypeError</code>. In a Symfony application, the library factories registered with autowiring no longer compile</td>
+<td>A <code>HeaderCheckerManagerFactory</code> with the <code>JWSTokenSupport</code> or <code>JWETokenSupport</code> token type support; with the bundle, its factory services. The loaders these factories create always check the header parameters, <code>crit</code> included</td>
+</tr>
+<tr>
+<td>An algorithm that is neither a key encryption nor a content encryption algorithm given to <code>JWEBuilder</code>, <code>JWEDecrypter</code> or their factories</td>
+<td><code>InvalidArgumentException</code>, see <a href="#the-jwe-builder-and-decrypter-take-two-algorithm-managers">two algorithm managers</a></td>
+<td>None: remove it from the manager or from the configuration of the bundle</td>
+</tr>
+</tbody>
+</table>
+<h2 id="changes-without-a-notice-in-44">Changes without a notice in 4.4<a class="headerlink" href="#changes-without-a-notice-in-44" title="Link to this section">&para;</a></h2>
+<p>4.4 announces most of 5.0 with a deprecation notice. These changes cannot be announced that way; prepare them before the upgrade:</p>
+<ul>
+<li><code>JWEBuilder</code> and <code>JWEDecrypter</code> take <a href="#the-jwe-builder-and-decrypter-take-two-algorithm-managers">two algorithm managers</a>: 4.4 already accepts them;</li>
+<li><code>web-token/jwt-library</code> no longer requires <code>web-token/jwt-unsecured</code> and <code>web-token/jwt-rsa15</code>: require them if you use <code>none</code> or <code>RSA1_5</code> with the split packages, see <a href="#requirements">Requirements</a>;</li>
+<li>the <a href="#symfony-bundle">services of the bundle</a> are the <code>EventDispatching*</code> decorators, and the <code>create()</code> methods of its factory services return the interfaces: type what they return with the interfaces, and test the interfaces with <code>instanceof</code>;</li>
+<li>the <code>Services\*</code> subclasses of the bundle, <code>MissingPayloadRuntimeException</code> and <code>MissingPayloadLogicException</code> are removed: 4.4 marks them <code>@deprecated</code>, and raises a notice only for a service of the bundle autowired by its class;</li>
+<li>the <a href="#changed-contracts">contracts of the encryption algorithms and of <code>TokenTypeSupport</code></a> change: only the code that implements them is concerned, and <code>WrappedKey</code>, <code>EncryptedContent</code> and <code>TokenHeaders</code> exist since 4.3. The protected <code>AbstractECDH::getKeysFromPublicKey()</code> loses its output parameter too: only a subclass that overrides it is concerned;</li>
+<li><code>None</code>, <code>ES256K</code> and <code>RSA15</code> become <a href="#sealed-classes">final</a>: 4.4 announces it with a <code>@final</code> annotation only;</li>
+<li><code>MissingPayloadException</code> extends <code>LogicException</code>: a <code>catch (\RuntimeException)</code> around <code>JWSBuilder::build()</code> no longer catches it.</li>
+</ul>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Link to this section">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Removed or changed in 5.0</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PHP 8.2 and 8.3, Symfony 7.0 to 7.3, <code>brick/math</code> before 0.18</td>
+<td>PHP 8.4, Symfony 7.4 or 8, <code>brick/math</code> 0.18</td>
+</tr>
+<tr>
+<td><code>web-token/jwt-unsecured</code> and <code>web-token/jwt-rsa15</code> required by the library</td>
+<td>Require them yourself if you use <code>none</code> or <code>RSA1_5</code></td>
+</tr>
+<tr>
+<td><code>JWSVerifier::verifyWithKeySet()</code></td>
+<td><code>verify()</code></td>
+</tr>
+<tr>
+<td><code>JWSLoader::loadAndVerifyWithKey()</code>, <code>loadAndVerifyWithKeySet()</code></td>
+<td><code>loadAndVerify()</code></td>
+</tr>
+<tr>
+<td><code>JWEDecrypter::decryptUsingKey()</code>, <code>decryptUsingKeySet()</code></td>
+<td><code>decrypt()</code></td>
+</tr>
+<tr>
+<td><code>JWELoader::loadAndDecryptWithKey()</code>, <code>loadAndDecryptWithKeySet()</code></td>
+<td><code>loadAndDecrypt()</code></td>
+</tr>
+<tr>
+<td>The <code>$signature</code> argument of <code>NestedTokenLoader::load()</code></td>
+<td><code>loadAndVerify()</code></td>
+</tr>
+<tr>
+<td>The <code>$name</code> argument of <code>JWSSerializerManager::unserialize()</code> and <code>JWESerializerManager::unserialize()</code></td>
+<td><code>unserializeToken()</code></td>
+</tr>
+<tr>
+<td><code>JWSBuilder::create()</code>, <code>JWEBuilder::create()</code></td>
+<td>Remove the call</td>
+</tr>
+<tr>
+<td><code>AlgorithmManager::add()</code></td>
+<td><code>with()</code></td>
+</tr>
+<tr>
+<td><code>JWSSerializerManagerFactory::names()</code>, <code>JWESerializerManagerFactory::names()</code></td>
+<td><code>aliases()</code></td>
+</tr>
+<tr>
+<td>The sixteen static methods of <code>JWKFactory</code></td>
+<td>The instance methods of <code>JWKFactoryInterface</code></td>
+</tr>
+<tr>
+<td><code>UrlKeySetFactory</code></td>
+<td><code>JKUFactory</code>, <code>X5UFactory</code></td>
+</tr>
+<tr>
+<td><code>enabledCache()</code></td>
+<td>A caching HTTP client</td>
+</tr>
+<tr>
+<td><code>JWKSet::sortKeys()</code></td>
+<td><code>selectKey()</code></td>
+</tr>
+<tr>
+<td><code>Jose\Component\Signature\Algorithm\None</code></td>
+<td><code>Jose\Unsecured\Signature\None</code></td>
+</tr>
+<tr>
+<td><code>Jose\Component\Encryption\Algorithm\KeyEncryption\RSA15</code></td>
+<td><code>Jose\Rsa15\KeyEncryption\RSA15</code></td>
+</tr>
+<tr>
+<td><code>Jose\Experimental\Signature\ES256K</code></td>
+<td><code>Jose\Component\Signature\Algorithm\ES256K</code></td>
+</tr>
+<tr>
+<td><code>EdDSA::sign()</code></td>
+<td><code>Ed25519</code>, <code>Ed448</code></td>
+</tr>
+<tr>
+<td><code>MissingPayloadRuntimeException</code>, <code>MissingPayloadLogicException</code></td>
+<td><code>MissingPayloadException</code></td>
+</tr>
+<tr>
+<td>The <code>Services\*</code> subclasses of the bundle</td>
+<td>The <code>EventDispatching*</code> decorators, created by the bundle</td>
+</tr>
+<tr>
+<td>The autowiring aliases typed with the classes</td>
+<td>The aliases typed with the interfaces</td>
+</tr>
+<tr>
+<td>The services of the removed algorithm classes</td>
+<td>The <code>none</code>, <code>RSA1_5</code> and <code>ES256K</code> aliases</td>
+</tr>
+<tr>
+<td><code>create()</code> of the factory services returning classes</td>
+<td><code>create()</code> returning the interfaces</td>
+</tr>
+<tr>
+<td>Extending the services, the value objects, <code>JWKFactory</code>, <code>None</code>, <code>RSA15</code>, <code>ES256K</code></td>
+<td>Decorate the interfaces, build the value objects with their constructor</td>
+</tr>
+<tr>
+<td><code>array &amp;$additionalHeader</code> of the key management algorithms</td>
+<td><code>WrappedKey</code></td>
+</tr>
+<tr>
+<td>The undeclared CEK size of <code>decryptKey()</code> and <code>unwrapKey()</code>, the CEK size table of <code>RSA15</code></td>
+<td><code>int $encryptionKeyLength</code></td>
+</tr>
+<tr>
+<td><code>?string &amp;$tag</code> of <code>encryptContent()</code></td>
+<td><code>EncryptedContent</code></td>
+</tr>
+<tr>
+<td>The two <code>array &amp;$header</code> of <code>retrieveTokenHeaders()</code></td>
+<td><code>TokenHeaders</code></td>
+</tr>
+<tr>
+<td>One algorithm manager for <code>JWEBuilder</code> and <code>JWEDecrypter</code></td>
+<td>Two algorithm managers</td>
+</tr>
+<tr>
+<td><code>JWS::addSignature()</code>, <code>JWE::withPayload()</code></td>
+<td>The constructors</td>
+</tr>
+<tr>
+<td>A <code>Signature</code> without the encoded protected header</td>
+<td>Pass it</td>
+</tr>
+<tr>
+<td>The arguments read with <code>func_get_arg()</code></td>
+<td><a href="#arguments-that-are-declared">Declared arguments</a></td>
+</tr>
+<tr>
+<td>What 4.4 accepts with a deprecation notice</td>
+<td><a href="#refused-by-default">Refused by default</a></td>
+</tr>
+<tr>
+<td>The internal <code>JWSBuilder::getSignaturesAsArray()</code>, <code>JWEBuilder::getRecipientsAsArray()</code>, <code>InheritanceChecker</code> and <code>InternalCallChecker</code></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 14:13:40 UTC">December 25, 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../from-v4.3-to-v4.4/" class="md-footer__link md-footer__link--prev" aria-label="Previous: From v4.3 to v4.4">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                From v4.3 to v4.4
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      
+<div class="sl-footer">
+  <a class="sl-footer__signature" href="https://spomky-labs.com/" aria-label="Slabs, Security you can build on.">
+    <img src="../../assets/brand/slabs-logotype-signature-inverse.svg" alt="" width="145" height="60">
+  </a>
+  <ul class="sl-footer__links">
+    
+      <li><a href="https://docs.spomky-labs.com/">All documentation</a></li>
+    
+      <li><a href="https://github.com/web-token/jwt-framework">JWT Framework on GitHub</a></li>
+    
+      <li><a href="https://packagist.org/packages/web-token/jwt-framework">Packagist</a></li>
+    
+      <li><a href="https://github.com/web-token/jwt-framework/security/policy">Security</a></li>
+    
+      <li><a href="https://github.com/sponsors/Spomky">Sponsor</a></li>
+    
+  </ul>
+  <p class="sl-footer__legal">
+    SPOMKY-LABS · Florent Morselli EI
+    
+      · <a href="https://docs.spomky-labs.com/legal-notice/">Legal notice</a>
+    
+      · <a href="https://docs.spomky-labs.com/privacy/">Privacy</a>
+    
+      · <a href="https://docs.spomky-labs.com/contact/">Contact</a>
+    
+  </p>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.indexes", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"alias": true, "default": "latest", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/advanced-topics/custom-algorithm/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/advanced-topics/custom-algorithm/">
       
       
         <link rel="prev" href="../serialization/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Custom algorithm · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/advanced-topics/custom-algorithm/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/advanced-topics/custom-algorithm/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2367,10 +2367,32 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-key-management-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The key management interfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-expected-cek-size" class="md-nav__link">
     <span class="md-ellipsis">
       
         The expected CEK size
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#content-encryption-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content encryption algorithms
       
     </span>
   </a>
@@ -2385,56 +2407,6 @@
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#preparing-for-50" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Preparing for 5.0
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Preparing for 5.0">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#wrappedkey" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        WrappedKey
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#encryptedcontent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        EncryptedContent
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-fourth-argument-of-the-decryption-methods" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The fourth argument of the decryption methods
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -2943,6 +2915,8 @@
       
         
       
+        
+      
     
     
     
@@ -3179,6 +3153,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3215,10 +3217,32 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-key-management-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The key management interfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-expected-cek-size" class="md-nav__link">
     <span class="md-ellipsis">
       
         The expected CEK size
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#content-encryption-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content encryption algorithms
       
     </span>
   </a>
@@ -3233,56 +3257,6 @@
       
     </span>
   </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#preparing-for-50" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Preparing for 5.0
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Preparing for 5.0">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#wrappedkey" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        WrappedKey
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#encryptedcontent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        EncryptedContent
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#the-fourth-argument-of-the-decryption-methods" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The fourth argument of the decryption methods
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -3303,7 +3277,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/advanced-topics/custom-algorithm.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/advanced-topics/custom-algorithm.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3325,171 +3299,167 @@
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\Exception\InvalidKeyException</span><span class="p">;</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\JWK</span><span class="p">;</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\KeyEncryption</span><span class="p">;</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">use</span> <span class="nx">SensitiveParameter</span><span class="p">;</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="sd">/**</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="sd"> * This algorithm is a custom algorithm that uses ChaCha20 + Poly 1305 with a 96-bit nonce (IETF variant).</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="sd"> */</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">final</span> <span class="k">class</span> <span class="nc">ChaCha20Poly1305IETF</span> <span class="k">implements</span> <span class="nx">KeyEncryption</span> <span class="c1">// The algorithm acts as a Key Encryption algorithm</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">{</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">name</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="p">{</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>        <span class="k">return</span> <span class="s1">'ChaCha20+Poly1305+IETF'</span><span class="p">;</span> <span class="c1">// The name of our algorithm. This name will be used in our JWE headers</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="p">}</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">allowedKeyTypes</span><span class="p">()</span><span class="o">:</span> <span class="k">array</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="p">{</span>
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>        <span class="k">return</span> <span class="p">[</span><span class="s1">'oct'</span><span class="p">];</span> <span class="c1">// Key types for this algorithm are octet keys</span>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="p">}</span>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">encryptKey</span><span class="p">(</span>
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>        <span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span>
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>        <span class="p">#[</span><span class="nd">SensitiveParameter</span><span class="p">]</span> <span class="nx">string</span> <span class="nv">$cek</span><span class="p">,</span>
-</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>        <span class="k">array</span> <span class="nv">$completeHeader</span><span class="p">,</span>
-</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>        <span class="k">array</span> <span class="o">&amp;</span><span class="nv">$additionalHeader</span>
-</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>    <span class="p">)</span><span class="o">:</span> <span class="nx">string</span> <span class="p">{</span>
-</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>        <span class="nv">$kek</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getKek</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span> <span class="c1">// We retrieve the secret</span>
-</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>        <span class="nv">$nonce</span> <span class="o">=</span> <span class="nb">random_bytes</span><span class="p">(</span><span class="nx">SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES</span><span class="p">);</span> <span class="c1">// We create a nonce</span>
-</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>        <span class="nv">$additionalHeader</span><span class="p">[</span><span class="s1">'nonce'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">sodium_bin2base64</span><span class="p">(</span><span class="nv">$nonce</span><span class="p">,</span> <span class="nx">SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING</span><span class="p">);</span> <span class="c1">// We add the nonce to the header</span>
-</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>
-</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>        <span class="k">return</span> <span class="nb">sodium_crypto_aead_chacha20poly1305_ietf_encrypt</span><span class="p">(</span><span class="nv">$cek</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="nv">$nonce</span><span class="p">,</span> <span class="nv">$kek</span><span class="p">);</span> <span class="c1">// We return the encrypted CEK</span>
-</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    <span class="p">}</span>
-</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>
-</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">decryptKey</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$encrypted_cek</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$header</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
-</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>    <span class="p">{</span>
-</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>        <span class="nv">$kek</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getKek</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span> <span class="c1">// We retrieve the secret</span>
-</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nb">is_string</span><span class="p">(</span><span class="nv">$header</span><span class="p">[</span><span class="s1">'nonce'</span><span class="p">]</span> <span class="o">??</span> <span class="k">null</span><span class="p">))</span> <span class="p">{</span> <span class="c1">// We verify the nonce is in the header</span>
-</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">InvalidArgumentException</span><span class="p">(</span><span class="s1">'Parameter "nonce" is missing.'</span><span class="p">);</span>
-</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>        <span class="p">}</span>
-</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>        <span class="nv">$nonce</span> <span class="o">=</span> <span class="nb">sodium_base642bin</span><span class="p">(</span><span class="nv">$header</span><span class="p">[</span><span class="s1">'nonce'</span><span class="p">],</span> <span class="nx">SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING</span><span class="p">);</span>
-</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>
-</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>        <span class="nv">$decrypted</span> <span class="o">=</span> <span class="nb">sodium_crypto_aead_chacha20poly1305_ietf_decrypt</span><span class="p">(</span><span class="nv">$encrypted_cek</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="nv">$nonce</span><span class="p">,</span> <span class="nv">$kek</span><span class="p">);</span> <span class="c1">// We try to decrypt the CEK</span>
-</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>        <span class="k">if</span> <span class="p">(</span><span class="nv">$decrypted</span> <span class="o">===</span> <span class="k">false</span><span class="p">)</span> <span class="p">{</span> <span class="c1">// If it fails we throw an exception</span>
-</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">DecryptionFailedException</span><span class="p">(</span><span class="s1">'Unable to decrypt.'</span><span class="p">);</span>
-</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>        <span class="p">}</span>
-</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>
-</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>        <span class="k">return</span> <span class="nv">$decrypted</span><span class="p">;</span> <span class="c1">// Otherwise we return the decrypted CEK</span>
-</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>    <span class="p">}</span>
-</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>
-</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">getKeyManagementMode</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
-</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>    <span class="p">{</span>
-</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>        <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="na">MODE_ENCRYPT</span><span class="p">;</span> <span class="c1">// Key Management Mode is 'enc'.</span>
-</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a>    <span class="p">}</span>
-</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a>
-</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>    <span class="k">private</span> <span class="k">function</span> <span class="nf">getKek</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
-</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a>    <span class="p">{</span>
-</span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nb">in_array</span><span class="p">(</span><span class="nv">$key</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'kty'</span><span class="p">),</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">allowedKeyTypes</span><span class="p">(),</span> <span class="k">true</span><span class="p">))</span> <span class="p">{</span>
-</span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">InvalidKeyException</span><span class="p">(</span><span class="s1">'Wrong key type.'</span><span class="p">);</span>
-</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a>        <span class="p">}</span>
-</span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a>        <span class="nv">$k</span> <span class="o">=</span> <span class="nv">$key</span><span class="o">-&gt;</span><span class="na">has</span><span class="p">(</span><span class="s1">'k'</span><span class="p">)</span> <span class="o">?</span> <span class="nv">$key</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'k'</span><span class="p">)</span> <span class="o">:</span> <span class="k">null</span><span class="p">;</span>
-</span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nb">is_string</span><span class="p">(</span><span class="nv">$k</span><span class="p">))</span> <span class="p">{</span>
-</span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">InvalidKeyException</span><span class="p">(</span><span class="s1">'The key parameter "k" is missing.'</span><span class="p">);</span>
-</span><span id="__span-0-71"><a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a>        <span class="p">}</span>
-</span><span id="__span-0-72"><a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a>
-</span><span id="__span-0-73"><a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a>        <span class="k">return</span> <span class="nb">sodium_base642bin</span><span class="p">(</span><span class="nv">$k</span><span class="p">,</span> <span class="nx">SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING</span><span class="p">);</span>
-</span><span id="__span-0-74"><a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a>    <span class="p">}</span>
-</span><span id="__span-0-75"><a id="__codelineno-0-75" name="__codelineno-0-75" href="#__codelineno-0-75"></a><span class="p">}</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\WrappedKey</span><span class="p">;</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="k">use</span> <span class="nx">SensitiveParameter</span><span class="p">;</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="sd">/**</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="sd"> * This algorithm is a custom algorithm that uses ChaCha20 + Poly 1305 with a 96-bit nonce (IETF variant).</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="sd"> */</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="k">final</span> <span class="k">class</span> <span class="nc">ChaCha20Poly1305IETF</span> <span class="k">implements</span> <span class="nx">KeyEncryption</span> <span class="c1">// The algorithm acts as a Key Encryption algorithm</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="p">{</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">name</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="p">{</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>        <span class="k">return</span> <span class="s1">'ChaCha20+Poly1305+IETF'</span><span class="p">;</span> <span class="c1">// The name of our algorithm. This name will be used in our JWE headers</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="p">}</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">allowedKeyTypes</span><span class="p">()</span><span class="o">:</span> <span class="k">array</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="p">{</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>        <span class="k">return</span> <span class="p">[</span><span class="s1">'oct'</span><span class="p">];</span> <span class="c1">// Key types for this algorithm are octet keys</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    <span class="p">}</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">encryptKey</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span> <span class="p">#[</span><span class="nd">SensitiveParameter</span><span class="p">]</span> <span class="nx">string</span> <span class="nv">$cek</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$completeHeader</span><span class="p">)</span><span class="o">:</span> <span class="nx">WrappedKey</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    <span class="p">{</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>        <span class="nv">$kek</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getKek</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span> <span class="c1">// We retrieve the secret</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>        <span class="nv">$nonce</span> <span class="o">=</span> <span class="nb">random_bytes</span><span class="p">(</span><span class="nx">SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES</span><span class="p">);</span> <span class="c1">// We create a nonce</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>        <span class="k">return</span> <span class="k">new</span> <span class="nx">WrappedKey</span><span class="p">(</span>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>            <span class="nb">sodium_crypto_aead_chacha20poly1305_ietf_encrypt</span><span class="p">(</span><span class="nv">$cek</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="nv">$nonce</span><span class="p">,</span> <span class="nv">$kek</span><span class="p">),</span> <span class="c1">// The encrypted CEK</span>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>            <span class="p">[</span><span class="s1">'nonce'</span> <span class="o">=&gt;</span> <span class="nb">sodium_bin2base64</span><span class="p">(</span><span class="nv">$nonce</span><span class="p">,</span> <span class="nx">SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING</span><span class="p">)]</span> <span class="c1">// Added to the header</span>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>        <span class="p">);</span>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>    <span class="p">}</span>
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">decryptKey</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$encrypted_cek</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$header</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$encryptionKeyLength</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>    <span class="p">{</span>
+</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>        <span class="nv">$kek</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getKek</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span> <span class="c1">// We retrieve the secret</span>
+</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nb">is_string</span><span class="p">(</span><span class="nv">$header</span><span class="p">[</span><span class="s1">'nonce'</span><span class="p">]</span> <span class="o">??</span> <span class="k">null</span><span class="p">))</span> <span class="p">{</span> <span class="c1">// We verify the nonce is in the header</span>
+</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">InvalidArgumentException</span><span class="p">(</span><span class="s1">'Parameter "nonce" is missing.'</span><span class="p">);</span>
+</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>        <span class="p">}</span>
+</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>        <span class="nv">$nonce</span> <span class="o">=</span> <span class="nb">sodium_base642bin</span><span class="p">(</span><span class="nv">$header</span><span class="p">[</span><span class="s1">'nonce'</span><span class="p">],</span> <span class="nx">SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING</span><span class="p">);</span>
+</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>
+</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>        <span class="nv">$decrypted</span> <span class="o">=</span> <span class="nb">sodium_crypto_aead_chacha20poly1305_ietf_decrypt</span><span class="p">(</span><span class="nv">$encrypted_cek</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="nv">$nonce</span><span class="p">,</span> <span class="nv">$kek</span><span class="p">);</span>
+</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>        <span class="k">if</span> <span class="p">(</span><span class="nv">$decrypted</span> <span class="o">===</span> <span class="k">false</span> <span class="o">||</span> <span class="nb">strlen</span><span class="p">(</span><span class="nv">$decrypted</span><span class="p">)</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">!==</span> <span class="nv">$encryptionKeyLength</span><span class="p">)</span> <span class="p">{</span> <span class="c1">// We check the CEK</span>
+</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">DecryptionFailedException</span><span class="p">(</span><span class="s1">'Unable to decrypt.'</span><span class="p">);</span>
+</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>        <span class="p">}</span>
+</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>
+</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>        <span class="k">return</span> <span class="nv">$decrypted</span><span class="p">;</span> <span class="c1">// Otherwise we return the decrypted CEK</span>
+</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>    <span class="p">}</span>
+</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>
+</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">getKeyManagementMode</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>    <span class="p">{</span>
+</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>        <span class="k">return</span> <span class="nx">self</span><span class="o">::</span><span class="na">MODE_ENCRYPT</span><span class="p">;</span> <span class="c1">// Key Management Mode is 'enc'.</span>
+</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>    <span class="p">}</span>
+</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a>
+</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a>    <span class="k">private</span> <span class="k">function</span> <span class="nf">getKek</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
+</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>    <span class="p">{</span>
+</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nb">in_array</span><span class="p">(</span><span class="nv">$key</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'kty'</span><span class="p">),</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">allowedKeyTypes</span><span class="p">(),</span> <span class="k">true</span><span class="p">))</span> <span class="p">{</span>
+</span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">InvalidKeyException</span><span class="p">(</span><span class="s1">'Wrong key type.'</span><span class="p">);</span>
+</span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a>        <span class="p">}</span>
+</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a>        <span class="nv">$k</span> <span class="o">=</span> <span class="nv">$key</span><span class="o">-&gt;</span><span class="na">has</span><span class="p">(</span><span class="s1">'k'</span><span class="p">)</span> <span class="o">?</span> <span class="nv">$key</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'k'</span><span class="p">)</span> <span class="o">:</span> <span class="k">null</span><span class="p">;</span>
+</span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nb">is_string</span><span class="p">(</span><span class="nv">$k</span><span class="p">))</span> <span class="p">{</span>
+</span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">InvalidKeyException</span><span class="p">(</span><span class="s1">'The key parameter "k" is missing.'</span><span class="p">);</span>
+</span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>        <span class="p">}</span>
+</span><span id="__span-0-71"><a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a>
+</span><span id="__span-0-72"><a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a>        <span class="k">return</span> <span class="nb">sodium_base642bin</span><span class="p">(</span><span class="nv">$k</span><span class="p">,</span> <span class="nx">SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING</span><span class="p">);</span>
+</span><span id="__span-0-73"><a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a>    <span class="p">}</span>
+</span><span id="__span-0-74"><a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a><span class="p">}</span>
 </span></code></pre></div>
-<h2 id="the-expected-cek-size">The expected CEK size<a class="headerlink" href="#the-expected-cek-size" title="Link to this section">&para;</a></h2>
-<p>Since 4.2, the <code>JWEDecrypter</code> passes the size of the key expected by the content encryption algorithm as an <strong>additional argument</strong> of <code>KeyEncryption::decryptKey()</code> and <code>KeyWrapping::unwrapKey()</code>. The value is the one returned by <code>ContentEncryptionAlgorithm::getCEKSize()</code>, in bits.</p>
-<p>Algorithms that need it may implement a constant-time behaviour on failure instead of leaking it through an exception. This is what <code>RSA1_5</code> does for its implicit rejection.</p>
-<p>The argument is not declared in the interfaces yet, so that existing implementations keep working: those that do not expect it simply ignore it, the others read it with <code>func_num_args()</code>/<code>func_get_arg(3)</code>.</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">decryptKey</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$encrypted_cek</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$header</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">{</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="c1">// The expected CEK size, in bits, or null when the caller does not provide it.</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="nv">$encryptionKeyLength</span> <span class="o">=</span> <span class="nb">func_num_args</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">3</span> <span class="o">?</span> <span class="nb">func_get_arg</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">:</span> <span class="k">null</span><span class="p">;</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="c1">// ...</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">}</span>
+<h2 id="the-key-management-interfaces">The key management interfaces<a class="headerlink" href="#the-key-management-interfaces" title="Link to this section">&para;</a></h2>
+<p>A key management algorithm implements one of the interfaces below, according to its key management mode. The methods that add header parameters to the token (<code>epk</code>, <code>iv</code>, <code>tag</code>, <code>p2s</code>…) return a <code>WrappedKey</code>, which carries the key and those parameters:</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KeyEncryption</code></td>
+<td><code>encryptKey(JWK $key, string $cek, array $completeHeader): WrappedKey</code><br><code>decryptKey(JWK $key, string $encrypted_cek, array $header, int $encryptionKeyLength): string</code></td>
+</tr>
+<tr>
+<td><code>KeyWrapping</code></td>
+<td><code>wrapKey(JWK $key, string $cek, array $completeHeader): WrappedKey</code><br><code>unwrapKey(JWK $key, string $encrypted_cek, array $completeHeader, int $encryptionKeyLength): string</code></td>
+</tr>
+<tr>
+<td><code>KeyAgreement</code></td>
+<td><code>getAgreementKey(int $encryptionKeyLength, string $algorithm, JWK $recipientKey, ?JWK $senderKey, array $completeHeader = []): WrappedKey</code></td>
+</tr>
+<tr>
+<td><code>KeyAgreementWithKeyWrapping</code></td>
+<td><code>wrapAgreementKey(JWK $recipientKey, ?JWK $senderKey, string $cek, int $encryption_key_length, array $complete_header): WrappedKey</code><br><code>unwrapAgreementKey(JWK $recipientKey, ?JWK $senderKey, string $encrypted_cek, int $encryption_key_length, array $complete_header): string</code></td>
+</tr>
+<tr>
+<td><code>DirectEncryption</code></td>
+<td><code>getCEK(JWK $key): string</code></td>
+</tr>
+</tbody>
+</table>
+<p>The interfaces live in the <code>Jose\Component\Encryption\Algorithm\KeyEncryption</code> namespace, and so does <code>WrappedKey</code>:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\WrappedKey</span><span class="p">;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nv">$wrappedKey</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">WrappedKey</span><span class="p">(</span><span class="nv">$encryptedKey</span><span class="p">,</span> <span class="p">[</span><span class="s1">'nonce'</span> <span class="o">=&gt;</span> <span class="nv">$encodedNonce</span><span class="p">]);</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nv">$wrappedKey</span><span class="o">-&gt;</span><span class="na">getKey</span><span class="p">();</span>              <span class="c1">// string: the encrypted, wrapped or agreed key</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nv">$wrappedKey</span><span class="o">-&gt;</span><span class="na">getAdditionalHeader</span><span class="p">();</span> <span class="c1">// array: the header parameters to add, empty by default</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>The argument will be added to the interfaces and become <strong>required</strong> in 5.0. If you maintain a custom key encryption or key wrapping algorithm, start reading it now.</p>
+<p>In 4.x, these methods wrote the header parameters into an <code>array &amp;$additionalHeader</code> parameter of the caller and returned the key as a string, and <code>encryptContent()</code> wrote the tag into a <code>?string &amp;$tag</code> parameter. 5.0 removed these parameters: an algorithm written for 4.x no longer satisfies the interfaces. See the <a href="../../migration/from-v4.4-to-v5.0/#changed-contracts">migration guide</a>.</p>
 </div>
-<h2 id="keeping-key-material-out-of-stack-traces">Keeping key material out of stack traces<a class="headerlink" href="#keeping-key-material-out-of-stack-traces" title="Link to this section">&para;</a></h2>
-<p>When an exception is created, PHP records the arguments of the pending calls in its trace, unless <code>zend.exception_ignore_args</code> is enabled, as <code>php.ini-production</code> does. Error pages, profilers and error trackers may then display or store them. Since 4.2.6, the parameters of the library that receive key material or decrypted data as a string carry the <code>#[\SensitiveParameter]</code> attribute, so that the trace holds a <code>SensitiveParameterValue</code> object instead of the value: the <code>$cek</code> of <code>decryptContent()</code>, the signing input (<code>$input</code>) of <code>verify()</code> and <code>hash()</code>, the shared secret of the key derivation.</p>
-<p>The attribute is not inherited from the interfaces. If you write an algorithm, or a class that overrides one of these methods, mark the same parameters, and those of your own helpers that receive a key or a secret as a string:</p>
+<h2 id="the-expected-cek-size">The expected CEK size<a class="headerlink" href="#the-expected-cek-size" title="Link to this section">&para;</a></h2>
+<p>The <code>JWEDecrypter</code> passes the size of the key expected by the content encryption algorithm to <code>KeyEncryption::decryptKey()</code> and <code>KeyWrapping::unwrapKey()</code>, as their fourth argument, <code>int $encryptionKeyLength</code>. The value is the one returned by <code>ContentEncryptionAlgorithm::getCEKSize()</code>, in bits.</p>
+<p>Algorithms that need it may implement a constant-time behaviour on failure instead of leaking it through an exception. This is what <code>RSA1_5</code> does for its implicit rejection. The others may check the size of the key they return, as the example above does.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>In 4.x, the argument was not declared in the interfaces, and an implementation read it with <code>func_num_args()</code>/<code>func_get_arg(3)</code>. 5.0 declares it, so a <code>decryptKey()</code> or an <code>unwrapKey()</code> without it no longer satisfies the interface. See the <a href="../../migration/from-v4.4-to-v5.0/#changed-contracts">migration guide</a>.</p>
+</div>
+<h2 id="content-encryption-algorithms">Content encryption algorithms<a class="headerlink" href="#content-encryption-algorithms" title="Link to this section">&para;</a></h2>
+<p>A content encryption algorithm implements <code>ContentEncryptionAlgorithm</code>. Its <code>encryptContent()</code> method returns an <code>EncryptedContent</code>, which carries the ciphertext and the authentication tag:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">use</span> <span class="nx">SensitiveParameter</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\EncryptedContent</span><span class="p">;</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">decryptContent</span><span class="p">(</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">encryptContent</span><span class="p">(</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="nx">string</span> <span class="nv">$data</span><span class="p">,</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="p">#[</span><span class="nd">SensitiveParameter</span><span class="p">]</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="nx">string</span> <span class="nv">$cek</span><span class="p">,</span>
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="nx">string</span> <span class="nv">$iv</span><span class="p">,</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="o">?</span><span class="nx">string</span> <span class="nv">$aad</span><span class="p">,</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="nx">string</span> <span class="nv">$encoded_protected_header</span><span class="p">,</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="nx">string</span> <span class="nv">$tag</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">)</span><span class="o">:</span> <span class="nx">string</span> <span class="p">{</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="c1">// ...</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="p">}</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">verify</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span> <span class="p">#[</span><span class="nd">SensitiveParameter</span><span class="p">]</span> <span class="nx">string</span> <span class="nv">$input</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$signature</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="p">{</span>
-</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="c1">// ...</span>
-</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="p">}</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="nx">string</span> <span class="nv">$encoded_protected_header</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="p">)</span><span class="o">:</span> <span class="nx">EncryptedContent</span> <span class="p">{</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="c1">// ...</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="k">return</span> <span class="k">new</span> <span class="nx">EncryptedContent</span><span class="p">(</span><span class="nv">$ciphertext</span><span class="p">,</span> <span class="nv">$tag</span><span class="p">);</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="p">}</span>
 </span></code></pre></div>
-<h2 id="preparing-for-50">Preparing for 5.0<a class="headerlink" href="#preparing-for-50" title="Link to this section">&para;</a></h2>
-<p>The algorithm interfaces are implemented by third-party code, so they cannot change without breaking it. 4.3 documents the signature they will have in 5.0 and <strong>ships the objects they will return</strong>, so an implementation can be prepared today.</p>
-<p>Nothing changes in 4.x: the interfaces are untouched and your algorithm keeps working.</p>
-<h3 id="wrappedkey"><code>WrappedKey</code><a class="headerlink" href="#wrappedkey" title="Link to this section">&para;</a></h3>
-<p>The key management algorithms write the header parameters they need to add to the token (<code>epk</code>, <code>iv</code>, <code>tag</code>, <code>p2s</code>…) into an array of the caller. In 5.0 they return a <code>WrappedKey</code> carrying both the key and those parameters, and lose their <code>array &amp;$additionalHeader</code> parameter:</p>
-<table>
-<thead>
-<tr>
-<th>Method</th>
-<th>5.0 signature</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>KeyEncryption::encryptKey()</code></td>
-<td><code>encryptKey(JWK $key, string $cek, array $completeHeader): WrappedKey</code></td>
-</tr>
-<tr>
-<td><code>KeyWrapping::wrapKey()</code></td>
-<td><code>wrapKey(JWK $key, string $cek, array $completeHeader): WrappedKey</code></td>
-</tr>
-<tr>
-<td><code>KeyAgreement::getAgreementKey()</code></td>
-<td><code>getAgreementKey(int $encryptionKeyLength, string $algorithm, JWK $recipientKey, ?JWK $senderKey, array $completeHeader): WrappedKey</code></td>
-</tr>
-<tr>
-<td><code>KeyAgreementWithKeyWrapping::wrapAgreementKey()</code></td>
-<td><code>wrapAgreementKey(JWK $recipientKey, ?JWK $senderKey, string $cek, int $encryptionKeyLength, array $completeHeader): WrappedKey</code></td>
-</tr>
-</tbody>
-</table>
-<p>Taking the example above, the <code>encryptKey()</code> of 5.0 becomes:</p>
+<p><code>EncryptedContent::getCiphertext()</code> returns the ciphertext and <code>EncryptedContent::getTag()</code> the tag, or <code>null</code> when the algorithm computes none.</p>
+<h2 id="keeping-key-material-out-of-stack-traces">Keeping key material out of stack traces<a class="headerlink" href="#keeping-key-material-out-of-stack-traces" title="Link to this section">&para;</a></h2>
+<p>When an exception is created, PHP records the arguments of the pending calls in its trace, unless <code>zend.exception_ignore_args</code> is enabled, as <code>php.ini-production</code> does. Error pages, profilers and error trackers may then display or store them. The parameters of the library that receive key material or decrypted data as a string carry the <code>#[\SensitiveParameter]</code> attribute, so that the trace holds a <code>SensitiveParameterValue</code> object instead of the value: the <code>$cek</code> of <code>decryptContent()</code>, the signing input (<code>$input</code>) of <code>verify()</code> and <code>hash()</code>, the shared secret of the key derivation.</p>
+<p>The attribute is not inherited from the interfaces. If you write an algorithm, or a class that overrides one of these methods, mark the same parameters, and those of your own helpers that receive a key or a secret as a string:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\WrappedKey</span><span class="p">;</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">use</span> <span class="nx">SensitiveParameter</span><span class="p">;</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">encryptKey</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span> <span class="p">#[</span><span class="nd">SensitiveParameter</span><span class="p">]</span> <span class="nx">string</span> <span class="nv">$cek</span><span class="p">,</span> <span class="k">array</span> <span class="nv">$completeHeader</span><span class="p">)</span><span class="o">:</span> <span class="nx">WrappedKey</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="p">{</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="nv">$kek</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getKek</span><span class="p">(</span><span class="nv">$key</span><span class="p">);</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="nv">$nonce</span> <span class="o">=</span> <span class="nb">random_bytes</span><span class="p">(</span><span class="nx">SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES</span><span class="p">);</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="k">return</span> <span class="k">new</span> <span class="nx">WrappedKey</span><span class="p">(</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="nb">sodium_crypto_aead_chacha20poly1305_ietf_encrypt</span><span class="p">(</span><span class="nv">$cek</span><span class="p">,</span> <span class="s1">''</span><span class="p">,</span> <span class="nv">$nonce</span><span class="p">,</span> <span class="nv">$kek</span><span class="p">),</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>        <span class="p">[</span><span class="s1">'nonce'</span> <span class="o">=&gt;</span> <span class="nb">sodium_bin2base64</span><span class="p">(</span><span class="nv">$nonce</span><span class="p">,</span> <span class="nx">SODIUM_BASE64_VARIANT_URLSAFE_NO_PADDING</span><span class="p">)]</span> <span class="c1">// What used to be written into $additionalHeader</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="p">);</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="p">}</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">decryptContent</span><span class="p">(</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="nx">string</span> <span class="nv">$data</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="p">#[</span><span class="nd">SensitiveParameter</span><span class="p">]</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="nx">string</span> <span class="nv">$cek</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="nx">string</span> <span class="nv">$iv</span><span class="p">,</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="o">?</span><span class="nx">string</span> <span class="nv">$aad</span><span class="p">,</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="nx">string</span> <span class="nv">$encoded_protected_header</span><span class="p">,</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="nx">string</span> <span class="nv">$tag</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="p">)</span><span class="o">:</span> <span class="nx">string</span> <span class="p">{</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="c1">// ...</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="p">}</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">verify</span><span class="p">(</span><span class="nx">JWK</span> <span class="nv">$key</span><span class="p">,</span> <span class="p">#[</span><span class="nd">SensitiveParameter</span><span class="p">]</span> <span class="nx">string</span> <span class="nv">$input</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$signature</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="p">{</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="c1">// ...</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="p">}</span>
 </span></code></pre></div>
-<h3 id="encryptedcontent"><code>EncryptedContent</code><a class="headerlink" href="#encryptedcontent" title="Link to this section">&para;</a></h3>
-<p>The content encryption algorithms do the same with their authentication tag. <code>ContentEncryptionAlgorithm::encryptContent()</code> returns an <code>EncryptedContent</code> in 5.0 and loses its <code>?string &amp;$tag</code> parameter:</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\EncryptedContent</span><span class="p">;</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nv">$encrypted</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">EncryptedContent</span><span class="p">(</span><span class="nv">$ciphertext</span><span class="p">,</span> <span class="nv">$tag</span><span class="p">);</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="nv">$encrypted</span><span class="o">-&gt;</span><span class="na">getCiphertext</span><span class="p">();</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nv">$encrypted</span><span class="o">-&gt;</span><span class="na">getTag</span><span class="p">();</span>        <span class="c1">// null when the algorithm computes none</span>
-</span></code></pre></div>
-<h3 id="the-fourth-argument-of-the-decryption-methods">The fourth argument of the decryption methods<a class="headerlink" href="#the-fourth-argument-of-the-decryption-methods" title="Link to this section">&para;</a></h3>
-<p><code>decryptKey()</code> and <code>unwrapKey()</code> gain <a href="#the-expected-cek-size">the expected CEK size</a> as a declared, required argument in the same release.</p>
 
 
 
@@ -3510,7 +3480,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:04:45 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:01:13 UTC">December 25, 2026</span>
   </span>
 
     

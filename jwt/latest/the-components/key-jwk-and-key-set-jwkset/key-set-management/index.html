@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-components/key-jwk-and-key-set-jwkset/key-set-management/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/the-components/key-jwk-and-key-set-jwkset/key-set-management/">
       
       
         <link rel="prev" href="../key-management/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Key set (JWKSet) · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-components/key-jwk-and-key-set-jwkset/key-set-management/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/the-components/key-jwk-and-key-set-jwkset/key-set-management/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -852,6 +852,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#large-key-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large key sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#certificates-of-a-x5u-document" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -879,10 +890,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sealed-helpers" class="md-nav__link">
+  <a href="#a-sealed-value-object" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sealed helpers
+        A sealed value object
       
     </span>
   </a>
@@ -2956,6 +2967,8 @@
       
         
       
+        
+      
     
     
     
@@ -3192,6 +3205,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3273,6 +3314,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#large-key-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Large key sets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#certificates-of-a-x5u-document" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3300,10 +3352,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sealed-helpers" class="md-nav__link">
+  <a href="#a-sealed-value-object" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sealed helpers
+        A sealed value object
       
     </span>
   </a>
@@ -3327,7 +3379,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-components/key-jwk-and-key-set-jwkset/key-set-management.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/the-components/key-jwk-and-key-set-jwkset/key-set-management.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3336,16 +3388,17 @@
 
 
 <h1 id="key-set-jwkset">Key set (JWKSet)<a class="headerlink" href="#key-set-jwkset" title="Link to this section">&para;</a></h1>
-<p>You can create a JWKSet object using three static methods:</p>
+<p>You can create a JWKSet object with its constructor or two static methods:</p>
 <ul>
 <li><code>new JWKSet(array $keys)</code>: creates a JWKSet using a list of JWK objects.</li>
-<li><code>JWKSet::createFromJson(string $json)</code>: creates a JWKSet using a JSON object.</li>
+<li><code>JWKSet::createFromJson(string $json, bool $unbounded = false)</code>: creates a JWKSet using a JSON object.</li>
 <li><code>JWKSet::createFromKeyData(array $values)</code>: creates a JWKSet using a decoded JSON object.</li>
 </ul>
+<p><code>createFromJson()</code> refuses a document of more than 4,096 JSON values with a <code>JsonBoundExceededException</code>, as <a href="../key-management/"><code>JWK::createFromJson()</code></a> does. Pass <code>true</code> as the second argument to decode a larger document you trust.</p>
 <p>Below are all methods available for a JWKSet object. The variable <code>$jwkset</code> is a valid JWKSet object.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Please note a JWKSet object is an immutable object. When you add keys, you get a new JWKSet object.</p>
+<p>A JWKSet object is immutable: <code>JWKSet</code> is a <code>final readonly</code> class, and when you add or remove keys, you get a new JWKSet object.</p>
 </div>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1">// Returns all keys</span>
@@ -3388,10 +3441,6 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkset</span><span class="o">-&gt;</span><span class="na">selectKeyByThumbprintUri</span><span class="p">(</span><span class="s1">'urn:ietf:params:oauth:jwk-thumbprint:sha-256:NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs'</span><span class="p">);</span>
 </span></code></pre></div>
 <p>A malformed URI or an unsupported hash function throws; a key whose thumbprint cannot be computed is skipped, as <code>selectKey()</code> does with malformed keys.</p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>Available since 4.3.</p>
-</div>
 <h2 id="duplicate-key-ids">Duplicate key IDs<a class="headerlink" href="#duplicate-key-ids" title="Link to this section">&para;</a></h2>
 <p><a href="https://datatracker.ietf.org/doc/html/rfc7517#section-4.5">RFC 7517 section 4.5</a> explicitly allows a key set to hold several keys sharing the same <code>kid</code>, typically an RSA key and an EC key that the application considers as equivalent alternatives.</p>
 <p>Such keys are all kept:</p>
@@ -3413,10 +3462,7 @@
 <p class="admonition-title">Info</p>
 <p>When several keys share a <code>kid</code>, prefer <code>selectKey()</code> over <code>get()</code>: it also takes the key usage and the algorithm into account, which is precisely what tells those keys apart.</p>
 </div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Before 4.2, the keys were indexed by <code>kid</code> and the last key registered with a given ID silently replaced the previous one. See the <a href="../../../migration/from-v4.1-to-v4.2/#duplicate-key-ids-in-a-key-set">migration guide</a>.</p>
-</div>
+<p>The keys keep their position when other keys are added or removed: <code>get()</code> and <code>has()</code> also accept that position as an integer.</p>
 <h2 id="distant-key-sets">Distant key sets<a class="headerlink" href="#distant-key-sets" title="Link to this section">&para;</a></h2>
 <p><code>JKUFactory</code> and <code>X5UFactory</code> fetch a key set from a URL with a <a href="https://symfony.com/doc/current/http_client.html">Symfony HTTP client</a>. <code>JKUFactory</code> reads a JWKSet document, <code>X5UFactory</code> a JSON object of X.509 certificates. The second argument of <code>loadFromUrl()</code> holds the headers of the request.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -3427,10 +3473,10 @@
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
 </span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nv">$httpClient</span> <span class="o">=</span> <span class="nx">HttpClient</span><span class="o">::</span><span class="na">create</span><span class="p">();</span>
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="nv">$jkuFactory</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JKUFactory</span><span class="p">(</span><span class="nv">$httpClient</span><span class="p">,</span> <span class="k">false</span><span class="p">);</span> <span class="c1">// false: redirects are refused, see below</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="nv">$jkuFactory</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JKUFactory</span><span class="p">(</span><span class="nv">$httpClient</span><span class="p">);</span> <span class="c1">// Redirects are refused, see below</span>
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="nv">$jwkset</span> <span class="o">=</span> <span class="nv">$jkuFactory</span><span class="o">-&gt;</span><span class="na">loadFromUrl</span><span class="p">(</span><span class="s1">'https://auth.example.com/keys'</span><span class="p">);</span>
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="nv">$x5uFactory</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">X5UFactory</span><span class="p">(</span><span class="nv">$httpClient</span><span class="p">,</span> <span class="k">false</span><span class="p">);</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="nv">$x5uFactory</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">X5UFactory</span><span class="p">(</span><span class="nv">$httpClient</span><span class="p">);</span>
 </span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="nv">$jwkset</span> <span class="o">=</span> <span class="nv">$x5uFactory</span><span class="o">-&gt;</span><span class="na">loadFromUrl</span><span class="p">(</span>
 </span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="s1">'https://auth.example.com/certs'</span><span class="p">,</span>
 </span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="p">[</span><span class="s1">'X-Api-Key'</span> <span class="o">=&gt;</span> <span class="nv">$apiKey</span><span class="p">]</span> <span class="c1">// Optional headers of the request</span>
@@ -3441,7 +3487,7 @@
 <p>Only fetch URLs your application trusts, such as one written in its configuration. The <code>jku</code> and <code>x5u</code> header parameters of a token are chosen by its sender: never fetch them unless they are in an exact list of trusted URLs, and fetch them with redirects refused.</p>
 </div>
 <h3 id="redirects">Redirects<a class="headerlink" href="#redirects" title="Link to this section">&para;</a></h3>
-<p>Symfony's HTTP clients follow up to 20 redirects by default, to any host, and the body of the last response becomes the key set. Since 4.3, the second argument of the constructor of <code>JKUFactory</code> and <code>X5UFactory</code> sets their redirect policy:</p>
+<p>Symfony's HTTP clients follow up to 20 redirects by default, to any host, and the body of the last response becomes the key set. The second argument of the constructor of <code>JKUFactory</code> and <code>X5UFactory</code>, <code>bool $followRedirects = false</code>, sets their redirect policy:</p>
 <table>
 <thead>
 <tr>
@@ -3451,43 +3497,42 @@
 </thead>
 <tbody>
 <tr>
-<td><code>false</code></td>
+<td><code>false</code>, the default</td>
 <td>Refused. The request carries <code>max_redirects: 0</code>, so the request a redirect points to is never sent. A redirect answer, or a response the client reached through a redirect anyway, makes <code>loadFromUrl()</code> throw <code>Unable to get the key set: redirects are refused.</code>, with the status code as the code of the exception.</td>
 </tr>
 <tr>
 <td><code>true</code></td>
-<td>Followed by the HTTP client, as before.</td>
-</tr>
-<tr>
-<td>absent or <code>null</code></td>
-<td>Followed by the HTTP client, but a key set fetched through a redirect triggers a deprecation.</td>
+<td>Followed by the HTTP client.</td>
 </tr>
 </tbody>
 </table>
-<p>Any other value makes the constructor throw an <code>InvalidArgumentException</code>. With the bundle, set the <a href="../../../the-symfony-bundle/key-and-key-set-management/key-set-management-jwkset/#redirects"><code>follow_redirects</code></a> option.</p>
+<p>With the bundle, set the <a href="../../../the-symfony-bundle/key-and-key-set-management/key-set-management-jwkset/#redirects"><code>follow_redirects</code></a> option.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Fetching a key set through a redirect without a redirect policy is deprecated since 4.3, and 5.0 refuses redirects by default. Use the URL the redirect leads to, or pass <code>false</code> to refuse redirects, or <code>true</code> to keep following them. The argument is read with <code>func_num_args()</code>/<code>func_get_arg(1)</code> until 5.0 declares it.</p>
+<p>4.x followed the redirects when no policy was given, with a deprecation notice for a key set fetched through a redirect. 5.0 refuses them by default: use the URL the redirect leads to, or pass <code>true</code> to keep following them. See the <a href="../../../migration/from-v4.4-to-v5.0/#refused-by-default">migration guide</a>.</p>
 </div>
+<h3 id="large-key-sets">Large key sets<a class="headerlink" href="#large-key-sets" title="Link to this section">&para;</a></h3>
+<p>A key set fetched from a URL is bounded like a token: a document of more than 4,096 JSON values is refused with a <code>JsonBoundExceededException</code>. The third argument of the constructor, <code>bool $allowLargeKeySets = false</code>, loads such a key set when it is <code>true</code>:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nv">$jkuFactory</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JKUFactory</span><span class="p">(</span><span class="nv">$httpClient</span><span class="p">,</span> <span class="k">false</span><span class="p">,</span> <span class="k">true</span><span class="p">);</span> <span class="c1">// Redirects refused, large key sets loaded</span>
+</span></code></pre></div>
+<p>With the bundle, set the <code>allow_large_key_sets</code> option of <code>jose.jku_factory</code>.</p>
 <h3 id="certificates-of-a-x5u-document">Certificates of a <code>x5u</code> document<a class="headerlink" href="#certificates-of-a-x5u-document" title="Link to this section">&para;</a></h3>
-<p>Each entry of a <code>x5u</code> document is a certificate, PEM encoded or as the base64 body of its PEM form. Since 4.2.7, an entry that starts with <code>file://</code> is wrapped between PEM markers like any other base64 entry: OpenSSL never receives it as a path, so the document cannot make the application read a local file, and such an entry fails to load.</p>
+<p>Each entry of a <code>x5u</code> document is a certificate, PEM encoded or as the base64 body of its PEM form. An entry that starts with <code>file://</code> is wrapped between PEM markers like any other base64 entry: OpenSSL never receives it as a path, so the document cannot make the application read a local file, and such an entry fails to load.</p>
 <h3 id="cache">Cache<a class="headerlink" href="#cache" title="Link to this section">&para;</a></h3>
-<p><code>enabledCache()</code> stores the fetched documents in a PSR-6 cache pool. It is deprecated since 4.1, and triggers a deprecation notice since 4.3: give the factory an HTTP client that caches the responses instead, such as Symfony's <code>CachingHttpClient</code>.</p>
-<p>Since 4.2.7, the cache key covers the URL <strong>and the headers</strong> of the request: two calls for the same URL with other headers, for instance another tenant or other credentials, fetch their own document. Before, the second call got the document fetched with the first headers until the entry expired. The entries stored by an earlier version are not read any more, so the first call after the upgrade fetches the document again. A request whose headers cannot be serialized, such as an anonymous <code>Stringable</code> object, bypasses the cache: it is sent on every call and never stored. A factory that refuses redirects does not read the entries of a factory that follows them, even in a shared pool.</p>
+<p>The factories cache nothing: each call to <code>loadFromUrl()</code> sends its request, with its own headers. To cache the key sets, give the factory an HTTP client that caches the responses, such as Symfony's <code>CachingHttpClient</code>, which honours the cache directives of the endpoint. <code>enabledCache()</code>, which stored the documents in a PSR-6 cache pool for a fixed lifetime, was removed in 5.0.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p>A caching HTTP client must tell those requests apart too. Symfony's <code>CachingHttpClient</code> separates the responses of one URL by the request headers that their <code>Vary</code> header names: an endpoint that picks the key set from a custom header must list that header in <code>Vary</code>.</p>
+<p>A caching HTTP client must tell apart the requests sent to one URL with other headers, for instance for another tenant or with other credentials. Symfony's <code>CachingHttpClient</code> separates the responses of one URL by the request headers that their <code>Vary</code> header names: an endpoint that picks the key set from a custom header must list that header in <code>Vary</code>.</p>
 </div>
-<h2 id="sealed-helpers">Sealed helpers<a class="headerlink" href="#sealed-helpers" title="Link to this section">&para;</a></h2>
-<p>Two methods carried an <code>@internal</code> annotation that did not match what they are:</p>
-<ul>
-<li><code>sortKeys()</code> was public only because the comparison was passed to <code>usort()</code> as a callable. It is a closure now, nothing in the library calls the method any more, and calling it is deprecated since 4.3.</li>
-<li><code>getIterator()</code> carried the same annotation although it is the <code>IteratorAggregate</code> contract, which wrongly told users not to iterate over a key set. Iterating is supported, as the example above shows.</li>
-</ul>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><code>JWKSet</code> becomes <code>final readonly</code> in 5.0, and extending it raises a deprecation notice since 4.3. Like the <a href="../key-management/#typed-accessors">key</a>, it is a value object with no interface to decorate. Move to composition now: build the key set with its constructor and keep your own state in the object that uses it.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p><code>JKUFactory</code> and <code>X5UFactory</code> extend no class: type-hint them, or your own implementation, where a key set has to be fetched. <code>UrlKeySetFactory</code>, their base class in 4.x, was removed in 5.0.</p>
 </div>
+<h2 id="a-sealed-value-object">A sealed value object<a class="headerlink" href="#a-sealed-value-object" title="Link to this section">&para;</a></h2>
+<p><code>JWKSet</code> is a <code>final readonly</code> class. Like the <a href="../key-management/#typed-accessors">key</a>, it is a value object with no interface to decorate: build the key set with its constructor and keep your own state in the object that uses it.</p>
+<p>The order in which <code>selectKey()</code> ranks the candidate keys is an implementation detail: <code>JWKSet::sortKeys()</code>, which exposed it, was removed in 5.0. Iterating over a key set is supported, as the example above shows.</p>
 
 
 
@@ -3508,7 +3553,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:04:45 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:01:13 UTC">December 25, 2026</span>
   </span>
 
     

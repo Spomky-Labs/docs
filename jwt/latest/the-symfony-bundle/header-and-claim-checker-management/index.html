@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-symfony-bundle/header-and-claim-checker-management/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/the-symfony-bundle/header-and-claim-checker-management/">
       
       
         <link rel="prev" href="../key-and-key-set-management/key-set-management-jwkset/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Header and claim checker management · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-symfony-bundle/header-and-claim-checker-management/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/the-symfony-bundle/header-and-claim-checker-management/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2949,6 +2949,8 @@
       
         
       
+        
+      
     
     
     
@@ -3185,6 +3187,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3315,7 +3345,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-symfony-bundle/header-and-claim-checker-management.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/the-symfony-bundle/header-and-claim-checker-management.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3332,11 +3362,12 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">use</span> <span class="nx">Jose\Bundle\JoseFramework\Services\ClaimCheckerManagerFactory</span><span class="p">;</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nv">$headerCheckerManagerFactory</span> <span class="o">=</span> <span class="nv">$container</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="nx">HeaderCheckerManagerFactory</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nv">$headerCheckerManager</span> <span class="o">=</span> <span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span><span class="o">...</span><span class="p">]);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nv">$headerCheckerManager</span> <span class="o">=</span> <span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span><span class="o">...</span><span class="p">]);</span> <span class="c1">// A HeaderCheckerManagerInterface</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">$claimCheckerManagerFactory</span> <span class="o">=</span> <span class="nv">$container</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="nx">ClaimCheckerManagerFactory</span><span class="o">::</span><span class="na">class</span><span class="p">);</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nv">$claimCheckerManager</span> <span class="o">=</span> <span class="nv">$claimCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span><span class="o">...</span><span class="p">]);</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nv">$claimCheckerManager</span> <span class="o">=</span> <span class="nv">$claimCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span><span class="o">...</span><span class="p">]);</span> <span class="c1">// A ClaimCheckerManagerInterface</span>
 </span></code></pre></div>
+<p><code>create()</code> returns the interface of the library: the manager it builds is an <code>EventDispatchingHeaderCheckerManager</code> or an <code>EventDispatchingClaimCheckerManager</code>, which dispatches the <a href="../events/">events</a> of each check.</p>
 <h2 id="checker-manager-services">Checker manager services<a class="headerlink" href="#checker-manager-services" title="Link to this section">&para;</a></h2>
 <p>You can create Header and Claim Checker Managers using the bundle configuration.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">jose</span><span class="p">:</span>
@@ -3350,14 +3381,14 @@
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">                </span><span class="nt">is_public</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">                </span><span class="nt">headers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">...</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
-<p>With the previous configuration, the bundle will create public Header and Claim Checker Managers named <code>jose.header_checker.checker1</code> and <code>jose.claim_checker.checker1</code> with selected checkers.</p>
+<p>With the previous configuration, the bundle will create public Header and Claim Checker Managers named <code>jose.header_checker.checker1</code> and <code>jose.claim_checker.checker1</code> with selected checkers. They are autowired as <code>HeaderCheckerManagerInterface $checker1HeaderCheckerManager</code> and <code>ClaimCheckerManagerInterface $checker1ClaimCheckerManager</code>.</p>
 <p>When a manager is configured in more than one place, for instance in a <code>when@prod</code> block or by another bundle, its checker lists add up: see <a href="../symfony-bundle/#configuration-split-across-several-files">Configuration split across several files</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>A manager holds one checker per claim or header parameter. Since 4.3, a manager that receives two different checkers of the same claim or header parameter triggers a deprecation, and it is not possible in 5.0: only the last one is kept, the other one never runs. The bundle lists aliases, so the notice names the claim or header parameter and the classes of the two checkers. This happens, for instance, with <code>claims: ['exp', 'max_lifetime']</code> when <code>max_lifetime</code> is a <code>CallableChecker</code> of the <code>exp</code> claim, or when <code>headers:</code> lists a <code>typ</code> checker next to the <code>typ:</code> option described below. Combine the rules in a single checker, see <a href="../../the-components/claim-checker/#one-checker-per-claim">One checker per claim</a>.</p>
+<p>A manager holds one checker per claim or header parameter. A manager that receives two different checkers of the same claim or header parameter throws an <code>InvalidArgumentException</code> when the service is built, so the application fails on first use instead of running without one of its rules. The bundle lists aliases, so the message names the claim or header parameter and the classes of the two checkers. This happens, for instance, with <code>claims: ['exp', 'max_lifetime']</code> when <code>max_lifetime</code> is a <code>CallableChecker</code> of the <code>exp</code> claim, or when <code>headers:</code> lists a <code>typ</code> checker next to the <code>typ:</code> option described below. Combine the rules in a single checker, see <a href="../../the-components/claim-checker/#one-checker-per-claim">One checker per claim</a>. The same service listed under two aliases is accepted.</p>
 </div>
 <h3 id="explicit-typing">Explicit typing<a class="headerlink" href="#explicit-typing" title="Link to this section">&para;</a></h3>
-<p>Since 4.3, a header checker manager can declare the media types accepted for the <code>typ</code> header parameter (see <a href="../../the-components/header-checker/#explicit-typing-with-the-typ-header">Explicit Typing</a>). The bundle registers a <code>TypeChecker</code> service with the alias <code>typ.&lt;name&gt;</code> and adds it to the manager.</p>
+<p>A header checker manager can declare the media types accepted for the <code>typ</code> header parameter (see <a href="../../the-components/header-checker/#explicit-typing-with-the-typ-header">Explicit Typing</a>). The bundle registers a <code>TypeChecker</code> service with the alias <code>typ.&lt;name&gt;</code> and adds it to the manager.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">jose</span><span class="p">:</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nt">checkers</span><span class="p">:</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="nt">headers</span><span class="p">:</span>
@@ -3382,47 +3413,50 @@
 </span></code></pre></div>
 <p>These checkers will be loaded by the factories and you will be able to create a header or a claim checker manager using the aliases <code>foo</code> or <code>bar</code>.</p>
 <h3 id="one-service-per-alias">One service per alias<a class="headerlink" href="#one-service-per-alias" title="Link to this section">&para;</a></h3>
-<p>An alias names one service. When two services are tagged with the same alias, the factory keeps the one tagged last, and the other one is never used. The services of the application are defined before those of the bundle, so an application checker tagged with an alias the bundle already uses (<code>exp</code>, <code>iat</code>, <code>nbf</code>) is replaced by the checker of the bundle.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Since 4.3, tagging two services with the same alias is deprecated, and it is not possible in 5.0. This applies to the <code>jose.checker.header</code>, <code>jose.checker.claim</code> and <a href="../algorithm-management/#custom-algorithm"><code>jose.algorithm</code></a> tags. The service tagged last is still the one kept. The notice is triggered while the container is compiled: in debug mode, <code>debug:container --deprecations</code> and the profiler show it. One service tagged twice with the same alias, or under several aliases, triggers nothing.</p>
+<p>An alias names one service. Two services tagged with the same alias stop the compilation of the container with an <code>InvalidArgumentException</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>The services "app.protected_exp_header_checker" and "Jose\Component\Checker\ExpirationTimeChecker" are both tagged "jose.checker.header" with the alias "exp", but an alias names a single service. Give each service an alias of its own.
+</span></code></pre></div>
+<p>This applies to the <code>jose.checker.header</code>, <code>jose.checker.claim</code> and <a href="../algorithm-management/#custom-algorithm"><code>jose.algorithm</code></a> tags. The bundle already uses the standard aliases (<code>exp</code>, <code>iat</code>, <code>nbf</code>...), so an application checker tagged with one of them fails the compilation. One service tagged twice with the same alias, or under several aliases, is accepted.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>4.x kept the service tagged last, with a deprecation notice since 4.3, and the services of the application were replaced by those of the bundle. See the <a href="../../migration/from-v4.4-to-v5.0/#symfony-bundle">migration guide</a>.</p>
 </div>
 <p>Give each service an alias of its own:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">services</span><span class="p">:</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">app.protected_exp_header_checker</span><span class="p">:</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Jose\Component\Checker\ExpirationTimeChecker</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">        </span><span class="nt">arguments</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> $clock</span><span class="p">:</span><span class="w"> </span><span class="s">'@Psr\Clock\ClockInterface'</span><span class="p p-Indicator">,</span><span class="nt"> $protectedHeaderOnly</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="nt">tags</span><span class="p">:</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">'jose.checker.header'</span><span class="p p-Indicator">,</span><span class="nt"> alias</span><span class="p">:</span><span class="w"> </span><span class="s">'exp_protected'</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nt">jose</span><span class="p">:</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="nt">checkers</span><span class="p">:</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">        </span><span class="nt">headers</span><span class="p">:</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">            </span><span class="nt">api</span><span class="p">:</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">                </span><span class="nt">headers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'exp_protected'</span><span class="p p-Indicator">]</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">app.protected_exp_header_checker</span><span class="p">:</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Jose\Component\Checker\ExpirationTimeChecker</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">        </span><span class="nt">arguments</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> $clock</span><span class="p">:</span><span class="w"> </span><span class="s">'@Psr\Clock\ClockInterface'</span><span class="p p-Indicator">,</span><span class="nt"> $protectedHeaderOnly</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">        </span><span class="nt">tags</span><span class="p">:</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">'jose.checker.header'</span><span class="p p-Indicator">,</span><span class="nt"> alias</span><span class="p">:</span><span class="w"> </span><span class="s">'exp_protected'</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nt">jose</span><span class="p">:</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="nt">checkers</span><span class="p">:</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">        </span><span class="nt">headers</span><span class="p">:</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">            </span><span class="nt">api</span><span class="p">:</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">                </span><span class="nt">headers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'exp_protected'</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
 <p>To replace a service of the bundle instead, either:</p>
 <ul>
 <li>redefine it under its own id, the class name: the service definitions of the application replace those of the bundle. Your definition replaces the whole service, so give it the tags it needs;</li>
 <li>or <a href="https://symfony.com/doc/current/service_container/service_decoration.html">decorate it</a>: the factory then receives the decorator under the same alias.</li>
 </ul>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">services</span><span class="p">:</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">Jose\Component\Checker\ExpirationTimeChecker</span><span class="p">:</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="nt">arguments</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> $clock</span><span class="p">:</span><span class="w"> </span><span class="s">'@Psr\Clock\ClockInterface'</span><span class="p p-Indicator">,</span><span class="nt"> $protectedHeaderOnly</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">        </span><span class="nt">tags</span><span class="p">:</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">'jose.checker.claim'</span><span class="p p-Indicator">,</span><span class="nt"> alias</span><span class="p">:</span><span class="w"> </span><span class="s">'exp'</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">'jose.checker.header'</span><span class="p p-Indicator">,</span><span class="nt"> alias</span><span class="p">:</span><span class="w"> </span><span class="s">'exp'</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="nt">Jose\Component\Checker\ExpirationTimeChecker</span><span class="p">:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="nt">arguments</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> $clock</span><span class="p">:</span><span class="w"> </span><span class="s">'@Psr\Clock\ClockInterface'</span><span class="p p-Indicator">,</span><span class="nt"> $protectedHeaderOnly</span><span class="p">:</span><span class="w"> </span><span class="nv">true</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">        </span><span class="nt">tags</span><span class="p">:</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">'jose.checker.claim'</span><span class="p p-Indicator">,</span><span class="nt"> alias</span><span class="p">:</span><span class="w"> </span><span class="s">'exp'</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">'jose.checker.header'</span><span class="p p-Indicator">,</span><span class="nt"> alias</span><span class="p">:</span><span class="w"> </span><span class="s">'exp'</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 <h2 id="custom-tags">Custom tags<a class="headerlink" href="#custom-tags" title="Link to this section">&para;</a></h2>
 <p>You can add custom tags and attributes to the header and claim checker managers.</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">jose</span><span class="p">:</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="nt">checkers</span><span class="p">:</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="nt">claims</span><span class="p">:</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">            </span><span class="nt">checker1</span><span class="p">:</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">                </span><span class="nt">claims</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">...</span><span class="p p-Indicator">]</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">                </span><span class="nt">tags</span><span class="p">:</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">                    </span><span class="nt">tag_name1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">                    </span><span class="nt">tag_name2</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">attribute1</span><span class="p">:</span><span class="w"> </span><span class="s">'foo'</span><span class="p p-Indicator">}</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">jose</span><span class="p">:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nt">checkers</span><span class="p">:</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">        </span><span class="nt">claims</span><span class="p">:</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">            </span><span class="nt">checker1</span><span class="p">:</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">                </span><span class="nt">claims</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">...</span><span class="p p-Indicator">]</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">                </span><span class="nt">tags</span><span class="p">:</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">                    </span><span class="nt">tag_name1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">                    </span><span class="nt">tag_name2</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">attribute1</span><span class="p">:</span><span class="w"> </span><span class="s">'foo'</span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 
 
@@ -3444,7 +3478,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:23:33 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:01:13 UTC">December 25, 2026</span>
   </span>
 
     

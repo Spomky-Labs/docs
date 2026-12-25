@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-components/header-checker/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/the-components/header-checker/">
       
       
         <link rel="prev" href="../key-jwk-and-key-set-jwkset/key-set-management/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Header checker · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-components/header-checker/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/the-components/header-checker/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2971,6 +2971,8 @@
       
         
       
+        
+      
     
     
     
@@ -3207,6 +3209,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3359,7 +3389,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-components/header-checker.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/the-components/header-checker.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3419,13 +3449,16 @@
 </span></code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p>Since 4.3, the manager implements <code>HeaderCheckerManagerInterface</code>. Type-hint the interface rather than the concrete class: it is what the loaders expect, and it lets you decorate the manager. Extending <code>HeaderCheckerManager</code> is deprecated.</p>
+<p>The manager implements <code>HeaderCheckerManagerInterface</code>. Type-hint the interface rather than the concrete class: it is what the loaders expect, and it lets you decorate the manager. <code>HeaderCheckerManager</code> is a final class.</p>
 </div>
 <h3 id="one-checker-per-header-parameter">One checker per header parameter<a class="headerlink" href="#one-checker-per-header-parameter" title="Link to this section">&para;</a></h3>
-<p>A manager holds one checker per header parameter: when two checkers of the list cover the same parameter, the last one replaces the other, which never runs. The rules of the replaced checker are lost, a protected header requirement included: an <code>AudienceChecker('api', true)</code> followed by an <code>AudienceChecker('api')</code> accepts an unprotected <code>aud</code>.</p>
+<p>A manager holds one checker per header parameter. If two checkers of the list covered the same parameter, one of them would never run and its rules would be lost, a protected header requirement included: with an <code>AudienceChecker('api', true)</code> and an <code>AudienceChecker('api')</code>, an unprotected <code>aud</code> could be accepted. The constructor therefore refuses two different checkers of the same header parameter with an <code>InvalidArgumentException</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>The header parameter "aud" is given two checkers, "Jose\Component\Checker\AudienceChecker" and "Jose\Component\Checker\AudienceChecker", but a header checker manager takes a single checker per header parameter. Combine the rules of a header parameter in a single checker.
+</span></code></pre></div>
+<p>Combine the rules of a parameter in a single checker. The same checker instance listed twice is accepted.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Since 4.3, building a header checker manager with two different checkers of the same header parameter is deprecated, and it is not possible in 5.0. The last checker is still the one kept. Combine the rules of a parameter in a single checker. The same checker instance listed twice triggers nothing.</p>
+<p>4.x kept the last checker and triggered a deprecation notice. In 5.0, such a list throws when the manager is built. See the <a href="../../migration/from-v4.4-to-v5.0/#refused-by-default">migration guide</a>.</p>
 </div>
 <h2 id="provided-header-checker-objects">Provided header checker objects<a class="headerlink" href="#provided-header-checker-objects" title="Link to this section">&para;</a></h2>
 <p>The library provides several header checker classes you can instantiate and use at will. They are all located in the namespace <code>Jose\Component\Checker</code>.</p>
@@ -3449,7 +3482,7 @@
 </tr>
 <tr>
 <td>TypeChecker</td>
-<td><code>typ</code><br>Explicit typing, see <a href="#explicit-typing-with-the-typ-header">below</a>. Since 4.3.</td>
+<td><code>typ</code><br>Explicit typing, see <a href="#explicit-typing-with-the-typ-header">below</a></td>
 <td>No</td>
 </tr>
 <tr>
@@ -3497,24 +3530,24 @@
 <h2 id="explicit-typing-with-the-typ-header">Explicit typing with the <code>typ</code> header<a class="headerlink" href="#explicit-typing-with-the-typ-header" title="Link to this section">&para;</a></h2>
 <p>The <code>typ</code> header names the profile of the token: <code>at+jwt</code> for an OAuth 2.0 access token (<a href="https://www.rfc-editor.org/rfc/rfc9068.html">RFC 9068</a>), <code>dpop+jwt</code> for a DPoP proof (<a href="https://www.rfc-editor.org/rfc/rfc9449.html">RFC 9449</a>), <code>secevent+jwt</code> for a security event token (<a href="https://www.rfc-editor.org/rfc/rfc8417.html">RFC 8417</a>), <code>logout+jwt</code> for an OpenID Connect back-channel logout token, and so on. <a href="https://www.rfc-editor.org/rfc/rfc8725.html#section-3.11">RFC 8725 section 3.11</a> recommends that a verifier accepts only the profile it expects: a token issued for one purpose can then not be replayed for another one, even when it is signed by the same key.</p>
 <p>The <code>TypeChecker</code> implements this recommendation. It takes the accepted media type(s) and rejects any other value.</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\HeaderCheckerManager</span><span class="p">;</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\AlgorithmChecker</span><span class="p">;</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\TypeChecker</span><span class="p">;</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\JWSTokenSupport</span><span class="p">;</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="nv">$headerCheckerManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">HeaderCheckerManager</span><span class="p">(</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="p">[</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>        <span class="k">new</span> <span class="nx">AlgorithmChecker</span><span class="p">([</span><span class="s1">'ES256'</span><span class="p">],</span> <span class="k">true</span><span class="p">),</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>        <span class="k">new</span> <span class="nx">TypeChecker</span><span class="p">([</span><span class="s1">'at+jwt'</span><span class="p">]),</span> <span class="c1">// Or several types: ['at+jwt', 'dpop+jwt']</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="p">],</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="p">[</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>        <span class="k">new</span> <span class="nx">JWSTokenSupport</span><span class="p">(),</span>
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="p">]</span>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="p">);</span>
-</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="nv">$headerCheckerManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$jwt</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s1">'alg'</span><span class="p">,</span> <span class="s1">'typ'</span><span class="p">]);</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\HeaderCheckerManager</span><span class="p">;</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\AlgorithmChecker</span><span class="p">;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\TypeChecker</span><span class="p">;</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\JWSTokenSupport</span><span class="p">;</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nv">$headerCheckerManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">HeaderCheckerManager</span><span class="p">(</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="p">[</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>        <span class="k">new</span> <span class="nx">AlgorithmChecker</span><span class="p">([</span><span class="s1">'ES256'</span><span class="p">],</span> <span class="k">true</span><span class="p">),</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="k">new</span> <span class="nx">TypeChecker</span><span class="p">([</span><span class="s1">'at+jwt'</span><span class="p">]),</span> <span class="c1">// Or several types: ['at+jwt', 'dpop+jwt']</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="p">],</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    <span class="p">[</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>        <span class="k">new</span> <span class="nx">JWSTokenSupport</span><span class="p">(),</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    <span class="p">]</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="p">);</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="nv">$headerCheckerManager</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span><span class="nv">$jwt</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="p">[</span><span class="s1">'alg'</span><span class="p">,</span> <span class="s1">'typ'</span><span class="p">]);</span>
 </span></code></pre></div>
 <p>The comparison follows <a href="https://www.rfc-editor.org/rfc/rfc7515.html#section-4.1.9">RFC 7515 section 4.1.9</a>: media types are case-insensitive and the <code>application/</code> prefix is optional, so <code>at+jwt</code>, <code>AT+JWT</code> and <code>application/at+jwt</code> are the same type. You do not need to list the variants.</p>
 <div class="admonition warning">
@@ -3532,75 +3565,78 @@
 </ol>
 <h2 id="header-checker-manager-factory">Header checker manager factory<a class="headerlink" href="#header-checker-manager-factory" title="Link to this section">&para;</a></h2>
 <p>The Header Checker Manager Factory will help you create as many Header Checker Managers as you need to fit your application requirements.</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\HeaderCheckerManagerFactory</span><span class="p">;</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\AlgorithmChecker</span><span class="p">;</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\JWETokenSupport</span><span class="p">;</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\JWSTokenSupport</span><span class="p">;</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nv">$headerCheckerManagerFactory</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">HeaderCheckerManagerFactory</span><span class="p">();</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">add</span><span class="p">(</span><span class="s1">'signature_alg'</span><span class="p">,</span> <span class="k">new</span> <span class="nx">AlgorithmChecker</span><span class="p">([</span><span class="s1">'HS256'</span><span class="p">]));</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">add</span><span class="p">(</span><span class="s1">'key_encryption_alg'</span><span class="p">,</span> <span class="k">new</span> <span class="nx">AlgorithmChecker</span><span class="p">([</span><span class="s1">'RSA-OAEP-256'</span><span class="p">]));</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">addTokenTypeSupport</span><span class="p">(</span><span class="k">new</span> <span class="nx">JWSTokenSupport</span><span class="p">());</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">addTokenTypeSupport</span><span class="p">(</span><span class="k">new</span> <span class="nx">JWETokenSupport</span><span class="p">());</span>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nv">$headerCheckerManagerForSignatures</span> <span class="o">=</span> <span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span><span class="s1">'signature_alg'</span><span class="p">]);</span>
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="nv">$headerCheckerManagerForEncryption</span> <span class="o">=</span> <span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span><span class="s1">'key_encryption_alg'</span><span class="p">]);</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\HeaderCheckerManagerFactory</span><span class="p">;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\AlgorithmChecker</span><span class="p">;</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\JWETokenSupport</span><span class="p">;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\JWSTokenSupport</span><span class="p">;</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nv">$headerCheckerManagerFactory</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">HeaderCheckerManagerFactory</span><span class="p">();</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">add</span><span class="p">(</span><span class="s1">'signature_alg'</span><span class="p">,</span> <span class="k">new</span> <span class="nx">AlgorithmChecker</span><span class="p">([</span><span class="s1">'HS256'</span><span class="p">]));</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">add</span><span class="p">(</span><span class="s1">'key_encryption_alg'</span><span class="p">,</span> <span class="k">new</span> <span class="nx">AlgorithmChecker</span><span class="p">([</span><span class="s1">'RSA-OAEP-256'</span><span class="p">]));</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">addTokenTypeSupport</span><span class="p">(</span><span class="k">new</span> <span class="nx">JWSTokenSupport</span><span class="p">());</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">addTokenTypeSupport</span><span class="p">(</span><span class="k">new</span> <span class="nx">JWETokenSupport</span><span class="p">());</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="nv">$headerCheckerManagerForSignatures</span> <span class="o">=</span> <span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span><span class="s1">'signature_alg'</span><span class="p">]);</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="nv">$headerCheckerManagerForEncryption</span> <span class="o">=</span> <span class="nv">$headerCheckerManagerFactory</span><span class="o">-&gt;</span><span class="na">create</span><span class="p">([</span><span class="s1">'key_encryption_alg'</span><span class="p">]);</span>
 </span></code></pre></div>
 <h2 id="custom-header-checker">Custom header checker<a class="headerlink" href="#custom-header-checker" title="Link to this section">&para;</a></h2>
 <p>With the previous examples, we will only check the <code>alg</code> (algorithm) and <code>typ</code> (type) header parameters. But your application may use other header parameters e.g. <code>cty</code>, <code>kid</code>...</p>
 <p>If you need, you can create your own header checker. It must implement the interface <code>Jose\Component\Checker\HeaderChecker</code>. In the following example, we will check that the protected header parameter <code>custom</code> is an array with value <code>foo</code> or <code>bar</code>.</p>
-<div class="language-php highlight"><span class="filename">Acme\Checker\CustomChecker.php</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">namespace</span> <span class="nx">Acme\Checker</span><span class="p">;</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\HeaderChecker</span><span class="p">;</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\InvalidHeaderException</span><span class="p">;</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="k">final</span> <span class="k">class</span> <span class="nc">CustomChecker</span> <span class="k">implements</span> <span class="nx">HeaderChecker</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="p">{</span>
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">checkHeader</span><span class="p">(</span><span class="nv">$value</span><span class="p">)</span>
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="p">{</span>
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nb">is_array</span><span class="p">(</span><span class="nv">$value</span><span class="p">)</span> <span class="o">||</span> <span class="o">!</span><span class="nb">in_array</span><span class="p">(</span><span class="nv">$value</span><span class="p">,</span> <span class="p">[</span><span class="s1">'foo'</span><span class="p">,</span> <span class="s1">'bar'</span><span class="p">],</span> <span class="k">true</span><span class="p">))</span> <span class="p">{</span>
-</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">InvalidHeaderException</span><span class="p">(</span><span class="s1">'Invalid header "custom".'</span><span class="p">,</span> <span class="s1">'custom'</span><span class="p">,</span> <span class="nv">$value</span><span class="p">);</span>
-</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>        <span class="p">}</span>
-</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="p">}</span>
-</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
-</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>    <span class="c1">// This header parameter name.</span>
-</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">supportedHeader</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
-</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    <span class="p">{</span>
-</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>        <span class="k">return</span> <span class="s1">'custom'</span><span class="p">;</span>
-</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>    <span class="p">}</span>
-</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>
-</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>    <span class="c1">// This method indicates if this parameter must be in the protected header or not.</span>
-</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">protectedHeaderOnly</span><span class="p">()</span><span class="o">:</span> <span class="nx">bool</span>
-</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    <span class="p">{</span>
-</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>        <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
-</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>    <span class="p">}</span>
-</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="p">}</span>
+<div class="language-php highlight"><span class="filename">Acme\Checker\CustomChecker.php</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">namespace</span> <span class="nx">Acme\Checker</span><span class="p">;</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\HeaderChecker</span><span class="p">;</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\InvalidHeaderException</span><span class="p">;</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">final</span> <span class="k">class</span> <span class="nc">CustomChecker</span> <span class="k">implements</span> <span class="nx">HeaderChecker</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">{</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">checkHeader</span><span class="p">(</span><span class="nv">$value</span><span class="p">)</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="p">{</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nb">is_array</span><span class="p">(</span><span class="nv">$value</span><span class="p">)</span> <span class="o">||</span> <span class="o">!</span><span class="nb">in_array</span><span class="p">(</span><span class="nv">$value</span><span class="p">,</span> <span class="p">[</span><span class="s1">'foo'</span><span class="p">,</span> <span class="s1">'bar'</span><span class="p">],</span> <span class="k">true</span><span class="p">))</span> <span class="p">{</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">InvalidHeaderException</span><span class="p">(</span><span class="s1">'Invalid header "custom".'</span><span class="p">,</span> <span class="s1">'custom'</span><span class="p">,</span> <span class="nv">$value</span><span class="p">);</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>        <span class="p">}</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="p">}</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>    <span class="c1">// This header parameter name.</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">supportedHeader</span><span class="p">()</span><span class="o">:</span> <span class="nx">string</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="p">{</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>        <span class="k">return</span> <span class="s1">'custom'</span><span class="p">;</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>    <span class="p">}</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>    <span class="c1">// This method indicates if this parameter must be in the protected header or not.</span>
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">protectedHeaderOnly</span><span class="p">()</span><span class="o">:</span> <span class="nx">bool</span>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>    <span class="p">{</span>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>        <span class="k">return</span> <span class="k">true</span><span class="p">;</span>
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>    <span class="p">}</span>
+</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="p">}</span>
 </span></code></pre></div>
 <h2 id="custom-token-type-support">Custom token type support<a class="headerlink" href="#custom-token-type-support" title="Link to this section">&para;</a></h2>
 <p>A header checker manager reads the headers of a token through a <strong>token type support</strong>: <code>JWSTokenSupport</code> knows how to read a JWS, <code>JWETokenSupport</code> a JWE. If your application carries tokens in another shape, implement <code>Jose\Component\Checker\TokenTypeSupport</code> and register it with <code>addTokenTypeSupport()</code>, as the factory example above does.</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">supports</span><span class="p">(</span><span class="nx">JWT</span> <span class="nv">$jwt</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span><span class="p">;</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">retrieveTokenHeaders</span><span class="p">(</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="nx">JWT</span> <span class="nv">$jwt</span><span class="p">,</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="nx">int</span> <span class="nv">$index</span><span class="p">,</span>                 <span class="c1">// The signature or recipient index</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="k">array</span> <span class="o">&amp;</span><span class="nv">$protectedHeader</span><span class="p">,</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">array</span> <span class="o">&amp;</span><span class="nv">$unprotectedHeader</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">)</span><span class="o">:</span> <span class="nx">void</span><span class="p">;</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">supports</span><span class="p">(</span><span class="nx">JWT</span> <span class="nv">$jwt</span><span class="p">)</span><span class="o">:</span> <span class="nx">bool</span><span class="p">;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">retrieveTokenHeaders</span><span class="p">(</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="nx">JWT</span> <span class="nv">$jwt</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="nx">int</span> <span class="nv">$index</span>                  <span class="c1">// The signature or recipient index</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="p">)</span><span class="o">:</span> <span class="nx">TokenHeaders</span><span class="p">;</span>
 </span></code></pre></div>
 <p>The <code>$index</code> matters with the JSON General serialization mode, which allows several signatures or recipients. For a JWE, the unprotected header is the shared unprotected header merged with the header of the selected recipient.</p>
+<p><code>retrieveTokenHeaders()</code> returns a <code>Jose\Component\Checker\TokenHeaders</code> object carrying the two headers:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">use</span> <span class="nx">Jose\Component\Checker\TokenHeaders</span><span class="p">;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1">// In the token type support</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">return</span> <span class="k">new</span> <span class="nx">TokenHeaders</span><span class="p">(</span><span class="nv">$protectedHeader</span><span class="p">,</span> <span class="nv">$unprotectedHeader</span><span class="p">);</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="c1">// On the reading side</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="nv">$headers</span><span class="o">-&gt;</span><span class="na">getProtectedHeader</span><span class="p">();</span>   <span class="c1">// array</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="nv">$headers</span><span class="o">-&gt;</span><span class="na">getUnprotectedHeader</span><span class="p">();</span> <span class="c1">// array</span>
+</span></code></pre></div>
+<p>A support given a token it does not handle returns <code>new TokenHeaders()</code>, which carries two empty headers.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code>retrieveTokenHeaders()</code> is the last public interface of the library built on output parameters. In 5.0 it returns a <code>Jose\Component\Checker\TokenHeaders</code> object and the two <code>array &amp;$header</code> parameters are removed:</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">retrieveTokenHeaders</span><span class="p">(</span><span class="nx">JWT</span> <span class="nv">$jwt</span><span class="p">,</span> <span class="nx">int</span> <span class="nv">$index</span><span class="p">)</span><span class="o">:</span> <span class="nx">TokenHeaders</span><span class="p">;</span>
-</span></code></pre></div>
-<p>Nothing changes in 4.3 (the interface is untouched) but the object already ships, so an implementation can be prepared today:</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">return</span> <span class="k">new</span> <span class="nx">TokenHeaders</span><span class="p">(</span><span class="nv">$protectedHeader</span><span class="p">,</span> <span class="nv">$unprotectedHeader</span><span class="p">);</span>
-</span></code></pre></div>
-<p>A support given a token it does not handle returns an object carrying two empty headers, which is what it does today by leaving the two output parameters untouched.</p>
+<p>In 4.x, <code>retrieveTokenHeaders()</code> wrote the two headers into two <code>array &amp;$header</code> arguments and returned <code>void</code>. An implementation of 4.x returns a <code>TokenHeaders</code> in 5.0 and drops those arguments. See the <a href="../../migration/from-v4.4-to-v5.0/#changed-contracts">migration guide</a>.</p>
 </div>
 
 
@@ -3622,7 +3658,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:32:00 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:01:13 UTC">December 25, 2026</span>
   </span>
 
     

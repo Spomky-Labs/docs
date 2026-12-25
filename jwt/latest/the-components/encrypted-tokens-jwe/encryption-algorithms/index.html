@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-components/encrypted-tokens-jwe/encryption-algorithms/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/the-components/encrypted-tokens-jwe/encryption-algorithms/">
       
       
         <link rel="prev" href="../">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Encryption algorithms · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-components/encrypted-tokens-jwe/encryption-algorithms/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/the-components/encrypted-tokens-jwe/encryption-algorithms/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -3084,6 +3084,8 @@
       
         
       
+        
+      
     
     
     
@@ -3307,6 +3309,34 @@
     
   
     From v4.3 to v4.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
   
 
     
@@ -3583,7 +3613,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-components/encrypted-tokens-jwe/encryption-algorithms.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/the-components/encrypted-tokens-jwe/encryption-algorithms.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3666,7 +3696,7 @@
 </table>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p>Since 4.3, the AES-CBC-HMAC algorithms compute the authentication tag of a token that has an AAD as RFC 7518 requires. Tokens of that kind issued by 4.3 cannot be decrypted by earlier versions. See <a href="../../../advanced-topics/encrypted-tokens/additional-authentication-data-aad/#aes-cbc-hmac-tokens-with-an-aad">AES-CBC-HMAC tokens with an AAD</a>.</p>
+<p>The AES-CBC-HMAC algorithms compute the authentication tag of a token that has an AAD as RFC 7518 requires. A token of that kind built by a version older than 4.3 is not decrypted. See <a href="../../../advanced-topics/encrypted-tokens/additional-authentication-data-aad/#aes-cbc-hmac-tokens-with-an-aad">AES-CBC-HMAC tokens with an AAD</a>.</p>
 </div>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
@@ -3674,23 +3704,23 @@
 <p>The algorithms <code>ECDH-ES*</code> are not recommended unless used with the <code>OKP</code> key type.</p>
 </div>
 <h3 id="the-rsa1_5-algorithm">The <code>RSA1_5</code> algorithm<a class="headerlink" href="#the-rsa1_5-algorithm" title="Link to this section">&para;</a></h3>
-<p>Since 4.3, <code>RSA1_5</code> lives in its own package, so that enabling an algorithm whose padding is vulnerable to the Bleichenbacher adaptive chosen-ciphertext attack is an explicit and auditable decision:</p>
+<p><code>RSA1_5</code> lives in its own package, so that enabling an algorithm whose padding is vulnerable to the Bleichenbacher adaptive chosen-ciphertext attack is an explicit and auditable decision:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>composer<span class="w"> </span>require<span class="w"> </span>web-token/jwt-rsa15
 </span></code></pre></div>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">use</span> <span class="nx">Jose\Rsa15\KeyEncryption\RSA15</span><span class="p">;</span>
 </span></code></pre></div>
+<p><code>Jose\Rsa15\KeyEncryption\RSA15</code> is a final class: implement <code>KeyEncryption</code> instead of extending it. In the Symfony Bundle, the configuration alias is <code>RSA1_5</code>, and the algorithm is available once the package is installed.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code>Jose\Component\Encryption\Algorithm\KeyEncryption\RSA15</code> still works (it is an empty subclass of the new class) but it is deprecated since 4.3 and removed in 5.0. In the Symfony Bundle, the configuration alias is unchanged: <code>RSA1_5</code> still names the algorithm.</p>
-<p><code>Jose\Rsa15\KeyEncryption\RSA15</code> becomes <code>final</code> in 5.0 and carries a <code>@final</code> annotation since 4.4: implement <code>KeyEncryption</code> instead of extending it.</p>
+<p>4.x kept <code>Jose\Component\Encryption\Algorithm\KeyEncryption\RSA15</code> in the library, as an empty subclass of the class above, and the library required <code>web-token/jwt-rsa15</code>. 5.0 removed that class, and the library only suggests the package: require it explicitly and import <code>Jose\Rsa15\KeyEncryption\RSA15</code>. See the <a href="../../../migration/from-v4.4-to-v5.0/#algorithms">migration guide</a>.</p>
 </div>
 <h3 id="curves-supported-by-the-key-agreement-algorithms">Curves supported by the key agreement algorithms<a class="headerlink" href="#curves-supported-by-the-key-agreement-algorithms" title="Link to this section">&para;</a></h3>
 <p>The <code>ECDH-ES*</code> and <code>ECDH-SS*</code> algorithms accept:</p>
 <ul>
 <li><code>EC</code> keys using the <code>P-256</code>, <code>P-384</code>, <code>P-521</code>, <code>BP-256</code>, <code>BP-384</code> or <code>BP-512</code> curve,</li>
-<li><code>OKP</code> keys using the <code>X25519</code> curve (SODIUM extension, or OpenSSL on PHP 8.4+) or the <code>X448</code> curve (PHP 8.4+ is required, OpenSSL; since 4.3).</li>
+<li><code>OKP</code> keys using the <code>X25519</code> curve (OpenSSL or SODIUM extension) or the <code>X448</code> curve (OpenSSL extension).</li>
 </ul>
 <p>The <code>BP-*</code> curves are the Brainpool curves. They are part of the core library and do not require the experimental package. Please read the <a href="../../key-jwk-and-key-set-jwkset/key-management/#elliptic-curve-key-pair">warning about their interoperability</a> before using them.</p>
 <h2 id="key-requirements">Key requirements<a class="headerlink" href="#key-requirements" title="Link to this section">&para;</a></h2>
@@ -3720,52 +3750,57 @@
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nv">$jwk</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">JWKFactory</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">oct</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="p">[</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'A256CBC-HS512'</span><span class="p">,</span> <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'enc'</span><span class="p">]);</span>
 </span></code></pre></div>
-<ul>
-<li>Since 4.2.6, a shorter key is refused: <code>build()</code> throws <code>Invalid CEK size</code>, and the decrypter does not decrypt with it.</li>
-<li>Since 4.3, a longer key is deprecated, to build and to decrypt, and 5.0 refuses it. Only its first bytes are used, as many as the CEK has: replace the key with them, and the tokens already issued still decrypt.</li>
-</ul>
+<p>A key of any other size is refused: <code>build()</code> throws an <code>InvalidArgumentException</code> (<code>Invalid CEK size</code>), and the decrypter does not decrypt with it.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Since 4.3, building or decrypting a <code>dir</code> JWE that has neither a protected header nor an AAD is deprecated, and 5.0 refuses it. Such a token only exists in the JSON serializations, with <code>alg</code> and <code>enc</code> in the per-recipient header. Its content is then encrypted with an empty AAD, as AES-GCM key wrapping encrypts a key, so under a key used for both, one can pass for the other. Put <code>alg</code> and <code>enc</code> in the shared protected header; an <code>alg</code> member on each key also keeps it to one algorithm. Compact tokens always have a protected header.</p>
+<p>4.x used the first bytes of a longer key, as many as the CEK has, with a deprecation notice. 5.0 refuses it: replace the key with these first bytes, and the tokens already issued still decrypt. See the <a href="../../../migration/from-v4.4-to-v5.0/#refused-by-default">migration guide</a>.</p>
+</div>
+<p>A <code>dir</code> JWE that has neither a protected header nor an AAD is refused. Such a token only exists in the JSON serializations, with <code>alg</code> and <code>enc</code> in the per-recipient header. Its content would be encrypted with an empty AAD, as AES-GCM key wrapping encrypts a key, so under a key used for both, one could pass for the other. <code>build()</code> throws an <code>InvalidArgumentException</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>A "dir" JWE must have a protected header or additional authenticated data: set "alg" and "enc" in the shared protected header.
+</span></code></pre></div>
+<p>The decrypter does not decrypt such a token with any key. Put <code>alg</code> and <code>enc</code> in the shared protected header; an <code>alg</code> member on each key also keeps it to one algorithm. Compact tokens always have a protected header.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>4.x built and decrypted such a token with a deprecation notice. See the <a href="../../../migration/from-v4.4-to-v5.0/#refused-by-default">migration guide</a>.</p>
 </div>
 <h3 id="encrypted-key-of-the-direct-modes">Encrypted key of the direct modes<a class="headerlink" href="#encrypted-key-of-the-direct-modes" title="Link to this section">&para;</a></h3>
-<p><code>dir</code>, <code>ECDH-ES</code> and <code>ECDH-SS</code> transport no key: the encrypted key of the token is empty. Since 4.2.6, the decrypter refuses a token of these modes whose encrypted key is not empty. In the JSON serializations, an <code>encrypted_key</code> member set to <code>""</code> is still accepted. The tokens built by the library always leave it empty.</p>
+<p><code>dir</code>, <code>ECDH-ES</code> and <code>ECDH-SS</code> transport no key: the encrypted key of the token is empty. The decrypter refuses a token of these modes whose encrypted key is not empty. In the JSON serializations, an <code>encrypted_key</code> member set to <code>""</code> is still accepted. The tokens built by the library always leave it empty.</p>
 <h3 id="aes-key-wrapping-keys">AES key wrapping keys<a class="headerlink" href="#aes-key-wrapping-keys" title="Link to this section">&para;</a></h3>
 <p><code>A128KW</code>, <code>A192KW</code>, <code>A256KW</code>, <code>A128GCMKW</code>, <code>A192GCMKW</code> and <code>A256GCMKW</code> need an <code>oct</code> key of exactly 128, 192 or 256 bits, as their name says. Generate it at random; never build it from a text secret or from an environment variable that may be empty:</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">use</span> <span class="nx">Jose\Component\KeyManagement\JWKFactory</span><span class="p">;</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nv">$jwk</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">JWKFactory</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">oct</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="p">[</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'A256KW'</span><span class="p">,</span> <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'enc'</span><span class="p">]);</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">use</span> <span class="nx">Jose\Component\KeyManagement\JWKFactory</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nv">$jwk</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">JWKFactory</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">oct</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="p">[</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'A256KW'</span><span class="p">,</span> <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'enc'</span><span class="p">]);</span>
 </span></code></pre></div>
-<ul>
-<li>Since 4.2.6, a shorter key, an empty one included, is refused with <code>Invalid key length.</code>, to wrap and to unwrap.</li>
-<li>Since 4.3, a longer key is deprecated, and 5.0 refuses it. Only its first 16, 24 or 32 bytes are used: replace the key with them, and the tokens already issued still decrypt.</li>
-</ul>
+<p>A key of any other size, an empty one included, is refused with an <code>InvalidKeyException</code> (<code>Invalid key length.</code>), to wrap and to unwrap.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>4.x used the first 16, 24 or 32 bytes of a longer key, with a deprecation notice. 5.0 refuses it: replace the key with these first bytes, and the tokens already issued still decrypt. See the <a href="../../../migration/from-v4.4-to-v5.0/#refused-by-default">migration guide</a>.</p>
+</div>
 <p>The same goes for the experimental <code>A128CTR</code>, <code>A192CTR</code> and <code>A256CTR</code> (128, 192 and 256 bits) and <code>chacha20-poly1305</code> (256 bits) key encryption algorithms.</p>
-<p>Since 4.3, the decrypter also checks the size of a wrapped key before unwrapping it, and rejects any other size with <code>Invalid encrypted key size</code>:</p>
+<p>The decrypter also checks the size of a wrapped key before unwrapping it, and rejects any other size with <code>Invalid encrypted key size</code>:</p>
 <ul>
 <li>AES Key Wrap (<code>A*KW</code>, <code>PBES2-*</code> and <code>ECDH-*+A*KW</code>) adds 64 bits: the encrypted key must have the CEK size plus 64 bits;</li>
 <li>AES-GCM key wrapping (<code>A*GCMKW</code>) adds nothing, because its tag is the <code>tag</code> header parameter: the encrypted key must have the CEK size.</li>
 </ul>
 <h3 id="rsa-keys">RSA keys<a class="headerlink" href="#rsa-keys" title="Link to this section">&para;</a></h3>
-<p>Since 4.2.6, every RSA algorithm, the signature ones included, refuses a key beyond the limits of OpenSSL:</p>
+<p>Every RSA algorithm, the signature ones included, refuses a key beyond the limits of OpenSSL:</p>
 <ul>
 <li>a modulus longer than 16384 bits;</li>
 <li>a public exponent longer than the modulus;</li>
 <li>a public exponent longer than 64 bits when the modulus is longer than 3072 bits.</li>
 </ul>
 <p>Every key that OpenSSL accepts is still accepted. Use keys of 2048 bits at least.</p>
-<p>Since 4.2.6, <code>RSA-OAEP</code> and <code>RSA-OAEP-256</code> handle a single RSA block, as RFC 7518 requires:</p>
+<p><code>RSA-OAEP</code> and <code>RSA-OAEP-256</code> handle a single RSA block, as RFC 7518 requires:</p>
 <ul>
 <li>the CEK must fit in one block. With a key shorter than 2048 bits it may not: <code>RSA-OAEP-256</code> with a 1024-bit key and <code>A256CBC-HS512</code> throws <code>Message too long</code>;</li>
-<li>an encrypted key longer than the modulus is refused;</li>
-<li>since 4.3, an encrypted key shorter than the modulus is deprecated: it is still decrypted, and 5.0 refuses it. Conforming senders always produce an encrypted key as long as the modulus.</li>
+<li>an encrypted key longer or shorter than the modulus is refused (<code>Unable to decrypt</code>). Conforming senders always produce an encrypted key as long as the modulus. 4.x decrypted a shorter one with a deprecation notice.</li>
 </ul>
-<p>Since 4.3, the RSA public key operation, which encrypts with <code>RSA-OAEP</code>, <code>RSA-OAEP-256</code> and <code>RSA1_5</code>, is computed by OpenSSL: its cost no longer depends on the GMP or BCMath extension. Decryption is still computed in PHP, where GMP remains recommended.</p>
+<p>The RSA public key operation, which encrypts with <code>RSA-OAEP</code>, <code>RSA-OAEP-256</code> and <code>RSA1_5</code>, is computed by OpenSSL: its cost does not depend on the GMP or BCMath extension. Decryption is computed in PHP, where GMP remains recommended.</p>
 <h3 id="ephemeral-public-key-epk">Ephemeral public key (<code>epk</code>)<a class="headerlink" href="#ephemeral-public-key-epk" title="Link to this section">&para;</a></h3>
-<p>With <code>ECDH-ES</code> and its <code>+A*KW</code> variants, the token carries the ephemeral public key of the sender in its <code>epk</code> header parameter. That key must be a point of the curve of the recipient key, with coordinates no longer than the size of the curve; otherwise the token is refused with <code>Unable to derive the key</code>. Since 4.2.6, these checks come before any costly computation, with or without the GMP extension.</p>
-<p>Since 4.2.6, <code>ECDH-SS</code> refuses the same way a sender key on another curve than the recipient key.</p>
+<p>With <code>ECDH-ES</code> and its <code>+A*KW</code> variants, the token carries the ephemeral public key of the sender in its <code>epk</code> header parameter. That key must be a point of the curve of the recipient key, with coordinates no longer than the size of the curve; otherwise the token is refused with <code>Unable to derive the key</code>. These checks come before any costly computation, with or without the GMP extension.</p>
+<p><code>ECDH-SS</code> refuses the same way a sender key on another curve than the recipient key.</p>
 <h3 id="key-operations-key_ops">Key operations (<code>key_ops</code>)<a class="headerlink" href="#key-operations-key_ops" title="Link to this section">&para;</a></h3>
-<p>When a key has a <code>key_ops</code> parameter, it must allow the operation the key is used for. Since 4.3, the operations are read according to the key management mode:</p>
+<p>When a key has a <code>key_ops</code> parameter, it must allow the operation the key is used for. The operations are read according to the key management mode:</p>
 <table>
 <thead>
 <tr>
@@ -3793,8 +3828,8 @@
 </tbody>
 </table>
 <ul>
-<li>With <code>dir</code>, the key encrypts the content. A key that only allows <code>wrapKey</code> or <code>deriveKey</code> to build, or <code>unwrapKey</code> or <code>deriveBits</code> to decrypt, still works but is deprecated, and 5.0 refuses it: add <code>encrypt</code> and <code>decrypt</code> to such keys, or remove their <code>key_ops</code> parameter.</li>
-<li>The key agreement algorithms accept both <code>deriveKey</code> and <code>deriveBits</code>, to build and to decrypt, as WebCrypto exports an ECDH key with either. Before 4.3, <code>deriveBits</code> only allowed decrypting and <code>deriveKey</code> only allowed building.</li>
+<li>With <code>dir</code>, the key encrypts the content. A key that only allows <code>wrapKey</code> or <code>deriveKey</code> to build, or <code>unwrapKey</code> or <code>deriveBits</code> to decrypt, is refused (<code>Key cannot be used to encrypt the content: its "key_ops" parameter does not contain "encrypt".</code>): add <code>encrypt</code> and <code>decrypt</code> to such keys, or remove their <code>key_ops</code> parameter. 4.x used such a key with a deprecation notice.</li>
+<li>The key agreement algorithms accept both <code>deriveKey</code> and <code>deriveBits</code>, to build and to decrypt, as WebCrypto exports an ECDH key with either.</li>
 </ul>
 <p>Keys without <code>key_ops</code> are not concerned.</p>
 <h2 id="experimental-algorithms">Experimental algorithms<a class="headerlink" href="#experimental-algorithms" title="Link to this section">&para;</a></h2>
@@ -3838,19 +3873,21 @@
 </tbody>
 </table>
 <h2 id="how-to-use">How to use<a class="headerlink" href="#how-to-use" title="Link to this section">&para;</a></h2>
-<p>These algorithms have to be used with the <a href="../../algorithm-management-jwa/">Algorithm Manager</a>.</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\AlgorithmManager</span><span class="p">;</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\A128KW</span><span class="p">;</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\PBES2HS256A128KW</span><span class="p">;</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\ContentEncryption\A128CBCHS256</span><span class="p">;</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="k">new</span> <span class="nx">A128KW</span><span class="p">(),</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">new</span> <span class="nx">PBES2HS256A128KW</span><span class="p">(),</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>    <span class="k">new</span> <span class="nx">A128CBCHS256</span><span class="p">(),</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">]);</span>
+<p>These algorithms have to be used with the <a href="../../algorithm-management-jwa/">Algorithm Manager</a>. The JWE builder and decrypter take two managers: one for the key encryption algorithms, one for the content encryption algorithms.</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\AlgorithmManager</span><span class="p">;</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\A128KW</span><span class="p">;</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\PBES2HS256A128KW</span><span class="p">;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\ContentEncryption\A128CBCHS256</span><span class="p">;</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nv">$keyEncryptionAlgorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="k">new</span> <span class="nx">A128KW</span><span class="p">(),</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="k">new</span> <span class="nx">PBES2HS256A128KW</span><span class="p">(),</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="p">]);</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="nv">$contentEncryptionAlgorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    <span class="k">new</span> <span class="nx">A128CBCHS256</span><span class="p">(),</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="p">]);</span>
 </span></code></pre></div>
 <p>By default, <code>PBES2*</code> algorithms use the following parameter values:</p>
 <ul>
@@ -3859,30 +3896,30 @@
 </ul>
 <p>You may need to use other values. This can be done during the instantiation of the algorithm:</p>
 <p>Example with 16 bytes (128 bits) salt and 1024 counts:</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\AlgorithmManager</span><span class="p">;</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\PBES2HS256A128KW</span><span class="p">;</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    <span class="k">new</span> <span class="nx">PBES2HS256A128KW</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">1024</span><span class="p">),</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">]);</span>
-</span></code></pre></div>
-<h3 id="the-iteration-count-cap-of-pbes2">The iteration count cap of PBES2<a class="headerlink" href="#the-iteration-count-cap-of-pbes2" title="Link to this section">&para;</a></h3>
-<p>The sender of a token chooses its iteration count, the <code>p2c</code> header parameter, and the decrypter derives each password it tries with that count. The third argument of the constructor, <code>max_count</code>, is the highest count accepted when decrypting: 1,000,000 by default. A token above it is rejected before any derivation.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\AlgorithmManager</span><span class="p">;</span>
 </span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\PBES2HS256A128KW</span><span class="p">;</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">new</span> <span class="nx">PBES2HS256A128KW</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">600</span><span class="nx">_000</span><span class="p">,</span> <span class="mi">1</span><span class="nx">_200_000</span><span class="p">),</span> <span class="c1">// salt size, count, max_count</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="k">new</span> <span class="nx">PBES2HS256A128KW</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">1024</span><span class="p">),</span>
 </span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">]);</span>
+</span></code></pre></div>
+<h3 id="the-iteration-count-cap-of-pbes2">The iteration count cap of PBES2<a class="headerlink" href="#the-iteration-count-cap-of-pbes2" title="Link to this section">&para;</a></h3>
+<p>The sender of a token chooses its iteration count, the <code>p2c</code> header parameter, and the decrypter derives each password it tries with that count. The third argument of the constructor, <code>max_count</code>, is the highest count accepted when decrypting: 1,000,000 by default. A token above it is rejected before any derivation.</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\AlgorithmManager</span><span class="p">;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\KeyEncryption\PBES2HS256A128KW</span><span class="p">;</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="k">new</span> <span class="nx">PBES2HS256A128KW</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">600</span><span class="nx">_000</span><span class="p">,</span> <span class="mi">1</span><span class="nx">_200_000</span><span class="p">),</span> <span class="c1">// salt size, count, max_count</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="p">]);</span>
 </span></code></pre></div>
 <p>The cap bounds what one token may cost, so it is shared:</p>
 <ul>
-<li><strong>between the recipients of a token</strong>, since 4.2.6: in a token with N recipients, each one may request at most <code>max_count / N</code> iterations. See <a href="../jwe-loading/#maximum-number-of-recipients">Maximum number of recipients</a>.</li>
-<li><strong>between the passwords tried for a recipient</strong>, since 4.3. The decrypter tries the keys of the key set one after the other, and each password costs one derivation at the count of the token: a token at the cap, decrypted with a key set holding 8 passwords, costs 8 derivations at the cap. Deriving more iterations in total than the share of the recipient is deprecated. From 5.0, the keys beyond the share are not tried. Only the keys that are derived count: keys of another type are left out, and so are keys whose <code>alg</code>, <code>use</code> or <code>key_ops</code> excludes the algorithm.</li>
+<li><strong>between the recipients of a token</strong>: in a token with N recipients, each one may request at most <code>max_count / N</code> iterations. See <a href="../jwe-loading/#maximum-number-of-recipients">Maximum number of recipients</a>.</li>
+<li><strong>between the passwords tried for a recipient</strong>. The decrypter tries the keys of the key set one after the other, and each password costs one derivation at the count of the token: a token at the cap, decrypted with a key set holding 8 passwords, would cost 8 derivations at the cap. The passwords tried for a recipient share its part of the cap, and the keys beyond that share are not tried. Only the keys that are derived count: keys of another type are left out, and so are keys whose <code>alg</code>, <code>use</code> or <code>key_ops</code> excludes the algorithm. 4.x tried them all, with a deprecation notice beyond the share.</li>
 </ul>
 <p>To size the cap, multiply the count of the tokens you receive by the number of passwords they may have to go through. With the default count (4,096) and the default cap, 244 passwords can be tried. With 600,000 iterations and two passwords in rotation, set <code>max_count</code> to 1,200,000. Otherwise, put the current password first in the key set: a token encrypted for it is decrypted by the first derivation and triggers nothing.</p>
 
@@ -3905,7 +3942,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:32:00 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:01:13 UTC">December 25, 2026</span>
   </span>
 
     

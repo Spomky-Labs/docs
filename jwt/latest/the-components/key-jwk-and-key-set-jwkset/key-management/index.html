@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-components/key-jwk-and-key-set-jwkset/key-management/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/the-components/key-jwk-and-key-set-jwkset/key-management/">
       
       
         <link rel="prev" href="../">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Key (JWK) · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-components/key-jwk-and-key-set-jwkset/key-management/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/the-components/key-jwk-and-key-set-jwkset/key-management/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -3028,6 +3028,8 @@
       
         
       
+        
+      
     
     
     
@@ -3264,6 +3266,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3471,7 +3501,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-components/key-jwk-and-key-set-jwkset/key-management.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/the-components/key-jwk-and-key-set-jwkset/key-management.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3483,12 +3513,13 @@
 <p>You can create a JWK object using two methods:</p>
 <ul>
 <li><code>new JWK(array $values)</code>: creates a JWK using direct values.</li>
-<li><code>JWK::createFromJson(string $json)</code>: creates a JWK from a JSON string.</li>
+<li><code>JWK::createFromJson(string $json, bool $unbounded = false)</code>: creates a JWK from a JSON string.</li>
 </ul>
+<p><code>createFromJson()</code> refuses a document of more than 4,096 JSON values with a <code>JsonBoundExceededException</code> (<code>The JSON document holds more JSON values than the 4096 that are decoded.</code>), the bound the serializers apply to a token. Pass <code>true</code> as the second argument to decode a larger document you trust, such as one from your own configuration.</p>
 <p>Below are all methods available for a JWK object. The variable <code>$jwk</code> is a valid JWK object.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Please note a JWK object is an immutable object. If you change a value using a setter, it will return a new object.</p>
+<p>A JWK object is immutable: <code>JWK</code> is a <code>final readonly</code> class, and the methods that derive a key, such as <code>toPublic()</code>, return a new object.</p>
 </div>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1">// Check if the key has a parameter.</span>
@@ -3532,10 +3563,6 @@
 </span></code></pre></div>
 <p>The <code>&lt;hash-alg&gt;</code> component is a name from the IANA <a href="https://www.iana.org/assignments/named-information/named-information.xhtml">Named Information Hash Algorithm</a> registry, not the name PHP gives to the function: <code>sha-256</code> and not <code>sha256</code>. The supported names are <code>sha-256</code>, <code>sha-384</code>, <code>sha-512</code>, <code>sha3-224</code>, <code>sha3-256</code>, <code>sha3-384</code> and <code>sha3-512</code>; any other name (<code>md5</code>, the truncated <code>sha-256-128</code>, a PHP name) is refused with an <code>UnsupportedAlgorithmException</code>.</p>
 <p>On the verifier side, a key set <a href="../key-set-management/#lookup-by-thumbprint-uri">can be searched by thumbprint URI</a>.</p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>Available since 4.3.</p>
-</div>
 <h2 id="typed-accessors">Typed accessors<a class="headerlink" href="#typed-accessors" title="Link to this section">&para;</a></h2>
 <p><code>get()</code> returns an undeclared <code>mixed</code> and throws when the parameter is absent, so reading a parameter meant writing the same three steps every time: <code>has()</code>, <code>get()</code>, then a type assertion. The typed accessors do it for you:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -3553,13 +3580,9 @@
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="c1">// Read any parameter without throwing when it is absent.</span>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">find</span><span class="p">(</span><span class="s1">'kid'</span><span class="p">);</span>      <span class="c1">// mixed|null</span>
 </span></code></pre></div>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>These accessors are available since 4.3.</p>
-</div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code>JWK</code> becomes <code>final readonly</code> in 5.0, and extending it raises a deprecation notice since 4.3. A key is a value object: it carries no behaviour to change, and the state a subclass adds to it cannot survive the constructor becoming the only way to populate it. Build the key with its constructor and keep your own state in the object that uses it:</p>
+<p><code>JWK</code> is a <code>final readonly</code> class: it cannot be extended. A key is a value object, built by its constructor and carrying no behaviour to change. Keep your own state in the object that uses the key:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">final</span> <span class="k">readonly</span> <span class="k">class</span> <span class="nc">ManagedKey</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="p">{</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
@@ -3585,7 +3608,7 @@
 <p class="admonition-title">Info</p>
 <p>The <code>none</code> algorithm needs a key of type <code>none</code>. This is a specific key type that must only be used with this algorithm.</p>
 </div>
-<p>The factory is a service implementing <code>JWKFactoryInterface</code>. Inject it where you need to build keys. The Symfony Bundle autowires it, and a decorator can be put in its place to audit, cache or delegate the generation to a hardware backed implementation:</p>
+<p>The factory is a service implementing <code>JWKFactoryInterface</code>. Inject it where you need to build keys. The Symfony Bundle autowires it, and a decorator can be put in its place to audit, cache or delegate the generation to a hardware backed implementation. <code>JWKFactory</code> itself is a <code>final readonly</code> class: decorate the interface rather than extending it.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">use</span> <span class="nx">Jose\Component\KeyManagement\JWKFactory</span><span class="p">;</span>
@@ -3599,7 +3622,7 @@
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Until 4.2, the factory was a set of static methods: <code>JWKFactory::createRSAKey()</code>, <code>JWKFactory::createFromKeyFile()</code>… They still work, but are deprecated since 4.3 and removed in 5.0. The instance methods drop the <code>create</code> prefix: see the <a href="../../../migration/from-v4.2-to-v4.3/#the-key-factory-is-an-injectable-service">migration guide</a> for the full correspondence table.</p>
+<p>The static methods of 4.x, <code>JWKFactory::createRSAKey()</code>, <code>JWKFactory::createFromKeyFile()</code>…, are removed in 5.0. Each one is an instance method without the <code>create</code> prefix: <code>rsa()</code>, <code>fromKeyFile()</code>… See the <a href="../../../migration/from-v4.4-to-v5.0/#key-management">migration guide</a> for the full correspondence table.</p>
 </div>
 <h3 id="octet-string">Octet string<a class="headerlink" href="#octet-string" title="Link to this section">&para;</a></h3>
 <p>The following example will show you how to create an <code>oct</code> key.</p>
@@ -3663,10 +3686,10 @@
 </span></code></pre></div>
 <p>The supported curves are:</p>
 <ul>
-<li><code>Ed25519</code> and <code>Ed448</code> for signature/verification only (<code>Ed25519</code> and <code>Ed448</code> algorithms; <code>EdDSA</code> for <code>Ed25519</code>),</li>
+<li><code>Ed25519</code> and <code>Ed448</code> for signature/verification only (<code>Ed25519</code> and <code>Ed448</code> algorithms; <code>EdDSA</code>, which only verifies, for <code>Ed25519</code>),</li>
 <li><code>X25519</code> and <code>X448</code> for encryption/decryption only (<code>ECDH-ES*</code> and <code>ECDH-SS*</code> algorithms).</li>
 </ul>
-<p><code>Ed25519</code> and <code>X25519</code> keys are generated with the <code>sodium</code> extension when it is loaded and with OpenSSL otherwise; <code>Ed448</code> and <code>X448</code> with OpenSSL only. The OpenSSL paths need PHP 8.4 or later: on PHP 8.2 and 8.3, <code>sodium</code> is required and the <code>448</code> curves are not available.</p>
+<p><code>Ed25519</code> and <code>X25519</code> keys are generated with the <code>sodium</code> extension when it is loaded and with OpenSSL otherwise; <code>Ed448</code> and <code>X448</code> with OpenSSL only.</p>
 <h4 id="algorithm-key-pair-ml-dsa">Algorithm key pair (ML-DSA)<a class="headerlink" href="#algorithm-key-pair-ml-dsa" title="Link to this section">&para;</a></h4>
 <p>The <code>AKP</code> key type of <a href="https://www.rfc-editor.org/rfc/rfc9964.html">RFC 9964</a> holds the post-quantum ML-DSA keys. <code>alg</code> names the parameter set and is required; <code>pub</code> is the encoded public key; <code>priv</code> is the 32-byte seed of FIPS 204, the only private key representation the RFC allows.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -3681,7 +3704,7 @@
 <p>The key loader reads the PEM forms of <a href="https://www.rfc-editor.org/rfc/rfc9881.html">RFC 9881</a>: a <code>SubjectPublicKeyInfo</code>, loaded on every platform, and a <code>PrivateKeyInfo</code> holding the seed (the <code>seed</code> or <code>both</code> choice of the <code>ML-DSA-PrivateKey</code>; the <code>expandedKey</code> alone is refused, as RFC 9964 does), which needs the platform requirement to derive <code>pub</code>. A certificate holding an ML-DSA key is loaded on every platform too. A certificate <em>signed</em> with ML-DSA is not: <code>spomky-labs/pki-framework</code> does not know the ML-DSA signature algorithm identifiers yet.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>The <code>both</code> choice is the untagged sequence of the seed and the expanded key that <code>openssl genpkey</code> writes by default, read since 4.3.2. 4.3.0 and 4.3.1 expected it under a context-specific tag <code>[2]</code>, which no RFC 9881 encoder writes. Loading that tagged form is deprecated since 4.4 and refused in 5.0: write the key again in its seed form, or in the untagged <code>both</code> form.</p>
+<p>The <code>both</code> choice is the untagged sequence of the seed and the expanded key that <code>openssl genpkey</code> writes by default. The same sequence under a context-specific tag <code>[2]</code>, which no RFC 9881 encoder writes but which 4.3 and 4.4 read, is refused with an <code>InvalidKeyException</code>: <code>The ML-DSA private key holds its seed and its expanded key under a context-specific tag [2], which is not a valid encoding. Write the key again in its seed form, or as the untagged sequence "openssl genpkey" writes.</code></p>
 </div>
 <h3 id="none-key">None key<a class="headerlink" href="#none-key" title="Link to this section">&para;</a></h3>
 <p>The <code>none</code> key type is a special type used only for the <code>none</code> algorithm.</p>
@@ -3703,40 +3726,46 @@
 </span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>    <span class="s1">'e'</span> <span class="o">=&gt;</span> <span class="s1">'AQAB'</span><span class="p">,</span>
 </span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="p">]);</span>
 </span></code></pre></div>
-<h3 id="from-a-key-file">From a key file<a class="headerlink" href="#from-a-key-file" title="Link to this section">&para;</a></h3>
-<p>You can convert a PKCS#1 or PKCS#8 key file into a JWK. The following method supports PEM and DER formats. Encrypted keys are also supported.</p>
+<p>A value holding a <code>keys</code> member gives a <code>JWKSet</code> instead. <code>fromJsonObject()</code> does the same from a JSON document. Like <code>JWK::createFromJson()</code>, it refuses a document of more than 4,096 JSON values unless its second argument, <code>$unbounded</code>, is <code>true</code>. That argument belongs to <code>JWKFactory</code>: <code>JWKFactoryInterface::fromJsonObject()</code> keeps the single argument it has in 4.4.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromKeyFile</span><span class="p">(</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="s1">'/path/to/my/key/file.pem'</span><span class="p">,</span> <span class="c1">// The filename</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="s1">'Secret'</span><span class="p">,</span>                   <span class="c1">// Secret if the key is encrypted, otherwise null</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="p">[</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>        <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">,</span>         <span class="c1">// Additional parameters</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>    <span class="p">]</span>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="p">);</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromJsonObject</span><span class="p">(</span><span class="nv">$json</span><span class="p">);</span>       <span class="c1">// A JWK, or a JWKSet for a document with "keys"</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromJsonObject</span><span class="p">(</span><span class="nv">$json</span><span class="p">,</span> <span class="k">true</span><span class="p">);</span> <span class="c1">// A trusted document of any size</span>
 </span></code></pre></div>
-<h3 id="from-a-pkcs12-certificate">From a PKCS#12 certificate<a class="headerlink" href="#from-a-pkcs12-certificate" title="Link to this section">&para;</a></h3>
-<p>You can convert a PKCS#12 Certificate into a JWK. Encrypted certificates are also supported.</p>
+<h3 id="from-a-key-file">From a key file<a class="headerlink" href="#from-a-key-file" title="Link to this section">&para;</a></h3>
+<p>You can convert a PKCS#1 or PKCS#8 key file into a JWK. The following method supports PEM and DER formats. Encrypted keys are also supported.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromPKCS12CertificateFile</span><span class="p">(</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="s1">'/path/to/my/key/file.p12'</span><span class="p">,</span> <span class="c1">// The filename</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="s1">'Secret'</span><span class="p">,</span>                   <span class="c1">// Secret if the key is encrypted</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromKeyFile</span><span class="p">(</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="s1">'/path/to/my/key/file.pem'</span><span class="p">,</span> <span class="c1">// The filename</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="s1">'Secret'</span><span class="p">,</span>                   <span class="c1">// Secret if the key is encrypted, otherwise null</span>
 </span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="p">[</span>
 </span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>        <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">,</span>         <span class="c1">// Additional parameters</span>
 </span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>    <span class="p">]</span>
 </span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="p">);</span>
 </span></code></pre></div>
-<h3 id="from-a-x509-certificate">From a X.509 certificate<a class="headerlink" href="#from-a-x509-certificate" title="Link to this section">&para;</a></h3>
-<p>You can convert a X.509 Certificate into a JWK.</p>
+<h3 id="from-a-pkcs12-certificate">From a PKCS#12 certificate<a class="headerlink" href="#from-a-pkcs12-certificate" title="Link to this section">&para;</a></h3>
+<p>You can convert a PKCS#12 Certificate into a JWK. Encrypted certificates are also supported.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromCertificateFile</span><span class="p">(</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="s1">'/path/to/my/key/file.crt'</span><span class="p">,</span> <span class="c1">// The filename</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="p">[</span>
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>        <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">,</span>         <span class="c1">// Additional parameters</span>
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="p">]</span>
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="p">);</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromPKCS12CertificateFile</span><span class="p">(</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="s1">'/path/to/my/key/file.p12'</span><span class="p">,</span> <span class="c1">// The filename</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="s1">'Secret'</span><span class="p">,</span>                   <span class="c1">// Secret if the key is encrypted</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="p">[</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>        <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">,</span>         <span class="c1">// Additional parameters</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>    <span class="p">]</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="p">);</span>
+</span></code></pre></div>
+<h3 id="from-a-x509-certificate">From a X.509 certificate<a class="headerlink" href="#from-a-x509-certificate" title="Link to this section">&para;</a></h3>
+<p>You can convert a X.509 Certificate into a JWK.</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromCertificateFile</span><span class="p">(</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="s1">'/path/to/my/key/file.crt'</span><span class="p">,</span> <span class="c1">// The filename</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="p">[</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>        <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">,</span>         <span class="c1">// Additional parameters</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>    <span class="p">]</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="p">);</span>
 </span></code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
@@ -3744,14 +3773,14 @@
 </div>
 <h3 id="from-the-content-of-a-key-or-a-certificate">From the content of a key or a certificate<a class="headerlink" href="#from-the-content-of-a-key-or-a-certificate" title="Link to this section">&para;</a></h3>
 <p>When the key or the certificate is already in memory, <code>fromKey()</code> and <code>fromCertificate()</code> take its content, PEM or DER encoded, instead of a filename:</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromKey</span><span class="p">(</span><span class="nv">$pem</span><span class="p">,</span> <span class="k">null</span><span class="p">,</span> <span class="p">[</span><span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">]);</span>         <span class="c1">// The password is null for a key that is not encrypted</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromCertificate</span><span class="p">(</span><span class="nv">$certificate</span><span class="p">,</span> <span class="p">[</span><span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">]);</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromKey</span><span class="p">(</span><span class="nv">$pem</span><span class="p">,</span> <span class="k">null</span><span class="p">,</span> <span class="p">[</span><span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">]);</span>         <span class="c1">// The password is null for a key that is not encrypted</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromCertificate</span><span class="p">(</span><span class="nv">$certificate</span><span class="p">,</span> <span class="p">[</span><span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">]);</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>OpenSSL reads a string that starts with <code>file://</code> as the path of a local file. Since 4.4, passing such a string to <code>fromKey()</code> or <code>fromCertificate()</code> is deprecated, and 5.0 refuses it: load a file with <code>fromKeyFile()</code> or <code>fromCertificateFile()</code>, and never pass a value received from outside the application to these methods without checking it.</p>
+<p>OpenSSL reads a string that starts with <code>file://</code> as the path of a local file. <code>fromKey()</code> and <code>fromCertificate()</code> refuse such a string with an <code>InvalidArgumentException</code>, <code>A string that starts with "file://" cannot be given to "Jose\Component\KeyManagement\JWKFactory::fromCertificate()": OpenSSL reads it as the path of a local file. Call "fromCertificateFile()" to load a file.</code>, and <code>fromKey()</code> points to <code>fromKeyFile()</code>. Only the lowercase prefix at the start of the string is refused: OpenSSL reads the other spellings as content, which then fails to load. Load a file with <code>fromKeyFile()</code> or <code>fromCertificateFile()</code>, and never pass a value received from outside the application to these methods without checking it.</p>
 </div>
 
 
@@ -3773,7 +3802,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:32:00 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 14:13:40 UTC">December 25, 2026</span>
   </span>
 
     

@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-components/signed-tokens-jws/signature-algorithms/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/the-components/signed-tokens-jws/signature-algorithms/">
       
       
         <link rel="prev" href="../">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Signature algorithms · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-components/signed-tokens-jws/signature-algorithms/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/the-components/signed-tokens-jws/signature-algorithms/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2950,6 +2950,8 @@
       
         
       
+        
+      
     
     
     
@@ -3186,6 +3188,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3315,7 +3345,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-components/signed-tokens-jws/signature-algorithms.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/the-components/signed-tokens-jws/signature-algorithms.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3343,7 +3373,7 @@
 </tr>
 <tr>
 <td>ES256K</td>
-<td>ECDSA over the secp256k1 curve with SHA-256 (RFC 8812). Since 4.3, see below</td>
+<td>ECDSA over the secp256k1 curve with SHA-256 (RFC 8812), see below</td>
 </tr>
 <tr>
 <td>RS256<br>RS384<br>RS512</td>
@@ -3355,15 +3385,15 @@
 </tr>
 <tr>
 <td>Ed25519<br>Ed448</td>
-<td>Edwards-curve Digital Signature Algorithm (EdDSA), fully-specified per RFC 9864. Since 4.3; <code>Ed448</code> needs PHP 8.4</td>
+<td>Edwards-curve Digital Signature Algorithm (EdDSA), fully-specified per RFC 9864</td>
 </tr>
 <tr>
 <td>ML-DSA-44<br>ML-DSA-65<br>ML-DSA-87</td>
-<td>Module-Lattice-Based Digital Signature Algorithm (ML-DSA, FIPS 204), post-quantum, per RFC 9964. Since 4.3; needs PHP 8.4 and OpenSSL 3.5</td>
+<td>Module-Lattice-Based Digital Signature Algorithm (ML-DSA, FIPS 204), post-quantum, per RFC 9964. Needs OpenSSL 3.5</td>
 </tr>
 <tr>
 <td>EdDSA (<em>only with the</em> Ed25519 <em>curve</em>)</td>
-<td>Deprecated by RFC 9864, use <code>Ed25519</code>. See below</td>
+<td>Verification only: deprecated by RFC 9864, sign with <code>Ed25519</code>. See below</td>
 </tr>
 <tr>
 <td>none</td>
@@ -3372,22 +3402,22 @@
 </tbody>
 </table>
 <h3 id="the-es256k-algorithm">The <code>ES256K</code> algorithm<a class="headerlink" href="#the-es256k-algorithm" title="Link to this section">&para;</a></h3>
-<p><code>ES256K</code> (ECDSA over the secp256k1 curve with SHA-256, <a href="https://www.rfc-editor.org/rfc/rfc8812.html">RFC 8812</a>) is a standard algorithm that lived in the experimental package for historical reasons. Since 4.3 it is <code>Jose\Component\Signature\Algorithm\ES256K</code>, next to <code>ES256</code>, and the Symfony Bundle registers it under the <code>ES256K</code> alias like any other algorithm. Keys are <code>EC</code> keys with <code>crv: secp256k1</code>; an <code>ES256KKeyAnalyzer</code> checks them.</p>
+<p><code>ES256K</code> (ECDSA over the secp256k1 curve with SHA-256, <a href="https://www.rfc-editor.org/rfc/rfc8812.html">RFC 8812</a>) is <code>Jose\Component\Signature\Algorithm\ES256K</code>, next to <code>ES256</code>, and the Symfony Bundle registers it under the <code>ES256K</code> alias like any other algorithm. Keys are <code>EC</code> keys with <code>crv: secp256k1</code>; an <code>ES256KKeyAnalyzer</code> checks them.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\Algorithm\ES256K</span><span class="p">;</span>
 </span></code></pre></div>
+<p>The class is final: extend <code>ECDSA</code> or implement <code>SignatureAlgorithm</code> for an algorithm of your own.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code>Jose\Experimental\Signature\ES256K</code> still works (it is a deprecated subclass of the new class, and the bundle keeps its service for the applications that inject it) but it is removed in 5.0. Change the <code>use</code> statement.</p>
-<p><code>Jose\Component\Signature\Algorithm\ES256K</code> becomes <code>final</code> in 5.0 and carries a <code>@final</code> annotation since 4.4: Symfony's <code>DebugClassLoader</code> reports a class of yours that extends it. Extend <code>ECDSA</code> or implement <code>SignatureAlgorithm</code> instead.</p>
-<p>Known limitation, unchanged: a secp256k1 key exported to PEM cannot be loaded back through the key loader on some OpenSSL builds. Keep such keys as JWK.</p>
+<p><code>Jose\Experimental\Signature\ES256K</code>, the class of the experimental package that 4.x kept as a deprecated subclass, and its service in the bundle are removed in 5.0. Change the <code>use</code> statement. See the <a href="../../../migration/from-v4.4-to-v5.0/#algorithms">migration guide</a>.</p>
+<p>Known limitation: a secp256k1 key exported to PEM cannot be loaded back through the key loader on some OpenSSL builds. Keep such keys as JWK.</p>
 </div>
 <h3 id="rsa-keys">RSA keys<a class="headerlink" href="#rsa-keys" title="Link to this section">&para;</a></h3>
-<p>Since 4.2.6, the <code>RS*</code> and <code>PS*</code> algorithms refuse an RSA key beyond the limits of OpenSSL, as the encryption algorithms do: see <a href="../../encrypted-tokens-jwe/encryption-algorithms/#rsa-keys">RSA keys</a>. When <code>JWSVerifier</code> is given such a key, the verification with that key fails and the next key of the key set is tried.</p>
-<p>Since 4.3, the verification of <code>PS256</code>, <code>PS384</code> and <code>PS512</code> signatures computes the RSA public operation with OpenSSL when the extension is loaded: its cost no longer depends on the GMP or BCMath extension. Signing with these algorithms is still computed in PHP, where GMP remains recommended.</p>
+<p>The <code>RS*</code> and <code>PS*</code> algorithms refuse an RSA key beyond the limits of OpenSSL, as the encryption algorithms do: see <a href="../../encrypted-tokens-jwe/encryption-algorithms/#rsa-keys">RSA keys</a>. When <code>JWSVerifier</code> is given such a key, the verification with that key fails and the next key of the key set is tried.</p>
+<p>The verification of <code>PS256</code>, <code>PS384</code> and <code>PS512</code> signatures computes the RSA public operation with OpenSSL: its cost does not depend on the GMP or BCMath extension. Signing with these algorithms is computed in PHP, where GMP remains recommended.</p>
 <h3 id="the-ed25519-and-ed448-algorithms">The <code>Ed25519</code> and <code>Ed448</code> algorithms<a class="headerlink" href="#the-ed25519-and-ed448-algorithms" title="Link to this section">&para;</a></h3>
-<p><a href="https://www.rfc-editor.org/rfc/rfc9864.html">RFC 9864</a> registers the fully-specified <code>Ed25519</code> and <code>Ed448</code> algorithms and deprecates the polymorphic <code>EdDSA</code>: the name of the algorithm alone must say which curve is in use. The keys are unchanged (an <code>OKP</code> key with <code>crv: Ed25519</code> or <code>crv: Ed448</code>) only the <code>alg</code> value differs.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9864.html">RFC 9864</a> registers the fully-specified <code>Ed25519</code> and <code>Ed448</code> algorithms and deprecates the polymorphic <code>EdDSA</code>: the name of the algorithm alone must say which curve is in use. The keys are the same as for <code>EdDSA</code> (an <code>OKP</code> key with <code>crv: Ed25519</code> or <code>crv: Ed448</code>): only the <code>alg</code> value differs.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\AlgorithmManager</span><span class="p">;</span>
@@ -3398,12 +3428,13 @@
 </span></code></pre></div>
 <p>Each algorithm accepts its own curve only: <code>Ed25519</code> refuses a key on <code>Ed448</code> and <code>Ed448</code> a key on <code>Ed25519</code>, with an <code>InvalidKeyException</code>.</p>
 <ul>
-<li><code>Ed25519</code> runs on the <code>sodium</code> extension when it is loaded, as <code>EdDSA</code> always did, and on OpenSSL otherwise (PHP 8.4 or later).</li>
-<li><code>Ed448</code> runs on OpenSSL only, and needs PHP 8.4 or later: before that version PHP cannot ask OpenSSL for the digest-less signature the Edwards curves require. <code>Ed448::isSupported()</code> tells whether the platform can run it; the constructor throws a <code>MissingDependencyException</code> when it cannot, and the Symfony Bundle registers the algorithm only when it can run.</li>
+<li><code>Ed25519</code> runs on the <code>sodium</code> extension when it is loaded, and on OpenSSL otherwise.</li>
+<li><code>Ed448</code> runs on OpenSSL only. <code>Ed448::isSupported()</code> tells whether the platform can run it; the constructor throws a <code>MissingDependencyException</code> when it cannot, and the Symfony Bundle registers the algorithm only when it can run.</li>
 </ul>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong><code>EdDSA</code> is deprecated since 4.3.</strong> It keeps working (the tokens already in circulation still verify) and signing with it raises a deprecation notice. Migrate the issuer first, then the verifiers:</p>
+<p><strong><code>EdDSA</code> verifies only.</strong> RFC 9864 deprecates the polymorphic identifier, so <code>EdDSA::sign()</code> throws a <code>LogicException</code>: <code>Signing with the "EdDSA" algorithm is not possible. Use the fully-specified "Ed25519" algorithm instead: the key is unchanged, only the "alg" value differs.</code> Verification is unchanged, so the tokens already in circulation still verify: keep <code>EdDSA</code> in the algorithm manager of the verifiers as long as such tokens must be accepted.</p>
+<p>When tokens signed with <code>EdDSA</code> are still issued, for instance by an issuer that runs 4.x, which signed with a deprecation notice, migrate in this order:</p>
 <ol>
 <li>register <code>Ed25519</code> next to <code>EdDSA</code> on the verifiers, so that both <code>alg</code> values are accepted;</li>
 <li>switch the issuer to <code>Ed25519</code>: same key, <code>alg: Ed25519</code> in the header;</li>
@@ -3430,10 +3461,10 @@
 <p>Before OpenSSL sees a key, the algorithm checks it as section 7.3 requires: <code>alg</code> present and equal to the algorithm, <code>pub</code> of the size of the parameter set (1312, 1952 or 2592 bytes), <code>priv</code> of exactly 32 bytes, and (when the key carries both) that <code>pub</code> is the key the seed expands to. Signatures are 2420, 3309 or 4627 bytes; a signature of another length is <code>false</code> before any computation.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong>Platform requirement.</strong> The computation is OpenSSL's, and needs <strong>PHP 8.4</strong> (the first version able to sign without a digest through OpenSSL) and an <strong>OpenSSL 3.5</strong> runtime. The OpenSSL check is a runtime probe (<code>OPENSSL_VERSION_TEXT</code> reports the headers PHP was built against, not the library it loaded), so <code>MLDSA44::isSupported()</code> tells whether the platform can run the algorithms; the constructors throw a <code>MissingDependencyException</code> naming the missing piece, and the Symfony Bundle registers the algorithms only when they can run.</p>
+<p><strong>Platform requirement.</strong> The computation is OpenSSL's, and needs an <strong>OpenSSL 3.5</strong> runtime. The OpenSSL check is a runtime probe (<code>OPENSSL_VERSION_TEXT</code> reports the headers PHP was built against, not the library it loaded), so <code>MLDSA44::isSupported()</code> tells whether the platform can run the algorithms; the constructors throw a <code>MissingDependencyException</code> naming the missing piece, and the Symfony Bundle registers the algorithms only when they can run.</p>
 </div>
 <h3 id="the-none-algorithm">The <code>none</code> algorithm<a class="headerlink" href="#the-none-algorithm" title="Link to this section">&para;</a></h3>
-<p>Since 4.3, <code>none</code> lives in its own package, so that enabling it is an explicit and auditable decision:</p>
+<p><code>none</code> lives in its own package, so that enabling it is an explicit and auditable decision:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>composer<span class="w"> </span>require<span class="w"> </span>web-token/jwt-unsecured
 </span></code></pre></div>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -3441,10 +3472,10 @@
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">use</span> <span class="nx">Jose\Unsecured\Signature\None</span><span class="p">;</span>
 </span></code></pre></div>
 <p>It is deliberately <strong>not</strong> part of <code>web-token/jwt-experimental</code>: <code>none</code> is perfectly standard, and an application asking for <code>Blake2b</code> should not get it in the bargain.</p>
+<p><code>Jose\Unsecured\Signature\None</code> is a final class: implement <code>SignatureAlgorithm</code> for an algorithm of your own. In the Symfony Bundle, the configuration alias is <code>none</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code>Jose\Component\Signature\Algorithm\None</code> still works (it is an empty subclass of the new class) but it is deprecated since 4.3 and removed in 5.0. In the Symfony Bundle, the configuration alias is unchanged: <code>none</code> still names the algorithm.</p>
-<p><code>Jose\Unsecured\Signature\None</code> becomes <code>final</code> in 5.0 and carries a <code>@final</code> annotation since 4.4: implement <code>SignatureAlgorithm</code> instead of extending it.</p>
+<p><code>Jose\Component\Signature\Algorithm\None</code>, the deprecated subclass 4.x kept in the library, is removed in 5.0, and <code>web-token/jwt-library</code> no longer requires <code>web-token/jwt-unsecured</code>: require the package yourself. See the <a href="../../../migration/from-v4.4-to-v5.0/#algorithms">migration guide</a>.</p>
 </div>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
@@ -3504,7 +3535,7 @@
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\AlgorithmManager</span><span class="p">;</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\Algorithm\PS256</span><span class="p">;</span>
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\Algorithm\ES512</span><span class="p">;</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\Algorithm\None</span><span class="p">;</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="k">use</span> <span class="nx">Jose\Unsecured\Signature\None</span><span class="p">;</span> <span class="c1">// web-token/jwt-unsecured</span>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
 </span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nv">$algorithm_manager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
 </span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="k">new</span> <span class="nx">PS256</span><span class="p">(),</span>
@@ -3532,7 +3563,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:32:00 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:01:13 UTC">December 25, 2026</span>
   </span>
 
     

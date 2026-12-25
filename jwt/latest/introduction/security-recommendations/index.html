@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/introduction/security-recommendations/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/introduction/security-recommendations/">
       
       
         <link rel="prev" href="../provided-features/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Security recommendations · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/introduction/security-recommendations/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/introduction/security-recommendations/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -3143,6 +3143,8 @@
       
         
       
+        
+      
     
     
     
@@ -3366,6 +3368,34 @@
     
   
     From v4.3 to v4.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
   
 
     
@@ -3703,7 +3733,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/introduction/security-recommendations.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/introduction/security-recommendations.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3726,12 +3756,12 @@
 <li><code>none</code>: this algorithm is not a real algorithm. It should only be used when other security means exist. An encrypted connection is certainly not enough!</li>
 <li><code>RSA1_5</code>: there are known attacks using this algorithm. If you can avoid its use, then do it.</li>
 </ul>
-<p>Since 4.3, neither of them is shipped by the main library: they live in the dedicated <code>web-token/jwt-unsecured</code> and <code>web-token/jwt-rsa15</code> packages. Enabling one is therefore a decision recorded in your <code>composer.json</code>, which an audit can see. If one of these packages is installed in your project, make sure you know why.</p>
+<p>Neither of them is shipped or installed by the main library: they live in the dedicated <code>web-token/jwt-unsecured</code> and <code>web-token/jwt-rsa15</code> packages. Enabling one is therefore a decision recorded in your <code>composer.json</code>, which an audit can see. If one of these packages is installed in your project, make sure you know why.</p>
 <h2 id="keys-and-key-sets">Keys and key sets<a class="headerlink" href="#keys-and-key-sets" title="Link to this section">&para;</a></h2>
 <h3 id="key-size">Key size<a class="headerlink" href="#key-size" title="Link to this section">&para;</a></h3>
 <p>A small key size is as secure as a password like <code>123456789</code>.</p>
 <ul>
-<li>RSA keys: 2048 bits at least. Since 4.2.6, a key beyond the limits of OpenSSL is refused.</li>
+<li>RSA keys: 2048 bits at least. A key beyond the limits of OpenSSL is refused.</li>
 <li>HMAC keys (<code>HS256</code>, <code>HS384</code>, <code>HS512</code>): at least as long as the output of the hash function, that is 256, 384 and 512 bits (<a href="https://datatracker.ietf.org/doc/html/rfc7518#section-3.2">RFC 7518 section 3.2</a>). The library refuses a shorter key with an <code>InvalidKeyException</code> (<code>Invalid key length.</code>), to sign and to verify.</li>
 <li>Encryption keys (<code>dir</code>, <code>A*KW</code>, <code>A*GCMKW</code>): exactly the size the algorithm needs. The library checks it; see the <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/#key-requirements">key requirements</a>.</li>
 </ul>
@@ -3746,13 +3776,13 @@
 <h3 id="key-rotation">Key rotation<a class="headerlink" href="#key-rotation" title="Link to this section">&para;</a></h3>
 <p>A key is fine but may be cracked e.g. by bruteforce. Changing your keys after several days or weeks is encouraged.</p>
 <h3 id="key-sets-fetched-from-a-url">Key sets fetched from a URL<a class="headerlink" href="#key-sets-fetched-from-a-url" title="Link to this section">&para;</a></h3>
-<p>Fetch a key set only from a URL your application trusts, such as one written in its configuration. The <code>jku</code> and <code>x5u</code> header parameters of a token are chosen by its sender: never fetch them unless they are in an exact list of trusted URLs. Refuse the redirects too: pass <code>false</code> as the second argument of <code>JKUFactory</code> and <code>X5UFactory</code>, or set the <code>follow_redirects</code> option of the bundle to <code>false</code>. See <a href="../../the-components/key-jwk-and-key-set-jwkset/key-set-management/#redirects">Distant key sets</a>.</p>
+<p>Fetch a key set only from a URL your application trusts, such as one written in its configuration. The <code>jku</code> and <code>x5u</code> header parameters of a token are chosen by its sender: never fetch them unless they are in an exact list of trusted URLs. <code>JKUFactory</code> and <code>X5UFactory</code> refuse the redirects and the key sets of more than 4,096 JSON values by default: allow them (the second and third arguments of the factories, or the <code>follow_redirects</code> and <code>allow_large_key_sets</code> options of the bundle) only for a URL you trust that needs it. See <a href="../../the-components/key-jwk-and-key-set-jwkset/key-set-management/#redirects">Distant key sets</a>.</p>
 <h3 id="key-material-in-logs">Key material in logs<a class="headerlink" href="#key-material-in-logs" title="Link to this section">&para;</a></h3>
-<p>Since 4.2.6, the library marks the parameters that carry key material with <code>#[\SensitiveParameter]</code>, so that they are not written in stack traces. A custom algorithm should do the same: see <a href="../../advanced-topics/custom-algorithm/#keeping-key-material-out-of-stack-traces">Custom algorithm</a>. In production, also set <code>zend.exception_ignore_args = On</code>, as the <code>php.ini-production</code> file of PHP does.</p>
+<p>The library marks the parameters that carry key material with <code>#[\SensitiveParameter]</code>, so that they are not written in stack traces. A custom algorithm should do the same: see <a href="../../advanced-topics/custom-algorithm/#keeping-key-material-out-of-stack-traces">Custom algorithm</a>. In production, also set <code>zend.exception_ignore_args = On</code>, as the <code>php.ini-production</code> file of PHP does.</p>
 <h2 id="token-creation">Token creation<a class="headerlink" href="#token-creation" title="Link to this section">&para;</a></h2>
 <h3 id="header-parameters">Header parameters<a class="headerlink" href="#header-parameters" title="Link to this section">&para;</a></h3>
 <p>Broadly speaking, you should set your header parameter in the protected header. The use of the unprotected header should be limited to specific use cases.</p>
-<p>With encrypted tokens, a header parameter must appear in <strong>exactly one</strong> of the three header locations (shared protected, shared unprotected and per-recipient), as required by <a href="https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1">RFC 7516 section 7.2.1</a>. The framework enforces it in both directions since 4.2, when the token is written and when it is read. Always put <code>alg</code> and <code>enc</code> in the shared protected header: it is the only one covered by the AAD, and they are not read from the shared unprotected header.</p>
+<p>With encrypted tokens, a header parameter must appear in <strong>exactly one</strong> of the three header locations (shared protected, shared unprotected and per-recipient), as required by <a href="https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1">RFC 7516 section 7.2.1</a>. The framework enforces it in both directions, when the token is written and when it is read. Always put <code>alg</code> and <code>enc</code> in the shared protected header: it is the only one covered by the AAD, and they are not read from the shared unprotected header.</p>
 <p>When using encrypted tokens, the claims <code>iss</code> and <code>aud</code> should be duplicated into the header. This will avoid unwanted decryption when tokens are sent to a wrong audience.</p>
 <h3 id="payload-and-claims">Payload and claims<a class="headerlink" href="#payload-and-claims" title="Link to this section">&para;</a></h3>
 <p>There is no size constraint for the payload, but when tokens are used in a web context, it should be as small as possible. When used, claims should be limited to the minimum.</p>
@@ -3792,15 +3822,15 @@
 <p>A token is read before anything about it is verified, so whoever sends it chooses its size and its shape:</p>
 <ul>
 <li>Limit the size of the request bodies and headers at the web server. Some servers accept request headers of about 1 MB by default.</li>
-<li>Since 4.2.6, the serializers decode at most 4,096 JSON values per token: see <a href="../../advanced-topics/serialization/#bounded-json-decoding">Bounded JSON decoding</a>. This budget does not replace a size limit: the claims and the key sets are not bounded. Since 4.3, a token rejected for this budget or for its depth has a <code>JsonBoundExceededException</code> in the chain of the exception, so your logs can count these tokens apart from the malformed ones.</li>
-<li>If you accept the JSON General serialization, set the maximum number of <a href="../../the-components/signed-tokens-jws/jws-loading/#maximum-number-of-signatures">signatures</a> or <a href="../../the-components/encrypted-tokens-jwe/jwe-loading/#maximum-number-of-recipients">recipients</a> of your loaders, or do not register <code>jws_json_general</code> and <code>jwe_json_general</code>. Since 4.3, loading a token with more than 10 of them without a maximum is deprecated, and 5.0 sets 10 by default.</li>
+<li>The serializers decode at most 4,096 JSON values per token: see <a href="../../advanced-topics/serialization/#bounded-json-decoding">Bounded JSON decoding</a>. <code>JsonConverter::decode()</code>, <code>JWK::createFromJson()</code> and <code>JWKSet::createFromJson()</code> apply the same bound by default: decode the claims with <code>JsonConverter::decode()</code> rather than <code>json_decode()</code>. This budget counts values, not bytes: it does not replace a size limit. A token rejected for this budget or for its depth has a <code>JsonBoundExceededException</code> in the chain of the exception, so your logs can count these tokens apart from the malformed ones.</li>
+<li>If you accept the JSON General serialization, keep the maximum number of <a href="../../the-components/signed-tokens-jws/jws-loading/#maximum-number-of-signatures">signatures</a> or <a href="../../the-components/encrypted-tokens-jwe/jwe-loading/#maximum-number-of-recipients">recipients</a> of your loaders as low as your tokens allow: it is 10 by default. If you do not need that serialization, do not register <code>jws_json_general</code> and <code>jwe_json_general</code>.</li>
 <li>Accept the <code>PBES2-*</code> algorithms only from senders you trust: each recipient asks for its own iteration count, up to the <code>max_count</code> of the algorithm, and each password of the key set is derived with that count. Keep few passwords in the key sets you decrypt with, and size <code>max_count</code> for them: see <a href="../../the-components/encrypted-tokens-jwe/encryption-algorithms/#the-iteration-count-cap-of-pbes2">The iteration count cap of PBES2</a>.</li>
 </ul>
 <h3 id="check-the-header">Check the header<a class="headerlink" href="#check-the-header" title="Link to this section">&para;</a></h3>
 <p>It is strongly recommended that all header parameters are checked before the cryptographic operations (signature verification or content decryption).</p>
 <p>Please note that unknown header parameters must be ignored. If your token is verified, those parameters should not be used.</p>
 <p>When used, unprotected header parameters should be handled with care. They are not covered by the signature or the AAD: never let them drive a cryptographic decision, and never trust a value you only found there.</p>
-<p>This applies to the <code>cty</code> header parameter of a nested token: since 4.3, pass <code>false</code> as the third argument of <code>NestedTokenLoader</code>, or set the <code>allow_unprotected_content_type</code> option of the bundle to <code>false</code>, to refuse a nested token whose <code>cty</code> is outside the protected header of the JWE. See <a href="../../advanced-topics/nested-tokens/#the-cty-header-parameter">Nested tokens</a>.</p>
+<p>This applies to the <code>cty</code> header parameter of a nested token: a nested token whose <code>cty</code> is outside the protected header of the JWE is refused by default. Pass <code>true</code> as the third argument of <code>NestedTokenLoader</code>, or set the <code>allow_unprotected_content_type</code> option of the bundle to <code>true</code>, only for a sender that cannot do otherwise. See <a href="../../advanced-topics/nested-tokens/#the-cty-header-parameter">Nested tokens</a>.</p>
 <h3 id="signature-verification-payload-decryption">Signature verification / payload decryption<a class="headerlink" href="#signature-verification-payload-decryption" title="Link to this section">&para;</a></h3>
 <p>Let the component do its job. The most important step for developers is to ensure that the right key/key set is used.</p>
 <h3 id="check-the-claims">Check the claims<a class="headerlink" href="#check-the-claims" title="Link to this section">&para;</a></h3>
@@ -3829,7 +3859,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:06:11 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:06:56 UTC">December 25, 2026</span>
   </span>
 
     

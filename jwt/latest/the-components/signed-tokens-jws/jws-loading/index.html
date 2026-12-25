@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-components/signed-tokens-jws/jws-loading/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/5.0/the-components/signed-tokens-jws/jws-loading/">
       
       
         <link rel="prev" href="../jws-creation/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="JWS loading · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-components/signed-tokens-jws/jws-loading/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/5.0/the-components/signed-tokens-jws/jws-loading/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/5.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.4, which is not the latest one.
+  You are reading the documentation of version 5.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2951,6 +2951,8 @@
       
         
       
+        
+      
     
     
     
@@ -3187,6 +3189,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/from-v4.4-to-v5.0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.4 to v5.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3317,7 +3347,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-components/signed-tokens-jws/jws-loading.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/5.0/docs/the-components/signed-tokens-jws/jws-loading.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3389,7 +3419,7 @@
 <p>The second argument accepts a <code>JWK</code> as well as a <code>JWKSet</code>; when a key set is given, every key is tried until one verifies the signature, and <code>getKey()</code> tells you which one did.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p><code>verifyWithKey()</code> still exists and is not deprecated: it takes a single key and returns a boolean, with no output parameter. <code>verifyWithKeySet()</code>, which wrote the successful key into a variable of the caller, is deprecated since 4.3 in favour of <code>verify()</code>.</p>
+<p><code>verifyWithKey()</code> takes a single key and returns a boolean. <code>verifyWithKeySet()</code>, which wrote the successful key into a variable of the caller, was removed in 5.0: use <code>verify()</code>. See the <a href="../../../migration/from-v4.4-to-v5.0/#output-parameters">migration guide</a>.</p>
 </div>
 <h2 id="jwsloader-object">JWSLoader object<a class="headerlink" href="#jwsloader-object" title="Link to this section">&para;</a></h2>
 <p>To avoid duplication of code lines, you can create a <code>JWSLoader</code> object. This object contains a serializer, a verifier and an optional header checker (highly recommended).</p>
@@ -3413,10 +3443,10 @@
 <p><code>loadAndVerify()</code> accepts a <code>JWK</code> as well as a <code>JWKSet</code>, and throws when the token cannot be loaded or verified.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><code>loadAndVerifyWithKey()</code> and <code>loadAndVerifyWithKeySet()</code> wrote the signature index into a variable of the caller. They are deprecated since 4.3 and removed in 5.0: use <code>loadAndVerify()</code>, which carries that index in its result. See the <a href="../../../migration/from-v4.2-to-v4.3/#result-objects-instead-of-output-parameters">migration guide</a>.</p>
+<p><code>loadAndVerifyWithKey()</code> and <code>loadAndVerifyWithKeySet()</code>, which wrote the signature index into a variable of the caller, were removed in 5.0: <code>loadAndVerify()</code> carries that index in its result. See the <a href="../../../migration/from-v4.4-to-v5.0/#output-parameters">migration guide</a>.</p>
 </div>
 <h3 id="maximum-number-of-signatures">Maximum number of signatures<a class="headerlink" href="#maximum-number-of-signatures" title="Link to this section">&para;</a></h3>
-<p>A token in the JSON General serialization carries as many signatures as its sender wants, and the loader tries them one after the other. The loader accepts the maximum number of signatures of a token as a fourth argument of its constructor (since 4.2.6): a token with more signatures is rejected before any of them is processed.</p>
+<p>A token in the JSON General serialization carries as many signatures as its sender wants, and the loader tries them one after the other. The fourth argument of the constructor of the loader, <code>int $maxSignatures = JWSLoader::DEFAULT_MAX_SIGNATURES</code>, is the maximum number of signatures of a token: a token with more signatures is rejected before any of them is processed. The default is 10.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\JWSLoader</span><span class="p">;</span>
@@ -3425,21 +3455,21 @@
 </span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="nv">$serializerManager</span><span class="p">,</span>
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="nv">$jwsVerifier</span><span class="p">,</span>
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>    <span class="nv">$headerCheckerManager</span><span class="p">,</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="nx">JWSLoader</span><span class="o">::</span><span class="na">DEFAULT_MAX_SIGNATURES</span> <span class="c1">// 10</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="mi">20</span> <span class="c1">// A token may carry up to 20 signatures</span>
 </span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="p">);</span>
 </span></code></pre></div>
 <p>The value must be a positive integer. The compact and JSON Flattened serializations always carry exactly one signature, so the limit matters when the loader accepts the JSON General serialization (<code>jws_json_general</code>). A token with too many signatures fails like any other token: <code>loadAndVerify()</code> throws, and the previous exception says that the token has too many signatures.</p>
 <p><code>JWSLoaderFactory::create()</code> takes the same value as a fourth argument (see <a href="#jwsloaderfactory-object">below</a>), and the bundle as the <a href="../../../the-symfony-bundle/signed-tokens/jws-verification/#maximum-number-of-signatures"><code>max_signatures</code></a> option of a loader.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Without that argument, the number of signatures is not limited. Since 4.3, loading a token with more than 10 signatures without a maximum is deprecated: in 5.0, such a token is rejected unless a higher maximum is set. Setting a maximum, higher or lower than 10, silences the notice. The argument is read with <code>func_num_args()</code>/<code>func_get_arg(3)</code> until 5.0 declares it, with <code>JWSLoader::DEFAULT_MAX_SIGNATURES</code> (10) as its default value.</p>
+<p>4.x did not limit the number of signatures when no maximum was given, and loaded a token with more than 10 signatures with a deprecation notice. In 5.0 such a token is rejected unless a higher maximum is set. See the <a href="../../../migration/from-v4.4-to-v5.0/#refused-by-default">migration guide</a>.</p>
 </div>
 <h2 id="jwsloaderfactory-object">JWSLoaderFactory object<a class="headerlink" href="#jwsloaderfactory-object" title="Link to this section">&para;</a></h2>
 <p>The <code>JWSLoaderFactory</code> object is able to create <code>JWSLoader</code> objects on demand. It requires the following factories:</p>
 <ul>
 <li><code>JWSSerializerManagerFactory</code></li>
 <li><code>JWSVerifierFactory</code></li>
-<li><code>HeaderCheckerManagerFactory</code> (required in 5.0, see below)</li>
+<li><code>HeaderCheckerManagerFactory</code></li>
 </ul>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
@@ -3455,14 +3485,15 @@
 </span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="p">[</span><span class="s1">'jws_compact'</span><span class="p">],</span> <span class="c1">// List of serializer aliases</span>
 </span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>    <span class="p">[</span><span class="s1">'HS256'</span><span class="p">],</span>       <span class="c1">// List of signature algorithm aliases</span>
 </span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>    <span class="p">[</span><span class="s1">'alg'</span><span class="p">],</span>         <span class="c1">// Optional list of header checker aliases</span>
-</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="mi">10</span>               <span class="c1">// Optional maximum number of signatures of a token</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>    <span class="mi">10</span>               <span class="c1">// Optional maximum number of signatures of a token, 10 by default</span>
 </span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="p">);</span>
 </span></code></pre></div>
 <h3 id="without-a-header-checker-manager-factory">Without a header checker manager factory<a class="headerlink" href="#without-a-header-checker-manager-factory" title="Link to this section">&para;</a></h3>
-<p>A factory created with <code>null</code> instead of a <code>HeaderCheckerManagerFactory</code> can only create loaders that check no header parameter, not even those listed in <code>crit</code>. Since 4.2.7, its <code>create()</code> method throws an <code>InvalidArgumentException</code> (<code>Header checkers were requested, but no header checker manager factory is available.</code>) when header checker aliases are given, instead of ignoring them. With an empty list, it still returns a loader without header checker manager.</p>
+<p>A loader factory cannot be created without a header checker manager factory. Give it one that has the <code>JWSTokenSupport</code> <a href="../../header-checker/#header-checker-manager-factory">token type support</a>: without it, the loaders refuse every token (<code>Unsupported token type.</code>).</p>
+<p>Every loader the factory creates has a header checker manager, even when no header checker alias is given. It refuses a token whose <code>crit</code> header parameter lists a parameter that nothing checks, and a token that gives a header parameter both in its protected and in its unprotected header.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Since 4.3, creating a <code>JWSLoaderFactory</code> without a header checker manager factory is deprecated, and the argument is required in 5.0. Pass a <code>HeaderCheckerManagerFactory</code> that has the <code>JWSTokenSupport</code> <a href="../../header-checker/#header-checker-manager-factory">token type support</a>: without it, the loaders refuse every token (<code>Unsupported token type.</code>). With the Symfony bundle, use the <a href="../../../the-symfony-bundle/signed-tokens/jws-verification/#jws-loader-service">factory services of the bundle</a>: registering the library factories with autowiring leaves this argument <code>null</code>.</p>
+<p>4.x accepted <code>null</code> instead of a header checker manager factory, with a deprecation notice, and the loaders it created checked no header parameter, not even those listed in <code>crit</code>. In 5.0 the argument is required. With the Symfony bundle, use the <a href="../../../the-symfony-bundle/signed-tokens/jws-verification/#jws-loader-service">factory services of the bundle</a>: a container that registers the factories of the library with autowiring no longer compiles, as no service is a <code>Jose\Component\Checker\HeaderCheckerManagerFactory</code>. See the <a href="../../../migration/from-v4.4-to-v5.0/#refused-by-default">migration guide</a>.</p>
 </div>
 <h2 id="understanding-failures">Understanding failures<a class="headerlink" href="#understanding-failures" title="Link to this section">&para;</a></h2>
 <p>When a token cannot be loaded or verified, the loaders and the serializer manager chain the last error met along the way as the previous exception. The message of the outer exception stays generic on purpose (it is the one you may safely show) while the cause tells you what actually happened:</p>
@@ -3480,7 +3511,7 @@
 </span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="k">throw</span> <span class="nv">$throwable</span><span class="p">;</span>
 </span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>Every exception thrown by the framework implements <code>JoseException</code>, so a single catch block handles any failure. Each of them extends the SPL exception that was thrown at that place before 4.3, hence catch blocks written for previous versions keep matching.</p>
+<p>Every exception thrown by the framework implements <code>JoseException</code>, so a single catch block handles any failure. Each of them also extends an SPL exception, such as <code>InvalidArgumentException</code> or <code>RuntimeException</code>.</p>
 <p>A token rejected for its size or its depth has a <code>JsonBoundExceededException</code> further down the chain, whose message names the bound: see <a href="../../../advanced-topics/serialization/#rejections-for-a-bound">Rejections for a bound</a>.</p>
 <p><code>JWSVerifier</code> reports a failure through its result rather than an exception, so the per-key failures it meets while trying a key set are reported through an optional callable. It is called once per key that failed:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">$result</span> <span class="o">=</span> <span class="nv">$jwsVerifier</span><span class="o">-&gt;</span><span class="na">verify</span><span class="p">(</span>
@@ -3513,7 +3544,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:32:00 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:01:13 UTC">December 25, 2026</span>
   </span>
 
     
