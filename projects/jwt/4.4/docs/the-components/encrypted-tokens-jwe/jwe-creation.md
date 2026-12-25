@@ -94,17 +94,17 @@ The sender key does not add a recipient, so it may be set before or after `addRe
 
 Every `with*()` and `addRecipient()` call returns a **new** builder and leaves the receiver untouched, so a configured builder can be kept and derived from.
 
-`build()` performs every check that spans several calls: the key and content encryption algorithms are read from the complete header of each recipient, and the disjoint header requirement is verified for the three headers. **The order of the calls therefore does not matter** — a recipient may be added before the shared headers carrying its `alg` and `enc`.
+`build()` performs every check that spans several calls: the key and content encryption algorithms are read from the complete header of each recipient, and the disjoint header requirement is verified for the three headers. **The order of the calls therefore does not matter**: a recipient may be added before the shared headers carrying its `alg` and `enc`.
 
 !!! warning
 
-    Until 4.2 the builder accumulated its state on the receiver, which is why `create()` existed: not as a named constructor, but as a reset. Since 4.3 there is no state to reset and `create()` is deprecated — remove the call. It is removed in 5.0.
+    Until 4.2 the builder accumulated its state on the receiver, which is why `create()` existed: not as a named constructor, but as a reset. Since 4.3 there is no state to reset and `create()` is deprecated: remove the call. It is removed in 5.0.
 
 ## Header parameters
 
 [RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1) requires the header parameter names of the shared protected header, the shared unprotected header and the per-recipient headers to be **disjoint**. The builder rejects a token that would repeat a parameter across two of those locations.
 
-The parameters computed by the key encryption algorithm itself — `epk`, `iv`, `tag`, `p2s`, `p2c`… — are filtered out of the per-recipient header when you already set them in a shared header, so setting e.g. `p2c` in the shared protected header of a multi-recipient `PBES2` token is safe.
+The parameters computed by the key encryption algorithm itself (`epk`, `iv`, `tag`, `p2s`, `p2c`…) are filtered out of the per-recipient header when you already set them in a shared header, so setting e.g. `p2c` in the shared protected header of a multi-recipient `PBES2` token is safe.
 
 Keep `alg` and `enc` in the shared protected header. With `dir`, a token that has neither a protected header nor an AAD is deprecated since 4.3, to build and to decrypt, and 5.0 refuses it: see [direct encryption](encryption-algorithms.md#direct-encryption-dir).
 

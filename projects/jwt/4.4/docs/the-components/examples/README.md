@@ -12,6 +12,6 @@ composer require web-token/jwt-library
 
 ## Available examples
 
-* [Signed Tokens (JWS)](signed-tokens.md) — Create and verify signed JWTs using HMAC, RSA, and Elliptic Curve algorithms.
-* [Encrypted Tokens (JWE)](encrypted-tokens.md) — Encrypt and decrypt JWTs using RSA-OAEP, ECDH-ES, and password-based encryption.
-* [Claim and Header Validation](validation.md) — Validate token claims (`exp`, `iss`, `aud`, etc.) and headers after signature verification or decryption.
+* [Signed Tokens (JWS)](signed-tokens.md): Create and verify signed JWTs using HMAC, RSA, and Elliptic Curve algorithms.
+* [Encrypted Tokens (JWE)](encrypted-tokens.md): Encrypt and decrypt JWTs using RSA-OAEP, ECDH-ES, and password-based encryption.
+* [Claim and Header Validation](validation.md): Validate token claims (`exp`, `iss`, `aud`, etc.) and headers after signature verification or decryption.

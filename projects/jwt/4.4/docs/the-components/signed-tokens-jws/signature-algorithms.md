@@ -16,7 +16,7 @@ This framework comes with several signature algorithms. These algorithms are in 
 
 ### The `ES256K` algorithm
 
-`ES256K` — ECDSA over the secp256k1 curve with SHA-256, [RFC 8812](https://www.rfc-editor.org/rfc/rfc8812.html) — is a standard algorithm that lived in the experimental package for historical reasons. Since 4.3 it is `Jose\Component\Signature\Algorithm\ES256K`, next to `ES256`, and the Symfony Bundle registers it under the `ES256K` alias like any other algorithm. Keys are `EC` keys with `crv: secp256k1`; an `ES256KKeyAnalyzer` checks them.
+`ES256K` (ECDSA over the secp256k1 curve with SHA-256, [RFC 8812](https://www.rfc-editor.org/rfc/rfc8812.html)) is a standard algorithm that lived in the experimental package for historical reasons. Since 4.3 it is `Jose\Component\Signature\Algorithm\ES256K`, next to `ES256`, and the Symfony Bundle registers it under the `ES256K` alias like any other algorithm. Keys are `EC` keys with `crv: secp256k1`; an `ES256KKeyAnalyzer` checks them.
 
 ```php
 <?php
@@ -26,7 +26,7 @@ use Jose\Component\Signature\Algorithm\ES256K;
 
 !!! warning
 
-    `Jose\Experimental\Signature\ES256K` still works — it is a deprecated subclass of the new class, and the bundle keeps its service for the applications that inject it — but it is removed in 5.0. Change the `use` statement.
+    `Jose\Experimental\Signature\ES256K` still works (it is a deprecated subclass of the new class, and the bundle keeps its service for the applications that inject it) but it is removed in 5.0. Change the `use` statement.
 
     `Jose\Component\Signature\Algorithm\ES256K` becomes `final` in 5.0 and carries a `@final` annotation since 4.4: Symfony's `DebugClassLoader` reports a class of yours that extends it. Extend `ECDSA` or implement `SignatureAlgorithm` instead.
 
@@ -40,7 +40,7 @@ Since 4.3, the verification of `PS256`, `PS384` and `PS512` signatures computes 
 
 ### The `Ed25519` and `Ed448` algorithms
 
-[RFC 9864](https://www.rfc-editor.org/rfc/rfc9864.html) registers the fully-specified `Ed25519` and `Ed448` algorithms and deprecates the polymorphic `EdDSA`: the name of the algorithm alone must say which curve is in use. The keys are unchanged — an `OKP` key with `crv: Ed25519` or `crv: Ed448` — only the `alg` value differs.
+[RFC 9864](https://www.rfc-editor.org/rfc/rfc9864.html) registers the fully-specified `Ed25519` and `Ed448` algorithms and deprecates the polymorphic `EdDSA`: the name of the algorithm alone must say which curve is in use. The keys are unchanged (an `OKP` key with `crv: Ed25519` or `crv: Ed448`) only the `alg` value differs.
 
 ```php
 <?php
@@ -55,11 +55,11 @@ $algorithmManager = new AlgorithmManager([new Ed25519(), new Ed448()]);
 Each algorithm accepts its own curve only: `Ed25519` refuses a key on `Ed448` and `Ed448` a key on `Ed25519`, with an `InvalidKeyException`.
 
 * `Ed25519` runs on the `sodium` extension when it is loaded, as `EdDSA` always did, and on OpenSSL otherwise (PHP 8.4 or later).
-* `Ed448` runs on OpenSSL only, and needs PHP 8.4 or later — before that version PHP cannot ask OpenSSL for the digest-less signature the Edwards curves require. `Ed448::isSupported()` tells whether the platform can run it; the constructor throws a `MissingDependencyException` when it cannot, and the Symfony Bundle registers the algorithm only when it can run.
+* `Ed448` runs on OpenSSL only, and needs PHP 8.4 or later: before that version PHP cannot ask OpenSSL for the digest-less signature the Edwards curves require. `Ed448::isSupported()` tells whether the platform can run it; the constructor throws a `MissingDependencyException` when it cannot, and the Symfony Bundle registers the algorithm only when it can run.
 
 !!! warning
 
-    **`EdDSA` is deprecated since 4.3.** It keeps working — the tokens already in circulation still verify — and signing with it raises a deprecation notice. Migrate the issuer first, then the verifiers:
+    **`EdDSA` is deprecated since 4.3.** It keeps working (the tokens already in circulation still verify) and signing with it raises a deprecation notice. Migrate the issuer first, then the verifiers:
 
     1. register `Ed25519` next to `EdDSA` on the verifiers, so that both `alg` values are accepted;
     2. switch the issuer to `Ed25519`: same key, `alg: Ed25519` in the header;
@@ -69,9 +69,9 @@ Each algorithm accepts its own curve only: `Ed25519` refuses a key on `Ed448` an
 
 ### The `ML-DSA-44`, `ML-DSA-65` and `ML-DSA-87` algorithms
 
-[RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) registers ML-DSA ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), the module-lattice signature scheme) for JOSE: the first post-quantum signature of the registries. The three parameter sets are the pure ML-DSA of FIPS 204 with an empty context — no HashML-DSA, which section 7.2 of the RFC excludes.
+[RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) registers ML-DSA ([FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), the module-lattice signature scheme) for JOSE: the first post-quantum signature of the registries. The three parameter sets are the pure ML-DSA of FIPS 204 with an empty context: no HashML-DSA, which section 7.2 of the RFC excludes.
 
-The keys are of the `AKP` type (section 3), with `pub` the encoded public key and `priv` the **32-byte seed** — the only private key representation the RFC allows (section 4), from which the whole key is derived. `alg` is **required** on every AKP key: the type says nothing about the algorithm.
+The keys are of the `AKP` type (section 3), with `pub` the encoded public key and `priv` the **32-byte seed**, the only private key representation the RFC allows (section 4), from which the whole key is derived. `alg` is **required** on every AKP key: the type says nothing about the algorithm.
 
 ```php
 <?php
@@ -88,11 +88,11 @@ $key = (new JWKFactory())->mldsa('ML-DSA-65', ['use' => 'sig']);
 // {"kty":"AKP","alg":"ML-DSA-65","pub":"...","priv":"...32-byte seed...","use":"sig"}
 ```
 
-Before OpenSSL sees a key, the algorithm checks it as section 7.3 requires: `alg` present and equal to the algorithm, `pub` of the size of the parameter set (1312, 1952 or 2592 bytes), `priv` of exactly 32 bytes, and — when the key carries both — that `pub` is the key the seed expands to. Signatures are 2420, 3309 or 4627 bytes; a signature of another length is `false` before any computation.
+Before OpenSSL sees a key, the algorithm checks it as section 7.3 requires: `alg` present and equal to the algorithm, `pub` of the size of the parameter set (1312, 1952 or 2592 bytes), `priv` of exactly 32 bytes, and (when the key carries both) that `pub` is the key the seed expands to. Signatures are 2420, 3309 or 4627 bytes; a signature of another length is `false` before any computation.
 
 !!! warning
 
-    **Platform requirement.** The computation is OpenSSL's, and needs **PHP 8.4** (the first version able to sign without a digest through OpenSSL) and an **OpenSSL 3.5** runtime. The OpenSSL check is a runtime probe — `OPENSSL_VERSION_TEXT` reports the headers PHP was built against, not the library it loaded — so `MLDSA44::isSupported()` tells whether the platform can run the algorithms; the constructors throw a `MissingDependencyException` naming the missing piece, and the Symfony Bundle registers the algorithms only when they can run.
+    **Platform requirement.** The computation is OpenSSL's, and needs **PHP 8.4** (the first version able to sign without a digest through OpenSSL) and an **OpenSSL 3.5** runtime. The OpenSSL check is a runtime probe (`OPENSSL_VERSION_TEXT` reports the headers PHP was built against, not the library it loaded), so `MLDSA44::isSupported()` tells whether the platform can run the algorithms; the constructors throw a `MissingDependencyException` naming the missing piece, and the Symfony Bundle registers the algorithms only when they can run.
 
 ### The `none` algorithm
 
@@ -112,7 +112,7 @@ It is deliberately **not** part of `web-token/jwt-experimental`: `none` is perfe
 
 !!! warning
 
-    `Jose\Component\Signature\Algorithm\None` still works — it is an empty subclass of the new class — but it is deprecated since 4.3 and removed in 5.0. In the Symfony Bundle, the configuration alias is unchanged: `none` still names the algorithm.
+    `Jose\Component\Signature\Algorithm\None` still works (it is an empty subclass of the new class) but it is deprecated since 4.3 and removed in 5.0. In the Symfony Bundle, the configuration alias is unchanged: `none` still names the algorithm.
 
     `Jose\Unsecured\Signature\None` becomes `final` in 5.0 and carries a `@final` annotation since 4.4: implement `SignatureAlgorithm` instead of extending it.
 

@@ -161,7 +161,7 @@ Nothing changes in 4.3: the interfaces are untouched and your algorithm keeps wo
 
 ### `WrappedKey`
 
-The key management algorithms write the header parameters they need to add to the token — `epk`, `iv`, `tag`, `p2s`… — into an array of the caller. In 5.0 they return a `WrappedKey` carrying both the key and those parameters, and lose their `array &$additionalHeader` parameter:
+The key management algorithms write the header parameters they need to add to the token (`epk`, `iv`, `tag`, `p2s`…) into an array of the caller. In 5.0 they return a `WrappedKey` carrying both the key and those parameters, and lose their `array &$additionalHeader` parameter:
 
 | Method | 5.0 signature |
 | ------ | ------------- |

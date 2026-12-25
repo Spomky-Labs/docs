@@ -12,7 +12,7 @@ Next, you have to verify you don’t use any deprecated class, interface, method
 
 ## Breaking changes
 
-### PSR-20 clock — constructor signature changed
+### PSR-20 clock: constructor signature changed
 
 The time-based checkers now **require** a `Psr\Clock\ClockInterface` as the **first** constructor argument. In v3.x, the clock was optional and passed as the last parameter. The argument order has been changed.
 
@@ -57,7 +57,7 @@ $iatChecker = new IssuedAtChecker(clock: $clock, allowedTimeDrift: 10);
 
 The internal `InternalClock` class and the Symfony Bundle service `jose.internal_clock` have been removed. You must provide your own `ClockInterface` implementation (e.g. `Symfony\Component\Clock\NativeClock`).
 
-### JWEBuilder and JWEDecrypter — simplified constructor
+### JWEBuilder and JWEDecrypter: simplified constructor
 
 `JWEBuilder` and `JWEDecrypter` no longer accept separate Key Encryption and Content Encryption Algorithm Managers, nor a Compression Method Manager. You must now pass a single `AlgorithmManager` containing all required algorithms.
 
@@ -104,7 +104,7 @@ $jweBuilder = new JWEBuilder($algorithmManager);
 $jweDecrypter = new JWEDecrypter($algorithmManager);
 ```
 
-### JWEBuilderFactory and JWEDecrypterFactory — simplified signatures
+### JWEBuilderFactory and JWEDecrypterFactory: simplified signatures
 
 The factory classes have also been simplified accordingly.
 
@@ -149,9 +149,9 @@ The following classes have been removed:
 
 The following dependencies have been removed. If you relied on them directly, you may need to adjust your code:
 
-* `fgrosse/phpasn1` — replaced by `spomky-labs/pki-framework`
-* `paragonie/constant_time_encoding` — replaced by an internal `Base64UrlSafe` utility
-* `psr/http-client` and `psr/http-factory` — replaced by `symfony/http-client-contracts`
+* `fgrosse/phpasn1`: replaced by `spomky-labs/pki-framework`
+* `paragonie/constant_time_encoding`: replaced by an internal `Base64UrlSafe` utility
+* `psr/http-client` and `psr/http-factory`: replaced by `symfony/http-client-contracts`
 
 ### Version bumped
 
@@ -190,8 +190,8 @@ The following packages are deprecated. Please install `web-token/jwt-library` or
 
 Two new generic checker classes have been added:
 
-* `Jose\Component\Checker\CallableChecker` — allows custom validation logic via a callable. Implements both `ClaimChecker` and `HeaderChecker`.
-* `Jose\Component\Checker\IsEqualChecker` — simple equality validation for claims and headers. Implements both `ClaimChecker` and `HeaderChecker`.
+* `Jose\Component\Checker\CallableChecker`: allows custom validation logic via a callable. Implements both `ClaimChecker` and `HeaderChecker`.
+* `Jose\Component\Checker\IsEqualChecker`: simple equality validation for claims and headers. Implements both `ClaimChecker` and `HeaderChecker`.
 
 ### ECDH-SS (Static-static) key agreement
 

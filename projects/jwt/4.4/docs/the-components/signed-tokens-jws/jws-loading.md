@@ -65,9 +65,9 @@ $result = $jwsVerifier->verify($jws, $jwk, 0);
 `verify()` returns a `VerificationResult`:
 
 ```php
-$result->isVerified();        // bool — true when the signature is valid
-$result->getSignatureIndex(); // int — the index of the signature that was checked
-$result->getKey();            // ?JWK — the key that verified it, null on failure
+$result->isVerified();        // bool: true when the signature is valid
+$result->getSignatureIndex(); // int: the index of the signature that was checked
+$result->getKey();            // ?JWK: the key that verified it, null on failure
 ```
 
 If the signature is valid, you can then check the claims (if any) using the claim checker manager.
@@ -170,7 +170,7 @@ A factory created with `null` instead of a `HeaderCheckerManagerFactory` can onl
 
 ## Understanding failures
 
-When a token cannot be loaded or verified, the loaders and the serializer manager chain the last error met along the way as the previous exception. The message of the outer exception stays generic on purpose — it is the one you may safely show — while the cause tells you what actually happened:
+When a token cannot be loaded or verified, the loaders and the serializer manager chain the last error met along the way as the previous exception. The message of the outer exception stays generic on purpose (it is the one you may safely show) while the cause tells you what actually happened:
 
 ```php
 <?php

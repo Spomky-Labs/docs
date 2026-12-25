@@ -218,7 +218,7 @@ final readonly class LoggingJwsLoader implements JWSLoaderInterface
 
 !!! warning
 
-    Extending the concrete classes — `JWSLoader`, `JWEDecrypter`… — is deprecated since 4.3 and raises a notice. Implement the interface and decorate instead. The bundle itself did the same: its event dispatching services are decorators now, and the inheritance based ones are deprecated. They keep their class names, their service ids and their behaviour, so **no configuration change is needed**.
+    Extending the concrete classes (`JWSLoader`, `JWEDecrypter`…) is deprecated since 4.3 and raises a notice. Implement the interface and decorate instead. The bundle itself did the same: its event dispatching services are decorators now, and the inheritance based ones are deprecated. They keep their class names, their service ids and their behaviour, so **no configuration change is needed**.
 
 ## Configuration split across several files
 

@@ -63,7 +63,7 @@ Since 4.2.6, the library marks the parameters that carry key material with `#[\S
 
 Broadly speaking, you should set your header parameter in the protected header. The use of the unprotected header should be limited to specific use cases.
 
-With encrypted tokens, a header parameter must appear in **exactly one** of the three header locations — shared protected, shared unprotected and per-recipient — as required by [RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1). The framework enforces it in both directions since 4.2, when the token is written and when it is read. Always put `alg` and `enc` in the shared protected header: it is the only one covered by the AAD, and they are not read from the shared unprotected header.
+With encrypted tokens, a header parameter must appear in **exactly one** of the three header locations (shared protected, shared unprotected and per-recipient), as required by [RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1). The framework enforces it in both directions since 4.2, when the token is written and when it is read. Always put `alg` and `enc` in the shared protected header: it is the only one covered by the AAD, and they are not read from the shared unprotected header.
 
 When using encrypted tokens, the claims `iss` and `aud` should be duplicated into the header. This will avoid unwanted decryption when tokens are sent to a wrong audience.
 

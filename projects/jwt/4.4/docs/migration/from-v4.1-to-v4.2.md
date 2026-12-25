@@ -90,7 +90,7 @@ The framework now accepts `brick/math` 0.18 and 0.19, in addition to the previou
 
 ### Stricter header validation on decryption
 
-[RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1) requires the header parameter names of the three locations — shared protected header, shared unprotected header and per-recipient header — to be **disjoint**. That requirement was enforced when a token was written, but not when it was read.
+[RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1) requires the header parameter names of the three locations (shared protected header, shared unprotected header and per-recipient header) to be **disjoint**. That requirement was enforced when a token was written, but not when it was read.
 
 `JWEDecrypter` merged the three headers with a last-wins strategy, so an unprotected header parameter was able to override an integrity protected one, `alg` and `enc` included: the `HeaderCheckerManager` validated the protected values while the decryption used the unprotected ones.
 
@@ -102,7 +102,7 @@ From 4.2:
 
 As a consequence, tokens built like the [RFC 7520](https://datatracker.ietf.org/doc/html/rfc7520) sections 5.11 and 5.12 vectors are still parsed, but are no longer decrypted.
 
-**What to do:** if a token of yours is now rejected, move `alg` and `enc` into the shared protected header — where they belong — and make sure a parameter is never repeated across two header locations.
+**What to do:** if a token of yours is now rejected, move `alg` and `enc` into the shared protected header (where they belong) and make sure a parameter is never repeated across two header locations.
 
 `JWEBuilder` could itself produce a token violating that requirement: with several recipients, the header parameters computed by the key encryption algorithm were added to the per-recipient header without looking at the shared headers. A `PBES2` token carrying `p2c` in the shared protected header ended up with `p2c` in both places. Those parameters are now filtered, which is what the single recipient path already did.
 
@@ -129,7 +129,7 @@ $jwkset->get('key-1');   // still returns the first key registered with that ID
 
 `RSA1_5` needs the size of the key expected by the content encryption algorithm to perform its implicit rejection ([GHSA-5739-39v2-5754](https://github.com/web-token/jwt-framework/security/advisories/GHSA-5739-39v2-5754)). It used to guess that size from a hardcoded table of content encryption algorithm names.
 
-`JWEDecrypter` now passes the expected size — in bits — as an additional argument of `KeyEncryption::decryptKey()` and `KeyWrapping::unwrapKey()`. When the caller does not provide it, `RSA1_5` falls back to its table and triggers a deprecation notice.
+`JWEDecrypter` now passes the expected size (in bits) as an additional argument of `KeyEncryption::decryptKey()` and `KeyWrapping::unwrapKey()`. When the caller does not provide it, `RSA1_5` falls back to its table and triggers a deprecation notice.
 
 That argument is **not** declared in the interfaces yet, as it would be a BC break for every implementation. Implementations that do not expect it simply ignore it, the others read it with `func_num_args()`/`func_get_arg(3)`.
 

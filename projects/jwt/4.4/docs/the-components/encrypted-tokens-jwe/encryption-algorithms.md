@@ -60,7 +60,7 @@ use Jose\Rsa15\KeyEncryption\RSA15;
 
 !!! warning
 
-    `Jose\Component\Encryption\Algorithm\KeyEncryption\RSA15` still works — it is an empty subclass of the new class — but it is deprecated since 4.3 and removed in 5.0. In the Symfony Bundle, the configuration alias is unchanged: `RSA1_5` still names the algorithm.
+    `Jose\Component\Encryption\Algorithm\KeyEncryption\RSA15` still works (it is an empty subclass of the new class) but it is deprecated since 4.3 and removed in 5.0. In the Symfony Bundle, the configuration alias is unchanged: `RSA1_5` still names the algorithm.
 
     `Jose\Rsa15\KeyEncryption\RSA15` becomes `final` in 5.0 and carries a `@final` annotation since 4.4: implement `KeyEncryption` instead of extending it.
 

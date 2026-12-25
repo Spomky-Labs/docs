@@ -68,9 +68,9 @@ $result = $jweDecrypter->decrypt($jwe, $jwk, 0);
 
 ```php
 $result->isDecrypted();       // bool
-$result->getJwe();            // JWE — the decrypted token, carrying the payload
+$result->getJwe();            // JWE: the decrypted token, carrying the payload
 $result->getRecipientIndex(); // int
-$result->getKey();            // ?JWK — the key that decrypted it, null on failure
+$result->getKey();            // ?JWK: the key that decrypted it, null on failure
 
 $payload = $result->getJwe()->getPayload();
 ```
@@ -175,7 +175,7 @@ A factory created with `null` instead of a `HeaderCheckerManagerFactory` can onl
 
 ## Header validation
 
-[RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1) requires the header parameter names of the three locations — shared protected header, shared unprotected header and per-recipient header — to be **disjoint**. The `JWEDecrypter` enforces it and rejects a token that repeats a parameter across two locations.
+[RFC 7516 section 7.2.1](https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1) requires the header parameter names of the three locations (shared protected header, shared unprotected header and per-recipient header) to be **disjoint**. The `JWEDecrypter` enforces it and rejects a token that repeats a parameter across two locations.
 
 Two consequences are worth knowing:
 

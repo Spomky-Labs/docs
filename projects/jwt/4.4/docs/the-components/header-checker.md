@@ -223,7 +223,7 @@ The `$index` matters with the JSON General serialization mode, which allows seve
     public function retrieveTokenHeaders(JWT $jwt, int $index): TokenHeaders;
     ```
 
-    Nothing changes in 4.3 — the interface is untouched — but the object already ships, so an implementation can be prepared today:
+    Nothing changes in 4.3 (the interface is untouched) but the object already ships, so an implementation can be prepared today:
 
     ```php
     return new TokenHeaders($protectedHeader, $unprotectedHeader);

@@ -45,7 +45,7 @@ $claimCheckerManager->check($claims, ['iss', 'sub', 'aud']);
 
 !!! info
 
-    Since 4.3, the manager implements `ClaimCheckerManagerInterface`. Type-hint the interface rather than the concrete class, and decorate it instead of extending it — extending `ClaimCheckerManager` is deprecated.
+    Since 4.3, the manager implements `ClaimCheckerManagerInterface`. Type-hint the interface rather than the concrete class, and decorate it instead of extending it: extending `ClaimCheckerManager` is deprecated.
 
 ### One checker per claim
 

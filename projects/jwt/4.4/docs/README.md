@@ -51,10 +51,10 @@ This framework provides full implementation of the following RFCs:
 Install the package that matches your project:
 
 ```bash
-# Any PHP project — the core library
+# Any PHP project: the core library
 composer require web-token/jwt-library
 
-# Symfony application — the bundle (pulls the library in)
+# Symfony application: the bundle (pulls the library in)
 composer require web-token/jwt-bundle
 ```
 

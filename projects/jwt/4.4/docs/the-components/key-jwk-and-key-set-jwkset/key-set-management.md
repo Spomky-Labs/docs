@@ -159,4 +159,4 @@ Two methods carried an `@internal` annotation that did not match what they are:
 
 !!! warning
 
-    `JWKSet` becomes `final readonly` in 5.0, and extending it raises a deprecation notice since 4.3. Like the [key](key-management.md#typed-accessors), it is a value object with no interface to decorate: move to composition now — build the key set with its constructor and keep your own state in the object that uses it.
+    `JWKSet` becomes `final readonly` in 5.0, and extending it raises a deprecation notice since 4.3. Like the [key](key-management.md#typed-accessors), it is a value object with no interface to decorate. Move to composition now: build the key set with its constructor and keep your own state in the object that uses it.

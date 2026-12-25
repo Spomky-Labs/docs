@@ -25,7 +25,7 @@ $algorithmManager = new AlgorithmManager([
 
 ## Deriving a manager
 
-An algorithm manager expresses a policy — *these algorithms and no others* — so it is immutable: a consumer must not be able to widen the policy of a manager it was given, which is usually a shared service.
+An algorithm manager expresses a policy (*these algorithms and no others*) so it is immutable: a consumer must not be able to widen the policy of a manager it was given, which is usually a shared service.
 
 `with()` returns a new manager carrying the additional algorithms and leaves the current one untouched:
 
@@ -36,7 +36,7 @@ use Jose\Component\Signature\Algorithm\ES256;
 
 $extended = $algorithmManager->with(new ES256());
 
-$algorithmManager->has('ES256'); // false — the original is unchanged
+$algorithmManager->has('ES256'); // false: the original is unchanged
 $extended->has('ES256');         // true
 ```
 

@@ -121,7 +121,7 @@ This framework is able to create private and public keys on the fly using the ke
 
     The `none` algorithm needs a key of type `none`. This is a specific key type that must only be used with this algorithm.
 
-The factory is a service implementing `JWKFactoryInterface`. Inject it where you need to build keys — the Symfony Bundle autowires it, and a decorator can be put in its place to audit, cache or delegate the generation to a hardware backed implementation:
+The factory is a service implementing `JWKFactoryInterface`. Inject it where you need to build keys. The Symfony Bundle autowires it, and a decorator can be put in its place to audit, cache or delegate the generation to a hardware backed implementation:
 
 ```php
 <?php
@@ -138,7 +138,7 @@ public function __construct(private JWKFactoryInterface $jwkFactory) {}
 
 !!! warning
 
-    Until 4.2, the factory was a set of static methods: `JWKFactory::createRSAKey()`, `JWKFactory::createFromKeyFile()`… They still work, but are deprecated since 4.3 and removed in 5.0. The instance methods drop the `create` prefix — see the [migration guide](../../migration/from-v4.2-to-v4.3.md#the-key-factory-is-an-injectable-service) for the full correspondence table.
+    Until 4.2, the factory was a set of static methods: `JWKFactory::createRSAKey()`, `JWKFactory::createFromKeyFile()`… They still work, but are deprecated since 4.3 and removed in 5.0. The instance methods drop the `create` prefix: see the [migration guide](../../migration/from-v4.2-to-v4.3.md#the-key-factory-is-an-injectable-service) for the full correspondence table.
 
 ### Octet string
 
@@ -206,7 +206,7 @@ The supported curves are:
 * `P-521` (note that this is **521** and not 512)
 * `BP-256`, `BP-384` and `BP-512` (the `brainpoolP256r1`, `brainpoolP384r1` and `brainpoolP512r1` curves)
 
-The Brainpool curves can be used for ECDSA signatures — through the `BP256R1`, `BP384R1` and `BP512R1` [experimental algorithms](../signed-tokens-jws/signature-algorithms.md#experimental-algorithms) — for `ECDH-ES`/`ECDH-SS` key agreement, and for the PEM/JWK conversions in both directions.
+The Brainpool curves can be used for ECDSA signatures (through the `BP256R1`, `BP384R1` and `BP512R1` [experimental algorithms](../signed-tokens-jws/signature-algorithms.md#experimental-algorithms)), for `ECDH-ES`/`ECDH-SS` key agreement, and for the PEM/JWK conversions in both directions.
 
 !!! warning
 

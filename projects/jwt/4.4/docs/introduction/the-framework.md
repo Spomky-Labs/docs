@@ -35,7 +35,7 @@ The core library contains all the essential components for working with JWTs:
 - Token inspection and validation tools
 - Key conversion utilities
 
-Every service — builders, verifiers, decrypters, loaders and checker managers — is described by an interface (`JWSBuilderInterface`, `JWELoaderInterface`, `HeaderCheckerManagerInterface`…). Type-hint the interface rather than the concrete class: it is what the library itself expects internally, so a decorator can be injected anywhere a service is used.
+Every service (builders, verifiers, decrypters, loaders and checker managers) is described by an interface (`JWSBuilderInterface`, `JWELoaderInterface`, `HeaderCheckerManagerInterface`…). Type-hint the interface rather than the concrete class: it is what the library itself expects internally, so a decorator can be injected anywhere a service is used.
 
 ### Symfony bundle (`web-token/jwt-bundle`)
 
@@ -52,8 +52,8 @@ The Symfony bundle provides seamless integration with Symfony applications:
 
 Two standard but dangerous algorithms are shipped separately since 4.3, so that enabling them is an explicit and auditable decision rather than a one-line change:
 
-* **`web-token/jwt-unsecured`** — the `none` signature algorithm (`Jose\Unsecured\Signature\None`), which disables signature verification altogether.
-* **`web-token/jwt-rsa15`** — the `RSA1_5` key encryption algorithm (`Jose\Rsa15\KeyEncryption\RSA15`), whose padding is vulnerable to the Bleichenbacher adaptive chosen-ciphertext attack.
+* **`web-token/jwt-unsecured`**: the `none` signature algorithm (`Jose\Unsecured\Signature\None`), which disables signature verification altogether.
+* **`web-token/jwt-rsa15`**: the `RSA1_5` key encryption algorithm (`Jose\Rsa15\KeyEncryption\RSA15`), whose padding is vulnerable to the Bleichenbacher adaptive chosen-ciphertext attack.
 
 They are deliberately not part of `web-token/jwt-experimental`: both are perfectly standard, and an application asking for `Blake2b` should not get `none` in the bargain.
 
@@ -114,7 +114,7 @@ Choose the right package for your needs:
 
 !!! info
 
-    You may come across `web-token/jwt-framework` in older instructions. It is the root package of the monorepo and `replace`s the packages above, so requiring it installs everything at once — including the experimental and the dangerous algorithms. Prefer `web-token/jwt-library` or `web-token/jwt-bundle` so your dependencies only contain what you actually use.
+    You may come across `web-token/jwt-framework` in older instructions. It is the root package of the monorepo and `replace`s the packages above, so requiring it installs everything at once, including the experimental and the dangerous algorithms. Prefer `web-token/jwt-library` or `web-token/jwt-bundle` so your dependencies only contain what you actually use.
 
 ## Installation
 

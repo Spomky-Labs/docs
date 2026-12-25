@@ -2,9 +2,9 @@
 
 This is a minor version upgrade: **your code keeps working**. Version 4.3 introduces no breaking change, but it is the version where 5.0 is prepared, so it carries a lot of deprecations. Each of them names its replacement, and the [summary table](#deprecation-summary) at the end lists them all. A few behaviours and return types change too: read [Behaviour changes](#behaviour-changes) before you upgrade.
 
-Two algorithms move to their own packages. If your application enables `none` or `RSA1_5`, this is the only change that needs an entry in your `composer.json` — see [Dangerous algorithms](#dangerous-algorithms-move-to-their-own-packages).
+Two algorithms move to their own packages. If your application enables `none` or `RSA1_5`, this is the only change that needs an entry in your `composer.json`: see [Dangerous algorithms](#dangerous-algorithms-move-to-their-own-packages).
 
-If your application requires the packages one by one — `web-token/jwt-library`, `web-token/jwt-bundle`, `web-token/jwt-experimental`… — instead of `web-token/jwt-framework`, update them together, for example with `composer update "web-token/*" --with-all-dependencies`. The bundle and the experimental package of 4.3 require the library 4.3.
+If your application requires the packages one by one (`web-token/jwt-library`, `web-token/jwt-bundle`, `web-token/jwt-experimental`…) instead of `web-token/jwt-framework`, update them together, for example with `composer update "web-token/*" --with-all-dependencies`. The bundle and the experimental package of 4.3 require the library 4.3.
 
 Coming from an earlier version, read the previous guides first: [From v4.1 to v4.2](from-v4.1-to-v4.2.md), then [From v4.0 to v4.1](from-v4.0-to-v4.1.md).
 
@@ -16,7 +16,7 @@ Version 4.3 also contains every fix of the 4.2 patch releases, up to 4.2.7. Some
 
 None of the main services was final and none of them had an interface: they could neither be relied upon as closed, nor be decorated.
 
-Every service now implements an interface — `JWSBuilderInterface`, `JWSVerifierInterface`, `JWSLoaderInterface`, `JWEBuilderInterface`, `JWEDecrypterInterface`, `JWELoaderInterface`, `NestedTokenBuilderInterface`, `NestedTokenLoaderInterface`, `ClaimCheckerManagerInterface` and `HeaderCheckerManagerInterface` — and the library type-hints those interfaces internally, so a decorator can be injected anywhere a service is expected.
+Every service now implements an interface (`JWSBuilderInterface`, `JWSVerifierInterface`, `JWSLoaderInterface`, `JWEBuilderInterface`, `JWEDecrypterInterface`, `JWELoaderInterface`, `NestedTokenBuilderInterface`, `NestedTokenLoaderInterface`, `ClaimCheckerManagerInterface` and `HeaderCheckerManagerInterface`) and the library type-hints those interfaces internally, so a decorator can be injected anywhere a service is expected.
 
 ```php
 <?php
@@ -38,19 +38,19 @@ In the Symfony Bundle, each service is now aliased with its interface too, so `J
 
 ### Result objects instead of output parameters
 
-The verifiers, the decrypters, the loaders and the serializer managers used to write their secondary results — the key that verified a signature, the index of the recipient that could be decrypted, the name of the serializer — into variables of the caller. Such methods cannot be called with named arguments, cannot be composed and are hard to type for static analysers.
+The verifiers, the decrypters, the loaders and the serializer managers used to write their secondary results (the key that verified a signature, the index of the recipient that could be decrypted, the name of the serializer) into variables of the caller. Such methods cannot be called with named arguments, cannot be composed and are hard to type for static analysers.
 
 Readonly result objects carry those values now:
 
 | New method | Returns |
 | ---------- | ------- |
-| `JWSVerifier::verify()` | `VerificationResult` — `isVerified()`, `getSignatureIndex()`, `getKey()` |
-| `JWEDecrypter::decrypt()` | `DecryptionResult` — `isDecrypted()`, `getJwe()`, `getRecipientIndex()`, `getKey()` |
-| `JWSLoader::loadAndVerify()` | `LoadingResult` — `getJws()`, `getSignatureIndex()`, `getKey()` |
-| `JWELoader::loadAndDecrypt()` | `LoadingResult` — `getJwe()`, `getRecipientIndex()`, `getKey()` |
+| `JWSVerifier::verify()` | `VerificationResult`: `isVerified()`, `getSignatureIndex()`, `getKey()` |
+| `JWEDecrypter::decrypt()` | `DecryptionResult`: `isDecrypted()`, `getJwe()`, `getRecipientIndex()`, `getKey()` |
+| `JWSLoader::loadAndVerify()` | `LoadingResult`: `getJws()`, `getSignatureIndex()`, `getKey()` |
+| `JWELoader::loadAndDecrypt()` | `LoadingResult`: `getJwe()`, `getRecipientIndex()`, `getKey()` |
 | `NestedTokenLoader::loadAndVerify()` | `LoadingResult` |
-| `JWSSerializerManager::unserializeToken()` | `UnserializationResult` — `getJws()`, `getSerializerName()` |
-| `JWESerializerManager::unserializeToken()` | `UnserializationResult` — `getJwe()`, `getSerializerName()` |
+| `JWSSerializerManager::unserializeToken()` | `UnserializationResult`: `getJws()`, `getSerializerName()` |
+| `JWESerializerManager::unserializeToken()` | `UnserializationResult`: `getJwe()`, `getSerializerName()` |
 
 **Before:**
 
@@ -69,7 +69,7 @@ $signature = $result->getSignatureIndex();
 $key       = $result->getKey();       // The key that verified the signature
 ```
 
-The new methods accept a `JWK` **or** a `JWKSet`, so the `*WithKey()`/`*WithKeySet()` pairs collapse into one method. The callable that observes the keys discarded along the way — introduced in 4.2 and read with `func_get_arg()` until now — is a declared argument:
+The new methods accept a `JWK` **or** a `JWKSet`, so the `*WithKey()`/`*WithKeySet()` pairs collapse into one method. The callable that observes the keys discarded along the way (introduced in 4.2 and read with `func_get_arg()` until now) is a declared argument:
 
 ```php
 $result = $jwsVerifier->verify($jws, $jwkset, 0, null, static function (Throwable $e): void {
@@ -93,7 +93,7 @@ if ($result->isDecrypted()) {
 
 ### The builders are really immutable
 
-The builders advertised an immutable `with*()` API they did not honour: they accumulated state on the receiver, which is why `create()` existed — not as a named constructor, but as a reset.
+The builders advertised an immutable `with*()` API they did not honour: they accumulated state on the receiver, which is why `create()` existed, not as a named constructor, but as a reset.
 
 Every accumulation method now clones first and never touches the receiver, and every check spanning several calls is performed by `build()`, **so the order of the calls no longer matters**:
 
@@ -114,7 +114,7 @@ $second = $base->addSignature($key2, ['alg' => 'RS256'])->build(); // $base is u
 
 ### Immutable managers
 
-A manager expresses a policy — *these algorithms and no others* — so a consumer must not be able to widen it. `AlgorithmManager::add()` mutated a service that is usually shared; it is deprecated in favour of `with()`, which returns a new manager and leaves the current one untouched:
+A manager expresses a policy (*these algorithms and no others*) so a consumer must not be able to widen it. `AlgorithmManager::add()` mutated a service that is usually shared; it is deprecated in favour of `with()`, which returns a new manager and leaves the current one untouched:
 
 ```php
 $restricted = $algorithmManager->with(new ES256(), new ES384());
@@ -127,11 +127,11 @@ The state of the checker and serializer managers is now `readonly`, and both ser
 Reading a parameter meant writing the same three steps every time: `has()`, then `get()`, then a type assertion, because `get()` returns an undeclared `mixed` and throws when the parameter is absent.
 
 ```php
-$jwk->kty();             // string — always present
-$jwk->alg();             // ?string — null when the key is not restricted to an algorithm
-$jwk->use();             // ?string — null when the key is not restricted to a usage
-$jwk->getString('kid');  // string — asserts the parameter is a string
-$jwk->find('kid');       // mixed — null instead of throwing when absent
+$jwk->kty();             // string: always present
+$jwk->alg();             // ?string: null when the key is not restricted to an algorithm
+$jwk->use();             // ?string: null when the key is not restricted to a usage
+$jwk->getString('kid');  // string: asserts the parameter is a string
+$jwk->find('kid');       // mixed: null instead of throwing when absent
 ```
 
 `JWK` and `JWKSet` announce that they become `final readonly` in 5.0. `JWKSet::sortKeys()` was public only because the comparison was passed to `usort()` as a callable; it is a closure now and calling the method is deprecated. Conversely, `getIterator()` lost the `@internal` annotation that wrongly told users not to iterate over a key set.
@@ -180,7 +180,7 @@ final readonly class MyKeyProvider
 }
 ```
 
-The bundle registers `JWKFactory` — it already did — and now aliases it with its interface, so `JWKFactoryInterface $factory` is autowired. The static methods keep working and delegate to a default instance.
+The bundle registers `JWKFactory` (it already did) and now aliases it with its interface, so `JWKFactoryInterface $factory` is autowired. The static methods keep working and delegate to a default instance.
 
 ### A JOSE exception hierarchy
 
@@ -206,7 +206,7 @@ A token beyond the bounds of the JSON decoder, more than 4,096 JSON values or mo
 
 ### Sealed internal mutators
 
-`JWS::addSignature()` and `JWE::withPayload()` were public only because the objects are not built in one go — the first is what the builder and the serializers use to append a signature, the second is how the decrypter injects the plaintext it just authenticated. Both were reachable by anybody holding a token, so a JWS returned by a loader could gain a signature that was never verified, and the payload of a decrypted JWE could be replaced by an arbitrary value.
+`JWS::addSignature()` and `JWE::withPayload()` were public only because the objects are not built in one go: the first is what the builder and the serializers use to append a signature, the second is how the decrypter injects the plaintext it just authenticated. Both were reachable by anybody holding a token, so a JWS returned by a loader could gain a signature that was never verified, and the payload of a decrypted JWE could be replaced by an arbitrary value.
 
 Calling either method from outside the library now raises a deprecation notice; they are removed in 5.0, where the objects are built by their constructor. A custom JWS serializer is a supported extension point and keeps working.
 
@@ -239,11 +239,11 @@ final readonly class ManagedKey
 +use Jose\Component\Signature\Algorithm\ES256K;
 ```
 
-The experimental class is kept until 5.0 as a deprecated subclass of the new one — instantiating it raises a deprecation — and the bundle keeps its service, deprecated too, for the applications that inject it. Nothing changes for the tokens.
+The experimental class is kept until 5.0 as a deprecated subclass of the new one (instantiating it raises a deprecation) and the bundle keeps its service, deprecated too, for the applications that inject it. Nothing changes for the tokens.
 
 ### ML-DSA, the first post-quantum signature
 
-[RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) registers ML-DSA (FIPS 204) for JOSE: the `ML-DSA-44`, `ML-DSA-65` and `ML-DSA-87` algorithms and the `AKP` key type. The library ships all three, over keys whose `priv` is the 32-byte seed of FIPS 204 — the only private key representation the RFC allows — and whose `alg` is required.
+[RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html) registers ML-DSA (FIPS 204) for JOSE: the `ML-DSA-44`, `ML-DSA-65` and `ML-DSA-87` algorithms and the `AKP` key type. The library ships all three, over keys whose `priv` is the 32-byte seed of FIPS 204 (the only private key representation the RFC allows) and whose `alg` is required.
 
 ```php
 <?php
@@ -263,7 +263,7 @@ The computation is OpenSSL's and needs **PHP 8.4 and an OpenSSL 3.5 runtime**, c
 
 ### `Ed25519`, `Ed448` and `X448`
 
-[RFC 9864](https://www.rfc-editor.org/rfc/rfc9864.html) registers the fully-specified `Ed25519` and `Ed448` signature algorithms and deprecates the polymorphic `EdDSA`: the name of the algorithm alone must say which curve is in use. The library ships both, and `EdDSA` is deprecated. The keys are unchanged — an `OKP` key with `crv: Ed25519` or `crv: Ed448` — only the `alg` value differs.
+[RFC 9864](https://www.rfc-editor.org/rfc/rfc9864.html) registers the fully-specified `Ed25519` and `Ed448` signature algorithms and deprecates the polymorphic `EdDSA`: the name of the algorithm alone must say which curve is in use. The library ships both, and `EdDSA` is deprecated. The keys are unchanged (an `OKP` key with `crv: Ed25519` or `crv: Ed448`) only the `alg` value differs.
 
 ```php
 <?php
@@ -282,7 +282,7 @@ Two platform notes:
 * `Ed448` and `X448` run on OpenSSL and need **PHP 8.4 or later**: before that version PHP cannot ask OpenSSL for the digest-less signature or the raw key material of these curves. `Ed448::isSupported()` tells whether the platform can run the algorithm, its constructor throws a `MissingDependencyException` when it cannot, and the Symfony Bundle registers it only when it can run.
 * `Ed25519` and `X25519` still use the `sodium` extension when it is loaded. On PHP 8.4 they now fall back to OpenSSL when it is not, so `sodium` is no longer required there.
 
-**Migrating from `EdDSA`** — the algorithm keeps working, the tokens already in circulation still verify, and signing with it raises a deprecation notice. Register `Ed25519` next to `EdDSA` on the verifiers, switch the issuer to `alg: Ed25519` with the same key, then drop `EdDSA` once no old token is left. A key carrying `alg: EdDSA` is refused by the `Ed25519` algorithm (and the reverse), so update the `alg` of the keys with the issuer, or leave it out during the migration. The key analyzer reports the keys that still carry `alg: EdDSA`. See the [signature algorithms](../the-components/signed-tokens-jws/signature-algorithms.md#the-ed25519-and-ed448-algorithms) page.
+**Migrating from `EdDSA`**: the algorithm keeps working, the tokens already in circulation still verify, and signing with it raises a deprecation notice. Register `Ed25519` next to `EdDSA` on the verifiers, switch the issuer to `alg: Ed25519` with the same key, then drop `EdDSA` once no old token is left. A key carrying `alg: EdDSA` is refused by the `Ed25519` algorithm (and the reverse), so update the `alg` of the keys with the issuer, or leave it out during the migration. The key analyzer reports the keys that still carry `alg: EdDSA`. See the [signature algorithms](../the-components/signed-tokens-jws/signature-algorithms.md#the-ed25519-and-ed448-algorithms) page.
 
 ### JWK thumbprint URI
 
@@ -304,7 +304,7 @@ The console command `key:thumbprint` gains a `--uri` option. See the [Key](../th
 
 ### Explicit typing with the `typ` header
 
-[RFC 8725 section 3.11](https://www.rfc-editor.org/rfc/rfc8725.html#section-3.11) recommends that a verifier accepts only the token profile it expects — `at+jwt`, `dpop+jwt`, `secevent+jwt`, `logout+jwt`… — so that a token issued for one purpose cannot be replayed for another one. The library had checkers for `alg`, `exp`, `iss` or `aud`, but none for `typ`.
+[RFC 8725 section 3.11](https://www.rfc-editor.org/rfc/rfc8725.html#section-3.11) recommends that a verifier accepts only the token profile it expects (`at+jwt`, `dpop+jwt`, `secevent+jwt`, `logout+jwt`…) so that a token issued for one purpose cannot be replayed for another one. The library had checkers for `alg`, `exp`, `iss` or `aud`, but none for `typ`.
 
 The new `Jose\Component\Checker\TypeChecker` closes the gap. It only reads the protected header and compares the media types as RFC 7515 defines them: case-insensitively, with an optional `application/` prefix.
 
@@ -358,9 +358,9 @@ The Symfony Bundle creates the services from a `jose.selective_disclosure` confi
 
 ### JKUFactory and X5UFactory stand on their own
 
-`UrlKeySetFactory` is announced for removal in 5.0, yet `JKUFactory` and `X5UFactory` — the documented way to load a `jku` or a `x5u` key set, and not deprecated themselves — extended it.
+`UrlKeySetFactory` is announced for removal in 5.0, yet `JKUFactory` and `X5UFactory` (the documented way to load a `jku` or a `x5u` key set, and not deprecated themselves) extended it.
 
-The fetching code moved to an internal trait the two factories use. They **still extend `UrlKeySetFactory` in 4.3**, so the code that type-hints that class keeps receiving them, but they never run its code: neither of them emits a deprecation, nor does a class of yours that extends them. `UrlKeySetFactory` now says what is deprecated — itself, as a public extension point — and extending it directly raises a notice. In 5.0, the class is removed and the two factories no longer extend it: type-hint `JKUFactory` or `X5UFactory` instead.
+The fetching code moved to an internal trait the two factories use. They **still extend `UrlKeySetFactory` in 4.3**, so the code that type-hints that class keeps receiving them, but they never run its code: neither of them emits a deprecation, nor does a class of yours that extends them. `UrlKeySetFactory` now says what is deprecated (itself, as a public extension point) and extending it directly raises a notice. In 5.0, the class is removed and the two factories no longer extend it: type-hint `JKUFactory` or `X5UFactory` instead.
 
 `enabledCache()`, deprecated by annotation since 4.1, raises the notice now and states its replacement: an HTTP client that caches the responses, which honours the cache directives of the endpoint where the fixed lifetime of a cache pool ignores them.
 
@@ -394,7 +394,7 @@ None of these interfaces changes in 4.3: nothing to do today, unless you maintai
 
 ### Encryption algorithms
 
-The key management algorithms write the header parameters they need to add to the token — `epk`, `iv`, `tag`, `p2s`… — into an array of the caller. In 5.0 they return a `WrappedKey` carrying both the key and those parameters:
+The key management algorithms write the header parameters they need to add to the token (`epk`, `iv`, `tag`, `p2s`…) into an array of the caller. In 5.0 they return a `WrappedKey` carrying both the key and those parameters:
 
 | Method | 5.0 signature |
 | ------ | ------------- |
@@ -459,7 +459,7 @@ Most of these changes need nothing from your code. Three of them may:
 The points worth knowing:
 
 * **`JWEDecrypter::decrypt()` does not modify the JWE it receives.** The deprecated `decryptUsingKey()`/`decryptUsingKeySet()` still write the payload into the object passed by reference, so both behaviours coexist until 5.0.
-* **The builders no longer depend on the order of the calls.** Sequences that used to fail — adding a recipient before the shared protected header carrying its `alg`, or reusing a shared builder service after a `b64` build — now succeed. In return, some errors are reported later. They keep their messages, and their classes are the ones thrown before or subclasses of them: a `try` block around the whole sequence still catches them, but a `try` block around the method that used to throw does not.
+* **The builders no longer depend on the order of the calls.** Sequences that used to fail (adding a recipient before the shared protected header carrying its `alg`, or reusing a shared builder service after a `b64` build) now succeed. In return, some errors are reported later. They keep their messages, and their classes are the ones thrown before or subclasses of them: a `try` block around the whole sequence still catches them, but a `try` block around the method that used to throw does not.
     * `JWEBuilder` checks the headers, the algorithms and the keys of the recipients in `build()`. `withSharedProtectedHeader()`, `withSharedHeader()` and `addRecipient()` checked them before and throw nothing any more.
     * `JWSBuilder::addSignature()` still checks the signature it adds. The consistency of `b64` among the signatures, and with a payload set by `withEncodedPayload()`, is checked by `build()`; `addSignature()` and `withEncodedPayload()` checked it before.
 * **`create()` no longer empties the builder it is called on.** It returns a new, empty builder and leaves the receiver untouched. A call that ignores the result, such as `$builder->create();` before reusing `$builder`, used to drop the payload, the headers and the signatures or recipients of `$builder`. Now they stay: a signature or a recipient added next comes on top of the old ones. Remove the call and start from the builder service again, which nothing modifies any more, or use what `create()` returns.
@@ -517,7 +517,7 @@ Everything below still works in 4.3 and is removed in 5.0.
 
 | Deprecated | Replacement |
 | ---------- | ----------- |
-| `JWSBuilder::create()`, `JWEBuilder::create()` | Remove the call — the builders are immutable |
+| `JWSBuilder::create()`, `JWEBuilder::create()` | Remove the call: the builders are immutable |
 | Extending `JWSBuilder`, `JWSVerifier`, `JWSLoader`, `JWEBuilder`, `JWEDecrypter`, `JWELoader`, `NestedTokenBuilder`, `NestedTokenLoader`, `ClaimCheckerManager`, `HeaderCheckerManager` | Implement the matching interface, or decorate the service |
 | `JWSVerifier::verifyWithKeySet()` | `verify()` |
 | `JWEDecrypter::decryptUsingKey()`, `decryptUsingKeySet()` | `decrypt()` |
@@ -543,8 +543,8 @@ Everything below still works in 4.3 and is removed in 5.0.
 
 | Deprecated | Replacement |
 | ---------- | ----------- |
-| The sixteen static `JWKFactory::createXxx()` methods | Inject `JWKFactoryInterface` — see [the table above](#the-key-factory-is-an-injectable-service) |
-| `JWKSet::sortKeys()` | None — it is an implementation detail of `selectKey()` |
+| The sixteen static `JWKFactory::createXxx()` methods | Inject `JWKFactoryInterface`: see [the table above](#the-key-factory-is-an-injectable-service) |
+| `JWKSet::sortKeys()` | None: it is an implementation detail of `selectKey()` |
 | `UrlKeySetFactory::enabledCache()` | An HTTP client that caches the responses |
 | Extending or type-hinting `UrlKeySetFactory` | `JKUFactory`, `X5UFactory`, or your own implementation. The two factories still extend it in 4.3, but no longer in 5.0 |
 | `JKUFactory` and `X5UFactory` fetching a key set through a redirect without a redirect policy | The final URL, or `false` (refuse) or `true` (follow) as the second argument; `follow_redirects` with the bundle |
@@ -559,7 +559,7 @@ Everything below still works in 4.3 and is removed in 5.0.
 | `JWS::addSignature()` called from outside the library | `JWSBuilder` |
 | `JWE::withPayload()` called from outside the library | `JWEDecrypter` |
 | Extending `JWK`, `JWKSet`, `JWS`, `JWE` or `Signature` | Build the object with its constructor and keep your own state beside it |
-| `new Signature($sig, $decodedProtectedHeader, null, ...)` | Pass the encoded protected header — the decoded one is silently discarded without it, and this throws in 5.0 |
+| `new Signature($sig, $decodedProtectedHeader, null, ...)` | Pass the encoded protected header: the decoded one is silently discarded without it, and this throws in 5.0 |
 | A `dir` JWE with neither a protected header nor an AAD | Put `alg` and `enc` in the shared protected header |
 | An `RSA-OAEP` or `RSA-OAEP-256` encrypted key shorter than the modulus | Nothing on the receiving side: conforming senders produce an encrypted key as long as the modulus. See [RSA keys](../the-components/encrypted-tokens-jwe/encryption-algorithms.md#rsa-keys) |
 | An AES-CBC-HMAC token with an AAD whose tag was computed by a version before 4.3 | Encrypt it again with 4.3, once the applications that decrypt it are upgraded |
@@ -573,7 +573,7 @@ Everything below still works in 4.3 and is removed in 5.0.
 | `Jose\Component\Signature\Algorithm\None` | `Jose\Unsecured\Signature\None` (`web-token/jwt-unsecured`) |
 | `Jose\Component\Encryption\Algorithm\KeyEncryption\RSA15` | `Jose\Rsa15\KeyEncryption\RSA15` (`web-token/jwt-rsa15`) |
 | The hardcoded `RSA1_5` CEK size table | Read the [expected CEK size](../advanced-topics/custom-algorithm.md#the-expected-cek-size) argument |
-| `Jose\Component\Signature\Algorithm\EdDSA` (deprecated by RFC 9864; its removal is a 5.0 candidate) | `Ed25519` — same key, `alg: Ed25519` |
+| `Jose\Component\Signature\Algorithm\EdDSA` (deprecated by RFC 9864; its removal is a 5.0 candidate) | `Ed25519`: same key, `alg: Ed25519` |
 | `Jose\Experimental\Signature\ES256K` | `Jose\Component\Signature\Algorithm\ES256K` |
 
 ### Symfony bundle

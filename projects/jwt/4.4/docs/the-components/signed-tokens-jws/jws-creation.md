@@ -85,11 +85,11 @@ $first  = $base->addSignature($key1, ['alg' => 'HS256'])->build();
 $second = $base->addSignature($key2, ['alg' => 'RS256'])->build(); // $base is unchanged
 ```
 
-The checks that span several calls — the `b64` consistency in particular — are performed by `build()`, so **the order of the calls does not matter**.
+The checks that span several calls (the `b64` consistency in particular) are performed by `build()`, so **the order of the calls does not matter**.
 
 !!! warning
 
-    Until 4.2 the builder accumulated its state on the receiver, which is why `create()` existed: not as a named constructor, but as a reset. Since 4.3 there is no state to reset and `create()` is deprecated — remove the call. It is removed in 5.0.
+    Until 4.2 the builder accumulated its state on the receiver, which is why `create()` existed: not as a named constructor, but as a reset. Since 4.3 there is no state to reset and `create()` is deprecated: remove the call. It is removed in 5.0.
 
 ## A builder without a payload
 
