@@ -216,7 +216,7 @@ webauthn:
                     provider: passkey_accounts
     ```
 
-    Without it, the authenticator uses the user provider of its firewall, as before. The `user_provider` key of the same node, which was never read, is deprecated: see the [migration guide](../migration/from-v5.3-to-v5.4.md#user_provider-option-of-the-webauthn-firewall). The `webauthn` firewall itself is deprecated since v5.2.0 in favor of a custom authenticator built on `WebauthnPassport`, as shown above.
+    Without it, the authenticator uses the user provider of its firewall, as before. The `user_provider` key of the same node, which was never read, is deprecated: see the [migration guide](../migration/from-v5.3-to-v5.4.md#user_provider-option-of-the-webauthn-firewall). The `webauthn` firewall itself is deprecated since v5.2.0 in favor of a custom authenticator built on `WebauthnPassport`, as shown above, and is removed in 6.0.0: see [The webauthn firewall is removed](../migration/from-v5.4-to-v6.0.md#the-webauthn-firewall-is-removed).
 
 ## User registration
 

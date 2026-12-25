@@ -53,7 +53,7 @@ Four user-written controllers cover the request and response sides of registrati
 | Anti-enumeration | implicit, via `fake_credential_generator` service ID | active by default on `forRequest()`; `withFakeCredentialGenerator(null)` opts out |
 | User entity guesser | `controllers.creation[].user_entity_guesser` | second positional argument of `forCreation($rpId, $guesser)` |
 | Conditional Create | `creation_profiles[].conditional_create: true` | `withMediation('conditional')` on the creation builder; the verifier auto-detects from the stored options |
-| Firewall | `security.firewalls.main.webauthn`, options built from a profile | the same firewall with [built-in options](#the-webauthn-firewall), or `custom_authenticator` with `WebauthnPassport` and `WebauthnBadge` |
+| Firewall | `security.firewalls.main.webauthn` and its endpoints | `custom_authenticator` returning a `WebauthnPassport` with a `WebauthnBadge`, see [The webauthn firewall is removed](#the-webauthn-firewall-is-removed) |
 
 ## What is removed in 6.0.0
 
@@ -68,7 +68,7 @@ A removed node is refused with an `Unrecognized option` error.
 | `webauthn.creation_profiles`, `webauthn.request_profiles`, `webauthn.controllers` | 5.4.0 | [From 5.3 to 5.4](from-v5.3-to-v5.4.md#profile-driven-configuration-superseded-by-helpers) |
 | `webauthn.allowed_origins`, `webauthn.allow_subdomains` | 5.4.0 | [From 5.3 to 5.4](from-v5.3-to-v5.4.md#webauthnallowed_origins-webauthnallow_subdomains) |
 | `webauthn.client_override_policy` | 5.4.0 | [From 5.3 to 5.4](from-v5.3-to-v5.4.md#webauthnclient_override_policy) |
-| `user_provider` of the `webauthn` firewall | 5.4.0 | `provider`, see [From 5.3 to 5.4](from-v5.3-to-v5.4.md#user_provider-option-of-the-webauthn-firewall) |
+| The `webauthn` node of a firewall | 5.2.0, notice since 5.4.1 | [The webauthn firewall is removed](#the-webauthn-firewall-is-removed) |
 | `webauthn.metadata.tpm_acknowledge_insecure_algorithm` | 5.4.0 | Nothing, see [TPM attestations signed with RS1 are refused](#tpm-attestations-signed-with-rs1-are-refused) |
 | `secured_rp_ids` (root, controllers and firewall) | 5.2.0 | [From 5.1 to 5.2](from-v5.1-to-v5.2.md) |
 | `options_storage` at the controller and firewall levels | 5.2.0 | [From 5.1 to 5.2](from-v5.1-to-v5.2.md) |
@@ -89,7 +89,11 @@ A removed node is refused with an `Unrecognized option` error.
 | `CollectedClientData::createFormJson()` | 5.3.0 | The Symfony Serializer |
 | `PublicKeyCredentialDescriptor::AUTHENTICATOR_TRANSPORT_CABLE` | 5.3.0 | `AUTHENTICATOR_TRANSPORT_HYBRID` |
 | `CeremonyStepManagerFactory::setSecuredRelyingPartyId()` and `Webauthn\CeremonyStep\CheckOrigin` | 5.2.0 | `setAllowedOrigins()` and `CheckAllowedOrigins`, or nothing, see [Origin check without allowed origins](#origin-check-without-allowed-origins) |
-| `WebauthnFirewallConfig::getSecuredRpIds()` and the `$securedRpIds` argument of `WebauthnServicesFactory::createAuthenticatorAssertionResponseValidator()` and `createAuthenticatorAttestationResponseValidator()` | 5.2.0 | Nothing |
+| The classes of the `webauthn` firewall: `WebauthnFactory`, `WebauthnServicesFactory`, `WebauthnFirewallConfig`, `Security\Http\Authenticator\WebauthnAuthenticator`, `WebauthnCredentials`, `DummyController`, `DummyControllerFactory` and `DynamicRouteCompilerPass` | 5.2.0, notice since 5.4.1 | [The webauthn firewall is removed](#the-webauthn-firewall-is-removed) |
+| The classes shared by the firewall and the `controllers` section: `AssertionRequestController`, `AttestationRequestController`, `AssertionResponseController`, `AttestationResponseController`, `RequestOptionsHandler`, `CreationOptionsHandler` and their default implementations, `Security\Handler\DefaultSuccessHandler` and `DefaultFailureHandler`, `ProfileBasedCreationOptionsBuilder` and `ProfileBasedRequestOptionsBuilder`, and the `PublicKeyCredentialCreationOptionsBuilder` and `PublicKeyCredentialRequestOptionsBuilder` interfaces | 5.2.0 with the firewall, 5.4.0 with the `controllers` section | Your own controllers with `WebauthnOptionsResponse` and `WebauthnResponseVerifier`, and the `onAuthenticationSuccess()` and `onAuthenticationFailure()` methods of your authenticator |
+| `PublicKeyCredentialCreationOptionsFactory` and `PublicKeyCredentialRequestOptionsFactory`, and their services | 5.4.1 | `WebauthnOptionsResponse::forCreation()` and `forRequest()`, which take the RP ID, for example `$request->getHost()` |
+| `PublicKeyCredentialCreationOptionsCreatedEvent` and `PublicKeyCredentialRequestOptionsCreatedEvent` | 5.4.1, with the factories that dispatched them | Nothing: the options helpers dispatch no event, and the profiler panels that listed these options are removed |
+| The `Webauthn\Bundle\Policy\ClientOverridePolicy` service, holding the defaults of the former `client_override_policy` section | 5.4.1 | A `ClientOverridePolicy` given to `withClientOverrides()`. The class stays |
 | `AuthenticatorData::getReservedForFutureUse1()` / `2()`, and the same on `WebauthnToken` with its `$reservedForFutureUse1` and `$reservedForFutureUse2` constructor arguments | 5.4.0 | Nothing, the bits are always zero |
 | `PseudoRandomFunctionInputExtensionBuilder::requiresHmacSecretMc()` | 5.4.0 | `requiresMultipleCredentialEvaluation()` |
 | The `$acknowledgeInsecureAlgorithm` argument of `TPMAttestationStatementSupport::__construct()` and `create()` | 5.4.0 | Nothing, see [TPM attestations signed with RS1 are refused](#tpm-attestations-signed-with-rs1-are-refused) |
@@ -109,7 +113,7 @@ The legacy combined Stimulus controller, deprecated in 5.3.0, is removed. See [F
 
 The events change their prefix too: `webauthn:attestation:*` and `webauthn:assertion:*` become `webauthn:registration:*` and `webauthn:authentication:*`.
 
-The `web-auth/webauthn-stimulus` Composer package is still published with 6.0. The npm package [`@web-auth/webauthn-stimulus`](https://www.npmjs.com/package/@web-auth/webauthn-stimulus) remains the recommended way to install the controllers, see [From 5.2 to 5.3](from-v5.2-to-v5.3.md).
+The `web-auth/webauthn-stimulus` Composer package and its `Webauthn\Stimulus\WebauthnStimulusBundle`, deprecated in 5.3.0, are removed. 5.4.1 raises the notice when the bundle is registered. Remove the bundle from `config/bundles.php`, remove the package, and install the npm package [`@web-auth/webauthn-stimulus`](https://www.npmjs.com/package/@web-auth/webauthn-stimulus), see [Installation](../symfony-ux/installation.md).
 
 ## Changes without a deprecation notice in 5.4
 
@@ -141,13 +145,13 @@ The serialized options keep the `rp.name` member, which the WebAuthn IDL still r
 
 The method set the deprecated name of the Relying Party. Remove the call: the serialized name is the RP ID.
 
-### The `profile` node of the firewall is removed
-
-The `authentication.profile` and `registration.profile` nodes of the `webauthn` firewall named one of the removed profiles. A firewall that still sets them, even to `default`, is refused. `WebauthnFirewallConfig::getAuthenticationProfile()` and `getRegistrationProfile()` go with them. See [The webauthn firewall](#the-webauthn-firewall) for the values the firewall now uses.
-
 ### The controller factories are removed
 
-`Webauthn\Bundle\Controller\AssertionControllerFactory` and `AttestationControllerFactory` built the controllers of the removed `controllers` section. Write your own controllers with the `WebauthnOptionsResponse` and `WebauthnResponseVerifier` helpers. The controller classes themselves stay.
+`Webauthn\Bundle\Controller\AssertionControllerFactory` and `AttestationControllerFactory` built the controllers of the removed `controllers` section. Write your own controllers with the `WebauthnOptionsResponse` and `WebauthnResponseVerifier` helpers. The controllers they built are removed too, see [Classes, interfaces and methods](#classes-interfaces-and-methods).
+
+### `CurrentUserEntityGuesser` takes no `$passkeyUserProviders`
+
+The argument received the user providers of the authenticators of the `webauthn` firewall, which is removed. The guesser checks the signed-in user against the provider of its firewall. Only code that builds the guesser itself is concerned: the bundle wires it.
 
 ### `FailureHandler::onFailure()` declares its arguments
 
@@ -165,37 +169,37 @@ public function onFailure(
 
 An implementation of `Webauthn\Bundle\Security\Handler\FailureHandler` declares them too.
 
-## The `webauthn` firewall
+## The `webauthn` firewall is removed
 
-The `webauthn` firewall stays in 6.0. Its `profile`, `user_provider`, `secured_rp_ids` and `options_storage` nodes are removed.
+The `webauthn` firewall, deprecated in 5.2.0, is removed with its options and result endpoints. 5.4.1 raises the notice for a firewall that declares it, and 6.0 refuses it:
 
-Without the profiles, its options endpoints use the values of the former `default` profile:
+```
+Unrecognized option "webauthn" under "security.firewalls.main"
+```
 
-| Creation options | Request options |
-|---|---|
-| RP ID: the host of the request | No RP ID: the client uses the effective domain of the page |
-| 32-byte challenge, no timeout | 32-byte challenge, no timeout |
-| No authenticator attachment preference | |
-| User verification `preferred`, resident key `preferred` | User verification `preferred` |
-| Attestation conveyance `none`, no extension | No extension |
+Its two parts are replaced as follows:
 
-The client may change the authenticator attachment, the resident key requirement, the extensions and the attestation conveyance among `indirect`, `direct` and `enterprise`, as with the default client override policy of 5.4. It may change neither the user verification requirement nor the mediation.
-
-A firewall that needs other values gives its own builder with `options_builder`:
+* the options endpoints become controllers of your application that call `WebauthnOptionsResponse`, see [Options Helpers](../symfony-bundle/options-helpers.md);
+* the result endpoints become an authenticator of your application, declared with `custom_authenticator`, that returns a `WebauthnPassport` with a `WebauthnBadge`, see [Firewall](../symfony-bundle/firewall.md#login-authenticator). Its `onAuthenticationSuccess()` and `onAuthenticationFailure()` methods replace the `success_handler` and `failure_handler` of the firewall.
 
 ```yaml title="config/packages/security.yaml"
 security:
     firewalls:
         main:
-            webauthn:
-                registration:
-                    enabled: true
-                    options_builder: 'App\Webauthn\CreationOptionsBuilder'
-                authentication:
-                    options_builder: 'App\Webauthn\RequestOptionsBuilder'
+            custom_authenticator: 'App\Security\LoginAuthenticator'
 ```
 
-The builders implement `Webauthn\Bundle\CredentialOptionsBuilder\PublicKeyCredentialCreationOptionsBuilder` and `PublicKeyCredentialRequestOptionsBuilder`.
+```php title="src/Controller/RegistrationOptionsController.php"
+#[Route('/register/options', methods: ['POST'])]
+public function __invoke(Request $request): Response
+{
+    return $this->options
+        ->forCreation($request->getHost(), $this->requestBodyUserEntityGuesser)
+        ->build($request);
+}
+```
+
+`WebauthnPassport`, `WebauthnBadge`, `WebauthnBadgeListener`, the abstract `Webauthn\Bundle\Security\Authentication\WebauthnAuthenticator`, `WebauthnToken` and its voters, the user entity guessers and the options storages stay.
 
 ## Breaking changes to plan for
 
@@ -212,8 +216,6 @@ The `$reservedForFutureUse1` and `$reservedForFutureUse2` arguments are dropped 
 Without allowed origins, a ceremony only accepts an HTTPS origin whose host is the host of the request. The port is not compared. 5.x accepted any HTTPS origin whose host was the Relying Party ID or one of its subdomains, and an HTTP origin for the secured Relying Party IDs.
 
 An application whose pages and API are served on different hosts lists its origins with `withAllowedOrigins()` on the verifiers. See [From 5.3 to 5.4](from-v5.3-to-v5.4.md#webauthnallowed_origins-webauthnallow_subdomains).
-
-The ceremonies of the `webauthn` firewall follow the same rule. For an application served on a subdomain of its Relying Party ID, for example a page on `login.example.com` with the RP ID `example.com`, the firewall now accepts the origin of the page, which 5.x refused.
 
 ### `/.well-known/webauthn` publishes the dedicated list only
 
