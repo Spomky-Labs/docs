@@ -2705,10 +2705,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-profile-node-of-the-firewall-is-removed" class="md-nav__link">
+  <a href="#the-controller-factories-are-removed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The profile node of the firewall is removed
+        The controller factories are removed
       
     </span>
   </a>
@@ -2716,10 +2716,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-controller-factories-are-removed" class="md-nav__link">
+  <a href="#currentuserentityguesser-takes-no-passkeyuserproviders" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The controller factories are removed
+        CurrentUserEntityGuesser takes no $passkeyUserProviders
       
     </span>
   </a>
@@ -2743,10 +2743,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-webauthn-firewall" class="md-nav__link">
+  <a href="#the-webauthn-firewall-is-removed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The webauthn firewall
+        The webauthn firewall is removed
       
     </span>
   </a>
@@ -3185,10 +3185,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-profile-node-of-the-firewall-is-removed" class="md-nav__link">
+  <a href="#the-controller-factories-are-removed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The profile node of the firewall is removed
+        The controller factories are removed
       
     </span>
   </a>
@@ -3196,10 +3196,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-controller-factories-are-removed" class="md-nav__link">
+  <a href="#currentuserentityguesser-takes-no-passkeyuserproviders" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The controller factories are removed
+        CurrentUserEntityGuesser takes no $passkeyUserProviders
       
     </span>
   </a>
@@ -3223,10 +3223,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-webauthn-firewall" class="md-nav__link">
+  <a href="#the-webauthn-firewall-is-removed" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The webauthn firewall
+        The webauthn firewall is removed
       
     </span>
   </a>
@@ -3440,8 +3440,8 @@
 </tr>
 <tr>
 <td>Firewall</td>
-<td><code>security.firewalls.main.webauthn</code>, options built from a profile</td>
-<td>the same firewall with <a href="#the-webauthn-firewall">built-in options</a>, or <code>custom_authenticator</code> with <code>WebauthnPassport</code> and <code>WebauthnBadge</code></td>
+<td><code>security.firewalls.main.webauthn</code> and its endpoints</td>
+<td><code>custom_authenticator</code> returning a <code>WebauthnPassport</code> with a <code>WebauthnBadge</code>, see <a href="#the-webauthn-firewall-is-removed">The webauthn firewall is removed</a></td>
 </tr>
 </tbody>
 </table>
@@ -3474,9 +3474,9 @@
 <td><a href="../from-v5.3-to-v5.4/#webauthnclient_override_policy">From 5.3 to 5.4</a></td>
 </tr>
 <tr>
-<td><code>user_provider</code> of the <code>webauthn</code> firewall</td>
-<td>5.4.0</td>
-<td><code>provider</code>, see <a href="../from-v5.3-to-v5.4/#user_provider-option-of-the-webauthn-firewall">From 5.3 to 5.4</a></td>
+<td>The <code>webauthn</code> node of a firewall</td>
+<td>5.2.0, notice since 5.4.1</td>
+<td><a href="#the-webauthn-firewall-is-removed">The webauthn firewall is removed</a></td>
 </tr>
 <tr>
 <td><code>webauthn.metadata.tpm_acknowledge_insecure_algorithm</code></td>
@@ -3566,9 +3566,29 @@
 <td><code>setAllowedOrigins()</code> and <code>CheckAllowedOrigins</code>, or nothing, see <a href="#origin-check-without-allowed-origins">Origin check without allowed origins</a></td>
 </tr>
 <tr>
-<td><code>WebauthnFirewallConfig::getSecuredRpIds()</code> and the <code>$securedRpIds</code> argument of <code>WebauthnServicesFactory::createAuthenticatorAssertionResponseValidator()</code> and <code>createAuthenticatorAttestationResponseValidator()</code></td>
-<td>5.2.0</td>
-<td>Nothing</td>
+<td>The classes of the <code>webauthn</code> firewall: <code>WebauthnFactory</code>, <code>WebauthnServicesFactory</code>, <code>WebauthnFirewallConfig</code>, <code>Security\Http\Authenticator\WebauthnAuthenticator</code>, <code>WebauthnCredentials</code>, <code>DummyController</code>, <code>DummyControllerFactory</code> and <code>DynamicRouteCompilerPass</code></td>
+<td>5.2.0, notice since 5.4.1</td>
+<td><a href="#the-webauthn-firewall-is-removed">The webauthn firewall is removed</a></td>
+</tr>
+<tr>
+<td>The classes shared by the firewall and the <code>controllers</code> section: <code>AssertionRequestController</code>, <code>AttestationRequestController</code>, <code>AssertionResponseController</code>, <code>AttestationResponseController</code>, <code>RequestOptionsHandler</code>, <code>CreationOptionsHandler</code> and their default implementations, <code>Security\Handler\DefaultSuccessHandler</code> and <code>DefaultFailureHandler</code>, <code>ProfileBasedCreationOptionsBuilder</code> and <code>ProfileBasedRequestOptionsBuilder</code>, and the <code>PublicKeyCredentialCreationOptionsBuilder</code> and <code>PublicKeyCredentialRequestOptionsBuilder</code> interfaces</td>
+<td>5.2.0 with the firewall, 5.4.0 with the <code>controllers</code> section</td>
+<td>Your own controllers with <code>WebauthnOptionsResponse</code> and <code>WebauthnResponseVerifier</code>, and the <code>onAuthenticationSuccess()</code> and <code>onAuthenticationFailure()</code> methods of your authenticator</td>
+</tr>
+<tr>
+<td><code>PublicKeyCredentialCreationOptionsFactory</code> and <code>PublicKeyCredentialRequestOptionsFactory</code>, and their services</td>
+<td>5.4.1</td>
+<td><code>WebauthnOptionsResponse::forCreation()</code> and <code>forRequest()</code>, which take the RP ID, for example <code>$request-&gt;getHost()</code></td>
+</tr>
+<tr>
+<td><code>PublicKeyCredentialCreationOptionsCreatedEvent</code> and <code>PublicKeyCredentialRequestOptionsCreatedEvent</code></td>
+<td>5.4.1, with the factories that dispatched them</td>
+<td>Nothing: the options helpers dispatch no event, and the profiler panels that listed these options are removed</td>
+</tr>
+<tr>
+<td>The <code>Webauthn\Bundle\Policy\ClientOverridePolicy</code> service, holding the defaults of the former <code>client_override_policy</code> section</td>
+<td>5.4.1</td>
+<td>A <code>ClientOverridePolicy</code> given to <code>withClientOverrides()</code>. The class stays</td>
 </tr>
 <tr>
 <td><code>AuthenticatorData::getReservedForFutureUse1()</code> / <code>2()</code>, and the same on <code>WebauthnToken</code> with its <code>$reservedForFutureUse1</code> and <code>$reservedForFutureUse2</code> constructor arguments</td>
@@ -3617,7 +3637,7 @@
 </tbody>
 </table>
 <p>The events change their prefix too: <code>webauthn:attestation:*</code> and <code>webauthn:assertion:*</code> become <code>webauthn:registration:*</code> and <code>webauthn:authentication:*</code>.</p>
-<p>The <code>web-auth/webauthn-stimulus</code> Composer package is still published with 6.0. The npm package <a href="https://www.npmjs.com/package/@web-auth/webauthn-stimulus"><code>@web-auth/webauthn-stimulus</code></a> remains the recommended way to install the controllers, see <a href="../from-v5.2-to-v5.3/">From 5.2 to 5.3</a>.</p>
+<p>The <code>web-auth/webauthn-stimulus</code> Composer package and its <code>Webauthn\Stimulus\WebauthnStimulusBundle</code>, deprecated in 5.3.0, are removed. 5.4.1 raises the notice when the bundle is registered. Remove the bundle from <code>config/bundles.php</code>, remove the package, and install the npm package <a href="https://www.npmjs.com/package/@web-auth/webauthn-stimulus"><code>@web-auth/webauthn-stimulus</code></a>, see <a href="../../symfony-ux/installation/">Installation</a>.</p>
 <h2 id="changes-without-a-deprecation-notice-in-54">Changes without a deprecation notice in 5.4<a class="headerlink" href="#changes-without-a-deprecation-notice-in-54" title="Link to this section">&para;</a></h2>
 <p>The changes below break code that raises no deprecation on 5.4.</p>
 <h3 id="the-relying-party-entity-takes-the-rp-id-only">The Relying Party entity takes the RP ID only<a class="headerlink" href="#the-relying-party-entity-takes-the-rp-id-only" title="Link to this section">&para;</a></h3>
@@ -3635,10 +3655,10 @@
 <p>The serialized options keep the <code>rp.name</code> member, which the WebAuthn IDL still requires: it is written as the RP ID. A name that differs from the RP ID in a JSON payload, such as options stored by a 5.x application, is not kept: it is written back as the RP ID.</p>
 <h3 id="webauthncreationoptionsbuilderwithrpname-is-removed"><code>WebauthnCreationOptionsBuilder::withRpName()</code> is removed<a class="headerlink" href="#webauthncreationoptionsbuilderwithrpname-is-removed" title="Link to this section">&para;</a></h3>
 <p>The method set the deprecated name of the Relying Party. Remove the call: the serialized name is the RP ID.</p>
-<h3 id="the-profile-node-of-the-firewall-is-removed">The <code>profile</code> node of the firewall is removed<a class="headerlink" href="#the-profile-node-of-the-firewall-is-removed" title="Link to this section">&para;</a></h3>
-<p>The <code>authentication.profile</code> and <code>registration.profile</code> nodes of the <code>webauthn</code> firewall named one of the removed profiles. A firewall that still sets them, even to <code>default</code>, is refused. <code>WebauthnFirewallConfig::getAuthenticationProfile()</code> and <code>getRegistrationProfile()</code> go with them. See <a href="#the-webauthn-firewall">The webauthn firewall</a> for the values the firewall now uses.</p>
 <h3 id="the-controller-factories-are-removed">The controller factories are removed<a class="headerlink" href="#the-controller-factories-are-removed" title="Link to this section">&para;</a></h3>
-<p><code>Webauthn\Bundle\Controller\AssertionControllerFactory</code> and <code>AttestationControllerFactory</code> built the controllers of the removed <code>controllers</code> section. Write your own controllers with the <code>WebauthnOptionsResponse</code> and <code>WebauthnResponseVerifier</code> helpers. The controller classes themselves stay.</p>
+<p><code>Webauthn\Bundle\Controller\AssertionControllerFactory</code> and <code>AttestationControllerFactory</code> built the controllers of the removed <code>controllers</code> section. Write your own controllers with the <code>WebauthnOptionsResponse</code> and <code>WebauthnResponseVerifier</code> helpers. The controllers they built are removed too, see <a href="#classes-interfaces-and-methods">Classes, interfaces and methods</a>.</p>
+<h3 id="currentuserentityguesser-takes-no-passkeyuserproviders"><code>CurrentUserEntityGuesser</code> takes no <code>$passkeyUserProviders</code><a class="headerlink" href="#currentuserentityguesser-takes-no-passkeyuserproviders" title="Link to this section">&para;</a></h3>
+<p>The argument received the user providers of the authenticators of the <code>webauthn</code> firewall, which is removed. The guesser checks the signed-in user against the provider of its firewall. Only code that builds the guesser itself is concerned: the bundle wires it.</p>
 <h3 id="failurehandleronfailure-declares-its-arguments"><code>FailureHandler::onFailure()</code> declares its arguments<a class="headerlink" href="#failurehandleronfailure-declares-its-arguments" title="Link to this section">&para;</a></h3>
 <p>The three arguments that the 5.x docblock announced are declared:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">onFailure</span><span class="p">(</span>
@@ -3650,52 +3670,29 @@
 </span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="p">)</span><span class="o">:</span> <span class="nx">Response</span><span class="p">;</span>
 </span></code></pre></div>
 <p>An implementation of <code>Webauthn\Bundle\Security\Handler\FailureHandler</code> declares them too.</p>
-<h2 id="the-webauthn-firewall">The <code>webauthn</code> firewall<a class="headerlink" href="#the-webauthn-firewall" title="Link to this section">&para;</a></h2>
-<p>The <code>webauthn</code> firewall stays in 6.0. Its <code>profile</code>, <code>user_provider</code>, <code>secured_rp_ids</code> and <code>options_storage</code> nodes are removed.</p>
-<p>Without the profiles, its options endpoints use the values of the former <code>default</code> profile:</p>
-<table>
-<thead>
-<tr>
-<th>Creation options</th>
-<th>Request options</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>RP ID: the host of the request</td>
-<td>No RP ID: the client uses the effective domain of the page</td>
-</tr>
-<tr>
-<td>32-byte challenge, no timeout</td>
-<td>32-byte challenge, no timeout</td>
-</tr>
-<tr>
-<td>No authenticator attachment preference</td>
-<td></td>
-</tr>
-<tr>
-<td>User verification <code>preferred</code>, resident key <code>preferred</code></td>
-<td>User verification <code>preferred</code></td>
-</tr>
-<tr>
-<td>Attestation conveyance <code>none</code>, no extension</td>
-<td>No extension</td>
-</tr>
-</tbody>
-</table>
-<p>The client may change the authenticator attachment, the resident key requirement, the extensions and the attestation conveyance among <code>indirect</code>, <code>direct</code> and <code>enterprise</code>, as with the default client override policy of 5.4. It may change neither the user verification requirement nor the mediation.</p>
-<p>A firewall that needs other values gives its own builder with <code>options_builder</code>:</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/security.yaml</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">security</span><span class="p">:</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">firewalls</span><span class="p">:</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="nt">main</span><span class="p">:</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">            </span><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">                </span><span class="nt">registration</span><span class="p">:</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">                    </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">                    </span><span class="nt">options_builder</span><span class="p">:</span><span class="w"> </span><span class="s">'App\Webauthn\CreationOptionsBuilder'</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">                </span><span class="nt">authentication</span><span class="p">:</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">                    </span><span class="nt">options_builder</span><span class="p">:</span><span class="w"> </span><span class="s">'App\Webauthn\RequestOptionsBuilder'</span>
+<h2 id="the-webauthn-firewall-is-removed">The <code>webauthn</code> firewall is removed<a class="headerlink" href="#the-webauthn-firewall-is-removed" title="Link to this section">&para;</a></h2>
+<p>The <code>webauthn</code> firewall, deprecated in 5.2.0, is removed with its options and result endpoints. 5.4.1 raises the notice for a firewall that declares it, and 6.0 refuses it:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Unrecognized option "webauthn" under "security.firewalls.main"
 </span></code></pre></div>
-<p>The builders implement <code>Webauthn\Bundle\CredentialOptionsBuilder\PublicKeyCredentialCreationOptionsBuilder</code> and <code>PublicKeyCredentialRequestOptionsBuilder</code>.</p>
+<p>Its two parts are replaced as follows:</p>
+<ul>
+<li>the options endpoints become controllers of your application that call <code>WebauthnOptionsResponse</code>, see <a href="../../symfony-bundle/options-helpers/">Options Helpers</a>;</li>
+<li>the result endpoints become an authenticator of your application, declared with <code>custom_authenticator</code>, that returns a <code>WebauthnPassport</code> with a <code>WebauthnBadge</code>, see <a href="../../symfony-bundle/firewall/#login-authenticator">Firewall</a>. Its <code>onAuthenticationSuccess()</code> and <code>onAuthenticationFailure()</code> methods replace the <code>success_handler</code> and <code>failure_handler</code> of the firewall.</li>
+</ul>
+<div class="language-yaml highlight"><span class="filename">config/packages/security.yaml</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">security</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="nt">firewalls</span><span class="p">:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="nt">main</span><span class="p">:</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">            </span><span class="nt">custom_authenticator</span><span class="p">:</span><span class="w"> </span><span class="s">'App\Security\LoginAuthenticator'</span>
+</span></code></pre></div>
+<div class="language-php highlight"><span class="filename">src/Controller/RegistrationOptionsController.php</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">#[</span><span class="nd">Route</span><span class="p">(</span><span class="s1">'/register/options'</span><span class="p">,</span> <span class="nx">methods</span><span class="o">:</span> <span class="p">[</span><span class="s1">'POST'</span><span class="p">])]</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">public</span> <span class="k">function</span> <span class="fm">__invoke</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">)</span><span class="o">:</span> <span class="nd">Response</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">{</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="nd">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>        <span class="o">-&gt;</span><span class="na">forCreation</span><span class="p">(</span><span class="nv">$request</span><span class="o">-&gt;</span><span class="na">getHost</span><span class="p">(),</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">requestBodyUserEntityGuesser</span><span class="p">)</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>        <span class="o">-&gt;</span><span class="na">build</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<p><code>WebauthnPassport</code>, <code>WebauthnBadge</code>, <code>WebauthnBadgeListener</code>, the abstract <code>Webauthn\Bundle\Security\Authentication\WebauthnAuthenticator</code>, <code>WebauthnToken</code> and its voters, the user entity guessers and the options storages stay.</p>
 <h2 id="breaking-changes-to-plan-for">Breaking changes to plan for<a class="headerlink" href="#breaking-changes-to-plan-for" title="Link to this section">&para;</a></h2>
 <h3 id="sessions-are-invalidated">Sessions are invalidated<a class="headerlink" href="#sessions-are-invalidated" title="Link to this section">&para;</a></h3>
 <p>The <code>$reservedForFutureUse1</code> and <code>$reservedForFutureUse2</code> arguments are dropped from the <code>WebauthnToken</code> constructor, as well as from its <code>__serialize()</code> and <code>__unserialize()</code> methods. The serialized payload of the token therefore loses two entries and a session created by a 5.x application cannot be unserialized by a 6.0 one.</p>
@@ -3706,14 +3703,13 @@
 <h3 id="origin-check-without-allowed-origins">Origin check without allowed origins<a class="headerlink" href="#origin-check-without-allowed-origins" title="Link to this section">&para;</a></h3>
 <p>Without allowed origins, a ceremony only accepts an HTTPS origin whose host is the host of the request. The port is not compared. 5.x accepted any HTTPS origin whose host was the Relying Party ID or one of its subdomains, and an HTTP origin for the secured Relying Party IDs.</p>
 <p>An application whose pages and API are served on different hosts lists its origins with <code>withAllowedOrigins()</code> on the verifiers. See <a href="../from-v5.3-to-v5.4/#webauthnallowed_origins-webauthnallow_subdomains">From 5.3 to 5.4</a>.</p>
-<p>The ceremonies of the <code>webauthn</code> firewall follow the same rule. For an application served on a subdomain of its Relying Party ID, for example a page on <code>login.example.com</code> with the RP ID <code>example.com</code>, the firewall now accepts the origin of the page, which 5.x refused.</p>
 <h3 id="well-knownwebauthn-publishes-the-dedicated-list-only"><code>/.well-known/webauthn</code> publishes the dedicated list only<a class="headerlink" href="#well-knownwebauthn-publishes-the-dedicated-list-only" title="Link to this section">&para;</a></h3>
 <p>The endpoint of <a href="../../symfony-bundle/advanced-behaviors/cross-origin-authentication/">Related Origin Requests</a> publishes <code>webauthn.related_origins.origins</code> and is served only when that list is not empty. It no longer falls back to <code>webauthn.allowed_origins</code>, which is removed:</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="nt">related_origins</span><span class="p">:</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="nt">origins</span><span class="p">:</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://example.com'</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://example.co.uk'</span>
+<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">webauthn</span><span class="p">:</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="nt">related_origins</span><span class="p">:</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">        </span><span class="nt">origins</span><span class="p">:</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://example.com'</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://example.co.uk'</span>
 </span></code></pre></div>
 <h3 id="tpm-attestations-signed-with-rs1-are-refused">TPM attestations signed with RS1 are refused<a class="headerlink" href="#tpm-attestations-signed-with-rs1-are-refused" title="Link to this section">&para;</a></h3>
 <p>A TPM attestation statement signed with RS1 (RSASSA-PKCS1-v1_5 with SHA-1) is refused, whatever the configuration. Windows Hello devices whose TPM still signs with SHA-1 can no longer register. There is no option to restore the previous behaviour.</p>
@@ -3721,7 +3717,7 @@
 <p><code>Webauthn\SimpleFakeCredentialGenerator</code> requires a non-empty secret. See <a href="../from-v5.2-to-v5.3/">From 5.2 to 5.3</a> and <a href="../../symfony-bundle/advanced-behaviors/fake-credentials/">Fake Credentials</a>.</p>
 <h3 id="entities-extending-the-credential-record-are-refused">Entities extending the credential record are refused<a class="headerlink" href="#entities-extending-the-credential-record-are-refused" title="Link to this section">&para;</a></h3>
 <p>Without the Doctrine mapping of the bundle, an entity still extending <code>Webauthn\CredentialRecord</code> would only have the properties it declares itself, and <code>doctrine:migrations:diff</code> would propose to drop every column of your credential records. 6.0 refuses such an entity when Doctrine loads its metadata:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>The entity "App\Entity\WebauthnCredential" extends "Webauthn\CredentialRecord" without mapping its properties. The bundle no longer provides this mapping since 6.0.0: map an entity of your application and convert it from and to "Webauthn\CredentialRecord" in your repository instead.
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>The entity "App\Entity\WebauthnCredential" extends "Webauthn\CredentialRecord" without mapping its properties. The bundle no longer provides this mapping since 6.0.0: map an entity of your application and convert it from and to "Webauthn\CredentialRecord" in your repository instead.
 </span></code></pre></div>
 <p>The same applies to the entities extending <code>PublicKeyCredentialUserEntity</code> or <code>PublicKeyCredentialEntity</code>.</p>
 <div class="admonition danger">
@@ -3752,7 +3748,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 16:40:16 UTC">December 25, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 19:53:28 UTC">December 25, 2026</span>
   </span>
 
     
