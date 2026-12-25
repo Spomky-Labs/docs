@@ -91,6 +91,10 @@ The checks that span several calls — the `b64` consistency in particular — a
 
     Until 4.2 the builder accumulated its state on the receiver, which is why `create()` existed: not as a named constructor, but as a reset. Since 4.3 there is no state to reset and `create()` is deprecated — remove the call. It is removed in 5.0.
 
+## A builder without a payload
+
+`build()` throws a `Jose\Component\Core\Exception\MissingPayloadException` when no payload was set. Catch that type: in 4.4 the builder throws a `MissingPayloadRuntimeException` that implements it, deprecated since 4.4, and in 5.0 `MissingPayloadException` is a class that extends `LogicException`, so a `catch (\RuntimeException)` no longer catches it.
+
 ## Serialization
 
 Great! If everything is fine you will get a JWS object with one signature. We want to send it to the audience. Before that, it must be serialized.

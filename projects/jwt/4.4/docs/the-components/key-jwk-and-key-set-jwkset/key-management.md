@@ -247,6 +247,10 @@ The seed is all that has to be stored. See the [ML-DSA algorithms](../signed-tok
 
 The key loader reads the PEM forms of [RFC 9881](https://www.rfc-editor.org/rfc/rfc9881.html): a `SubjectPublicKeyInfo`, loaded on every platform, and a `PrivateKeyInfo` holding the seed (the `seed` or `both` choice of the `ML-DSA-PrivateKey`; the `expandedKey` alone is refused, as RFC 9964 does), which needs the platform requirement to derive `pub`. A certificate holding an ML-DSA key is loaded on every platform too. A certificate *signed* with ML-DSA is not: `spomky-labs/pki-framework` does not know the ML-DSA signature algorithm identifiers yet.
 
+!!! warning
+
+    The `both` choice is the untagged sequence of the seed and the expanded key that `openssl genpkey` writes by default, read since 4.3.2. 4.3.0 and 4.3.1 expected it under a context-specific tag `[2]`, which no RFC 9881 encoder writes. Loading that tagged form is deprecated since 4.4 and refused in 5.0: write the key again in its seed form, or in the untagged `both` form.
+
 ### None key
 
 The `none` key type is a special type used only for the `none` algorithm.
@@ -326,3 +330,18 @@ $key = $jwkFactory->fromCertificateFile(
 !!! info
 
     Please note that X.509 certificates only contain public keys.
+
+### From the content of a key or a certificate
+
+When the key or the certificate is already in memory, `fromKey()` and `fromCertificate()` take its content, PEM or DER encoded, instead of a filename:
+
+```php
+<?php
+
+$key = $jwkFactory->fromKey($pem, null, ['use' => 'sig']);         // The password is null for a key that is not encrypted
+$key = $jwkFactory->fromCertificate($certificate, ['use' => 'sig']);
+```
+
+!!! warning
+
+    OpenSSL reads a string that starts with `file://` as the path of a local file. Since 4.4, passing such a string to `fromKey()` or `fromCertificate()` is deprecated, and 5.0 refuses it: load a file with `fromKeyFile()` or `fromCertificateFile()`, and never pass a value received from outside the application to these methods without checking it.

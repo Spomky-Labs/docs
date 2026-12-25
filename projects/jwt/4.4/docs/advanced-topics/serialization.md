@@ -251,6 +251,20 @@ try {
 }
 ```
 
+## Malformed JSON serializations
+
+Since 4.4, the JSON serializers, flattened and general, check the JSON type of each member they read. A token that decodes but does not have the shape of its serialization is rejected with a `Jose\Component\Core\Exception\InvalidSerializationException`:
+
+| Input | Message |
+| ----- | ------- |
+| A member that must be a string is not one (`signature`, `payload`, `protected`, `ciphertext`, `encrypted_key`...) | `The member "signature" must be a string.` |
+| A member that must be a JSON object is a scalar (`header`, `unprotected`) | `The member "header" must be a JSON object or array.` |
+| The `iv` or the `tag` of a JWE is missing | `The member "iv" is missing.` |
+| The protected header does not decode to a JSON object | `Bad protected header.` |
+| `signatures` or `recipients` is not an array | `The member "signatures" must be an array.` |
+
+Before 4.4, such a token raised a `TypeError` or a PHP warning, and the serializer managers let the `TypeError` through. The loaders already turned it into an `InvalidTokenException`, and still do.
+
 ## Reading a token without knowing its mode
 
 `unserializeToken()` tries every serializer it holds and returns an `UnserializationResult` carrying both the token object and the name of the serializer that could read it. When none of them can, it throws `Unsupported input.` and chains the exception of the last serializer it tried. That serializer may not be the one of the format of the token: when the JSON serializers come after the compact one, a compact token with a malformed protected header gets their rejection, invalid JSON, as its cause. Since 4.3, a token rejected for a [bound of the JSON decoder](#rejections-for-a-bound) is the exception: the manager chains the rejection of the serializer that met the bound, whichever serializer came last.

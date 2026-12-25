@@ -21,11 +21,10 @@ $jwkFactory = new JWKFactory();
 $privateKey = $jwkFactory->rsa(2048, ['alg' => 'RSA-OAEP-256', 'use' => 'enc']);
 $publicKey = $privateKey->toPublic();
 
-$algorithmManager = new AlgorithmManager([
-    new RSAOAEP256(),
-    new A256GCM(),
-]);
-$jweBuilder = new JWEBuilder($algorithmManager);
+$jweBuilder = new JWEBuilder(
+    new AlgorithmManager([new RSAOAEP256()]), // Key encryption
+    new AlgorithmManager([new A256GCM()])     // Content encryption
+);
 
 $payload = json_encode([
     'iss' => 'https://auth.example.com',
@@ -60,11 +59,10 @@ use Jose\Component\Encryption\Serializer\CompactSerializer;
 
 require_once 'vendor/autoload.php';
 
-$algorithmManager = new AlgorithmManager([
-    new RSAOAEP256(),
-    new A256GCM(),
-]);
-$jweDecrypter = new JWEDecrypter($algorithmManager);
+$jweDecrypter = new JWEDecrypter(
+    new AlgorithmManager([new RSAOAEP256()]), // Key encryption
+    new AlgorithmManager([new A256GCM()])     // Content encryption
+);
 
 $jwe = (new CompactSerializer())->unserialize($token);
 
@@ -97,8 +95,10 @@ $jwkFactory = new JWKFactory();
 $privateKey = $jwkFactory->ec('P-256', ['alg' => 'ECDH-ES', 'use' => 'enc']);
 $publicKey = $privateKey->toPublic();
 
-$algorithmManager = new AlgorithmManager([new ECDHES(), new A128GCM()]);
-$jweBuilder = new JWEBuilder($algorithmManager);
+$jweBuilder = new JWEBuilder(
+    new AlgorithmManager([new ECDHES()]),
+    new AlgorithmManager([new A128GCM()])
+);
 
 $payload = json_encode([
     'iss' => 'https://auth.example.com',
@@ -129,8 +129,10 @@ use Jose\Component\Encryption\Serializer\CompactSerializer;
 
 require_once 'vendor/autoload.php';
 
-$algorithmManager = new AlgorithmManager([new ECDHES(), new A128GCM()]);
-$jweDecrypter = new JWEDecrypter($algorithmManager);
+$jweDecrypter = new JWEDecrypter(
+    new AlgorithmManager([new ECDHES()]),
+    new AlgorithmManager([new A128GCM()])
+);
 
 $jwe = (new CompactSerializer())->unserialize($token);
 
@@ -169,11 +171,10 @@ $password = 'my-super-secret-password';
 $jwkFactory = new JWKFactory();
 $jwk = $jwkFactory->fromSecret($password, ['alg' => 'PBES2-HS512+A256KW', 'use' => 'enc']);
 
-$algorithmManager = new AlgorithmManager([
-    new PBES2HS512A256KW(),
-    new A256CBCHS512(),
-]);
-$jweBuilder = new JWEBuilder($algorithmManager);
+$jweBuilder = new JWEBuilder(
+    new AlgorithmManager([new PBES2HS512A256KW()]),
+    new AlgorithmManager([new A256CBCHS512()])
+);
 
 $payload = json_encode([
     'iss' => 'https://auth.example.com',
@@ -213,11 +214,10 @@ $jwk = $jwkFactory->fromSecret('my-super-secret-password', [
     'use' => 'enc',
 ]);
 
-$algorithmManager = new AlgorithmManager([
-    new PBES2HS512A256KW(),
-    new A256CBCHS512(),
-]);
-$jweDecrypter = new JWEDecrypter($algorithmManager);
+$jweDecrypter = new JWEDecrypter(
+    new AlgorithmManager([new PBES2HS512A256KW()]),
+    new AlgorithmManager([new A256CBCHS512()])
+);
 
 $jwe = (new CompactSerializer())->unserialize($token);
 
@@ -255,8 +255,9 @@ require_once 'vendor/autoload.php';
 $jwkFactory = new JWKFactory();
 $jwk = $jwkFactory->oct(256, ['alg' => 'A256KW', 'use' => 'enc']);
 
-$algorithmManager = new AlgorithmManager([new A256KW(), new A256GCM()]);
-$jweBuilder = new JWEBuilder($algorithmManager);
+$keyEncryptionAlgorithmManager = new AlgorithmManager([new A256KW()]);
+$contentEncryptionAlgorithmManager = new AlgorithmManager([new A256GCM()]);
+$jweBuilder = new JWEBuilder($keyEncryptionAlgorithmManager, $contentEncryptionAlgorithmManager);
 
 $payload = json_encode([
     'iss' => 'https://service-a.example.com',
@@ -273,7 +274,7 @@ $jwe = $jweBuilder
 $token = (new CompactSerializer())->serialize($jwe, 0);
 
 // Decryption uses the same key
-$jweDecrypter = new \Jose\Component\Encryption\JWEDecrypter($algorithmManager);
+$jweDecrypter = new \Jose\Component\Encryption\JWEDecrypter($keyEncryptionAlgorithmManager, $contentEncryptionAlgorithmManager);
 $jwe = (new CompactSerializer())->unserialize($token);
 $jwe = $jweDecrypter->decrypt($jwe, $jwk, 0)->getJwe();
 $payload = json_decode($jwe->getPayload(), true);
@@ -304,11 +305,12 @@ require_once 'vendor/autoload.php';
 
 $privateKey = /* your RSA private key */;
 
-$algorithmManager = new AlgorithmManager([new RSAOAEP256(), new A256GCM()]);
-
 $jweLoader = new JWELoader(
     new JWESerializerManager([new CompactSerializer()]),
-    new JWEDecrypter($algorithmManager),
+    new JWEDecrypter(
+        new AlgorithmManager([new RSAOAEP256()]),
+        new AlgorithmManager([new A256GCM()])
+    ),
     new HeaderCheckerManager(
         [
             new AlgorithmChecker(['RSA-OAEP-256']),

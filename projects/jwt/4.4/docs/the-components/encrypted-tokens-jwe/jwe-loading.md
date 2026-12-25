@@ -1,6 +1,6 @@
 # JWE loading
 
-Encrypted tokens are loaded by a serializer or the serializer manager and decrypted by the `JWEDecrypter` object. This JWEDecrypter object requires an algorithm manager with both key encryption and content encryption algorithms.
+Encrypted tokens are loaded by a serializer or the serializer manager and decrypted by the `JWEDecrypter` object. This JWEDecrypter object requires two algorithm managers: one with the key encryption algorithms, and one with the content encryption algorithms.
 
 In the following example, we will use the same assumptions as the ones used during the [JWE Creation process](jwe-creation.md).
 
@@ -12,15 +12,23 @@ use Jose\Component\Encryption\Algorithm\KeyEncryption\A256KW;
 use Jose\Component\Encryption\Algorithm\ContentEncryption\A256CBCHS512;
 use Jose\Component\Encryption\JWEDecrypter;
 
-// The algorithm manager with both key encryption and content encryption algorithms.
-$algorithmManager = new AlgorithmManager([
-    new A256KW(),        // Key Encryption Algorithm
-    new A256CBCHS512(),  // Content Encryption Algorithm
+// The key encryption algorithm manager.
+$keyEncryptionAlgorithmManager = new AlgorithmManager([
+    new A256KW(),
+]);
+
+// The content encryption algorithm manager.
+$contentEncryptionAlgorithmManager = new AlgorithmManager([
+    new A256CBCHS512(),
 ]);
 
 // We instantiate our JWE Decrypter.
-$jweDecrypter = new JWEDecrypter($algorithmManager);
+$jweDecrypter = new JWEDecrypter($keyEncryptionAlgorithmManager, $contentEncryptionAlgorithmManager);
 ```
+
+!!! info
+
+    The two managers are accepted since 4.4. The decrypter still accepts a single manager holding the algorithms of both kinds, which it splits, but 5.0 keeps only the two-manager form. See the [migration guide](../../migration/from-v4.3-to-v4.4.md#two-algorithm-managers-for-the-jwe-builder-and-decrypter).
 
 Now we can try to deserialize and decrypt the input we receive. We will continue with the result we got during the JWE creation section.
 

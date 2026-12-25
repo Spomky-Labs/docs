@@ -28,6 +28,8 @@ use Jose\Component\Signature\Algorithm\ES256K;
 
     `Jose\Experimental\Signature\ES256K` still works — it is a deprecated subclass of the new class, and the bundle keeps its service for the applications that inject it — but it is removed in 5.0. Change the `use` statement.
 
+    `Jose\Component\Signature\Algorithm\ES256K` becomes `final` in 5.0 and carries a `@final` annotation since 4.4: Symfony's `DebugClassLoader` reports a class of yours that extends it. Extend `ECDSA` or implement `SignatureAlgorithm` instead.
+
     Known limitation, unchanged: a secp256k1 key exported to PEM cannot be loaded back through the key loader on some OpenSSL builds. Keep such keys as JWK.
 
 ### RSA keys
@@ -111,6 +113,8 @@ It is deliberately **not** part of `web-token/jwt-experimental`: `none` is perfe
 !!! warning
 
     `Jose\Component\Signature\Algorithm\None` still works — it is an empty subclass of the new class — but it is deprecated since 4.3 and removed in 5.0. In the Symfony Bundle, the configuration alias is unchanged: `none` still names the algorithm.
+
+    `Jose\Unsecured\Signature\None` becomes `final` in 5.0 and carries a `@final` annotation since 4.4: implement `SignatureAlgorithm` instead of extending it.
 
 !!! danger
 

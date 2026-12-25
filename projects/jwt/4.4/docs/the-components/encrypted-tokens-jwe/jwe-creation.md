@@ -1,6 +1,6 @@
 # JWE creation
 
-The computation of a JWE is done by the `JWEBuilder` object. This object requires an algorithm manager with both key encryption and content encryption algorithms.
+The computation of a JWE is done by the `JWEBuilder` object. This object requires two algorithm managers: one with the key encryption algorithms, and one with the content encryption algorithms.
 
 ```php
 <?php
@@ -10,15 +10,25 @@ use Jose\Component\Encryption\Algorithm\KeyEncryption\A256KW;
 use Jose\Component\Encryption\Algorithm\ContentEncryption\A256CBCHS512;
 use Jose\Component\Encryption\JWEBuilder;
 
-// The algorithm manager with both key encryption and content encryption algorithms.
-$algorithmManager = new AlgorithmManager([
-    new A256KW(),        // Key Encryption Algorithm
-    new A256CBCHS512(),  // Content Encryption Algorithm
+// The key encryption algorithm manager.
+$keyEncryptionAlgorithmManager = new AlgorithmManager([
+    new A256KW(),
+]);
+
+// The content encryption algorithm manager.
+$contentEncryptionAlgorithmManager = new AlgorithmManager([
+    new A256CBCHS512(),
 ]);
 
 // We instantiate our JWE Builder.
-$jweBuilder = new JWEBuilder($algorithmManager);
+$jweBuilder = new JWEBuilder($keyEncryptionAlgorithmManager, $contentEncryptionAlgorithmManager);
 ```
+
+A manager that holds an algorithm of the other kind is rejected with an `InvalidArgumentException`.
+
+!!! info
+
+    The two managers are accepted since 4.4. The builder still accepts a single manager holding the algorithms of both kinds, which it splits, but 5.0 keeps only the two-manager form. See the [migration guide](../../migration/from-v4.3-to-v4.4.md#two-algorithm-managers-for-the-jwe-builder-and-decrypter).
 
 !!! danger
 

@@ -84,14 +84,14 @@ jose:
 Then use it in your services:
 
 ```php
-use Jose\Component\Signature\JWSBuilder;
-use Jose\Component\Signature\JWSVerifier;
+use Jose\Component\Signature\JWSBuilderInterface;
+use Jose\Component\Signature\JWSVerifierInterface;
 
 class TokenService
 {
     public function __construct(
-        private JWSBuilder $jwsBuilder,
-        private JWSVerifier $jwsVerifier
+        private JWSBuilderInterface $myJwsBuilderJwsBuilder,   // jose.jws_builder.my_jws_builder
+        private JWSVerifierInterface $myJwsVerifierJwsVerifier // jose.jws_verifier.my_jws_verifier
     ) {}
 
     public function createToken(array $claims): string
@@ -149,7 +149,7 @@ class MyService
 
 ### Auto-wiring by interface
 
-Every service you declare in the configuration is aliased both with its concrete class and with its **interface**. Naming the argument after the service picks the right one:
+Every service you declare in the configuration is aliased with its **interface**. Naming the argument after the service picks the right one:
 
 ```yaml
 jose:
@@ -176,11 +176,11 @@ class MyService
 }
 ```
 
-The argument name is the service name followed by the kind of service: `builder1` + `JwsBuilder`. The same convention applies to `JwsLoader`, `JweBuilder`, `JweDecrypter`, `JweLoader`, `NestedTokenBuilder` and `NestedTokenLoader`.
+The argument name is the service name in camel case followed by the kind of service: `builder1` + `JwsBuilder`. The same convention applies to `JwsLoader`, `JweBuilder`, `JweDecrypter`, `JweLoader`, `NestedTokenBuilder`, `NestedTokenLoader`, `ClaimCheckerManager` and `HeaderCheckerManager`.
 
-!!! info
+!!! warning
 
-    Interfaces were introduced in 4.3. Prefer them over the concrete classes: they are what the library type-hints internally, so a decorator can be injected in place of any service. Type-hinting the concrete class keeps working.
+    The services are also aliased with the concrete class they extend in 4.4: `Jose\Component\Signature\JWSBuilder $builder1JwsBuilder`, and so on. Since 4.4 these aliases are deprecated, and the container triggers a deprecation when a service receives one of them: in 5.0 the bundle creates services that only implement the interface, and the aliases are removed. Type the arguments with the interfaces, which are what the library type-hints internally, so a decorator can be injected in place of any service. See the [migration guide](../migration/from-v4.3-to-v4.4.md#bundle-the-autowiring-aliases-typed-with-the-concrete-classes).
 
 The key factory is aliased the same way:
 
