@@ -274,7 +274,7 @@ $key = $jwkFactory->fromValues([
 ]);
 ```
 
-A value holding a `keys` member gives a `JWKSet` instead. `fromJsonObject()` does the same from a JSON document. Like `JWK::createFromJson()`, it refuses a document of more than 4,096 JSON values unless its second argument, `$unbounded`, is `true`:
+A value holding a `keys` member gives a `JWKSet` instead. `fromJsonObject()` does the same from a JSON document. Like `JWK::createFromJson()`, it refuses a document of more than 4,096 JSON values unless its second argument, `$unbounded`, is `true`. That argument belongs to `JWKFactory`: `JWKFactoryInterface::fromJsonObject()` keeps the single argument it has in 4.4.
 
 ```php
 <?php

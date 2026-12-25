@@ -29,7 +29,7 @@ The sections below follow the inventory of the major version: [requirements](#re
 
 ## Removed API
 
-Everything in this section is deprecated in 4.4, with a deprecation notice that names the replacement.
+Everything in this section is deprecated in 4.4. Most items raise a deprecation notice that names the replacement; the few that 4.4 announces without a notice say so below, and are listed again in [Changes without a notice in 4.4](#changes-without-a-notice-in-44).
 
 ### Output parameters
 
@@ -73,6 +73,7 @@ if ($result->isDecrypted()) {
 * `loadAndVerify()` and `loadAndDecrypt()` throw on failure, as the removed methods did.
 * `JWSVerifier::verifyWithKey()` stays: it takes a single key and returns a boolean.
 * `NestedTokenLoader::load()` keeps its three other arguments and still returns the JWS. `unserialize($token)` without the second argument stays too.
+* A call left over that still passes `$signature` to `load()` or `$name` to `unserialize()` does not fail: PHP ignores an argument that a method does not declare. The variable is no longer written: it keeps the value it had before the call, and a variable not defined before the call raises an `Undefined variable` warning. 4.4 reports these calls with a deprecation notice: fix them before the upgrade.
 
 ### Builders and managers
 
@@ -165,9 +166,13 @@ Sign with `Ed25519` (or `Ed448`), and keep `EdDSA` in the algorithm manager of t
 
 A `catch (MissingPayloadException)` keeps working. A `catch (\RuntimeException)` around `JWSBuilder::build()` no longer catches a missing payload: catch `MissingPayloadException` or `\LogicException`.
 
+4.4 marks the two removed classes `@deprecated` without a deprecation notice: catching them raises nothing, so search your code for their names.
+
 ### Symfony bundle
 
-**The services of the configuration are the event dispatching decorators.** The ten deprecated classes of the `Jose\Bundle\JoseFramework\Services` namespace that extended a service of the library are removed: `JWSBuilder`, `JWSVerifier`, `JWSLoader`, `JWEBuilder`, `JWEDecrypter`, `JWELoader`, `NestedTokenBuilder`, `NestedTokenLoader`, `ClaimCheckerManager` and `HeaderCheckerManager`. The bundle creates the matching `EventDispatching*` decorator under the same service id, wrapping the service of the library, with no configuration change. The events are the same. `$container->get('jose.jws_builder.foo')` is an `EventDispatchingJWSBuilder`, not a `Jose\Component\Signature\JWSBuilder`.
+**The services of the configuration are the event dispatching decorators.** The ten deprecated classes of the `Jose\Bundle\JoseFramework\Services` namespace that extended a service of the library are removed: `JWSBuilder`, `JWSVerifier`, `JWSLoader`, `JWEBuilder`, `JWEDecrypter`, `JWELoader`, `NestedTokenBuilder`, `NestedTokenLoader`, `ClaimCheckerManager` and `HeaderCheckerManager`. The bundle creates the matching `EventDispatching*` decorator under the same service id, wrapping the service of the library, with no configuration change. The events are the same, with the same data. `$container->get('jose.jws_builder.foo')` is an `EventDispatchingJWSBuilder`, not a `Jose\Component\Signature\JWSBuilder`.
+
+4.4 marks the ten classes `@deprecated`, but raises a deprecation notice only for a service autowired by its class. A service fetched by its id, wired explicitly, or checked with `instanceof` raises none. Look for these cases in your code: an `instanceof Jose\Component\Signature\JWSBuilder` on a service of the bundle is `false` in 5.0, test the interface instead.
 
 **The autowiring aliases typed with the classes are removed**, as announced by 4.4. Type the arguments with the interfaces and keep their names:
 
@@ -184,7 +189,7 @@ A `catch (MissingPayloadException)` keeps working. A `catch (\RuntimeException)`
 
 The same holds for `JWSVerifierInterface $<name>JwsVerifier`, `JWSLoaderInterface $<name>JwsLoader`, `JWEBuilderInterface $<name>JweBuilder`, `JWEDecrypterInterface $<name>JweDecrypter`, `JWELoaderInterface $<name>JweLoader`, `NestedTokenBuilderInterface $<name>NestedTokenBuilder`, `NestedTokenLoaderInterface $<name>NestedTokenLoader`, `ClaimCheckerManagerInterface $<name>ClaimCheckerManager` and `HeaderCheckerManagerInterface $<name>HeaderCheckerManager`.
 
-**The factory services return the interfaces.** The `create()` method of the ten factories of the bundle declares the interface the decorator implements:
+**The factory services return the interfaces.** The `create()` method of the ten factories of the bundle declares the interface the decorator implements. 4.4 announces it in the docblock of each `create()` method, without a deprecation notice:
 
 | Factory service | `create()` returns |
 | --------------- | ------------------ |
@@ -201,11 +206,13 @@ The same holds for `JWSVerifierInterface $<name>JwsVerifier`, `JWSLoaderInterfac
 
 **The services of the removed algorithm classes are removed.** The services whose ids were `Jose\Component\Signature\Algorithm\None`, `Jose\Component\Encryption\Algorithm\KeyEncryption\RSA15` and `Jose\Experimental\Signature\ES256K` are gone. The `none`, `RSA1_5` and `ES256K` aliases are unchanged: use them through the algorithm manager factory, or reference the service of the new class.
 
-**The failure events of the builders no longer carry the algorithm.** The entries of `JWSBuiltFailureEvent::getSignatures()` and of the recipients of `JWEBuiltFailureEvent` describe what was given to the builder: they no longer hold the `signature_algorithm` or `key_encryption_algorithm` entry that the removed classes added.
-
 ## Sealed classes
 
-A class that extends one of the classes below no longer loads. Each one is announced as final in 4.3 or 4.4, by a `@final` annotation and, for most of them, by a deprecation notice.
+A class that extends one of the classes below no longer loads. 4.3 or 4.4 announces each change:
+
+* the services, `JWKFactory` and the value objects carry a `@final` annotation, and raise a deprecation notice when a subclass of theirs is instantiated;
+* `None`, `ES256K` and `RSA15` carry the `@final` annotation only, which only a debug class loader reports, such as the `DebugClassLoader` of Symfony;
+* `MissingPayloadException` is an interface in 4.4, whose docblock announces the class of 5.0.
 
 | Class | In 5.0 | What to do |
 | ----- | ------ | ---------- |
@@ -214,7 +221,7 @@ A class that extends one of the classes below no longer loads. Each one is annou
 | `JWK`, `JWKSet`, `JWS`, `JWE`, `Signature` | `final readonly` | Build the object with its constructor, and keep the state your subclass added in an object of yours that holds it |
 | `Jose\Unsecured\Signature\None`, `Jose\Component\Signature\Algorithm\ES256K` | `final` | Implement `SignatureAlgorithm` (for `ES256K`, you may also extend `ECDSA`) |
 | `Jose\Rsa15\KeyEncryption\RSA15` | `final` | Implement `KeyEncryption` |
-| `MissingPayloadException` | `final` class | Catch it, see [Exceptions](#exceptions) |
+| `MissingPayloadException` | `final` class, an interface in 4.4 | Catch it, see [Exceptions](#exceptions) |
 
 ```php
 // Instead of extending JWK to carry your own metadata:
@@ -338,7 +345,7 @@ Several arguments were read with `func_get_arg()` in 4.x, so that they could be 
 | `NestedTokenLoaderFactory::create()` (library and bundle) | `bool $allowUnprotectedContentType = false` |
 | `JKUFactory::__construct()`, `X5UFactory::__construct()` | `bool $followRedirects = false`, `bool $allowLargeKeySets = false` |
 | `JWK::createFromJson()`, `JWKSet::createFromJson()` | `bool $unbounded = false` |
-| `JWKFactoryInterface::fromJsonObject()` | `bool $unbounded = false`: an implementation of the interface adds it |
+| `JWKFactory::fromJsonObject()` | `bool $unbounded = false`. `JWKFactoryInterface::fromJsonObject()` keeps the signature of 4.4, so an implementation of the interface written for 4.4 still loads |
 | `JsonConverter::decode()` | `bool $unbounded = false` |
 | `ConfigurationHelper::addHeaderChecker()` | `array $types = []` |
 
@@ -370,6 +377,7 @@ Each of these inputs triggers a deprecation notice in 4.4 and is refused in 5.0.
 | A `dir` key whose `key_ops` lacks `encrypt` (to build) or `decrypt` (to decrypt) | `InvalidKeyException`: `Key cannot be used to encrypt the content: its "key_ops" parameter does not contain "encrypt".` The decrypter skips such a key | None: add both operations, or remove `key_ops`. See [Key operations](../the-components/encrypted-tokens-jwe/encryption-algorithms.md#key-operations-key_ops) |
 | A string that starts with `file://` given to `JWKFactory::fromCertificate()` or `fromKey()` | `InvalidArgumentException`: `A string that starts with "file://" cannot be given to "Jose\Component\KeyManagement\JWKFactory::fromCertificate()": OpenSSL reads it as the path of a local file. Call "fromCertificateFile()" to load a file.` | None: call `fromCertificateFile()` or `fromKeyFile()` |
 | An ML-DSA private key whose `both` form is tagged `[2]` | `InvalidKeyException`: `The ML-DSA private key holds its seed and its expanded key under a context-specific tag [2], which is not a valid encoding. Write the key again in its seed form, or as the untagged sequence "openssl genpkey" writes.` | None: write the key again |
+| An experimental `A128CTR`, `A192CTR`, `A256CTR` or `chacha20-poly1305` key longer than its algorithm key size | `InvalidKeyException`: `Invalid key length.` | None: a key of exactly 128, 192 or 256 bits (256 bits for `chacha20-poly1305`). See [AES key wrapping keys](../the-components/encrypted-tokens-jwe/encryption-algorithms.md#aes-key-wrapping-keys) |
 | A JSON key or key set of more than 4,096 JSON values given to `JWK::createFromJson()`, `JWKSet::createFromJson()` or `JWKFactory::fromJsonObject()`, or a document given to `JsonConverter::decode()` | `JsonBoundExceededException` | `true` as the second argument, for a document you trust |
 | A `jku` or `x5u` key set fetched through a redirect | `RuntimeException`: `Unable to get the key set: redirects are refused.` | `true` as the second argument of `JKUFactory` or `X5UFactory`, `jose.jku_factory.follow_redirects: true` with the bundle. Better: the URL the redirect leads to. See [Redirects](../the-components/key-jwk-and-key-set-jwkset/key-set-management.md#redirects) |
 | A `jku` or `x5u` key set of more than 4,096 JSON values | `JsonBoundExceededException` | `true` as the third argument of `JKUFactory` or `X5UFactory`, `jose.jku_factory.allow_large_key_sets: true` with the bundle |
@@ -388,9 +396,11 @@ Each of these inputs triggers a deprecation notice in 4.4 and is refused in 5.0.
 4.4 announces most of 5.0 with a deprecation notice. These changes cannot be announced that way; prepare them before the upgrade:
 
 * `JWEBuilder` and `JWEDecrypter` take [two algorithm managers](#the-jwe-builder-and-decrypter-take-two-algorithm-managers): 4.4 already accepts them;
-* the `create()` methods of the [factory services of the bundle](#symfony-bundle) return the interfaces: type what they return with the interfaces;
-* the [contracts of the encryption algorithms and of `TokenTypeSupport`](#changed-contracts) change: only the code that implements them is concerned, and `WrappedKey`, `EncryptedContent` and `TokenHeaders` exist since 4.3;
-* `JWKFactoryInterface::fromJsonObject()` declares its second argument: only an implementation of the interface is concerned;
+* `web-token/jwt-library` no longer requires `web-token/jwt-unsecured` and `web-token/jwt-rsa15`: require them if you use `none` or `RSA1_5` with the split packages, see [Requirements](#requirements);
+* the [services of the bundle](#symfony-bundle) are the `EventDispatching*` decorators, and the `create()` methods of its factory services return the interfaces: type what they return with the interfaces, and test the interfaces with `instanceof`;
+* the `Services\*` subclasses of the bundle, `MissingPayloadRuntimeException` and `MissingPayloadLogicException` are removed: 4.4 marks them `@deprecated`, and raises a notice only for a service of the bundle autowired by its class;
+* the [contracts of the encryption algorithms and of `TokenTypeSupport`](#changed-contracts) change: only the code that implements them is concerned, and `WrappedKey`, `EncryptedContent` and `TokenHeaders` exist since 4.3. The protected `AbstractECDH::getKeysFromPublicKey()` loses its output parameter too: only a subclass that overrides it is concerned;
+* `None`, `ES256K` and `RSA15` become [final](#sealed-classes): 4.4 announces it with a `@final` annotation only;
 * `MissingPayloadException` extends `LogicException`: a `catch (\RuntimeException)` around `JWSBuilder::build()` no longer catches it.
 
 ## Summary

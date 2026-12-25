@@ -32,7 +32,10 @@ The services the bundle creates, from the configuration or with its factory serv
 
     The same decorators are available for the services you build yourself: wrap a service of the library and give it an event dispatcher.
 
-`JWSBuiltFailureEvent` and `JWEBuiltFailureEvent` describe what was given to the builder: the payload, then the key and the headers of each signature (`signature_key`, `protected_header`, `header`) or of each recipient, and for a JWE the shared headers and the AAD.
+`JWSBuiltFailureEvent` and `JWEBuiltFailureEvent` describe what was given to the builder: the payload, then each signature or each recipient, and for a JWE the shared headers and the AAD.
+
+* A signature holds `signature_algorithm`, the algorithm that its `alg` header parameter names in the algorithm manager of the builder, then `signature_key`, `protected_header` and `header`.
+* A recipient holds `key` and `header`, then `key_encryption_algorithm` when the `alg` parameter of its complete header names a key encryption algorithm of the builder. The complete header is the shared protected header, then the header of the recipient, then the shared unprotected header, as they are when the build fails.
 
 ## Example:
 
