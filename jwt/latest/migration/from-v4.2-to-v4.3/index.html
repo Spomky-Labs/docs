@@ -12,11 +12,13 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.3/migration/from-v4.2-to-v4.3/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/migration/from-v4.2-to-v4.3/">
       
       
         <link rel="prev" href="../from-v4.1-to-v4.2/">
       
+      
+        <link rel="next" href="../from-v4.3-to-v4.4/">
       
       
         
@@ -73,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="From v4.2 to v4.3 · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.3/migration/from-v4.2-to-v4.3/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.3/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/migration/from-v4.2-to-v4.3/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -125,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.3, which is not the latest one.
+  You are reading the documentation of version 4.4, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2818,6 +2820,8 @@
       
         
       
+        
+      
     
     
     
@@ -3445,6 +3449,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../from-v4.3-to-v4.4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.3 to v4.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3867,7 +3899,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.3/docs/migration/from-v4.2-to-v4.3.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/migration/from-v4.2-to-v4.3.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3877,14 +3909,14 @@
 
 <h1 id="from-v42-to-v43">From v4.2 to v4.3<a class="headerlink" href="#from-v42-to-v43" title="Link to this section">&para;</a></h1>
 <p>This is a minor version upgrade: <strong>your code keeps working</strong>. Version 4.3 introduces no breaking change, but it is the version where 5.0 is prepared, so it carries a lot of deprecations. Each of them names its replacement, and the <a href="#deprecation-summary">summary table</a> at the end lists them all. A few behaviours and return types change too: read <a href="#behaviour-changes">Behaviour changes</a> before you upgrade.</p>
-<p>Two algorithms move to their own packages. If your application enables <code>none</code> or <code>RSA1_5</code>, this is the only change that needs an entry in your <code>composer.json</code> — see <a href="#dangerous-algorithms-move-to-their-own-packages">Dangerous algorithms</a>.</p>
-<p>If your application requires the packages one by one — <code>web-token/jwt-library</code>, <code>web-token/jwt-bundle</code>, <code>web-token/jwt-experimental</code>… — instead of <code>web-token/jwt-framework</code>, update them together, for example with <code>composer update "web-token/*" --with-all-dependencies</code>. The bundle and the experimental package of 4.3 require the library 4.3.</p>
+<p>Two algorithms move to their own packages. If your application enables <code>none</code> or <code>RSA1_5</code>, this is the only change that needs an entry in your <code>composer.json</code>: see <a href="#dangerous-algorithms-move-to-their-own-packages">Dangerous algorithms</a>.</p>
+<p>If your application requires the packages one by one (<code>web-token/jwt-library</code>, <code>web-token/jwt-bundle</code>, <code>web-token/jwt-experimental</code>…) instead of <code>web-token/jwt-framework</code>, update them together, for example with <code>composer update "web-token/*" --with-all-dependencies</code>. The bundle and the experimental package of 4.3 require the library 4.3.</p>
 <p>Coming from an earlier version, read the previous guides first: <a href="../from-v4.1-to-v4.2/">From v4.1 to v4.2</a>, then <a href="../from-v4.0-to-v4.1/">From v4.0 to v4.1</a>.</p>
 <p>Version 4.3 also contains every fix of the 4.2 patch releases, up to 4.2.7. Some of them refuse keys or tokens that an earlier 4.2 release accepted: if you upgrade from a release before 4.2.7, read <a href="../from-v4.1-to-v4.2/#changes-in-the-patch-releases">Changes in the patch releases</a> too.</p>
 <h2 id="new-features">New features<a class="headerlink" href="#new-features" title="Link to this section">&para;</a></h2>
 <h3 id="every-service-has-an-interface">Every service has an interface<a class="headerlink" href="#every-service-has-an-interface" title="Link to this section">&para;</a></h3>
 <p>None of the main services was final and none of them had an interface: they could neither be relied upon as closed, nor be decorated.</p>
-<p>Every service now implements an interface — <code>JWSBuilderInterface</code>, <code>JWSVerifierInterface</code>, <code>JWSLoaderInterface</code>, <code>JWEBuilderInterface</code>, <code>JWEDecrypterInterface</code>, <code>JWELoaderInterface</code>, <code>NestedTokenBuilderInterface</code>, <code>NestedTokenLoaderInterface</code>, <code>ClaimCheckerManagerInterface</code> and <code>HeaderCheckerManagerInterface</code> — and the library type-hints those interfaces internally, so a decorator can be injected anywhere a service is expected.</p>
+<p>Every service now implements an interface (<code>JWSBuilderInterface</code>, <code>JWSVerifierInterface</code>, <code>JWSLoaderInterface</code>, <code>JWEBuilderInterface</code>, <code>JWEDecrypterInterface</code>, <code>JWELoaderInterface</code>, <code>NestedTokenBuilderInterface</code>, <code>NestedTokenLoaderInterface</code>, <code>ClaimCheckerManagerInterface</code> and <code>HeaderCheckerManagerInterface</code>) and the library type-hints those interfaces internally, so a decorator can be injected anywhere a service is expected.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\JWSLoaderInterface</span><span class="p">;</span>
@@ -3900,7 +3932,7 @@
 <p>In the Symfony Bundle, each service is now aliased with its interface too, so <code>JWSBuilderInterface $myJwsBuilder</code> is autowired exactly as <code>JWSBuilder $myJwsBuilder</code> already was.</p>
 <p><strong>Extending the concrete classes is deprecated.</strong> They carry the <code>@final</code> annotation and their constructor raises a deprecation notice. Implement the interface or decorate the service instead.</p>
 <h3 id="result-objects-instead-of-output-parameters">Result objects instead of output parameters<a class="headerlink" href="#result-objects-instead-of-output-parameters" title="Link to this section">&para;</a></h3>
-<p>The verifiers, the decrypters, the loaders and the serializer managers used to write their secondary results — the key that verified a signature, the index of the recipient that could be decrypted, the name of the serializer — into variables of the caller. Such methods cannot be called with named arguments, cannot be composed and are hard to type for static analysers.</p>
+<p>The verifiers, the decrypters, the loaders and the serializer managers used to write their secondary results (the key that verified a signature, the index of the recipient that could be decrypted, the name of the serializer) into variables of the caller. Such methods cannot be called with named arguments, cannot be composed and are hard to type for static analysers.</p>
 <p>Readonly result objects carry those values now:</p>
 <table>
 <thead>
@@ -3912,19 +3944,19 @@
 <tbody>
 <tr>
 <td><code>JWSVerifier::verify()</code></td>
-<td><code>VerificationResult</code> — <code>isVerified()</code>, <code>getSignatureIndex()</code>, <code>getKey()</code></td>
+<td><code>VerificationResult</code>: <code>isVerified()</code>, <code>getSignatureIndex()</code>, <code>getKey()</code></td>
 </tr>
 <tr>
 <td><code>JWEDecrypter::decrypt()</code></td>
-<td><code>DecryptionResult</code> — <code>isDecrypted()</code>, <code>getJwe()</code>, <code>getRecipientIndex()</code>, <code>getKey()</code></td>
+<td><code>DecryptionResult</code>: <code>isDecrypted()</code>, <code>getJwe()</code>, <code>getRecipientIndex()</code>, <code>getKey()</code></td>
 </tr>
 <tr>
 <td><code>JWSLoader::loadAndVerify()</code></td>
-<td><code>LoadingResult</code> — <code>getJws()</code>, <code>getSignatureIndex()</code>, <code>getKey()</code></td>
+<td><code>LoadingResult</code>: <code>getJws()</code>, <code>getSignatureIndex()</code>, <code>getKey()</code></td>
 </tr>
 <tr>
 <td><code>JWELoader::loadAndDecrypt()</code></td>
-<td><code>LoadingResult</code> — <code>getJwe()</code>, <code>getRecipientIndex()</code>, <code>getKey()</code></td>
+<td><code>LoadingResult</code>: <code>getJwe()</code>, <code>getRecipientIndex()</code>, <code>getKey()</code></td>
 </tr>
 <tr>
 <td><code>NestedTokenLoader::loadAndVerify()</code></td>
@@ -3932,11 +3964,11 @@
 </tr>
 <tr>
 <td><code>JWSSerializerManager::unserializeToken()</code></td>
-<td><code>UnserializationResult</code> — <code>getJws()</code>, <code>getSerializerName()</code></td>
+<td><code>UnserializationResult</code>: <code>getJws()</code>, <code>getSerializerName()</code></td>
 </tr>
 <tr>
 <td><code>JWESerializerManager::unserializeToken()</code></td>
-<td><code>UnserializationResult</code> — <code>getJwe()</code>, <code>getSerializerName()</code></td>
+<td><code>UnserializationResult</code>: <code>getJwe()</code>, <code>getSerializerName()</code></td>
 </tr>
 </tbody>
 </table>
@@ -3951,7 +3983,7 @@
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nv">$signature</span> <span class="o">=</span> <span class="nv">$result</span><span class="o">-&gt;</span><span class="na">getSignatureIndex</span><span class="p">();</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nv">$key</span>       <span class="o">=</span> <span class="nv">$result</span><span class="o">-&gt;</span><span class="na">getKey</span><span class="p">();</span>       <span class="c1">// The key that verified the signature</span>
 </span></code></pre></div>
-<p>The new methods accept a <code>JWK</code> <strong>or</strong> a <code>JWKSet</code>, so the <code>*WithKey()</code>/<code>*WithKeySet()</code> pairs collapse into one method. The callable that observes the keys discarded along the way — introduced in 4.2 and read with <code>func_get_arg()</code> until now — is a declared argument:</p>
+<p>The new methods accept a <code>JWK</code> <strong>or</strong> a <code>JWKSet</code>, so the <code>*WithKey()</code>/<code>*WithKeySet()</code> pairs collapse into one method. The callable that observes the keys discarded along the way (introduced in 4.2 and read with <code>func_get_arg()</code> until now) is a declared argument:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">$result</span> <span class="o">=</span> <span class="nv">$jwsVerifier</span><span class="o">-&gt;</span><span class="na">verify</span><span class="p">(</span><span class="nv">$jws</span><span class="p">,</span> <span class="nv">$jwkset</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="k">null</span><span class="p">,</span> <span class="k">static</span> <span class="k">function</span> <span class="p">(</span><span class="nx">Throwable</span> <span class="nv">$e</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span> <span class="p">{</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="c1">// Called for each key that could not verify the signature</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">});</span>
@@ -3968,7 +4000,7 @@
 <p>The algorithm interfaces and <code>TokenTypeSupport</code> cannot change without breaking every third-party implementation, so 4.3 only documents the signature they will have in 5.0 and ships the objects they will return. See <a href="#announced-for-50">Announced For 5.0</a>.</p>
 </div>
 <h3 id="the-builders-are-really-immutable">The builders are really immutable<a class="headerlink" href="#the-builders-are-really-immutable" title="Link to this section">&para;</a></h3>
-<p>The builders advertised an immutable <code>with*()</code> API they did not honour: they accumulated state on the receiver, which is why <code>create()</code> existed — not as a named constructor, but as a reset.</p>
+<p>The builders advertised an immutable <code>with*()</code> API they did not honour: they accumulated state on the receiver, which is why <code>create()</code> existed, not as a named constructor, but as a reset.</p>
 <p>Every accumulation method now clones first and never touches the receiver, and every check spanning several calls is performed by <code>build()</code>, <strong>so the order of the calls no longer matters</strong>:</p>
 <ul>
 <li><code>JWSBuilder::addSignature()</code> no longer pins the payload encoding on the receiver. The <code>b64</code> consistency checks are read from the signatures by <code>build()</code>.</li>
@@ -3983,17 +4015,17 @@
 </span></code></pre></div>
 <p><code>create()</code> is deprecated: there is no state to reset any more. Remove the call. Until 5.0, it returns a new, empty builder and leaves the one it is called on untouched: if your code ignores what it returns, read <a href="#behaviour-changes">Behaviour changes</a>.</p>
 <h3 id="immutable-managers">Immutable managers<a class="headerlink" href="#immutable-managers" title="Link to this section">&para;</a></h3>
-<p>A manager expresses a policy — <em>these algorithms and no others</em> — so a consumer must not be able to widen it. <code>AlgorithmManager::add()</code> mutated a service that is usually shared; it is deprecated in favour of <code>with()</code>, which returns a new manager and leaves the current one untouched:</p>
+<p>A manager expresses a policy (<em>these algorithms and no others</em>) so a consumer must not be able to widen it. <code>AlgorithmManager::add()</code> mutated a service that is usually shared; it is deprecated in favour of <code>with()</code>, which returns a new manager and leaves the current one untouched:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nv">$restricted</span> <span class="o">=</span> <span class="nv">$algorithmManager</span><span class="o">-&gt;</span><span class="na">with</span><span class="p">(</span><span class="k">new</span> <span class="nx">ES256</span><span class="p">(),</span> <span class="k">new</span> <span class="nx">ES384</span><span class="p">());</span>
 </span></code></pre></div>
 <p>The state of the checker and serializer managers is now <code>readonly</code>, and both serializer managers are <code>readonly</code> classes.</p>
 <h3 id="typed-accessors-on-the-jwk">Typed accessors on the JWK<a class="headerlink" href="#typed-accessors-on-the-jwk" title="Link to this section">&para;</a></h3>
 <p>Reading a parameter meant writing the same three steps every time: <code>has()</code>, then <code>get()</code>, then a type assertion, because <code>get()</code> returns an undeclared <code>mixed</code> and throws when the parameter is absent.</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">kty</span><span class="p">();</span>             <span class="c1">// string — always present</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">alg</span><span class="p">();</span>             <span class="c1">// ?string — null when the key is not restricted to an algorithm</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">use</span><span class="p">();</span>             <span class="c1">// ?string — null when the key is not restricted to a usage</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">getString</span><span class="p">(</span><span class="s1">'kid'</span><span class="p">);</span>  <span class="c1">// string — asserts the parameter is a string</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">find</span><span class="p">(</span><span class="s1">'kid'</span><span class="p">);</span>       <span class="c1">// mixed — null instead of throwing when absent</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">kty</span><span class="p">();</span>             <span class="c1">// string: always present</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">alg</span><span class="p">();</span>             <span class="c1">// ?string: null when the key is not restricted to an algorithm</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">use</span><span class="p">();</span>             <span class="c1">// ?string: null when the key is not restricted to a usage</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">getString</span><span class="p">(</span><span class="s1">'kid'</span><span class="p">);</span>  <span class="c1">// string: asserts the parameter is a string</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="nv">$jwk</span><span class="o">-&gt;</span><span class="na">find</span><span class="p">(</span><span class="s1">'kid'</span><span class="p">);</span>       <span class="c1">// mixed: null instead of throwing when absent</span>
 </span></code></pre></div>
 <p><code>JWK</code> and <code>JWKSet</code> announce that they become <code>final readonly</code> in 5.0. <code>JWKSet::sortKeys()</code> was public only because the comparison was passed to <code>usort()</code> as a callable; it is a closure now and calling the method is deprecated. Conversely, <code>getIterator()</code> lost the <code>@internal</code> annotation that wrongly told users not to iterate over a key set.</p>
 <h3 id="the-key-factory-is-an-injectable-service">The key factory is an injectable service<a class="headerlink" href="#the-key-factory-is-an-injectable-service" title="Link to this section">&para;</a></h3>
@@ -4090,7 +4122,7 @@
 </span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>    <span class="p">}</span>
 </span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>The bundle registers <code>JWKFactory</code> — it already did — and now aliases it with its interface, so <code>JWKFactoryInterface $factory</code> is autowired. The static methods keep working and delegate to a default instance.</p>
+<p>The bundle registers <code>JWKFactory</code> (it already did) and now aliases it with its interface, so <code>JWKFactoryInterface $factory</code> is autowired. The static methods keep working and delegate to a default instance.</p>
 <h3 id="a-jose-exception-hierarchy">A JOSE exception hierarchy<a class="headerlink" href="#a-jose-exception-hierarchy" title="Link to this section">&para;</a></h3>
 <p>Every exception thrown by the library implements the <code>Jose\Component\Core\Exception\JoseException</code> marker interface, so a single catch block handles any failure reported by the framework:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -4107,7 +4139,7 @@
 <p>Two failures gained a precise type: both loaders report a token that cannot be loaded with <code>InvalidTokenException</code>, where the JWS loader used to throw a bare <code>Exception</code> and the JWE loader a <code>RuntimeException</code>.</p>
 <p>A token beyond the bounds of the JSON decoder, more than 4,096 JSON values or more than 511 levels, is rejected with a <code>JsonBoundExceededException</code>. It extends <code>InvalidArgumentException</code>, which the JSON serializers threw for such a token. See <a href="../../advanced-topics/serialization/#rejections-for-a-bound">Rejections for a bound</a>.</p>
 <h3 id="sealed-internal-mutators">Sealed internal mutators<a class="headerlink" href="#sealed-internal-mutators" title="Link to this section">&para;</a></h3>
-<p><code>JWS::addSignature()</code> and <code>JWE::withPayload()</code> were public only because the objects are not built in one go — the first is what the builder and the serializers use to append a signature, the second is how the decrypter injects the plaintext it just authenticated. Both were reachable by anybody holding a token, so a JWS returned by a loader could gain a signature that was never verified, and the payload of a decrypted JWE could be replaced by an arbitrary value.</p>
+<p><code>JWS::addSignature()</code> and <code>JWE::withPayload()</code> were public only because the objects are not built in one go: the first is what the builder and the serializers use to append a signature, the second is how the decrypter injects the plaintext it just authenticated. Both were reachable by anybody holding a token, so a JWS returned by a loader could gain a signature that was never verified, and the payload of a decrypted JWE could be replaced by an arbitrary value.</p>
 <p>Calling either method from outside the library now raises a deprecation notice; they are removed in 5.0, where the objects are built by their constructor. A custom JWS serializer is a supported extension point and keeps working.</p>
 <h3 id="sealed-value-objects">Sealed value objects<a class="headerlink" href="#sealed-value-objects" title="Link to this section">&para;</a></h3>
 <p><code>JWK</code>, <code>JWKSet</code>, <code>JWS</code>, <code>JWE</code> and <code>Signature</code> were documented as becoming <code>final readonly</code> in 5.0, but only in prose: unlike the services, they carried no <code>@final</code> annotation and raised nothing when they were extended. They now do both.</p>
@@ -4128,9 +4160,9 @@
 <div class="language-diff highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="gd">-use Jose\Experimental\Signature\ES256K;</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="gi">+use Jose\Component\Signature\Algorithm\ES256K;</span>
 </span></code></pre></div>
-<p>The experimental class is kept until 5.0 as a deprecated subclass of the new one — instantiating it raises a deprecation — and the bundle keeps its service, deprecated too, for the applications that inject it. Nothing changes for the tokens.</p>
+<p>The experimental class is kept until 5.0 as a deprecated subclass of the new one (instantiating it raises a deprecation) and the bundle keeps its service, deprecated too, for the applications that inject it. Nothing changes for the tokens.</p>
 <h3 id="ml-dsa-the-first-post-quantum-signature">ML-DSA, the first post-quantum signature<a class="headerlink" href="#ml-dsa-the-first-post-quantum-signature" title="Link to this section">&para;</a></h3>
-<p><a href="https://www.rfc-editor.org/rfc/rfc9964.html">RFC 9964</a> registers ML-DSA (FIPS 204) for JOSE: the <code>ML-DSA-44</code>, <code>ML-DSA-65</code> and <code>ML-DSA-87</code> algorithms and the <code>AKP</code> key type. The library ships all three, over keys whose <code>priv</code> is the 32-byte seed of FIPS 204 — the only private key representation the RFC allows — and whose <code>alg</code> is required.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9964.html">RFC 9964</a> registers ML-DSA (FIPS 204) for JOSE: the <code>ML-DSA-44</code>, <code>ML-DSA-65</code> and <code>ML-DSA-87</code> algorithms and the <code>AKP</code> key type. The library ships all three, over keys whose <code>priv</code> is the 32-byte seed of FIPS 204 (the only private key representation the RFC allows) and whose <code>alg</code> is required.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\AlgorithmManager</span><span class="p">;</span>
@@ -4144,7 +4176,7 @@
 <p><code>JWK::thumbprint()</code> computes the RFC 9964 section 6 thumbprint of an AKP key (over <code>alg</code>, <code>kty</code> and <code>pub</code>), <code>toPublic()</code> strips <code>priv</code>, the key loader reads the RFC 9881 PEM forms and the certificates holding such a key, a <code>MLDSAKeyAnalyzer</code> checks the key structure, and <code>key:generate:mldsa</code> / <code>keyset:generate:mldsa</code> generate keys.</p>
 <p>The computation is OpenSSL's and needs <strong>PHP 8.4 and an OpenSSL 3.5 runtime</strong>, checked at runtime: <code>MLDSA44::isSupported()</code> tells, the constructors throw a <code>MissingDependencyException</code> naming the missing piece, and the Symfony Bundle registers the algorithms only when they can run. See the <a href="../../the-components/signed-tokens-jws/signature-algorithms/#the-ml-dsa-44-ml-dsa-65-and-ml-dsa-87-algorithms">signature algorithms</a> page.</p>
 <h3 id="ed25519-ed448-and-x448"><code>Ed25519</code>, <code>Ed448</code> and <code>X448</code><a class="headerlink" href="#ed25519-ed448-and-x448" title="Link to this section">&para;</a></h3>
-<p><a href="https://www.rfc-editor.org/rfc/rfc9864.html">RFC 9864</a> registers the fully-specified <code>Ed25519</code> and <code>Ed448</code> signature algorithms and deprecates the polymorphic <code>EdDSA</code>: the name of the algorithm alone must say which curve is in use. The library ships both, and <code>EdDSA</code> is deprecated. The keys are unchanged — an <code>OKP</code> key with <code>crv: Ed25519</code> or <code>crv: Ed448</code> — only the <code>alg</code> value differs.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9864.html">RFC 9864</a> registers the fully-specified <code>Ed25519</code> and <code>Ed448</code> signature algorithms and deprecates the polymorphic <code>EdDSA</code>: the name of the algorithm alone must say which curve is in use. The library ships both, and <code>EdDSA</code> is deprecated. The keys are unchanged (an <code>OKP</code> key with <code>crv: Ed25519</code> or <code>crv: Ed448</code>) only the <code>alg</code> value differs.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\AlgorithmManager</span><span class="p">;</span>
@@ -4159,7 +4191,7 @@
 <li><code>Ed448</code> and <code>X448</code> run on OpenSSL and need <strong>PHP 8.4 or later</strong>: before that version PHP cannot ask OpenSSL for the digest-less signature or the raw key material of these curves. <code>Ed448::isSupported()</code> tells whether the platform can run the algorithm, its constructor throws a <code>MissingDependencyException</code> when it cannot, and the Symfony Bundle registers it only when it can run.</li>
 <li><code>Ed25519</code> and <code>X25519</code> still use the <code>sodium</code> extension when it is loaded. On PHP 8.4 they now fall back to OpenSSL when it is not, so <code>sodium</code> is no longer required there.</li>
 </ul>
-<p><strong>Migrating from <code>EdDSA</code></strong> — the algorithm keeps working, the tokens already in circulation still verify, and signing with it raises a deprecation notice. Register <code>Ed25519</code> next to <code>EdDSA</code> on the verifiers, switch the issuer to <code>alg: Ed25519</code> with the same key, then drop <code>EdDSA</code> once no old token is left. A key carrying <code>alg: EdDSA</code> is refused by the <code>Ed25519</code> algorithm (and the reverse), so update the <code>alg</code> of the keys with the issuer, or leave it out during the migration. The key analyzer reports the keys that still carry <code>alg: EdDSA</code>. See the <a href="../../the-components/signed-tokens-jws/signature-algorithms/#the-ed25519-and-ed448-algorithms">signature algorithms</a> page.</p>
+<p><strong>Migrating from <code>EdDSA</code></strong>: the algorithm keeps working, the tokens already in circulation still verify, and signing with it raises a deprecation notice. Register <code>Ed25519</code> next to <code>EdDSA</code> on the verifiers, switch the issuer to <code>alg: Ed25519</code> with the same key, then drop <code>EdDSA</code> once no old token is left. A key carrying <code>alg: EdDSA</code> is refused by the <code>Ed25519</code> algorithm (and the reverse), so update the <code>alg</code> of the keys with the issuer, or leave it out during the migration. The key analyzer reports the keys that still carry <code>alg: EdDSA</code>. See the <a href="../../the-components/signed-tokens-jws/signature-algorithms/#the-ed25519-and-ed448-algorithms">signature algorithms</a> page.</p>
 <h3 id="jwk-thumbprint-uri">JWK thumbprint URI<a class="headerlink" href="#jwk-thumbprint-uri" title="Link to this section">&para;</a></h3>
 <p><a href="https://www.rfc-editor.org/rfc/rfc9278.html">RFC 9278</a> names a key by its RFC 7638 thumbprint: <code>urn:ietf:params:oauth:jwk-thumbprint:sha-256:NzbLsXh8uDCcd-6MNwXF4W_7noWXFZAfHkxZsRGC9Xs</code>. It is the key-based <code>sub</code> or <code>kid</code> of OAuth DPoP, SIOP v2, OpenID for Verifiable Credentials and OpenID Federation, and every implementer had to build it by hand.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -4174,7 +4206,7 @@
 </span></code></pre></div>
 <p>The console command <code>key:thumbprint</code> gains a <code>--uri</code> option. See the <a href="../../the-components/key-jwk-and-key-set-jwkset/key-management/#thumbprint-uri">Key</a> page.</p>
 <h3 id="explicit-typing-with-the-typ-header">Explicit typing with the <code>typ</code> header<a class="headerlink" href="#explicit-typing-with-the-typ-header" title="Link to this section">&para;</a></h3>
-<p><a href="https://www.rfc-editor.org/rfc/rfc8725.html#section-3.11">RFC 8725 section 3.11</a> recommends that a verifier accepts only the token profile it expects — <code>at+jwt</code>, <code>dpop+jwt</code>, <code>secevent+jwt</code>, <code>logout+jwt</code>… — so that a token issued for one purpose cannot be replayed for another one. The library had checkers for <code>alg</code>, <code>exp</code>, <code>iss</code> or <code>aud</code>, but none for <code>typ</code>.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc8725.html#section-3.11">RFC 8725 section 3.11</a> recommends that a verifier accepts only the token profile it expects (<code>at+jwt</code>, <code>dpop+jwt</code>, <code>secevent+jwt</code>, <code>logout+jwt</code>…) so that a token issued for one purpose cannot be replayed for another one. The library had checkers for <code>alg</code>, <code>exp</code>, <code>iss</code> or <code>aud</code>, but none for <code>typ</code>.</p>
 <p>The new <code>Jose\Component\Checker\TypeChecker</code> closes the gap. It only reads the protected header and compares the media types as RFC 7515 defines them: case-insensitively, with an optional <code>application/</code> prefix.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
@@ -4194,7 +4226,7 @@
 </span></code></pre></div>
 <p>The <code>ConfigurationHelper::addHeaderChecker()</code> helper accepts the same list as an additional argument after the tags. See the <a href="../../the-components/header-checker/#explicit-typing-with-the-typ-header">Header Checker</a> page.</p>
 <h3 id="selective-disclosure-for-jwts-sd-jwt">Selective Disclosure for JWTs (SD-JWT)<a class="headerlink" href="#selective-disclosure-for-jwts-sd-jwt" title="Link to this section">&para;</a></h3>
-<p><a href="https://www.rfc-editor.org/rfc/rfc9901.html">RFC 9901</a> lets an Issuer sign a JWT whose claims the Holder discloses one by one to each Verifier, optionally bound to the key of the Holder. It is the credential format of SD-JWT VC, of the EU Digital Identity Wallet and of OpenID for Verifiable Credentials.</p>
+<p><a href="https://www.rfc-editor.org/rfc/rfc9901.html">RFC 9901</a> lets an Issuer sign a JWT whose claims the Holder discloses one by one to each Verifier, optionally bound to the key of the Holder. It is the credential format of SD-JWT VC and of OpenID for Verifiable Credentials.</p>
 <p>The new <code>web-token/jwt-selective-disclosure</code> package (<code>composer require web-token/jwt-selective-disclosure</code>) implements the three roles of the RFC on top of the JWS services of the library, in the <code>Jose\SelectiveDisclosure</code> namespace:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
@@ -4212,8 +4244,8 @@
 <p>Both formats of the RFC are supported: the compact format and the JWS JSON serialization of section 8, issued by <code>issueJson()</code>.</p>
 <p>The Symfony Bundle creates the services from a <code>jose.selective_disclosure</code> configuration once the package is installed. See the <a href="../../advanced-topics/selective-disclosure/">Selective Disclosure</a> page.</p>
 <h3 id="jkufactory-and-x5ufactory-stand-on-their-own">JKUFactory and X5UFactory stand on their own<a class="headerlink" href="#jkufactory-and-x5ufactory-stand-on-their-own" title="Link to this section">&para;</a></h3>
-<p><code>UrlKeySetFactory</code> is announced for removal in 5.0, yet <code>JKUFactory</code> and <code>X5UFactory</code> — the documented way to load a <code>jku</code> or a <code>x5u</code> key set, and not deprecated themselves — extended it.</p>
-<p>The fetching code moved to an internal trait the two factories use. They <strong>still extend <code>UrlKeySetFactory</code> in 4.3</strong>, so the code that type-hints that class keeps receiving them, but they never run its code: neither of them emits a deprecation, nor does a class of yours that extends them. <code>UrlKeySetFactory</code> now says what is deprecated — itself, as a public extension point — and extending it directly raises a notice. In 5.0, the class is removed and the two factories no longer extend it: type-hint <code>JKUFactory</code> or <code>X5UFactory</code> instead.</p>
+<p><code>UrlKeySetFactory</code> is announced for removal in 5.0, yet <code>JKUFactory</code> and <code>X5UFactory</code> (the documented way to load a <code>jku</code> or a <code>x5u</code> key set, and not deprecated themselves) extended it.</p>
+<p>The fetching code moved to an internal trait the two factories use. They <strong>still extend <code>UrlKeySetFactory</code> in 4.3</strong>, so the code that type-hints that class keeps receiving them, but they never run its code: neither of them emits a deprecation, nor does a class of yours that extends them. <code>UrlKeySetFactory</code> now says what is deprecated (itself, as a public extension point) and extending it directly raises a notice. In 5.0, the class is removed and the two factories no longer extend it: type-hint <code>JKUFactory</code> or <code>X5UFactory</code> instead.</p>
 <p><code>enabledCache()</code>, deprecated by annotation since 4.1, raises the notice now and states its replacement: an HTTP client that caches the responses, which honours the cache directives of the endpoint where the fixed lifetime of a cache pool ignores them.</p>
 <h3 id="a-redirect-policy-for-jkufactory-and-x5ufactory">A redirect policy for JKUFactory and X5UFactory<a class="headerlink" href="#a-redirect-policy-for-jkufactory-and-x5ufactory" title="Link to this section">&para;</a></h3>
 <p><code>JKUFactory</code> and <code>X5UFactory</code> followed the redirects of the endpoint as their HTTP client does: up to 20, to any host, the last response giving the key set. Their constructor takes a redirect policy as a second argument: <code>false</code> refuses the redirects, <code>true</code> follows them. Without it, a key set fetched through a redirect raises a deprecation notice, and 5.0 refuses the redirects by default. With the Symfony bundle, set the <code>jose.jku_factory.follow_redirects</code> option.</p>
@@ -4230,7 +4262,7 @@
 <p>Some interfaces of the library are implemented by third-party code, so they cannot change without breaking it. 4.3 is the last release able to give notice, so it documents the signature they will have in 5.0 and <strong>ships the objects they will return</strong>, ready to be used.</p>
 <p>None of these interfaces changes in 4.3: nothing to do today, unless you maintain an implementation.</p>
 <h3 id="encryption-algorithms">Encryption algorithms<a class="headerlink" href="#encryption-algorithms" title="Link to this section">&para;</a></h3>
-<p>The key management algorithms write the header parameters they need to add to the token — <code>epk</code>, <code>iv</code>, <code>tag</code>, <code>p2s</code>… — into an array of the caller. In 5.0 they return a <code>WrappedKey</code> carrying both the key and those parameters:</p>
+<p>The key management algorithms write the header parameters they need to add to the token (<code>epk</code>, <code>iv</code>, <code>tag</code>, <code>p2s</code>…) into an array of the caller. In 5.0 they return a <code>WrappedKey</code> carrying both the key and those parameters:</p>
 <table>
 <thead>
 <tr>
@@ -4299,7 +4331,7 @@
 <p>The points worth knowing:</p>
 <ul>
 <li><strong><code>JWEDecrypter::decrypt()</code> does not modify the JWE it receives.</strong> The deprecated <code>decryptUsingKey()</code>/<code>decryptUsingKeySet()</code> still write the payload into the object passed by reference, so both behaviours coexist until 5.0.</li>
-<li><strong>The builders no longer depend on the order of the calls.</strong> Sequences that used to fail — adding a recipient before the shared protected header carrying its <code>alg</code>, or reusing a shared builder service after a <code>b64</code> build — now succeed. In return, some errors are reported later. They keep their messages, and their classes are the ones thrown before or subclasses of them: a <code>try</code> block around the whole sequence still catches them, but a <code>try</code> block around the method that used to throw does not.<ul>
+<li><strong>The builders no longer depend on the order of the calls.</strong> Sequences that used to fail (adding a recipient before the shared protected header carrying its <code>alg</code>, or reusing a shared builder service after a <code>b64</code> build) now succeed. In return, some errors are reported later. They keep their messages, and their classes are the ones thrown before or subclasses of them: a <code>try</code> block around the whole sequence still catches them, but a <code>try</code> block around the method that used to throw does not.<ul>
 <li><code>JWEBuilder</code> checks the headers, the algorithms and the keys of the recipients in <code>build()</code>. <code>withSharedProtectedHeader()</code>, <code>withSharedHeader()</code> and <code>addRecipient()</code> checked them before and throw nothing any more.</li>
 <li><code>JWSBuilder::addSignature()</code> still checks the signature it adds. The consistency of <code>b64</code> among the signatures, and with a payload set by <code>withEncodedPayload()</code>, is checked by <code>build()</code>; <code>addSignature()</code> and <code>withEncodedPayload()</code> checked it before.</li>
 </ul>
@@ -4371,7 +4403,7 @@
 <tbody>
 <tr>
 <td><code>JWSBuilder::create()</code>, <code>JWEBuilder::create()</code></td>
-<td>Remove the call — the builders are immutable</td>
+<td>Remove the call: the builders are immutable</td>
 </tr>
 <tr>
 <td>Extending <code>JWSBuilder</code>, <code>JWSVerifier</code>, <code>JWSLoader</code>, <code>JWEBuilder</code>, <code>JWEDecrypter</code>, <code>JWELoader</code>, <code>NestedTokenBuilder</code>, <code>NestedTokenLoader</code>, <code>ClaimCheckerManager</code>, <code>HeaderCheckerManager</code></td>
@@ -4450,11 +4482,11 @@
 <tbody>
 <tr>
 <td>The sixteen static <code>JWKFactory::createXxx()</code> methods</td>
-<td>Inject <code>JWKFactoryInterface</code> — see <a href="#the-key-factory-is-an-injectable-service">the table above</a></td>
+<td>Inject <code>JWKFactoryInterface</code>: see <a href="#the-key-factory-is-an-injectable-service">the table above</a></td>
 </tr>
 <tr>
 <td><code>JWKSet::sortKeys()</code></td>
-<td>None — it is an implementation detail of <code>selectKey()</code></td>
+<td>None: it is an implementation detail of <code>selectKey()</code></td>
 </tr>
 <tr>
 <td><code>UrlKeySetFactory::enabledCache()</code></td>
@@ -4505,7 +4537,7 @@
 </tr>
 <tr>
 <td><code>new Signature($sig, $decodedProtectedHeader, null, ...)</code></td>
-<td>Pass the encoded protected header — the decoded one is silently discarded without it, and this throws in 5.0</td>
+<td>Pass the encoded protected header: the decoded one is silently discarded without it, and this throws in 5.0</td>
 </tr>
 <tr>
 <td>A <code>dir</code> JWE with neither a protected header nor an AAD</td>
@@ -4552,7 +4584,7 @@
 </tr>
 <tr>
 <td><code>Jose\Component\Signature\Algorithm\EdDSA</code> (deprecated by RFC 9864; its removal is a 5.0 candidate)</td>
-<td><code>Ed25519</code> — same key, <code>alg: Ed25519</code></td>
+<td><code>Ed25519</code>: same key, <code>alg: Ed25519</code></td>
 </tr>
 <tr>
 <td><code>Jose\Experimental\Signature\ES256K</code></td>
@@ -4604,7 +4636,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 29, 2026 09:48:35 UTC">November 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:04:45 UTC">December 25, 2026</span>
   </span>
 
     
@@ -4657,6 +4689,22 @@
             </div>
           </a>
         
+        
+          
+          <a href="../from-v4.3-to-v4.4/" class="md-footer__link md-footer__link--next" aria-label="Next: From v4.3 to v4.4">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                From v4.3 to v4.4
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
         
       </nav>
     

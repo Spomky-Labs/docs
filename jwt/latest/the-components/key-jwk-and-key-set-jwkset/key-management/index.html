@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.3/the-components/key-jwk-and-key-set-jwkset/key-management/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-components/key-jwk-and-key-set-jwkset/key-management/">
       
       
         <link rel="prev" href="../">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Key (JWK) · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.3/the-components/key-jwk-and-key-set-jwkset/key-management/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.3/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-components/key-jwk-and-key-set-jwkset/key-management/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.3, which is not the latest one.
+  You are reading the documentation of version 4.4, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -911,6 +911,17 @@
     <span class="md-ellipsis">
       
         From a X.509 certificate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-content-of-a-key-or-a-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the content of a key or a certificate
       
     </span>
   </a>
@@ -3015,6 +3026,8 @@
       
         
       
+        
+      
     
     
     
@@ -3223,6 +3236,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/from-v4.3-to-v4.4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.3 to v4.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3397,6 +3438,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#from-the-content-of-a-key-or-a-certificate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the content of a key or a certificate
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3419,7 +3471,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.3/docs/the-components/key-jwk-and-key-set-jwkset/key-management.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-components/key-jwk-and-key-set-jwkset/key-management.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3533,7 +3585,7 @@
 <p class="admonition-title">Info</p>
 <p>The <code>none</code> algorithm needs a key of type <code>none</code>. This is a specific key type that must only be used with this algorithm.</p>
 </div>
-<p>The factory is a service implementing <code>JWKFactoryInterface</code>. Inject it where you need to build keys — the Symfony Bundle autowires it, and a decorator can be put in its place to audit, cache or delegate the generation to a hardware backed implementation:</p>
+<p>The factory is a service implementing <code>JWKFactoryInterface</code>. Inject it where you need to build keys. The Symfony Bundle autowires it, and a decorator can be put in its place to audit, cache or delegate the generation to a hardware backed implementation:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">use</span> <span class="nx">Jose\Component\KeyManagement\JWKFactory</span><span class="p">;</span>
@@ -3547,7 +3599,7 @@
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Until 4.2, the factory was a set of static methods: <code>JWKFactory::createRSAKey()</code>, <code>JWKFactory::createFromKeyFile()</code>… They still work, but are deprecated since 4.3 and removed in 5.0. The instance methods drop the <code>create</code> prefix — see the <a href="../../../migration/from-v4.2-to-v4.3/#the-key-factory-is-an-injectable-service">migration guide</a> for the full correspondence table.</p>
+<p>Until 4.2, the factory was a set of static methods: <code>JWKFactory::createRSAKey()</code>, <code>JWKFactory::createFromKeyFile()</code>… They still work, but are deprecated since 4.3 and removed in 5.0. The instance methods drop the <code>create</code> prefix: see the <a href="../../../migration/from-v4.2-to-v4.3/#the-key-factory-is-an-injectable-service">migration guide</a> for the full correspondence table.</p>
 </div>
 <h3 id="octet-string">Octet string<a class="headerlink" href="#octet-string" title="Link to this section">&para;</a></h3>
 <p>The following example will show you how to create an <code>oct</code> key.</p>
@@ -3598,7 +3650,7 @@
 <li><code>P-521</code> (note that this is <strong>521</strong> and not 512)</li>
 <li><code>BP-256</code>, <code>BP-384</code> and <code>BP-512</code> (the <code>brainpoolP256r1</code>, <code>brainpoolP384r1</code> and <code>brainpoolP512r1</code> curves)</li>
 </ul>
-<p>The Brainpool curves can be used for ECDSA signatures — through the <code>BP256R1</code>, <code>BP384R1</code> and <code>BP512R1</code> <a href="../../signed-tokens-jws/signature-algorithms/#experimental-algorithms">experimental algorithms</a> — for <code>ECDH-ES</code>/<code>ECDH-SS</code> key agreement, and for the PEM/JWK conversions in both directions.</p>
+<p>The Brainpool curves can be used for ECDSA signatures (through the <code>BP256R1</code>, <code>BP384R1</code> and <code>BP512R1</code> <a href="../../signed-tokens-jws/signature-algorithms/#experimental-algorithms">experimental algorithms</a>), for <code>ECDH-ES</code>/<code>ECDH-SS</code> key agreement, and for the PEM/JWK conversions in both directions.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>The Brainpool curves are <strong>not registered with IANA</strong>. The identifiers <code>BP-256</code>, <code>BP-384</code> and <code>BP-512</code> follow the convention already adopted by the other implementations, so keys and tokens using them are only interoperable with the implementations sharing that convention.</p>
@@ -3627,6 +3679,10 @@
 </span></code></pre></div>
 <p>The seed is all that has to be stored. See the <a href="../../signed-tokens-jws/signature-algorithms/#the-ml-dsa-44-ml-dsa-65-and-ml-dsa-87-algorithms">ML-DSA algorithms</a> for the platform requirement (PHP 8.4 and an OpenSSL 3.5 runtime).</p>
 <p>The key loader reads the PEM forms of <a href="https://www.rfc-editor.org/rfc/rfc9881.html">RFC 9881</a>: a <code>SubjectPublicKeyInfo</code>, loaded on every platform, and a <code>PrivateKeyInfo</code> holding the seed (the <code>seed</code> or <code>both</code> choice of the <code>ML-DSA-PrivateKey</code>; the <code>expandedKey</code> alone is refused, as RFC 9964 does), which needs the platform requirement to derive <code>pub</code>. A certificate holding an ML-DSA key is loaded on every platform too. A certificate <em>signed</em> with ML-DSA is not: <code>spomky-labs/pki-framework</code> does not know the ML-DSA signature algorithm identifiers yet.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The <code>both</code> choice is the untagged sequence of the seed and the expanded key that <code>openssl genpkey</code> writes by default, read since 4.3.2. 4.3.0 and 4.3.1 expected it under a context-specific tag <code>[2]</code>, which no RFC 9881 encoder writes. Loading that tagged form is deprecated since 4.4 and refused in 5.0: write the key again in its seed form, or in the untagged <code>both</code> form.</p>
+</div>
 <h3 id="none-key">None key<a class="headerlink" href="#none-key" title="Link to this section">&para;</a></h3>
 <p>The <code>none</code> key type is a special type used only for the <code>none</code> algorithm.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -3686,6 +3742,17 @@
 <p class="admonition-title">Info</p>
 <p>Please note that X.509 certificates only contain public keys.</p>
 </div>
+<h3 id="from-the-content-of-a-key-or-a-certificate">From the content of a key or a certificate<a class="headerlink" href="#from-the-content-of-a-key-or-a-certificate" title="Link to this section">&para;</a></h3>
+<p>When the key or the certificate is already in memory, <code>fromKey()</code> and <code>fromCertificate()</code> take its content, PEM or DER encoded, instead of a filename:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromKey</span><span class="p">(</span><span class="nv">$pem</span><span class="p">,</span> <span class="k">null</span><span class="p">,</span> <span class="p">[</span><span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">]);</span>         <span class="c1">// The password is null for a key that is not encrypted</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nv">$key</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromCertificate</span><span class="p">(</span><span class="nv">$certificate</span><span class="p">,</span> <span class="p">[</span><span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'sig'</span><span class="p">]);</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>OpenSSL reads a string that starts with <code>file://</code> as the path of a local file. Since 4.4, passing such a string to <code>fromKey()</code> or <code>fromCertificate()</code> is deprecated, and 5.0 refuses it: load a file with <code>fromKeyFile()</code> or <code>fromCertificateFile()</code>, and never pass a value received from outside the application to these methods without checking it.</p>
+</div>
 
 
 
@@ -3706,7 +3773,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:32:00 UTC">December 25, 2026</span>
   </span>
 
     

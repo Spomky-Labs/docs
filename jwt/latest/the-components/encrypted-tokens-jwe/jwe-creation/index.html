@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.3/the-components/encrypted-tokens-jwe/jwe-creation/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-components/encrypted-tokens-jwe/jwe-creation/">
       
       
         <link rel="prev" href="../encryption-algorithms/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="JWE creation · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.3/the-components/encrypted-tokens-jwe/jwe-creation/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.3/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-components/encrypted-tokens-jwe/jwe-creation/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.3, which is not the latest one.
+  You are reading the documentation of version 4.4, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2915,6 +2915,8 @@
       
         
       
+        
+      
     
     
     
@@ -3123,6 +3125,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/from-v4.3-to-v4.4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.3 to v4.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3219,7 +3249,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.3/docs/the-components/encrypted-tokens-jwe/jwe-creation.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-components/encrypted-tokens-jwe/jwe-creation.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3228,7 +3258,7 @@
 
 
 <h1 id="jwe-creation">JWE creation<a class="headerlink" href="#jwe-creation" title="Link to this section">&para;</a></h1>
-<p>The computation of a JWE is done by the <code>JWEBuilder</code> object. This object requires an algorithm manager with both key encryption and content encryption algorithms.</p>
+<p>The computation of a JWE is done by the <code>JWEBuilder</code> object. This object requires two algorithm managers: one with the key encryption algorithms, and one with the content encryption algorithms.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">use</span> <span class="nx">Jose\Component\Core\AlgorithmManager</span><span class="p">;</span>
@@ -3236,15 +3266,24 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\Algorithm\ContentEncryption\A256CBCHS512</span><span class="p">;</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="k">use</span> <span class="nx">Jose\Component\Encryption\JWEBuilder</span><span class="p">;</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1">// The algorithm manager with both key encryption and content encryption algorithms.</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">new</span> <span class="nx">A256KW</span><span class="p">(),</span>        <span class="c1">// Key Encryption Algorithm</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="k">new</span> <span class="nx">A256CBCHS512</span><span class="p">(),</span>  <span class="c1">// Content Encryption Algorithm</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">]);</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="c1">// We instantiate our JWE Builder.</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nv">$jweBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEBuilder</span><span class="p">(</span><span class="nv">$algorithmManager</span><span class="p">);</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1">// The key encryption algorithm manager.</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nv">$keyEncryptionAlgorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="k">new</span> <span class="nx">A256KW</span><span class="p">(),</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">]);</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="c1">// The content encryption algorithm manager.</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nv">$contentEncryptionAlgorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="k">new</span> <span class="nx">A256CBCHS512</span><span class="p">(),</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">]);</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="c1">// We instantiate our JWE Builder.</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="nv">$jweBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEBuilder</span><span class="p">(</span><span class="nv">$keyEncryptionAlgorithmManager</span><span class="p">,</span> <span class="nv">$contentEncryptionAlgorithmManager</span><span class="p">);</span>
 </span></code></pre></div>
+<p>A manager that holds an algorithm of the other kind is rejected with an <code>InvalidArgumentException</code>.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>The two managers are accepted since 4.4. The builder still accepts a single manager holding the algorithms of both kinds, which it splits, but 5.0 keeps only the two-manager form. See the <a href="../../../migration/from-v4.3-to-v4.4/#two-algorithm-managers-for-the-jwe-builder-and-decrypter">migration guide</a>.</p>
+</div>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
 <p>Compression is not recommended. Please avoid its use. See <a href="https://datatracker.ietf.org/doc/html/rfc8725#section-3.6">RFC8725</a> for more information.</p>
@@ -3297,14 +3336,14 @@
 </div>
 <h2 id="the-builder-is-immutable">The builder is immutable<a class="headerlink" href="#the-builder-is-immutable" title="Link to this section">&para;</a></h2>
 <p>Every <code>with*()</code> and <code>addRecipient()</code> call returns a <strong>new</strong> builder and leaves the receiver untouched, so a configured builder can be kept and derived from.</p>
-<p><code>build()</code> performs every check that spans several calls: the key and content encryption algorithms are read from the complete header of each recipient, and the disjoint header requirement is verified for the three headers. <strong>The order of the calls therefore does not matter</strong> — a recipient may be added before the shared headers carrying its <code>alg</code> and <code>enc</code>.</p>
+<p><code>build()</code> performs every check that spans several calls: the key and content encryption algorithms are read from the complete header of each recipient, and the disjoint header requirement is verified for the three headers. <strong>The order of the calls therefore does not matter</strong>: a recipient may be added before the shared headers carrying its <code>alg</code> and <code>enc</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Until 4.2 the builder accumulated its state on the receiver, which is why <code>create()</code> existed: not as a named constructor, but as a reset. Since 4.3 there is no state to reset and <code>create()</code> is deprecated — remove the call. It is removed in 5.0.</p>
+<p>Until 4.2 the builder accumulated its state on the receiver, which is why <code>create()</code> existed: not as a named constructor, but as a reset. Since 4.3 there is no state to reset and <code>create()</code> is deprecated: remove the call. It is removed in 5.0.</p>
 </div>
 <h2 id="header-parameters">Header parameters<a class="headerlink" href="#header-parameters" title="Link to this section">&para;</a></h2>
 <p><a href="https://datatracker.ietf.org/doc/html/rfc7516#section-7.2.1">RFC 7516 section 7.2.1</a> requires the header parameter names of the shared protected header, the shared unprotected header and the per-recipient headers to be <strong>disjoint</strong>. The builder rejects a token that would repeat a parameter across two of those locations.</p>
-<p>The parameters computed by the key encryption algorithm itself — <code>epk</code>, <code>iv</code>, <code>tag</code>, <code>p2s</code>, <code>p2c</code>… — are filtered out of the per-recipient header when you already set them in a shared header, so setting e.g. <code>p2c</code> in the shared protected header of a multi-recipient <code>PBES2</code> token is safe.</p>
+<p>The parameters computed by the key encryption algorithm itself (<code>epk</code>, <code>iv</code>, <code>tag</code>, <code>p2s</code>, <code>p2c</code>…) are filtered out of the per-recipient header when you already set them in a shared header, so setting e.g. <code>p2c</code> in the shared protected header of a multi-recipient <code>PBES2</code> token is safe.</p>
 <p>Keep <code>alg</code> and <code>enc</code> in the shared protected header. With <code>dir</code>, a token that has neither a protected header nor an AAD is deprecated since 4.3, to build and to decrypt, and 5.0 refuses it: see <a href="../encryption-algorithms/#direct-encryption-dir">direct encryption</a>.</p>
 <h2 id="serialization">Serialization<a class="headerlink" href="#serialization" title="Link to this section">&para;</a></h2>
 <p>Great! If everything is fine you will get a JWE object with one recipient. We want to send it to the audience. Before that, it must be serialized.</p>
@@ -3338,7 +3377,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 8, 2026 22:19:46 UTC">November 8, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:32:00 UTC">December 25, 2026</span>
   </span>
 
     

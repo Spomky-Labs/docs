@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.3/the-symfony-bundle/symfony-bundle/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-symfony-bundle/symfony-bundle/">
       
       
         <link rel="prev" href="../../the-components/examples/validation/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Symfony bundle · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.3/the-symfony-bundle/symfony-bundle/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.3/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-symfony-bundle/symfony-bundle/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.3, which is not the latest one.
+  You are reading the documentation of version 4.4, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -3113,6 +3113,8 @@
       
         
       
+        
+      
     
     
     
@@ -3308,6 +3310,34 @@
     
   
     From v4.2 to v4.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/from-v4.3-to-v4.4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.3 to v4.4
   
 
     
@@ -3617,7 +3647,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.3/docs/the-symfony-bundle/symfony-bundle.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-symfony-bundle/symfony-bundle.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3696,14 +3726,14 @@
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">                </span><span class="nt">signature_algorithms</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'HS256'</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
 <p>Then use it in your services:</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\JWSBuilder</span><span class="p">;</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\JWSVerifier</span><span class="p">;</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\JWSBuilderInterface</span><span class="p">;</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">use</span> <span class="nx">Jose\Component\Signature\JWSVerifierInterface</span><span class="p">;</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">class</span> <span class="nc">TokenService</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">{</span>
 </span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        <span class="k">private</span> <span class="nx">JWSBuilder</span> <span class="nv">$jwsBuilder</span><span class="p">,</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        <span class="k">private</span> <span class="nx">JWSVerifier</span> <span class="nv">$jwsVerifier</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>        <span class="k">private</span> <span class="nx">JWSBuilderInterface</span> <span class="nv">$myJwsBuilderJwsBuilder</span><span class="p">,</span>   <span class="c1">// jose.jws_builder.my_jws_builder</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>        <span class="k">private</span> <span class="nx">JWSVerifierInterface</span> <span class="nv">$myJwsVerifierJwsVerifier</span> <span class="c1">// jose.jws_verifier.my_jws_verifier</span>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="p">)</span> <span class="p">{}</span>
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">createToken</span><span class="p">(</span><span class="k">array</span> <span class="nv">$claims</span><span class="p">)</span><span class="o">:</span> <span class="nx">string</span>
@@ -3756,7 +3786,7 @@
 </span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="auto-wiring-by-interface">Auto-wiring by interface<a class="headerlink" href="#auto-wiring-by-interface" title="Link to this section">&para;</a></h3>
-<p>Every service you declare in the configuration is aliased both with its concrete class and with its <strong>interface</strong>. Naming the argument after the service picks the right one:</p>
+<p>Every service you declare in the configuration is aliased with its <strong>interface</strong>. Naming the argument after the service picks the right one:</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">jose</span><span class="p">:</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">jws</span><span class="p">:</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="nt">builders</span><span class="p">:</span>
@@ -3778,10 +3808,10 @@
 </span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="p">}</span>
 </span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="p">}</span>
 </span></code></pre></div>
-<p>The argument name is the service name followed by the kind of service: <code>builder1</code> + <code>JwsBuilder</code>. The same convention applies to <code>JwsLoader</code>, <code>JweBuilder</code>, <code>JweDecrypter</code>, <code>JweLoader</code>, <code>NestedTokenBuilder</code> and <code>NestedTokenLoader</code>.</p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>Interfaces were introduced in 4.3. Prefer them over the concrete classes: they are what the library type-hints internally, so a decorator can be injected in place of any service. Type-hinting the concrete class keeps working.</p>
+<p>The argument name is the service name in camel case followed by the kind of service: <code>builder1</code> + <code>JwsBuilder</code>. The same convention applies to <code>JwsLoader</code>, <code>JweBuilder</code>, <code>JweDecrypter</code>, <code>JweLoader</code>, <code>NestedTokenBuilder</code>, <code>NestedTokenLoader</code>, <code>ClaimCheckerManager</code> and <code>HeaderCheckerManager</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The services are also aliased with the concrete class they extend in 4.4: <code>Jose\Component\Signature\JWSBuilder $builder1JwsBuilder</code>, and so on. Since 4.4 these aliases are deprecated, and the container triggers a deprecation when a service receives one of them: in 5.0 the bundle creates services that only implement the interface, and the aliases are removed. Type the arguments with the interfaces, which are what the library type-hints internally, so a decorator can be injected in place of any service. See the <a href="../../migration/from-v4.3-to-v4.4/#bundle-the-autowiring-aliases-typed-with-the-concrete-classes">migration guide</a>.</p>
 </div>
 <p>The key factory is aliased the same way:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">use</span> <span class="nx">Jose\Component\KeyManagement\JWKFactoryInterface</span><span class="p">;</span>
@@ -3812,7 +3842,7 @@
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Extending the concrete classes — <code>JWSLoader</code>, <code>JWEDecrypter</code>… — is deprecated since 4.3 and raises a notice. Implement the interface and decorate instead. The bundle itself did the same: its event dispatching services are decorators now, and the inheritance based ones are deprecated. They keep their class names, their service ids and their behaviour, so <strong>no configuration change is needed</strong>.</p>
+<p>Extending the concrete classes (<code>JWSLoader</code>, <code>JWEDecrypter</code>…) is deprecated since 4.3 and raises a notice. Implement the interface and decorate instead. The bundle ships such decorators, the <code>EventDispatching*</code> classes of the <code>Jose\Bundle\JoseFramework\Services</code> namespace, and the services it creates in 4.4 are still the classes of that namespace that extend the services of the library, which are deprecated. 5.0 creates the decorators instead, under the same service ids, so <strong>no configuration change is needed</strong>: type the arguments with the interfaces.</p>
 </div>
 <h2 id="configuration-split-across-several-files">Configuration split across several files<a class="headerlink" href="#configuration-split-across-several-files" title="Link to this section">&para;</a></h2>
 <p>A service may be configured in more than one place: a <code>when@prod</code> block, a second file such as <code>config/packages/prod/jose.yaml</code>, or another bundle through the <a href="../configuration-helper/"><code>ConfigurationHelper</code></a>. Since 4.2.7, Symfony merges the alias lists of such a service as follows:</p>
@@ -3880,7 +3910,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 8, 2026 22:19:46 UTC">November 8, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 11:04:45 UTC">December 25, 2026</span>
   </span>
 
     

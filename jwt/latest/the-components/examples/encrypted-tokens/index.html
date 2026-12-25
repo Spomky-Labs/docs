@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.3/the-components/examples/encrypted-tokens/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/jwt/4.4/the-components/examples/encrypted-tokens/">
       
       
         <link rel="prev" href="../signed-tokens/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="JWT Framework">
   <meta property="og:title" content="Encrypted tokens (JWE) examples · JWT Framework">
   <meta property="og:description" content="JSON Web Tokens for PHP and Symfony. Signature (JWS), encryption (JWE) and keys (JWK), after RFC 7515 to RFC 7519.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.3/the-components/examples/encrypted-tokens/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.3/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/jwt/4.4/the-components/examples/encrypted-tokens/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/jwt/4.4/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 4.3, which is not the latest one.
+  You are reading the documentation of version 4.4, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2977,6 +2977,8 @@
       
         
       
+        
+      
     
     
     
@@ -3185,6 +3187,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../migration/from-v4.3-to-v4.4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From v4.3 to v4.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3343,7 +3373,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.3/docs/the-components/examples/encrypted-tokens.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/jwt/4.4/docs/the-components/examples/encrypted-tokens.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3370,30 +3400,29 @@
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nv">$privateKey</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">rsa</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span> <span class="p">[</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'RSA-OAEP-256'</span><span class="p">,</span> <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'enc'</span><span class="p">]);</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nv">$publicKey</span> <span class="o">=</span> <span class="nv">$privateKey</span><span class="o">-&gt;</span><span class="na">toPublic</span><span class="p">();</span>
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="k">new</span> <span class="nx">RSAOAEP256</span><span class="p">(),</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">new</span> <span class="nx">A256GCM</span><span class="p">(),</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="p">]);</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nv">$jweBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEBuilder</span><span class="p">(</span><span class="nv">$algorithmManager</span><span class="p">);</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_encode</span><span class="p">([</span>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="s1">'iss'</span> <span class="o">=&gt;</span> <span class="s1">'https://auth.example.com'</span><span class="p">,</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="s1">'sub'</span> <span class="o">=&gt;</span> <span class="s1">'user-42'</span><span class="p">,</span>
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="s1">'iat'</span> <span class="o">=&gt;</span> <span class="nb">time</span><span class="p">(),</span>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="s1">'exp'</span> <span class="o">=&gt;</span> <span class="nb">time</span><span class="p">()</span> <span class="o">+</span> <span class="mi">3600</span><span class="p">,</span>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    <span class="s1">'email'</span> <span class="o">=&gt;</span> <span class="s1">'user@example.com'</span><span class="p">,</span>
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="p">]);</span>
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweBuilder</span>
-</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>    <span class="o">-&gt;</span><span class="na">withPayload</span><span class="p">(</span><span class="nv">$payload</span><span class="p">)</span>
-</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>    <span class="o">-&gt;</span><span class="na">withSharedProtectedHeader</span><span class="p">([</span>
-</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>        <span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'RSA-OAEP-256'</span><span class="p">,</span>
-</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>        <span class="s1">'enc'</span> <span class="o">=&gt;</span> <span class="s1">'A256GCM'</span><span class="p">,</span>
-</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    <span class="p">])</span>
-</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    <span class="o">-&gt;</span><span class="na">addRecipient</span><span class="p">(</span><span class="nv">$publicKey</span><span class="p">)</span>
-</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">();</span>
-</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>
-</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="nv">$token</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">serialize</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nv">$jweBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEBuilder</span><span class="p">(</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">RSAOAEP256</span><span class="p">()]),</span> <span class="c1">// Key encryption</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">A256GCM</span><span class="p">()])</span>     <span class="c1">// Content encryption</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="p">);</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_encode</span><span class="p">([</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="s1">'iss'</span> <span class="o">=&gt;</span> <span class="s1">'https://auth.example.com'</span><span class="p">,</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    <span class="s1">'sub'</span> <span class="o">=&gt;</span> <span class="s1">'user-42'</span><span class="p">,</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    <span class="s1">'iat'</span> <span class="o">=&gt;</span> <span class="nb">time</span><span class="p">(),</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    <span class="s1">'exp'</span> <span class="o">=&gt;</span> <span class="nb">time</span><span class="p">()</span> <span class="o">+</span> <span class="mi">3600</span><span class="p">,</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>    <span class="s1">'email'</span> <span class="o">=&gt;</span> <span class="s1">'user@example.com'</span><span class="p">,</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="p">]);</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweBuilder</span>
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>    <span class="o">-&gt;</span><span class="na">withPayload</span><span class="p">(</span><span class="nv">$payload</span><span class="p">)</span>
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>    <span class="o">-&gt;</span><span class="na">withSharedProtectedHeader</span><span class="p">([</span>
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>        <span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'RSA-OAEP-256'</span><span class="p">,</span>
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>        <span class="s1">'enc'</span> <span class="o">=&gt;</span> <span class="s1">'A256GCM'</span><span class="p">,</span>
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    <span class="p">])</span>
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    <span class="o">-&gt;</span><span class="na">addRecipient</span><span class="p">(</span><span class="nv">$publicKey</span><span class="p">)</span>
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">();</span>
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="nv">$token</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">serialize</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
 </span></code></pre></div>
 <h3 id="decrypt-the-token">Decrypt the token<a class="headerlink" href="#decrypt-the-token" title="Link to this section">&para;</a></h3>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -3406,18 +3435,17 @@
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="k">require_once</span> <span class="s1">'vendor/autoload.php'</span><span class="p">;</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="k">new</span> <span class="nx">RSAOAEP256</span><span class="p">(),</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">new</span> <span class="nx">A256GCM</span><span class="p">(),</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">]);</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nv">$jweDecrypter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEDecrypter</span><span class="p">(</span><span class="nv">$algorithmManager</span><span class="p">);</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">unserialize</span><span class="p">(</span><span class="nv">$token</span><span class="p">);</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decrypt</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="nv">$privateKey</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">();</span>
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>
-</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">(),</span> <span class="k">true</span><span class="p">);</span>
-</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="c1">// ['iss' =&gt; 'https://auth.example.com', 'sub' =&gt; 'user-42', ...]</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="nv">$jweDecrypter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEDecrypter</span><span class="p">(</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">RSAOAEP256</span><span class="p">()]),</span> <span class="c1">// Key encryption</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">A256GCM</span><span class="p">()])</span>     <span class="c1">// Content encryption</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="p">);</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">unserialize</span><span class="p">(</span><span class="nv">$token</span><span class="p">);</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decrypt</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="nv">$privateKey</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">();</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">(),</span> <span class="k">true</span><span class="p">);</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="c1">// ['iss' =&gt; 'https://auth.example.com', 'sub' =&gt; 'user-42', ...]</span>
 </span></code></pre></div>
 <hr />
 <h2 id="encrypt-a-token-with-ecdh-es-elliptic-curve">Encrypt a token with ECDH-ES (Elliptic curve)<a class="headerlink" href="#encrypt-a-token-with-ecdh-es-elliptic-curve" title="Link to this section">&para;</a></h2>
@@ -3438,23 +3466,25 @@
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nv">$privateKey</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">ec</span><span class="p">(</span><span class="s1">'P-256'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'ECDH-ES'</span><span class="p">,</span> <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'enc'</span><span class="p">]);</span>
 </span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="nv">$publicKey</span> <span class="o">=</span> <span class="nv">$privateKey</span><span class="o">-&gt;</span><span class="na">toPublic</span><span class="p">();</span>
 </span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">ECDHES</span><span class="p">(),</span> <span class="k">new</span> <span class="nx">A128GCM</span><span class="p">()]);</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="nv">$jweBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEBuilder</span><span class="p">(</span><span class="nv">$algorithmManager</span><span class="p">);</span>
-</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
-</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_encode</span><span class="p">([</span>
-</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="s1">'iss'</span> <span class="o">=&gt;</span> <span class="s1">'https://auth.example.com'</span><span class="p">,</span>
-</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>    <span class="s1">'sub'</span> <span class="o">=&gt;</span> <span class="s1">'user-42'</span><span class="p">,</span>
-</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="s1">'iat'</span> <span class="o">=&gt;</span> <span class="nb">time</span><span class="p">(),</span>
-</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="s1">'exp'</span> <span class="o">=&gt;</span> <span class="nb">time</span><span class="p">()</span> <span class="o">+</span> <span class="mi">3600</span><span class="p">,</span>
-</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a><span class="p">]);</span>
-</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
-</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweBuilder</span>
-</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>    <span class="o">-&gt;</span><span class="na">withPayload</span><span class="p">(</span><span class="nv">$payload</span><span class="p">)</span>
-</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a>    <span class="o">-&gt;</span><span class="na">withSharedProtectedHeader</span><span class="p">([</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'ECDH-ES'</span><span class="p">,</span> <span class="s1">'enc'</span> <span class="o">=&gt;</span> <span class="s1">'A128GCM'</span><span class="p">])</span>
-</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="o">-&gt;</span><span class="na">addRecipient</span><span class="p">(</span><span class="nv">$publicKey</span><span class="p">)</span>
-</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">();</span>
-</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>
-</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a><span class="nv">$token</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">serialize</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nv">$jweBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEBuilder</span><span class="p">(</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">ECDHES</span><span class="p">()]),</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">A128GCM</span><span class="p">()])</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="p">);</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_encode</span><span class="p">([</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a>    <span class="s1">'iss'</span> <span class="o">=&gt;</span> <span class="s1">'https://auth.example.com'</span><span class="p">,</span>
+</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>    <span class="s1">'sub'</span> <span class="o">=&gt;</span> <span class="s1">'user-42'</span><span class="p">,</span>
+</span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>    <span class="s1">'iat'</span> <span class="o">=&gt;</span> <span class="nb">time</span><span class="p">(),</span>
+</span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>    <span class="s1">'exp'</span> <span class="o">=&gt;</span> <span class="nb">time</span><span class="p">()</span> <span class="o">+</span> <span class="mi">3600</span><span class="p">,</span>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="p">]);</span>
+</span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
+</span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweBuilder</span>
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>    <span class="o">-&gt;</span><span class="na">withPayload</span><span class="p">(</span><span class="nv">$payload</span><span class="p">)</span>
+</span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a>    <span class="o">-&gt;</span><span class="na">withSharedProtectedHeader</span><span class="p">([</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'ECDH-ES'</span><span class="p">,</span> <span class="s1">'enc'</span> <span class="o">=&gt;</span> <span class="s1">'A128GCM'</span><span class="p">])</span>
+</span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a>    <span class="o">-&gt;</span><span class="na">addRecipient</span><span class="p">(</span><span class="nv">$publicKey</span><span class="p">)</span>
+</span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">();</span>
+</span><span id="__span-2-34"><a id="__codelineno-2-34" name="__codelineno-2-34" href="#__codelineno-2-34"></a>
+</span><span id="__span-2-35"><a id="__codelineno-2-35" name="__codelineno-2-35" href="#__codelineno-2-35"></a><span class="nv">$token</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">serialize</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
 </span></code></pre></div>
 <h3 id="decrypt-the-token_1">Decrypt the token<a class="headerlink" href="#decrypt-the-token_1" title="Link to this section">&para;</a></h3>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -3467,14 +3497,16 @@
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">require_once</span> <span class="s1">'vendor/autoload.php'</span><span class="p">;</span>
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">ECDHES</span><span class="p">(),</span> <span class="k">new</span> <span class="nx">A128GCM</span><span class="p">()]);</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="nv">$jweDecrypter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEDecrypter</span><span class="p">(</span><span class="nv">$algorithmManager</span><span class="p">);</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">unserialize</span><span class="p">(</span><span class="nv">$token</span><span class="p">);</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="nv">$jweDecrypter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEDecrypter</span><span class="p">(</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">ECDHES</span><span class="p">()]),</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">A128GCM</span><span class="p">()])</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="p">);</span>
 </span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decrypt</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="nv">$privateKey</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">();</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">unserialize</span><span class="p">(</span><span class="nv">$token</span><span class="p">);</span>
 </span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">(),</span> <span class="k">true</span><span class="p">);</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decrypt</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="nv">$privateKey</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">();</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">(),</span> <span class="k">true</span><span class="p">);</span>
 </span></code></pre></div>
 <hr />
 <h2 id="encrypt-a-token-with-a-password-pbes2">Encrypt a token with a password (PBES2)<a class="headerlink" href="#encrypt-a-token-with-a-password-pbes2" title="Link to this section">&para;</a></h2>
@@ -3501,28 +3533,27 @@
 </span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="nv">$jwkFactory</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWKFactory</span><span class="p">();</span>
 </span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="nv">$jwk</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">fromSecret</span><span class="p">(</span><span class="nv">$password</span><span class="p">,</span> <span class="p">[</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'PBES2-HS512+A256KW'</span><span class="p">,</span> <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'enc'</span><span class="p">]);</span>
 </span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
-</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
-</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    <span class="k">new</span> <span class="nx">PBES2HS512A256KW</span><span class="p">(),</span>
-</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    <span class="k">new</span> <span class="nx">A256CBCHS512</span><span class="p">(),</span>
-</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="p">]);</span>
-</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="nv">$jweBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEBuilder</span><span class="p">(</span><span class="nv">$algorithmManager</span><span class="p">);</span>
-</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a>
-</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_encode</span><span class="p">([</span>
-</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    <span class="s1">'iss'</span> <span class="o">=&gt;</span> <span class="s1">'https://auth.example.com'</span><span class="p">,</span>
-</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    <span class="s1">'sub'</span> <span class="o">=&gt;</span> <span class="s1">'user-42'</span><span class="p">,</span>
-</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a>    <span class="s1">'data'</span> <span class="o">=&gt;</span> <span class="s1">'confidential information'</span><span class="p">,</span>
-</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="p">]);</span>
-</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a>
-</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweBuilder</span>
-</span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>    <span class="o">-&gt;</span><span class="na">withPayload</span><span class="p">(</span><span class="nv">$payload</span><span class="p">)</span>
-</span><span id="__span-5-31"><a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>    <span class="o">-&gt;</span><span class="na">withSharedProtectedHeader</span><span class="p">([</span>
-</span><span id="__span-5-32"><a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>        <span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'PBES2-HS512+A256KW'</span><span class="p">,</span>
-</span><span id="__span-5-33"><a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>        <span class="s1">'enc'</span> <span class="o">=&gt;</span> <span class="s1">'A256CBC-HS512'</span><span class="p">,</span>
-</span><span id="__span-5-34"><a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>    <span class="p">])</span>
-</span><span id="__span-5-35"><a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>    <span class="o">-&gt;</span><span class="na">addRecipient</span><span class="p">(</span><span class="nv">$jwk</span><span class="p">)</span>
-</span><span id="__span-5-36"><a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">();</span>
-</span><span id="__span-5-37"><a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a>
-</span><span id="__span-5-38"><a id="__codelineno-5-38" name="__codelineno-5-38" href="#__codelineno-5-38"></a><span class="nv">$token</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">serialize</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="nv">$jweBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEBuilder</span><span class="p">(</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">PBES2HS512A256KW</span><span class="p">()]),</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">A256CBCHS512</span><span class="p">()])</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="p">);</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a>
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_encode</span><span class="p">([</span>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a>    <span class="s1">'iss'</span> <span class="o">=&gt;</span> <span class="s1">'https://auth.example.com'</span><span class="p">,</span>
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>    <span class="s1">'sub'</span> <span class="o">=&gt;</span> <span class="s1">'user-42'</span><span class="p">,</span>
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a>    <span class="s1">'data'</span> <span class="o">=&gt;</span> <span class="s1">'confidential information'</span><span class="p">,</span>
+</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="p">]);</span>
+</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a>
+</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweBuilder</span>
+</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a>    <span class="o">-&gt;</span><span class="na">withPayload</span><span class="p">(</span><span class="nv">$payload</span><span class="p">)</span>
+</span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a>    <span class="o">-&gt;</span><span class="na">withSharedProtectedHeader</span><span class="p">([</span>
+</span><span id="__span-5-31"><a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a>        <span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'PBES2-HS512+A256KW'</span><span class="p">,</span>
+</span><span id="__span-5-32"><a id="__codelineno-5-32" name="__codelineno-5-32" href="#__codelineno-5-32"></a>        <span class="s1">'enc'</span> <span class="o">=&gt;</span> <span class="s1">'A256CBC-HS512'</span><span class="p">,</span>
+</span><span id="__span-5-33"><a id="__codelineno-5-33" name="__codelineno-5-33" href="#__codelineno-5-33"></a>    <span class="p">])</span>
+</span><span id="__span-5-34"><a id="__codelineno-5-34" name="__codelineno-5-34" href="#__codelineno-5-34"></a>    <span class="o">-&gt;</span><span class="na">addRecipient</span><span class="p">(</span><span class="nv">$jwk</span><span class="p">)</span>
+</span><span id="__span-5-35"><a id="__codelineno-5-35" name="__codelineno-5-35" href="#__codelineno-5-35"></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">();</span>
+</span><span id="__span-5-36"><a id="__codelineno-5-36" name="__codelineno-5-36" href="#__codelineno-5-36"></a>
+</span><span id="__span-5-37"><a id="__codelineno-5-37" name="__codelineno-5-37" href="#__codelineno-5-37"></a><span class="nv">$token</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">serialize</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
 </span></code></pre></div>
 <h3 id="decrypt-with-the-same-password">Decrypt with the same password<a class="headerlink" href="#decrypt-with-the-same-password" title="Link to this section">&para;</a></h3>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -3542,17 +3573,16 @@
 </span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>    <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'enc'</span><span class="p">,</span>
 </span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="p">]);</span>
 </span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span>
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="k">new</span> <span class="nx">PBES2HS512A256KW</span><span class="p">(),</span>
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="k">new</span> <span class="nx">A256CBCHS512</span><span class="p">(),</span>
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="p">]);</span>
-</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="nv">$jweDecrypter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEDecrypter</span><span class="p">(</span><span class="nv">$algorithmManager</span><span class="p">);</span>
-</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>
-</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">unserialize</span><span class="p">(</span><span class="nv">$token</span><span class="p">);</span>
-</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a>
-</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decrypt</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="nv">$jwk</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">();</span>
-</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a>
-</span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">(),</span> <span class="k">true</span><span class="p">);</span>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="nv">$jweDecrypter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEDecrypter</span><span class="p">(</span>
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">PBES2HS512A256KW</span><span class="p">()]),</span>
+</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>    <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">A256CBCHS512</span><span class="p">()])</span>
+</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="p">);</span>
+</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>
+</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">unserialize</span><span class="p">(</span><span class="nv">$token</span><span class="p">);</span>
+</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a>
+</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decrypt</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="nv">$jwk</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">();</span>
+</span><span id="__span-6-26"><a id="__codelineno-6-26" name="__codelineno-6-26" href="#__codelineno-6-26"></a>
+</span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">(),</span> <span class="k">true</span><span class="p">);</span>
 </span></code></pre></div>
 <hr />
 <h2 id="encrypt-a-token-with-a-shared-key-a256kw">Encrypt a token with a shared key (A256KW)<a class="headerlink" href="#encrypt-a-token-with-a-shared-key-a256kw" title="Link to this section">&para;</a></h2>
@@ -3578,28 +3608,29 @@
 </span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="nv">$jwkFactory</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWKFactory</span><span class="p">();</span>
 </span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="nv">$jwk</span> <span class="o">=</span> <span class="nv">$jwkFactory</span><span class="o">-&gt;</span><span class="na">oct</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="p">[</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'A256KW'</span><span class="p">,</span> <span class="s1">'use'</span> <span class="o">=&gt;</span> <span class="s1">'enc'</span><span class="p">]);</span>
 </span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>
-</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">A256KW</span><span class="p">(),</span> <span class="k">new</span> <span class="nx">A256GCM</span><span class="p">()]);</span>
-</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="nv">$jweBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEBuilder</span><span class="p">(</span><span class="nv">$algorithmManager</span><span class="p">);</span>
-</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>
-</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_encode</span><span class="p">([</span>
-</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>    <span class="s1">'iss'</span> <span class="o">=&gt;</span> <span class="s1">'https://service-a.example.com'</span><span class="p">,</span>
-</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>    <span class="s1">'aud'</span> <span class="o">=&gt;</span> <span class="s1">'https://service-b.example.com'</span><span class="p">,</span>
-</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>    <span class="s1">'data'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'key'</span> <span class="o">=&gt;</span> <span class="s1">'value'</span><span class="p">],</span>
-</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="p">]);</span>
-</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>
-</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweBuilder</span>
-</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>    <span class="o">-&gt;</span><span class="na">withPayload</span><span class="p">(</span><span class="nv">$payload</span><span class="p">)</span>
-</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>    <span class="o">-&gt;</span><span class="na">withSharedProtectedHeader</span><span class="p">([</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'A256KW'</span><span class="p">,</span> <span class="s1">'enc'</span> <span class="o">=&gt;</span> <span class="s1">'A256GCM'</span><span class="p">])</span>
-</span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>    <span class="o">-&gt;</span><span class="na">addRecipient</span><span class="p">(</span><span class="nv">$jwk</span><span class="p">)</span>
-</span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">();</span>
-</span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a>
-</span><span id="__span-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a><span class="nv">$token</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">serialize</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
-</span><span id="__span-8-32"><a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a>
-</span><span id="__span-8-33"><a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a><span class="c1">// Decryption uses the same key</span>
-</span><span id="__span-8-34"><a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a><span class="nv">$jweDecrypter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">\Jose\Component\Encryption\JWEDecrypter</span><span class="p">(</span><span class="nv">$algorithmManager</span><span class="p">);</span>
-</span><span id="__span-8-35"><a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">unserialize</span><span class="p">(</span><span class="nv">$token</span><span class="p">);</span>
-</span><span id="__span-8-36"><a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decrypt</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="nv">$jwk</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">();</span>
-</span><span id="__span-8-37"><a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">(),</span> <span class="k">true</span><span class="p">);</span>
+</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="nv">$keyEncryptionAlgorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">A256KW</span><span class="p">()]);</span>
+</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="nv">$contentEncryptionAlgorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">A256GCM</span><span class="p">()]);</span>
+</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="nv">$jweBuilder</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWEBuilder</span><span class="p">(</span><span class="nv">$keyEncryptionAlgorithmManager</span><span class="p">,</span> <span class="nv">$contentEncryptionAlgorithmManager</span><span class="p">);</span>
+</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>
+</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_encode</span><span class="p">([</span>
+</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>    <span class="s1">'iss'</span> <span class="o">=&gt;</span> <span class="s1">'https://service-a.example.com'</span><span class="p">,</span>
+</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>    <span class="s1">'aud'</span> <span class="o">=&gt;</span> <span class="s1">'https://service-b.example.com'</span><span class="p">,</span>
+</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>    <span class="s1">'data'</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'key'</span> <span class="o">=&gt;</span> <span class="s1">'value'</span><span class="p">],</span>
+</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="p">]);</span>
+</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>
+</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweBuilder</span>
+</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>    <span class="o">-&gt;</span><span class="na">withPayload</span><span class="p">(</span><span class="nv">$payload</span><span class="p">)</span>
+</span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>    <span class="o">-&gt;</span><span class="na">withSharedProtectedHeader</span><span class="p">([</span><span class="s1">'alg'</span> <span class="o">=&gt;</span> <span class="s1">'A256KW'</span><span class="p">,</span> <span class="s1">'enc'</span> <span class="o">=&gt;</span> <span class="s1">'A256GCM'</span><span class="p">])</span>
+</span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>    <span class="o">-&gt;</span><span class="na">addRecipient</span><span class="p">(</span><span class="nv">$jwk</span><span class="p">)</span>
+</span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">();</span>
+</span><span id="__span-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a>
+</span><span id="__span-8-32"><a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a><span class="nv">$token</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">serialize</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-8-33"><a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a>
+</span><span id="__span-8-34"><a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a><span class="c1">// Decryption uses the same key</span>
+</span><span id="__span-8-35"><a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a><span class="nv">$jweDecrypter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">\Jose\Component\Encryption\JWEDecrypter</span><span class="p">(</span><span class="nv">$keyEncryptionAlgorithmManager</span><span class="p">,</span> <span class="nv">$contentEncryptionAlgorithmManager</span><span class="p">);</span>
+</span><span id="__span-8-36"><a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="p">(</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">())</span><span class="o">-&gt;</span><span class="na">unserialize</span><span class="p">(</span><span class="nv">$token</span><span class="p">);</span>
+</span><span id="__span-8-37"><a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweDecrypter</span><span class="o">-&gt;</span><span class="na">decrypt</span><span class="p">(</span><span class="nv">$jwe</span><span class="p">,</span> <span class="nv">$jwk</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">();</span>
+</span><span id="__span-8-38"><a id="__codelineno-8-38" name="__codelineno-8-38" href="#__codelineno-8-38"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">(),</span> <span class="k">true</span><span class="p">);</span>
 </span></code></pre></div>
 <hr />
 <h2 id="using-the-jweloader-recommended">Using the JWELoader (Recommended)<a class="headerlink" href="#using-the-jweloader-recommended" title="Link to this section">&para;</a></h2>
@@ -3622,23 +3653,24 @@
 </span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>
 </span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="nv">$privateKey</span> <span class="o">=</span> <span class="cm">/* your RSA private key */</span><span class="p">;</span>
 </span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>
-</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="nv">$algorithmManager</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">RSAOAEP256</span><span class="p">(),</span> <span class="k">new</span> <span class="nx">A256GCM</span><span class="p">()]);</span>
-</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>
-</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="nv">$jweLoader</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWELoader</span><span class="p">(</span>
-</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>    <span class="k">new</span> <span class="nx">JWESerializerManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">()]),</span>
-</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>    <span class="k">new</span> <span class="nx">JWEDecrypter</span><span class="p">(</span><span class="nv">$algorithmManager</span><span class="p">),</span>
-</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>    <span class="k">new</span> <span class="nx">HeaderCheckerManager</span><span class="p">(</span>
-</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>        <span class="p">[</span>
-</span><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>            <span class="k">new</span> <span class="nx">AlgorithmChecker</span><span class="p">([</span><span class="s1">'RSA-OAEP-256'</span><span class="p">]),</span>
-</span><span id="__span-9-27"><a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>            <span class="k">new</span> <span class="nx">IsEqualChecker</span><span class="p">(</span><span class="s1">'enc'</span><span class="p">,</span> <span class="s1">'A256GCM'</span><span class="p">),</span>
-</span><span id="__span-9-28"><a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>        <span class="p">],</span>
-</span><span id="__span-9-29"><a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>        <span class="p">[</span><span class="k">new</span> <span class="nx">JWETokenSupport</span><span class="p">()]</span>
-</span><span id="__span-9-30"><a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>    <span class="p">)</span>
-</span><span id="__span-9-31"><a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a><span class="p">);</span>
-</span><span id="__span-9-32"><a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a>
-</span><span id="__span-9-33"><a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweLoader</span><span class="o">-&gt;</span><span class="na">loadAndDecrypt</span><span class="p">(</span><span class="nv">$token</span><span class="p">,</span> <span class="nv">$privateKey</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">();</span>
-</span><span id="__span-9-34"><a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a>
-</span><span id="__span-9-35"><a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">(),</span> <span class="k">true</span><span class="p">);</span>
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="nv">$jweLoader</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">JWELoader</span><span class="p">(</span>
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>    <span class="k">new</span> <span class="nx">JWESerializerManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">CompactSerializer</span><span class="p">()]),</span>
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>    <span class="k">new</span> <span class="nx">JWEDecrypter</span><span class="p">(</span>
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>        <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">RSAOAEP256</span><span class="p">()]),</span>
+</span><span id="__span-9-23"><a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a>        <span class="k">new</span> <span class="nx">AlgorithmManager</span><span class="p">([</span><span class="k">new</span> <span class="nx">A256GCM</span><span class="p">()])</span>
+</span><span id="__span-9-24"><a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a>    <span class="p">),</span>
+</span><span id="__span-9-25"><a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a>    <span class="k">new</span> <span class="nx">HeaderCheckerManager</span><span class="p">(</span>
+</span><span id="__span-9-26"><a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a>        <span class="p">[</span>
+</span><span id="__span-9-27"><a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a>            <span class="k">new</span> <span class="nx">AlgorithmChecker</span><span class="p">([</span><span class="s1">'RSA-OAEP-256'</span><span class="p">]),</span>
+</span><span id="__span-9-28"><a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a>            <span class="k">new</span> <span class="nx">IsEqualChecker</span><span class="p">(</span><span class="s1">'enc'</span><span class="p">,</span> <span class="s1">'A256GCM'</span><span class="p">),</span>
+</span><span id="__span-9-29"><a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a>        <span class="p">],</span>
+</span><span id="__span-9-30"><a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>        <span class="p">[</span><span class="k">new</span> <span class="nx">JWETokenSupport</span><span class="p">()]</span>
+</span><span id="__span-9-31"><a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a>    <span class="p">)</span>
+</span><span id="__span-9-32"><a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a><span class="p">);</span>
+</span><span id="__span-9-33"><a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>
+</span><span id="__span-9-34"><a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a><span class="nv">$jwe</span> <span class="o">=</span> <span class="nv">$jweLoader</span><span class="o">-&gt;</span><span class="na">loadAndDecrypt</span><span class="p">(</span><span class="nv">$token</span><span class="p">,</span> <span class="nv">$privateKey</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">getJwe</span><span class="p">();</span>
+</span><span id="__span-9-35"><a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a>
+</span><span id="__span-9-36"><a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a><span class="nv">$payload</span> <span class="o">=</span> <span class="nb">json_decode</span><span class="p">(</span><span class="nv">$jwe</span><span class="o">-&gt;</span><span class="na">getPayload</span><span class="p">(),</span> <span class="k">true</span><span class="p">);</span>
 </span></code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
@@ -3664,7 +3696,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 25, 2026 10:30:41 UTC">December 25, 2026</span>
   </span>
 
     
