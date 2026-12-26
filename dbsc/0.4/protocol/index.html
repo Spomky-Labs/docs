@@ -1549,9 +1549,9 @@ session's key. The browser reuses that key only after fetching, without credenti
 <code>/.well-known/device-bound-sessions</code> documents and checking that the SP lists the RP in
 <code>relying_origins</code> and that the RP names the SP as <code>provider_origin</code>. It then registers with a
 proof embedding the shared key, which the RP verifies hashes to the announced <code>provider_key</code>.</p>
-<p>The bundle implements both halves:</p>
+<p>The bundle implements the relying party half:</p>
 <ul>
-<li><strong>Relying party.</strong> Hand the provider coordinates, obtained out of band from the provider (e.g.
+<li>Hand the provider coordinates, obtained out of band from the provider (e.g.
   claims of the federated login), to the badge:</li>
 </ul>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">use</span> <span class="nx">SpomkyLabs\DbscBundle\Protocol\SessionProvider</span><span class="p">;</span>
@@ -1564,18 +1564,14 @@ proof embedding the shared key, which the RP verifies hashes to the announced <c
   challenge, and the registration handler rejects a proof whose embedded key does not hash to it.
   Declare the provider in the global configuration so the RP document is served:
   <code>dbsc.federation.provider_origin: 'https://idp.example'</code>.</p>
-<ul>
-<li><strong>Session provider.</strong> Declare the relying parties allowed to share keys
-  (<code>dbsc.federation.relying_origins</code>) so the SP document is served, and give each relying party
-  the session identifier and key thumbprint of the user's session on the provider:
-  <code>SessionBinding::sessionIdentifier</code> and <code>SessionBinding::keyThumbprint()</code> on the binding stored
-  in your <code>SessionBindingRepository</code>.</li>
-</ul>
 <p>Refresh and termination of a federated session are unchanged: the RP session has its own
 identifier, cookie and refresh endpoint; only the key is shared.</p>
-<p>Because the key is shared, a relying party can obtain proofs signed with it. What keeps such a
-proof from being accepted by the provider is its <code>aud</code> claim, so a session provider should set
-<a href="../configuration/#origin"><code>origin</code></a> and <a href="../configuration/#require_audience"><code>require_audience</code></a>.</p>
+<p>The bundle does not implement the session provider half. Because the key is shared, a relying
+party can obtain proofs signed with it, and a DBSC proof names no audience: the specification only
+requires its <code>jti</code> claim, and Chrome adds <code>aud</code> only behind a flag that is off by default. A session
+provider could therefore not tell a proof made for its own session from one made for a relying
+party, so the bundle has no <code>relying_origins</code> option and never publishes that key. The provider
+side will come back once proofs are bound to their destination.</p>
 <h2 id="browser-skipped-sessions">Browser-skipped sessions<a class="headerlink" href="#browser-skipped-sessions" title="Link to this section">&para;</a></h2>
 <p>When a supporting browser cannot run DBSC for a session (the refresh endpoint was unreachable,
 returned a server error, or a quota was exceeded) it lets the request through without the bound
@@ -1633,7 +1629,7 @@ bindings.</p>
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 10:42:22 UTC">December 7, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 09:49:04 UTC">December 26, 2026</span>
   </span>
 
     
