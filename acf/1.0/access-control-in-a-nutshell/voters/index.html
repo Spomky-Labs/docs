@@ -1538,10 +1538,14 @@
 <p>Returning <code>true</code> from both and abstaining in <code>vote()</code> is correct and sometimes the only option: <code>supportsSubject()</code> receives the subject, not the request, so a voter whose applicability depends on the requester has to say <code>true</code> here and abstain there.</p>
 <h2 id="always-give-a-reason">Always give a reason<a class="headerlink" href="#always-give-a-reason" title="Link to this section">&para;</a></h2>
 <p>The <code>reason</code> is the only thing that survives the decision. It is what the profiler panel shows, what a test assertion matches on, and what tells a developer six months later why the door was closed.</p>
+<p>An outcome keeps its reasons as a list, <code>$outcome-&gt;reasons</code>. The factories take one, which is what nearly every voter gives. Several, or data for the combining algorithm, go through the constructor:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">new</span> <span class="nx">AccessOutcome</span><span class="p">(</span><span class="nx">DecisionVote</span><span class="o">::</span><span class="na">ACCESS_DENIED</span><span class="p">,</span> <span class="p">[</span><span class="s1">'Not the author.'</span><span class="p">,</span> <span class="s1">'Not an editor.'</span><span class="p">],</span> <span class="nx">extraData</span><span class="o">:</span> <span class="p">[</span><span class="s1">'score'</span> <span class="o">=&gt;</span> <span class="mi">3</span><span class="p">]);</span>
+</span></code></pre></div>
+<p>The decision joins the reasons of the votes that concur with it into <code>$decision-&gt;reason</code>, after the summary of the combining algorithm.</p>
 <p>A reason is not a message for the end user. A denial reaching an HTTP response is a bare <code>403</code>: the diagnostic is deliberately withheld from the response and available to the profiler, the log and the tests. If you want the visitor to read something, say so with the <code>message</code> of an <a href="../../pure-php/access-policies/">access policy</a>.</p>
 <h2 id="weights">Weights<a class="headerlink" href="#weights" title="Link to this section">&para;</a></h2>
 <p>An outcome carries a weight, which defaults to <code>1</code>:</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">AccessOutcome</span><span class="o">::</span><span class="na">deny</span><span class="p">(</span><span class="s1">'The account is suspended.'</span><span class="p">,</span> <span class="nx">weight</span><span class="o">:</span> <span class="mi">10</span><span class="p">);</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">AccessOutcome</span><span class="o">::</span><span class="na">deny</span><span class="p">(</span><span class="s1">'The account is suspended.'</span><span class="p">,</span> <span class="nx">weight</span><span class="o">:</span> <span class="mi">10</span><span class="p">);</span>
 </span></code></pre></div>
 <p>Only the <code>majority</code> combining algorithm reads it. It lets a voter be given more say than the others without being given a veto. Under the three other algorithms the weight is ignored, so do not use it to try to make a voter authoritative: use <code>first_applicable</code> and voter order, or <code>deny_overrides</code>, both of which say what they mean.</p>
 <h2 id="the-voters-that-ship">The voters that ship<a class="headerlink" href="#the-voters-that-ship" title="Link to this section">&para;</a></h2>
@@ -1595,7 +1599,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 17:06:25 UTC">December 26, 2026</span>
   </span>
 
     

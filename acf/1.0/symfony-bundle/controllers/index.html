@@ -1523,6 +1523,7 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">edit</span><span class="p">(</span><span class="nx">Post</span> <span class="nv">$post</span><span class="p">)</span><span class="o">:</span> <span class="nx">Response</span>
 </span></code></pre></div>
 <p>The bridge listener matches Security's own behaviour, including the parts that are easy to get wrong: a subject given as an <code>Expression</code> is evaluated rather than taken as an argument name, and <code>methods</code> is matched case-insensitively.</p>
+<p>A <code>statusCode</code> throws the exception class of that status, a <code>NotFoundHttpException</code> for a <code>404</code>, as Security does since Symfony 8.2, so a <code>catch</code> block, an exception listener or an error page chosen by class keeps working. A status without a class of its own throws an <code>HttpException</code> carrying it.</p>
 <p>Two listeners answering the same attribute would ask the requester twice for one question, and the profiler would show two. So the bundle removes Security's, rather than letting both run.</p>
 <p><strong>What is lost, and it is confined.</strong> Security's listener fills <code>setAttributes()</code>, <code>setSubject()</code> and <code>setAccessDecision()</code> on the exception it throws; this component's exception carries none of that. Nothing in Symfony reads those three accessors, so the loss only reaches application code that reads them in an <code>AccessDeniedHandlerInterface</code> or an error template.</p>
 <h3 id="a-subject-read-from-the-request-payload">A subject read from the request payload<a class="headerlink" href="#a-subject-read-from-the-request-payload" title="Link to this section">&para;</a></h3>
@@ -1549,26 +1550,33 @@
 </span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>A trait method wins over the one inherited from the parent class, so the call sites stay as they are. With Security present, the trait defers to it.</p>
+<p><code>getAccessDecision()</code> is the one helper the trait cannot give back under its own name: <code>AbstractController</code> declares it with Security's <code>AccessDecision</code> as its return type, and PHP refuses a trait method returning this component's. The trait adds <code>getAccessControlDecision()</code> instead, which returns this component's <code>AccessDecision</code>, its votes and their reasons included, with or without Security, as <a href="../templates/"><code>access_control_decision()</code></a> does in templates:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">$decision</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">getAccessControlDecision</span><span class="p">(</span><span class="s1">'EDIT'</span><span class="p">,</span> <span class="nv">$post</span><span class="p">);</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$decision</span><span class="o">-&gt;</span><span class="na">isGranted</span><span class="p">())</span> <span class="p">{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">logger</span><span class="o">-&gt;</span><span class="na">info</span><span class="p">(</span><span class="nv">$decision</span><span class="o">-&gt;</span><span class="na">reason</span> <span class="o">??</span> <span class="s1">'Denied.'</span><span class="p">);</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
+</span></code></pre></div>
 <h2 id="injecting-the-checker">Injecting the checker<a class="headerlink" href="#injecting-the-checker" title="Link to this section">&para;</a></h2>
 <p>For a controller that is not an <code>AbstractController</code>, or anywhere else in the application:</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">use</span> <span class="nx">AccessControl\RequesterBoundChecker</span><span class="p">;</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="k">private</span> <span class="k">readonly</span> <span class="nx">RequesterBoundChecker</span> <span class="nv">$accessChecker</span><span class="p">,</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span> <span class="p">{</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">}</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">edit</span><span class="p">(</span><span class="nx">Post</span> <span class="nv">$post</span><span class="p">)</span><span class="o">:</span> <span class="nx">Response</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">{</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">accessChecker</span><span class="o">-&gt;</span><span class="na">isGranted</span><span class="p">(</span><span class="s1">'EDIT'</span><span class="p">,</span> <span class="nv">$post</span><span class="p">))</span> <span class="p">{</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>        <span class="k">throw</span> <span class="k">new</span> <span class="nx">AccessDeniedException</span><span class="p">();</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    <span class="p">}</span>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="p">}</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">use</span> <span class="nx">AccessControl\RequesterBoundChecker</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">public</span> <span class="k">function</span> <span class="fm">__construct</span><span class="p">(</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="k">private</span> <span class="k">readonly</span> <span class="nx">RequesterBoundChecker</span> <span class="nv">$accessChecker</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span> <span class="p">{</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">}</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="k">public</span> <span class="k">function</span> <span class="nf">edit</span><span class="p">(</span><span class="nx">Post</span> <span class="nv">$post</span><span class="p">)</span><span class="o">:</span> <span class="nx">Response</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="p">{</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="k">if</span> <span class="p">(</span><span class="o">!</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">accessChecker</span><span class="o">-&gt;</span><span class="na">isGranted</span><span class="p">(</span><span class="s1">'EDIT'</span><span class="p">,</span> <span class="nv">$post</span><span class="p">))</span> <span class="p">{</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>        <span class="k">throw</span> <span class="k">new</span> <span class="nx">AccessDeniedException</span><span class="p">();</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    <span class="p">}</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="p">}</span>
 </span></code></pre></div>
 <p><code>decide()</code> on the same service hands back the full <code>AccessDecision</code>, with the reason and the votes, when a boolean is not enough.</p>
 <h2 id="asking-about-somebody-else">Asking about somebody else<a class="headerlink" href="#asking-about-somebody-else" title="Link to this section">&para;</a></h2>
 <p>The checker binds the <em>current</em> requester. To ask about another one, build the request yourself:</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">$decision</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">accessControlManager</span><span class="o">-&gt;</span><span class="na">decide</span><span class="p">(</span><span class="k">new</span> <span class="nx">AccessRequest</span><span class="p">(</span><span class="nv">$otherUser</span><span class="p">,</span> <span class="s1">'EDIT'</span><span class="p">,</span> <span class="nv">$post</span><span class="p">));</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nv">$decision</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">accessControlManager</span><span class="o">-&gt;</span><span class="na">decide</span><span class="p">(</span><span class="k">new</span> <span class="nx">AccessRequest</span><span class="p">(</span><span class="nv">$otherUser</span><span class="p">,</span> <span class="s1">'EDIT'</span><span class="p">,</span> <span class="nv">$post</span><span class="p">));</span>
 </span></code></pre></div>
 
 
@@ -1590,7 +1598,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 10:43:20 UTC">December 7, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 17:06:25 UTC">December 26, 2026</span>
   </span>
 
     

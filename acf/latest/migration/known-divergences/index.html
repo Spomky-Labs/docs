@@ -1309,6 +1309,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kept-on-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kept on purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#known-and-accepted" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1408,6 +1419,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#kept-on-purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kept on purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#known-and-accepted" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1477,6 +1499,9 @@
 <p><strong>The combining algorithms</strong> carry their XACML names, not Security's. The correspondence is exact and <a href="../../access-control-in-a-nutshell/combining-algorithms/#the-four-algorithms">documented</a>.</p>
 <p><strong><code>access_control_decision()</code></strong>, and not <code>access_decision()</code>. The shapes diverge: <code>decision</code> here is an enum where Security's is a boolean, <code>reason</code> is a property where Security's is <code>getMessage()</code>. A function whose return type depended on the installed bundles would be a trap, so both are published side by side.</p>
 <p><strong><code>access_control.rules</code></strong>, and not <code>access_control.access_control</code>, which is what the key would have read as under this component's root.</p>
+<p><strong><code>getAccessControlDecision()</code></strong> on <code>AccessControlTrait</code>, and not <code>getAccessDecision()</code>. <code>AbstractController</code> declares that one with Security's <code>AccessDecision</code> as its return type, and PHP refuses a trait method returning this component's. The distinct name also keeps the type of the answer independent of the installed bundles, as <code>access_control_decision()</code> does.</p>
+<h2 id="kept-on-purpose">Kept on purpose<a class="headerlink" href="#kept-on-purpose" title="Link to this section">&para;</a></h2>
+<p><strong>A URL rule with several <code>roles</code>, or with <code>roles</code> and <code>allow_if</code> together.</strong> Symfony 8.2 deprecates both in <code>security.access_control</code> (<a href="https://github.com/symfony/symfony/pull/65056">symfony/symfony#65056</a>), so that its decision manager can drop the hidden <code>$allowMultipleAttributes</code> flag of <code>decide()</code> (<a href="https://github.com/symfony/symfony/issues/54060">symfony/symfony#54060</a>). This component has no such flag: such a rule becomes an <code>AtLeastOneOf</code> composite, a combinator of its own whose meaning is written down, so the reason for the deprecation does not apply and <code>access_control.rules</code> keeps both shapes. The same rules left in <code>security.access_control</code> raise Symfony's deprecations, which belong to SecurityBundle.</p>
 <h2 id="known-and-accepted">Known and accepted<a class="headerlink" href="#known-and-accepted" title="Link to this section">&para;</a></h2>
 <p><strong><code>access_decision().strategy</code> on an application algorithm.</strong> When Security's own function is answered through this component's adapter, an application strategy that is <code>Stringable</code> is reported by its string rather than by its class. Reading it back from a definition is not possible, and the string is what the developer wrote.</p>
 <p><strong><code>access_decision().votes[].voter</code></strong> names the decision manager for every vote rather than the individual voter. An <code>AccessOutcome</code> does not know which voter produced it: the pairing lives on the decision, in <code>CastVote</code>, because the manager is the only place that knows both. Reading this component's own <a href="../../symfony-bundle/templates/"><code>access_control_decision()</code></a> gives you the real voters.</p>
@@ -1508,7 +1533,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 17:06:25 UTC">December 26, 2026</span>
   </span>
 
     
