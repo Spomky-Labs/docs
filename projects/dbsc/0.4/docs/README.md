@@ -87,7 +87,7 @@ Each topic has its own page; pick what you need.
 | Go to production (shared, persistent stores) | [Production storage](storage.md) |
 | Customise internals or accept another algorithm | [Extending the bundle](extending.md) |
 | Inspect the wire protocol | [Protocol & endpoints](protocol.md) |
-| Share a device key between a provider and its relying parties | [Federated sessions](protocol.md#federated-sessions-key-sharing) |
+| Reuse the device key of a session provider, as a relying party | [Federated sessions](protocol.md#federated-sessions-key-sharing) |
 | Serve browsers that cannot hold a hardware key | [Unbound sessions](protocol.md#unbound-sessions-the-none-algorithm) |
 | See what happens on each request | [Web profiler](configuration.md#web-profiler) |
 | Move an application from 0.3 | [Upgrading to 0.4](upgrade-0.4.md) |

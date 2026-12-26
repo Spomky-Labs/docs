@@ -194,9 +194,9 @@ session's key. The browser reuses that key only after fetching, without credenti
 `relying_origins` and that the RP names the SP as `provider_origin`. It then registers with a
 proof embedding the shared key, which the RP verifies hashes to the announced `provider_key`.
 
-The bundle implements both halves:
+The bundle implements the relying party half:
 
-- **Relying party.** Hand the provider coordinates, obtained out of band from the provider (e.g.
+- Hand the provider coordinates, obtained out of band from the provider (e.g.
   claims of the federated login), to the badge:
 
   ```php
@@ -212,18 +212,15 @@ The bundle implements both halves:
   Declare the provider in the global configuration so the RP document is served:
   `dbsc.federation.provider_origin: 'https://idp.example'`.
 
-- **Session provider.** Declare the relying parties allowed to share keys
-  (`dbsc.federation.relying_origins`) so the SP document is served, and give each relying party
-  the session identifier and key thumbprint of the user's session on the provider:
-  `SessionBinding::sessionIdentifier` and `SessionBinding::keyThumbprint()` on the binding stored
-  in your `SessionBindingRepository`.
-
 Refresh and termination of a federated session are unchanged: the RP session has its own
 identifier, cookie and refresh endpoint; only the key is shared.
 
-Because the key is shared, a relying party can obtain proofs signed with it. What keeps such a
-proof from being accepted by the provider is its `aud` claim, so a session provider should set
-[`origin`](configuration.md#origin) and [`require_audience`](configuration.md#require_audience).
+The bundle does not implement the session provider half. Because the key is shared, a relying
+party can obtain proofs signed with it, and a DBSC proof names no audience: the specification only
+requires its `jti` claim, and Chrome adds `aud` only behind a flag that is off by default. A session
+provider could therefore not tell a proof made for its own session from one made for a relying
+party, so the bundle has no `relying_origins` option and never publishes that key. The provider
+side will come back once proofs are bound to their destination.
 
 ## Browser-skipped sessions
 
