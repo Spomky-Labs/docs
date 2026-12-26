@@ -24,7 +24,7 @@ They are those of `security.access_control`, with the same normalisations, so a 
 | `allow_if` | An expression. Requires `symfony/expression-language` |
 | `requires_channel` | `http` or `https` |
 
-`roles` and `allow_if` given together are combined as `AtLeastOneOf`: either one granting lets the request through. Naming `request_matcher` alongside `path`, `host`, `port`, `ips`, `methods`, `attributes` or `route` raises, rather than quietly ignoring one of them. A rule with nothing in it raises too, which catches the stray `-` in YAML.
+`roles` and `allow_if` given together are combined as `AtLeastOneOf`: either one granting lets the request through. Symfony 8.2 deprecates both shapes in `security.access_control`, several `roles` in one rule and `roles` given with `allow_if`; they stay legal here, on purpose, as [Known divergences](../migration/known-divergences.md#kept-on-purpose) explains. A rule moved into `access_control.rules` keeps working as it is, while one left in `security.access_control` raises SecurityBundle's deprecations, not this bundle's. Naming `request_matcher` alongside `path`, `host`, `port`, `ips`, `methods`, `attributes` or `route` raises, rather than quietly ignoring one of them. A rule with nothing in it raises too, which catches the stray `-` in YAML.
 
 ## They are not a duplicate of Security's
 

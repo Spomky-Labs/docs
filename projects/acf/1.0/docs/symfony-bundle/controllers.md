@@ -31,6 +31,8 @@ public function edit(Post $post): Response
 
 The bridge listener matches Security's own behaviour, including the parts that are easy to get wrong: a subject given as an `Expression` is evaluated rather than taken as an argument name, and `methods` is matched case-insensitively.
 
+A `statusCode` throws the exception class of that status, a `NotFoundHttpException` for a `404`, as Security does since Symfony 8.2, so a `catch` block, an exception listener or an error page chosen by class keeps working. A status without a class of its own throws an `HttpException` carrying it.
+
 Two listeners answering the same attribute would ask the requester twice for one question, and the profiler would show two. So the bundle removes Security's, rather than letting both run.
 
 **What is lost, and it is confined.** Security's listener fills `setAttributes()`, `setSubject()` and `setAccessDecision()` on the exception it throws; this component's exception carries none of that. Nothing in Symfony reads those three accessors, so the loss only reaches application code that reads them in an `AccessDeniedHandlerInterface` or an error template.
@@ -70,6 +72,16 @@ final class PostController extends AbstractController
 ```
 
 A trait method wins over the one inherited from the parent class, so the call sites stay as they are. With Security present, the trait defers to it.
+
+`getAccessDecision()` is the one helper the trait cannot give back under its own name: `AbstractController` declares it with Security's `AccessDecision` as its return type, and PHP refuses a trait method returning this component's. The trait adds `getAccessControlDecision()` instead, which returns this component's `AccessDecision`, its votes and their reasons included, with or without Security, as [`access_control_decision()`](templates.md) does in templates:
+
+```php
+$decision = $this->getAccessControlDecision('EDIT', $post);
+
+if (! $decision->isGranted()) {
+    $this->logger->info($decision->reason ?? 'Denied.');
+}
+```
 
 ## Injecting the checker
 
