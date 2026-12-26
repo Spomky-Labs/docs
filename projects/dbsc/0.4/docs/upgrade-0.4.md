@@ -4,7 +4,7 @@ description: Moving an application from 0.3 to 0.4
 
 # Upgrading from 0.3 to 0.4
 
-0.4 adds federated sessions, pre-provisioned challenges and unbound (`none`) sessions, and hardens
+0.4 adds federated sessions as a relying party, pre-provisioned challenges and unbound (`none`) sessions, and hardens
 the protocol implementation. An application that only uses the firewall configuration upgrades
 without code changes, provided it already declares persistent stores. An application that ships
 its own `SessionBindingRepository` or `ChallengeStore` has to adapt them: both contracts changed.
@@ -35,7 +35,8 @@ New per-firewall options, all optional:
 | `algorithms: [..., 'none']` | not listed | Accept [unbound sessions](protocol.md#unbound-sessions-the-none-algorithm) |
 
 A new global section, [`dbsc.federation`](configuration.md#federation-global), serves the
-`/.well-known/device-bound-sessions` document for federated sessions.
+`/.well-known/device-bound-sessions` document of a relying party in federated sessions, or the list
+of origins allowed to register sessions for the entire site.
 
 `challenge_ttl` and `cookie.lifetime` must now be at least `1`, and `session_lifetime` must be `null`
 or at least `1`.

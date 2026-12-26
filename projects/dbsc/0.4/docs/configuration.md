@@ -140,8 +140,7 @@ when the application answers to a fixed set of hosts. Otherwise a proof the brow
 another site that shares the device key (a federated relying party, for instance) can be replayed
 against your refresh endpoint under that site's `Host` header, and its `aud` claim then matches.
 Set `origin`, or restrict the accepted hosts with Symfony's
-[trusted hosts](https://symfony.com/doc/current/reference/configuration/framework.html#trusted-hosts);
-a session provider should do both and enable `require_audience`.
+[trusted hosts](https://symfony.com/doc/current/reference/configuration/framework.html#trusted-hosts).
 
 ```yaml
 origin: 'https://app.example.com'
@@ -306,23 +305,33 @@ display only; its signature is not verified by the panel.
 
 ## Federation (global)
 
-Federated sessions let a relying party register a session that shares the device key of a session
-on an identity/session provider (see [Protocol](protocol.md#federated-sessions-key-sharing)). The
-browser only does so if both origins publish a matching `/.well-known/device-bound-sessions`
-document, which the bundle serves from this global configuration. A site is either a relying party
-or a provider, never both (the spec forbids a document carrying both keys):
+This section configures the `/.well-known/device-bound-sessions` document browsers fetch from your
+origin. It serves two purposes:
+
+- federated sessions, as a relying party: your site registers a session that shares the device key
+  of a session on its session provider (see
+  [Protocol](protocol.md#federated-sessions-key-sharing)). The browser only does so if both origins
+  publish a matching document;
+- sessions registered for the entire site: the origins allowed to register them.
+
+A site either names its session provider or lists registering origins, never both:
 
 ```yaml
 # config/packages/dbsc.yaml
 dbsc:
     federation:
-        # Relying party: the origin of the provider whose device keys this site reuses.
+        # Relying party: the origin of the session provider whose device keys this site reuses.
         provider_origin: null
-        # Session provider: origins allowed to register sessions sharing this site's keys.
-        relying_origins: []
-        # Session provider, optional: origins allowed to register site-scoped sessions here.
+        # Optional: origins allowed to register sessions for this entire site.
         registering_origins: []
 ```
+
+The bundle does not take the session provider side: there is no `relying_origins` option, and the
+document never carries that key. A DBSC proof names no audience (the specification only requires
+its `jti` claim, and Chrome adds `aud` only behind a flag that is off by default), so a session
+provider could not tell a proof made for its own session from one made for a relying party sharing
+its device key. Do not publish `relying_origins` by other means for an origin the bundle protects.
+The provider side will come back once proofs are bound to their destination.
 
 When nothing is set, no document is served. The route (`dbsc_well_known`, `GET
 /.well-known/device-bound-sessions`) must be publicly reachable: browsers fetch it without
