@@ -60,6 +60,14 @@ Returning `true` from both and abstaining in `vote()` is correct and sometimes t
 
 The `reason` is the only thing that survives the decision. It is what the profiler panel shows, what a test assertion matches on, and what tells a developer six months later why the door was closed.
 
+An outcome keeps its reasons as a list, `$outcome->reasons`. The factories take one, which is what nearly every voter gives. Several, or data for the combining algorithm, go through the constructor:
+
+```php
+new AccessOutcome(DecisionVote::ACCESS_DENIED, ['Not the author.', 'Not an editor.'], extraData: ['score' => 3]);
+```
+
+The decision joins the reasons of the votes that concur with it into `$decision->reason`, after the summary of the combining algorithm.
+
 A reason is not a message for the end user. A denial reaching an HTTP response is a bare `403`: the diagnostic is deliberately withheld from the response and available to the profiler, the log and the tests. If you want the visitor to read something, say so with the `message` of an [access policy](../pure-php/access-policies.md).
 
 ## Weights

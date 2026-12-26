@@ -10,6 +10,10 @@ This is the piece the whole migration rests on. Every application has voters ext
 
 `CacheableVoterInterface` is honoured: `supportsAttribute()` and `supportsType()` are asked the same strings by both stacks.
 
+Their priority follows them, read where SecurityBundle reads it: the `priority` of the `security.voter` tag, then a static `getDefaultPriority()`, then `#[AsTaggedItem]` on an autoconfigured voter.
+
+What they explain follows them too. Each reason added with `addReason()` stays apart in `$outcome->reasons`, and `Vote::$extraData` reaches `$outcome->extraData`. A combining algorithm of the application reading `$accessDecision->votes`, which Symfony hands it since 8.0, keeps reading the votes, their reasons and their data.
+
 ## Rewriting one
 
 ```php

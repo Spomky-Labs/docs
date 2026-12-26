@@ -22,6 +22,12 @@ These raise rather than degrading. A refusal a caller cannot tell from a real on
 
 **`access_control.rules`**, and not `access_control.access_control`, which is what the key would have read as under this component's root.
 
+**`getAccessControlDecision()`** on `AccessControlTrait`, and not `getAccessDecision()`. `AbstractController` declares that one with Security's `AccessDecision` as its return type, and PHP refuses a trait method returning this component's. The distinct name also keeps the type of the answer independent of the installed bundles, as `access_control_decision()` does.
+
+## Kept on purpose
+
+**A URL rule with several `roles`, or with `roles` and `allow_if` together.** Symfony 8.2 deprecates both in `security.access_control` ([symfony/symfony#65056](https://github.com/symfony/symfony/pull/65056)), so that its decision manager can drop the hidden `$allowMultipleAttributes` flag of `decide()` ([symfony/symfony#54060](https://github.com/symfony/symfony/issues/54060)). This component has no such flag: such a rule becomes an `AtLeastOneOf` composite, a combinator of its own whose meaning is written down, so the reason for the deprecation does not apply and `access_control.rules` keeps both shapes. The same rules left in `security.access_control` raise Symfony's deprecations, which belong to SecurityBundle.
+
 ## Known and accepted
 
 **`access_decision().strategy` on an application algorithm.** When Security's own function is answered through this component's adapter, an application strategy that is `Stringable` is reported by its string rather than by its class. Reading it back from a definition is not possible, and the string is what the developer wrote.
