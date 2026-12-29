@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/advanced-behaviors/extensions/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/advanced-behaviors/extensions/">
       
       
         <link rel="prev" href="../authentication-without-username/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="Extensions · WebAuthn Framework">
   <meta property="og:description" content="WebAuthn and passkeys for PHP and Symfony. Registration and authentication ceremonies, the Symfony bundle and the Symfony UX components, after WebAuthn Level 3.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/advanced-behaviors/extensions/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/advanced-behaviors/extensions/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2859,7 +2859,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/symfony-bundle/advanced-behaviors/extensions.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/symfony-bundle/advanced-behaviors/extensions.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -2870,41 +2870,42 @@
 <h1 id="extensions">Extensions<a class="headerlink" href="#extensions" title="Link to this section">&para;</a></h1>
 <h2 id="extension-output-checker">Extension output checker<a class="headerlink" href="#extension-output-checker" title="Link to this section">&para;</a></h2>
 <p>An Extension Output Checker will check the extension output.</p>
-<p>It must implement the interface <code>Webauthn\AuthenticationExtensions\ExtensionOutputChecker</code> and throw an exception of type <code>Webauthn\AuthenticationExtension\ExtensionOutputError</code> in case of error.</p>
+<p>It must implement the interface <code>Webauthn\AuthenticationExtensions\ExtensionOutputChecker</code> and throw an exception of type <code>Webauthn\AuthenticationExtensions\ExtensionOutputError</code> in case of error.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>Devices may ignore the extension inputs. The extension outputs are therefore not guaranteed.</p>
 </div>
-<p>In the previous example, we asked for the location of the device and we expect to receive geolocation data in the extension output.</p>
+<p>In the example below, we ask for the User Verification Method and we expect to receive it in the extension output.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos=" 2 "></span></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos=" 4 "></span></a>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="k">namespace</span> <span class="nx">Acme\Extension</span><span class="p">;</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos=" 6 "></span></a>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="k">use</span> <span class="nx">Webauthn\AuthenticationExtensions\ExtensionOutputChecker</span><span class="p">;</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="k">use</span> <span class="nx">Webauthn\AuthenticationExtensions\ExtensionOutputError</span><span class="p">;</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a><span class="k">final</span> <span class="k">class</span> <span class="nc">LocationExtensionOutputChecker</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a><span class="p">{</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a><a href="#__codelineno-0-12"><span class="linenos" data-linenos="12 "></span></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">check</span><span class="p">(</span><span class="nx">AuthenticationExtensionsClientInputs</span> <span class="nv">$inputs</span><span class="p">,</span> <span class="nx">AuthenticationExtensionsClientOutputs</span> <span class="nv">$outputs</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a><a href="#__codelineno-0-13"><span class="linenos" data-linenos="13 "></span></a>    <span class="p">{</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a><a href="#__codelineno-0-14"><span class="linenos" data-linenos="14 "></span></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$inputs</span><span class="o">-&gt;</span><span class="na">has</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">)</span> <span class="o">||</span> <span class="nv">$inputs</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">)</span> <span class="o">!==</span> <span class="k">true</span><span class="p">)</span> <span class="p">{</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15"></a><a href="#__codelineno-0-15"><span class="linenos" data-linenos="15 "></span></a>            <span class="k">return</span><span class="p">;</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16"></a><a href="#__codelineno-0-16"><span class="linenos" data-linenos="16 "></span></a>        <span class="p">}</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17"></a><a href="#__codelineno-0-17"><span class="linenos" data-linenos="17 "></span></a>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18"></a><a href="#__codelineno-0-18"><span class="linenos" data-linenos="18 "></span></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$outputs</span><span class="o">-&gt;</span><span class="na">has</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">))</span> <span class="p">{</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19"></a><a href="#__codelineno-0-19"><span class="linenos" data-linenos="19 "></span></a>            <span class="c1">//You may simply return but here we consider it is a mandatory extension output.</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20"></a><a href="#__codelineno-0-20"><span class="linenos" data-linenos="20 "></span></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">ExtensionOutputError</span><span class="p">(</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21"></a><a href="#__codelineno-0-21"><span class="linenos" data-linenos="21 "></span></a>                <span class="nv">$inputs</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">),</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22"></a><a href="#__codelineno-0-22"><span class="linenos" data-linenos="22 "></span></a>                <span class="s1">'The User Verification Method is missing'</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23"></a><a href="#__codelineno-0-23"><span class="linenos" data-linenos="23 "></span></a>            <span class="p">);</span>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24"></a><a href="#__codelineno-0-24"><span class="linenos" data-linenos="24 "></span></a>        <span class="p">}</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25"></a><a href="#__codelineno-0-25"><span class="linenos" data-linenos="25 "></span></a>
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26"></a><a href="#__codelineno-0-26"><span class="linenos" data-linenos="26 "></span></a>        <span class="nv">$uvm</span> <span class="o">=</span> <span class="nv">$outputs</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">);</span>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27"></a><a href="#__codelineno-0-27"><span class="linenos" data-linenos="27 "></span></a>        <span class="c1">//... Proceed with the output</span>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28"></a><a href="#__codelineno-0-28"><span class="linenos" data-linenos="28 "></span></a>    <span class="p">}</span>
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29"></a><a href="#__codelineno-0-29"><span class="linenos" data-linenos="29 "></span></a><span class="p">}</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="k">use</span> <span class="nx">Webauthn\AuthenticationExtensions\AuthenticationExtensions</span><span class="p">;</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="k">use</span> <span class="nx">Webauthn\AuthenticationExtensions\ExtensionOutputChecker</span><span class="p">;</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="k">use</span> <span class="nx">Webauthn\AuthenticationExtensions\ExtensionOutputError</span><span class="p">;</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a><span class="k">final</span> <span class="k">class</span> <span class="nc">UvmExtensionOutputChecker</span> <span class="k">implements</span> <span class="nx">ExtensionOutputChecker</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a><a href="#__codelineno-0-12"><span class="linenos" data-linenos="12 "></span></a><span class="p">{</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a><a href="#__codelineno-0-13"><span class="linenos" data-linenos="13 "></span></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">check</span><span class="p">(</span><span class="nx">AuthenticationExtensions</span> <span class="nv">$inputs</span><span class="p">,</span> <span class="nx">AuthenticationExtensions</span> <span class="nv">$outputs</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a><a href="#__codelineno-0-14"><span class="linenos" data-linenos="14 "></span></a>    <span class="p">{</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15"></a><a href="#__codelineno-0-15"><span class="linenos" data-linenos="15 "></span></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$inputs</span><span class="o">-&gt;</span><span class="na">has</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">)</span> <span class="o">||</span> <span class="nv">$inputs</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">value</span> <span class="o">!==</span> <span class="k">true</span><span class="p">)</span> <span class="p">{</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16"></a><a href="#__codelineno-0-16"><span class="linenos" data-linenos="16 "></span></a>            <span class="k">return</span><span class="p">;</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17"></a><a href="#__codelineno-0-17"><span class="linenos" data-linenos="17 "></span></a>        <span class="p">}</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18"></a><a href="#__codelineno-0-18"><span class="linenos" data-linenos="18 "></span></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19"></a><a href="#__codelineno-0-19"><span class="linenos" data-linenos="19 "></span></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nv">$outputs</span><span class="o">-&gt;</span><span class="na">has</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">))</span> <span class="p">{</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20"></a><a href="#__codelineno-0-20"><span class="linenos" data-linenos="20 "></span></a>            <span class="c1">//You may simply return but here we consider it is a mandatory extension output.</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21"></a><a href="#__codelineno-0-21"><span class="linenos" data-linenos="21 "></span></a>            <span class="k">throw</span> <span class="k">new</span> <span class="nx">ExtensionOutputError</span><span class="p">(</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22"></a><a href="#__codelineno-0-22"><span class="linenos" data-linenos="22 "></span></a>                <span class="nv">$inputs</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">),</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23"></a><a href="#__codelineno-0-23"><span class="linenos" data-linenos="23 "></span></a>                <span class="s1">'The User Verification Method is missing'</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24"></a><a href="#__codelineno-0-24"><span class="linenos" data-linenos="24 "></span></a>            <span class="p">);</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25"></a><a href="#__codelineno-0-25"><span class="linenos" data-linenos="25 "></span></a>        <span class="p">}</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26"></a><a href="#__codelineno-0-26"><span class="linenos" data-linenos="26 "></span></a>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27"></a><a href="#__codelineno-0-27"><span class="linenos" data-linenos="27 "></span></a>        <span class="nv">$uvm</span> <span class="o">=</span> <span class="nv">$outputs</span><span class="o">-&gt;</span><span class="na">get</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">value</span><span class="p">;</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28"></a><a href="#__codelineno-0-28"><span class="linenos" data-linenos="28 "></span></a>        <span class="c1">//... Proceed with the output</span>
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29"></a><a href="#__codelineno-0-29"><span class="linenos" data-linenos="29 "></span></a>    <span class="p">}</span>
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30"></a><a href="#__codelineno-0-30"><span class="linenos" data-linenos="30 "></span></a><span class="p">}</span>
 </span></code></pre></div>
 <p>With the <a href="../../options-helpers/">options helpers</a>, pass the extensions to <code>withExtensions()</code>. The list replaces the extensions of the options.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">use</span> <span class="nx">Webauthn\AuthenticationExtensions\AuthenticationExtension</span><span class="p">;</span>
@@ -2914,25 +2915,7 @@
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5"></a><a href="#__codelineno-1-5"><span class="linenos" data-linenos="5 "></span></a>    <span class="o">-&gt;</span><span class="na">withExtensions</span><span class="p">([</span><span class="nx">AuthenticationExtension</span><span class="o">::</span><span class="na">create</span><span class="p">(</span><span class="s1">'uvm'</span><span class="p">,</span> <span class="k">true</span><span class="p">)])</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6"></a><a href="#__codelineno-1-6"><span class="linenos" data-linenos="6 "></span></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
 </span></code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Deprecated in v5.4.0:</strong> the creation and request profiles below are removed in 6.0.0. See <a href="../../../migration/from-v5.3-to-v5.4/">From 5.3 to 5.4</a>.</p>
-</div>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">…</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">creation_profiles</span><span class="p p-Indicator">:</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a><a href="#__codelineno-2-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">        </span><span class="nt">default</span><span class="p">:</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a><a href="#__codelineno-2-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a><a href="#__codelineno-2-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'My</span><span class="nv"> </span><span class="s">Application'</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7"></a><a href="#__codelineno-2-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">                </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">'example.com'</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8"></a><a href="#__codelineno-2-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">            </span><span class="nt">extensions</span><span class="p">:</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9"></a><a href="#__codelineno-2-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">                </span><span class="nt">uvm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10"></a><a href="#__codelineno-2-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">    </span><span class="nt">request_profiles</span><span class="p">:</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11"></a><a href="#__codelineno-2-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">        </span><span class="nt">default</span><span class="p">:</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12"></a><a href="#__codelineno-2-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">            </span><span class="nt">rp_id</span><span class="p">:</span><span class="w"> </span><span class="s">'example.com'</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13"></a><a href="#__codelineno-2-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">            </span><span class="nt">extensions</span><span class="p">:</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14"></a><a href="#__codelineno-2-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">                </span><span class="nt">uvm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span></code></pre></div>
+<p>The <a href="../../verification-helpers/">verification helpers</a> and the authenticator of the <a href="../../firewall/">firewall</a> call the checkers of your application: the bundle collects every service that implements <code>ExtensionOutputChecker</code>.</p>
 
 
 
@@ -2953,7 +2936,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 19, 2026 08:10:48 UTC">November 19, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

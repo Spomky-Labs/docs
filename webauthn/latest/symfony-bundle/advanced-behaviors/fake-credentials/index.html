@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/advanced-behaviors/fake-credentials/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/advanced-behaviors/fake-credentials/">
       
       
         <link rel="prev" href="../">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="Fake credentials · WebAuthn Framework">
   <meta property="og:description" content="WebAuthn and passkeys for PHP and Symfony. Registration and authentication ceremonies, the Symfony bundle and the Symfony UX components, after WebAuthn Level 3.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/advanced-behaviors/fake-credentials/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/advanced-behaviors/fake-credentials/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2790,7 +2790,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/symfony-bundle/advanced-behaviors/fake-credentials.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/symfony-bundle/advanced-behaviors/fake-credentials.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -2804,14 +2804,12 @@
 <p>A very simple service is provided: <code>Webauthn\SimpleFakeCredentialGenerator</code>. It derives the list from the username and from a secret, so that a given username always gets the same credentials while an outsider cannot compute them.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>Security fix in v5.3.5</strong> (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-gq4g-fpc9-vjfq">GHSA-gq4g-fpc9-vjfq</a>)</p>
-<p>With an empty secret, the generated credentials depend on the username alone and become predictable: an unauthenticated requester can tell a fake response from a real one, which defeats the protection against username enumeration. Building the generator without a secret is deprecated since 5.3.5 and a non-empty secret is required in 6.0.0.</p>
-<p>The bundle injects <code>%kernel.secret%</code>, so applications using the default service are not affected. Only a manual instantiation of the generator, in a pure PHP application or in a custom service definition, needs to be fixed.</p>
+<p>The generator requires a non-empty secret, and throws an <code>InvalidArgumentException</code> without it. With an empty secret, the generated credentials would depend on the username alone: an unauthenticated requester could tell a fake response from a real one, which defeats the protection against username enumeration (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-gq4g-fpc9-vjfq">GHSA-gq4g-fpc9-vjfq</a>).</p>
+<p>The bundle injects <code>%kernel.secret%</code>: make sure that it is set.</p>
 </div>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>Security fix in v5.3.13</strong> (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-8gvp-8vj9-p3q7">GHSA-8gvp-8vj9-p3q7</a>)</p>
-<p>The decoys still differed from registered credentials: every decoy ID was 32 bytes long, the transports were drawn at random among six values, and the decoys were seeded with the username as posted, so two spellings of an unknown username got two different lists. Each decoy now takes one of the shapes observed on real authenticators (length of the credential ID and sorted transports). The cache key prefix changes, so the lists cached by previous versions are generated again.</p>
+<p>Each decoy takes one of the shapes observed on real authenticators (length of the credential ID and sorted transports), and is seeded with the username as posted (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-8gvp-8vj9-p3q7">GHSA-8gvp-8vj9-p3q7</a>). Without more information, two spellings of an unknown username therefore get two different lists.</p>
 <p>If your user entity repository finds an account whatever the spelling of its username (a case-insensitive collation, a lowercased lookup), declare a service implementing <code>Webauthn\UsernameNormalizer</code>, registered under that interface, that reproduces that lookup exactly. The bundle passes it to the generator, which seeds the decoys with the canonical form. Folding the case in front of a case-sensitive repository would reveal the opposite.</p>
 </div>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="o">&lt;?</span><span class="nx">php</span>
@@ -2821,8 +2819,8 @@
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="nv">$generator</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">SimpleFakeCredentialGenerator</span><span class="p">(</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos=" 6 "></span></a>    <span class="nv">$cacheItemPool</span><span class="p">,</span> <span class="c1">// Optional PSR-6 cache pool</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos=" 7 "></span></a>    <span class="nv">$applicationSecret</span><span class="p">,</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a>    <span class="nv">$usernameNormalizer</span><span class="p">,</span> <span class="c1">// Optional Webauthn\UsernameNormalizer (new in v5.3.13)</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a>    <span class="nv">$shapes</span> <span class="c1">// Optional list of Webauthn\FakeCredentialShape replacing the built-in shapes (new in v5.3.13)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a>    <span class="nv">$usernameNormalizer</span><span class="p">,</span> <span class="c1">// Optional Webauthn\UsernameNormalizer</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a>    <span class="nv">$shapes</span> <span class="c1">// Optional list of Webauthn\FakeCredentialShape replacing the built-in shapes</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a><span class="p">);</span>
 </span></code></pre></div>
 <p>If you want to change the way the fake credentials are generated, you can create a custom service. The service shall implement the <code>Webauthn\FakeCredentialGenerator</code> interface.</p>
@@ -2830,22 +2828,23 @@
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos=" 2 "></span></a>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a><a href="#__codelineno-1-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="k">namespace</span> <span class="nx">App</span><span class="p">;</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a><a href="#__codelineno-1-4"><span class="linenos" data-linenos=" 4 "></span></a>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5"></a><a href="#__codelineno-1-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="k">use</span> <span class="nx">Webauthn\FakeCredentialGenerator</span><span class="p">;</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6"></a><a href="#__codelineno-1-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="k">use</span> <span class="nx">Webauthn\PublicKeyCredentialDescriptor</span><span class="p">;</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7"></a><a href="#__codelineno-1-7"><span class="linenos" data-linenos=" 7 "></span></a>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8"></a><a href="#__codelineno-1-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="k">final</span> <span class="k">readonly</span> <span class="k">class</span> <span class="nc">CustomCredentialGenerator</span> <span class="k">implements</span> <span class="nx">FakeCredentialGenerator</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9"></a><a href="#__codelineno-1-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="p">{</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10"></a><a href="#__codelineno-1-10"><span class="linenos" data-linenos="10 "></span></a>    <span class="sd">/**</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11"></a><a href="#__codelineno-1-11"><span class="linenos" data-linenos="11 "></span></a><span class="sd">     * @return PublicKeyCredentialDescriptor[]</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12"></a><a href="#__codelineno-1-12"><span class="linenos" data-linenos="12 "></span></a><span class="sd">     */</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13"></a><a href="#__codelineno-1-13"><span class="linenos" data-linenos="13 "></span></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">generate</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$username</span><span class="p">)</span><span class="o">:</span> <span class="k">array</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14"></a><a href="#__codelineno-1-14"><span class="linenos" data-linenos="14 "></span></a>    <span class="p">{</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15"></a><a href="#__codelineno-1-15"><span class="linenos" data-linenos="15 "></span></a>        <span class="c1">// Generate your list of fake credentials.</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16"></a><a href="#__codelineno-1-16"><span class="linenos" data-linenos="16 "></span></a>        <span class="c1">// For a given username you should always return the same credentials,</span>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17"></a><a href="#__codelineno-1-17"><span class="linenos" data-linenos="17 "></span></a>        <span class="c1">// and an outsider should not be able to compute them: mix a secret</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18"></a><a href="#__codelineno-1-18"><span class="linenos" data-linenos="18 "></span></a>        <span class="c1">// of your own into the generation.</span>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19"></a><a href="#__codelineno-1-19"><span class="linenos" data-linenos="19 "></span></a>    <span class="p">}</span>
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20"></a><a href="#__codelineno-1-20"><span class="linenos" data-linenos="20 "></span></a><span class="p">}</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5"></a><a href="#__codelineno-1-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="k">use</span> <span class="nx">Symfony\Component\HttpFoundation\Request</span><span class="p">;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6"></a><a href="#__codelineno-1-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="k">use</span> <span class="nx">Webauthn\FakeCredentialGenerator</span><span class="p">;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7"></a><a href="#__codelineno-1-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="k">use</span> <span class="nx">Webauthn\PublicKeyCredentialDescriptor</span><span class="p">;</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8"></a><a href="#__codelineno-1-8"><span class="linenos" data-linenos=" 8 "></span></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9"></a><a href="#__codelineno-1-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="k">final</span> <span class="k">readonly</span> <span class="k">class</span> <span class="nc">CustomCredentialGenerator</span> <span class="k">implements</span> <span class="nx">FakeCredentialGenerator</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10"></a><a href="#__codelineno-1-10"><span class="linenos" data-linenos="10 "></span></a><span class="p">{</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11"></a><a href="#__codelineno-1-11"><span class="linenos" data-linenos="11 "></span></a>    <span class="sd">/**</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12"></a><a href="#__codelineno-1-12"><span class="linenos" data-linenos="12 "></span></a><span class="sd">     * @return PublicKeyCredentialDescriptor[]</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13"></a><a href="#__codelineno-1-13"><span class="linenos" data-linenos="13 "></span></a><span class="sd">     */</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14"></a><a href="#__codelineno-1-14"><span class="linenos" data-linenos="14 "></span></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">generate</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">,</span> <span class="nx">string</span> <span class="nv">$username</span><span class="p">)</span><span class="o">:</span> <span class="k">array</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15"></a><a href="#__codelineno-1-15"><span class="linenos" data-linenos="15 "></span></a>    <span class="p">{</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16"></a><a href="#__codelineno-1-16"><span class="linenos" data-linenos="16 "></span></a>        <span class="c1">// Generate your list of fake credentials.</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17"></a><a href="#__codelineno-1-17"><span class="linenos" data-linenos="17 "></span></a>        <span class="c1">// For a given username you should always return the same credentials,</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18"></a><a href="#__codelineno-1-18"><span class="linenos" data-linenos="18 "></span></a>        <span class="c1">// and an outsider should not be able to compute them: mix a secret</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19"></a><a href="#__codelineno-1-19"><span class="linenos" data-linenos="19 "></span></a>        <span class="c1">// of your own into the generation.</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20"></a><a href="#__codelineno-1-20"><span class="linenos" data-linenos="20 "></span></a>    <span class="p">}</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21"></a><a href="#__codelineno-1-21"><span class="linenos" data-linenos="21 "></span></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Then, declare this service in the container and use it in your bundle configuration.</p>
 <div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
@@ -2871,7 +2870,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 19, 2026 08:10:48 UTC">November 19, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

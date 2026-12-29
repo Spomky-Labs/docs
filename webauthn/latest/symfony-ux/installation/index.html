@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/symfony-ux/installation/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/symfony-ux/installation/">
       
       
         <link rel="prev" href="../../migration/from-v5.4-to-v6.0/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="Installation · WebAuthn Framework">
   <meta property="og:description" content="WebAuthn and passkeys for PHP and Symfony. Registration and authentication ceremonies, the Symfony bundle and the Symfony UX components, after WebAuthn Level 3.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/symfony-ux/installation/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/symfony-ux/installation/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2735,17 +2735,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#deprecated-install-via-composer-web-authwebauthn-stimulus" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Deprecated: install via Composer (web-auth/webauthn-stimulus)
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -3096,17 +3085,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#deprecated-install-via-composer-web-authwebauthn-stimulus" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Deprecated: install via Composer (web-auth/webauthn-stimulus)
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -3301,7 +3279,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/symfony-ux/installation.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/symfony-ux/installation.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3310,18 +3288,18 @@
 
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Link to this section">&para;</a></h1>
-<p>The <a href="https://symfony.com/ux">Symfony UX Initiative</a> enables high-interaction applications directly from Twig templates without writing custom JavaScript. The WebAuthn Stimulus Controller makes implementing passwordless authentication as simple as adding a few Twig functions to your forms.</p>
+<p>The <a href="https://symfony.com/ux">Symfony UX Initiative</a> enables high-interaction applications directly from Twig templates without writing custom JavaScript. The WebAuthn Stimulus controllers make implementing passwordless authentication as simple as adding a few Twig functions to your forms.</p>
 <h2 id="prerequisites">Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this section">&para;</a></h2>
-<p>Before installing the Stimulus Controller, you need:</p>
+<p>Before installing the Stimulus controllers, you need:</p>
 <ol>
-<li><strong>Symfony UX configured</strong> — follow the <a href="https://symfony.com/doc/current/frontend/ux.html">official Symfony UX documentation</a></li>
-<li><strong>WebAuthn Bundle installed</strong> — see <a href="../../symfony-bundle/bundle-installation/">Symfony Bundle Installation</a></li>
+<li><strong>Symfony UX configured</strong>: follow the <a href="https://symfony.com/doc/current/frontend/ux.html">official Symfony UX documentation</a></li>
+<li><strong>WebAuthn Bundle installed</strong>: see <a href="../../symfony-bundle/bundle-installation/">Symfony Bundle Installation</a></li>
 </ol>
 <h2 id="installation_1">Installation<a class="headerlink" href="#installation_1" title="Link to this section">&para;</a></h2>
-<p>Since v5.3.0 the Stimulus controllers are published on npm as <a href="https://www.npmjs.com/package/@web-auth/webauthn-stimulus"><code>@web-auth/webauthn-stimulus</code></a>. The npm package is the canonical and only maintained source going forward — the legacy <code>web-auth/webauthn-stimulus</code> Composer package is deprecated and will be removed in 6.0.0.</p>
+<p>The Stimulus controllers are published on npm as <a href="https://www.npmjs.com/package/@web-auth/webauthn-stimulus"><code>@web-auth/webauthn-stimulus</code></a>. There is no Composer package.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>Do not declare this package in <code>assets/controllers.json</code>.</strong> That file is reserved for Symfony <strong>PHP</strong> UX packages. <code>Symfony\UX\StimulusBundle</code> resolves every entry against an installed Composer package, so adding <code>@web-auth/webauthn-stimulus</code> there throws <code>Could not find package "web-auth/webauthn-stimulus" referred to from controllers.json</code> as soon as the Composer wrapper is gone (the very thing we want). Register the controllers from your JavaScript code instead — see below.</p>
+<p><strong>Do not declare this package in <code>assets/controllers.json</code>.</strong> That file is reserved for Symfony <strong>PHP</strong> UX packages. <code>Symfony\UX\StimulusBundle</code> resolves every entry against an installed Composer package, so adding <code>@web-auth/webauthn-stimulus</code> there throws <code>Could not find package "web-auth/webauthn-stimulus" referred to from controllers.json</code> . Register the controllers from your JavaScript code instead, see below.</p>
 </div>
 <h3 id="1-pin-the-package-in-your-importmap">1. Pin the package in your importmap<a class="headerlink" href="#1-pin-the-package-in-your-importmap" title="Link to this section">&para;</a></h3>
 <p>With Symfony AssetMapper:</p>
@@ -3332,131 +3310,117 @@
 </span></code></pre></div>
 <p>The package depends on <code>@hotwired/stimulus</code> and <code>@simplewebauthn/browser</code>, which are pulled in automatically by AssetMapper or your bundler.</p>
 <h3 id="2-register-the-controllers-in-your-stimulus-app">2. Register the controllers in your Stimulus app<a class="headerlink" href="#2-register-the-controllers-in-your-stimulus-app" title="Link to this section">&para;</a></h3>
-<p>Import the controllers from the package entry point and register them on your Stimulus <code>Application</code>. Use the same <code>--</code>-separated identifiers that <code>stimulus_controller('@web-auth/webauthn-stimulus/...')</code> produces, so the existing Twig helpers keep working unchanged:</p>
-<div class="language-javascript highlight"><span class="filename">assets/bootstrap.js</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Application</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@hotwired/stimulus'</span><span class="p">;</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="k">import</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="nx">AuthenticationController</span><span class="p">,</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a><a href="#__codelineno-2-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">    </span><span class="nx">RegistrationController</span><span class="p">,</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a><a href="#__codelineno-2-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">    </span><span class="nx">WebauthnController</span><span class="p">,</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a><a href="#__codelineno-2-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@web-auth/webauthn-stimulus'</span><span class="p">;</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7"></a><a href="#__codelineno-2-7"><span class="linenos" data-linenos=" 7 "></span></a>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8"></a><a href="#__codelineno-2-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="kd">const</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Application</span><span class="p">.</span><span class="nx">start</span><span class="p">();</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9"></a><a href="#__codelineno-2-9"><span class="linenos" data-linenos=" 9 "></span></a>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10"></a><a href="#__codelineno-2-10"><span class="linenos" data-linenos="10 "></span></a><span class="c1">// Dedicated controllers (recommended since v5.3.0)</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11"></a><a href="#__codelineno-2-11"><span class="linenos" data-linenos="11 "></span></a><span class="nx">app</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s1">'web-auth--webauthn-stimulus--authentication'</span><span class="p">,</span><span class="w"> </span><span class="nx">AuthenticationController</span><span class="p">);</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12"></a><a href="#__codelineno-2-12"><span class="linenos" data-linenos="12 "></span></a><span class="nx">app</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s1">'web-auth--webauthn-stimulus--registration'</span><span class="p">,</span><span class="w"> </span><span class="nx">RegistrationController</span><span class="p">);</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13"></a><a href="#__codelineno-2-13"><span class="linenos" data-linenos="13 "></span></a>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14"></a><a href="#__codelineno-2-14"><span class="linenos" data-linenos="14 "></span></a><span class="c1">// Legacy combined controller — only register if you still rely on it</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15"></a><a href="#__codelineno-2-15"><span class="linenos" data-linenos="15 "></span></a><span class="nx">app</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s1">'web-auth--webauthn-stimulus'</span><span class="p">,</span><span class="w"> </span><span class="nx">WebauthnController</span><span class="p">);</span>
+<p>Import the controllers from the package entry point and register them on your Stimulus <code>Application</code>. Use the same <code>--</code>-separated identifiers that <code>stimulus_controller('@web-auth/webauthn-stimulus/...')</code> produces, so the Twig helpers find them:</p>
+<div class="language-javascript highlight"><span class="filename">assets/bootstrap.js</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Application</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@hotwired/stimulus'</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">AuthenticationController</span><span class="p">,</span><span class="w"> </span><span class="nx">RegistrationController</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@web-auth/webauthn-stimulus'</span><span class="p">;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos="3 "></span></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a><a href="#__codelineno-2-4"><span class="linenos" data-linenos="4 "></span></a><span class="kd">const</span><span class="w"> </span><span class="nx">app</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Application</span><span class="p">.</span><span class="nx">start</span><span class="p">();</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a><a href="#__codelineno-2-5"><span class="linenos" data-linenos="5 "></span></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a><a href="#__codelineno-2-6"><span class="linenos" data-linenos="6 "></span></a><span class="nx">app</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s1">'web-auth--webauthn-stimulus--authentication'</span><span class="p">,</span><span class="w"> </span><span class="nx">AuthenticationController</span><span class="p">);</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7"></a><a href="#__codelineno-2-7"><span class="linenos" data-linenos="7 "></span></a><span class="nx">app</span><span class="p">.</span><span class="nx">register</span><span class="p">(</span><span class="s1">'web-auth--webauthn-stimulus--registration'</span><span class="p">,</span><span class="w"> </span><span class="nx">RegistrationController</span><span class="p">);</span>
 </span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Import the controllers by name from <code>@web-auth/webauthn-stimulus</code>, as above. The package has no JavaScript entry point per controller: an import from <code>@web-auth/webauthn-stimulus/authentication</code> or <code>@web-auth/webauthn-stimulus/registration</code> does not resolve. In Twig, on the other hand, <code>stimulus_controller('@web-auth/webauthn-stimulus/authentication')</code> is only a way to write the identifier.</p>
+</div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p><strong>Why these identifiers?</strong> <code>stimulus_controller('@vendor/pkg/ctrl')</code> simply transforms the name to a flat string by stripping the leading <code>@</code> and turning <code>/</code> into <code>--</code>. So <code>stimulus_controller('@web-auth/webauthn-stimulus/authentication')</code> renders <code>data-controller="web-auth--webauthn-stimulus--authentication"</code> — the same identifier you registered in JS. Existing Twig templates that use the <code>@</code>-prefixed form keep working without changes.</p>
+<p><strong>Why these identifiers?</strong> <code>stimulus_controller('@vendor/pkg/ctrl')</code> simply transforms the name to a flat string by stripping the leading <code>@</code> and turning <code>/</code> into <code>--</code>. So <code>stimulus_controller('@web-auth/webauthn-stimulus/authentication')</code> renders <code>data-controller="web-auth--webauthn-stimulus--authentication"</code>, the same identifier you registered in JS.</p>
 <p>The exact location of your Stimulus bootstrap file depends on your project layout. With the default Symfony AssetMapper recipe it is <code>assets/bootstrap.js</code> or <code>assets/app.js</code>. Anywhere your <code>Application.start()</code> runs is fine.</p>
 </div>
-<h3 id="deprecated-install-via-composer-web-authwebauthn-stimulus">Deprecated: install via Composer (<code>web-auth/webauthn-stimulus</code>)<a class="headerlink" href="#deprecated-install-via-composer-web-authwebauthn-stimulus" title="Link to this section">&para;</a></h3>
-<div class="admonition danger">
-<p class="admonition-title">Danger</p>
-<p>This installation path is kept for backward compatibility only. New projects should use the npm package above.</p>
-</div>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>composer<span class="w"> </span>require<span class="w"> </span>web-auth/webauthn-stimulus
-</span></code></pre></div>
-<p>This command installs the PHP wrapper, which used to register the Stimulus controllers via Symfony Flex and configure AssetMapper to import them from a vendored copy. As of v5.3.0 the same JavaScript ships on npm and the PHP wrapper no longer brings any added value — it is scheduled for removal in 6.0.0.</p>
 <h2 id="whats-included">What's included<a class="headerlink" href="#whats-included" title="Link to this section">&para;</a></h2>
 <p>The package provides Stimulus controllers that handle:</p>
 <ul>
-<li><strong>Registration flows</strong> — calls <code>navigator.credentials.create()</code> for you</li>
-<li><strong>Authentication flows</strong> — calls <code>navigator.credentials.get()</code> for you</li>
-<li><strong>Base64 encoding/decoding</strong> — automatically handles data conversion</li>
-<li><strong>Error handling</strong> — gracefully handles common WebAuthn errors</li>
-<li><strong>Browser autofill</strong> — supports conditional UI for passkey selection</li>
-<li><strong>Conditional create</strong> (v5.3.0+) — enhanced conditional UI support for both registration and authentication</li>
-<li><strong>PRF extension</strong> — built-in support for the Pseudo-Random Function extension</li>
-<li><strong>TypeScript declarations</strong> (v5.3.3+): the package ships <code>.d.ts</code> files alongside the controllers and declares them through the <code>types</code> entry of its <code>package.json</code>, so editors and <code>tsc</code> know the values, targets, actions and events of each controller without any extra <code>@types</code> package</li>
-<li><strong>CTAP 2.1 extensions</strong> (v5.4.0+) — <code>credBlob</code> round-trips through the controllers transparently</li>
-<li><strong>WebAuthn L3 native helpers</strong> (v5.4.0+) — <code>PublicKeyCredential.parseCreationOptionsFromJSON()</code>, <code>parseRequestOptionsFromJSON()</code> and <code>toJSON()</code> are used when the user agent ships them, with a SimpleWebAuthn-based fallback otherwise</li>
-<li><strong>Client capabilities</strong> (v5.4.0+) — <code>PublicKeyCredential.getClientCapabilities()</code> is feature-detected; the resulting map is exposed on the <code>webauthn:authentication:connect</code> and <code>webauthn:registration:connect</code> events so apps can tailor their flow</li>
+<li><strong>Registration flows</strong>: calls <code>navigator.credentials.create()</code> for you</li>
+<li><strong>Authentication flows</strong>: calls <code>navigator.credentials.get()</code> for you</li>
+<li><strong>Base64 encoding/decoding</strong>: automatically handles data conversion</li>
+<li><strong>Error handling</strong>: gracefully handles common WebAuthn errors</li>
+<li><strong>Browser autofill</strong>: supports conditional UI for passkey selection</li>
+<li><strong>Conditional create</strong>: conditional mediation support for the registration</li>
+<li><strong>PRF extension</strong>: built-in support for the Pseudo-Random Function extension</li>
+<li><strong>TypeScript declarations</strong>: the package ships <code>.d.ts</code> files alongside the controllers and declares them through the <code>types</code> entry of its <code>package.json</code>, so editors and <code>tsc</code> know the values, targets, actions and events of each controller without any extra <code>@types</code> package</li>
+<li><strong>CTAP 2.1 extensions</strong>: <code>credBlob</code> round-trips through the controllers transparently</li>
+<li><strong>WebAuthn L3 native helpers</strong>: <code>PublicKeyCredential.parseCreationOptionsFromJSON()</code>, <code>parseRequestOptionsFromJSON()</code> and <code>toJSON()</code> are used when the user agent ships them, with a SimpleWebAuthn-based fallback otherwise</li>
+<li><strong>Client capabilities</strong>: <code>PublicKeyCredential.getClientCapabilities()</code> is feature-detected; the resulting map is exposed on the <code>webauthn:authentication:connect</code> and <code>webauthn:registration:connect</code> events so apps can tailor their flow</li>
 </ul>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p><strong>Three controllers ship in the package:</strong></p>
 <ul>
-<li><code>WebauthnController</code> — combined controller (legacy, still supported)</li>
-<li><code>AuthenticationController</code> — dedicated authentication controller</li>
-<li><code>RegistrationController</code> — dedicated registration controller</li>
+<li><code>AuthenticationController</code>: authentication</li>
+<li><code>RegistrationController</code>: registration</li>
+<li><code>PaymentController</code>: <a href="../../pure-php/advanced-behaviours/secure-payment-confirmation/#stimulus-controller">Secure Payment Confirmation</a></li>
 </ul>
-<p>The dedicated controllers offer better separation of concerns, enhanced conditional UI support, and improved error handling. The combined controller remains available for backward compatibility.</p>
 </div>
 <h2 id="basic-usage">Basic usage<a class="headerlink" href="#basic-usage" title="Link to this section">&para;</a></h2>
 <p>Once the controllers are registered, you can use them in your Twig templates with the standard Symfony UX helpers:</p>
 <ol>
-<li><strong><code>stimulus_controller()</code></strong> — attaches a controller to your form</li>
-<li><strong><code>stimulus_action()</code></strong> — triggers WebAuthn operations on button clicks</li>
-<li><strong><code>stimulus_target()</code></strong> — marks an input as a controller target</li>
+<li><strong><code>stimulus_controller()</code></strong>: attaches a controller to your form</li>
+<li><strong><code>stimulus_action()</code></strong>: triggers WebAuthn operations on button clicks</li>
+<li><strong><code>stimulus_target()</code></strong>: marks an input as a controller target</li>
 </ol>
-<p>The first argument is the package-prefixed name — it will resolve to the <code>--</code>-separated identifier you registered in step 2.</p>
+<p>The first argument is the package-prefixed name. It resolves to the <code>--</code>-separated identifier you registered in step 2.</p>
 <h3 id="registration-form-example">Registration form example<a class="headerlink" href="#registration-form-example" title="Link to this section">&para;</a></h3>
-<div class="language-twig highlight"><span class="filename">templates/registration/register.html.twig</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="x">&lt;form</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="x">    action="</span><span class="cp">{{</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'app_register'</span><span class="o">)</span> <span class="cp">}}</span><span class="x">"</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="x">    method="post"</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="x">    </span><span class="cp">{{</span> <span class="nv">stimulus_controller</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/registration'</span><span class="o">,</span> <span class="o">{</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos=" 5 "></span></a>        <span class="nv">optionsUrl</span><span class="o">:</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'webauthn.controller.creation.request.new_user'</span><span class="o">),</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos=" 6 "></span></a>        <span class="nv">resultUrl</span><span class="o">:</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'app_register'</span><span class="o">),</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a><a href="#__codelineno-4-7"><span class="linenos" data-linenos=" 7 "></span></a>        <span class="nv">submitViaForm</span><span class="o">:</span> <span class="kp">true</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8"></a><a href="#__codelineno-4-8"><span class="linenos" data-linenos=" 8 "></span></a>    <span class="o">})</span> <span class="cp">}}</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9"></a><a href="#__codelineno-4-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="x">&gt;</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10"></a><a href="#__codelineno-4-10"><span class="linenos" data-linenos="10 "></span></a><span class="x">    &lt;input</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11"></a><a href="#__codelineno-4-11"><span class="linenos" data-linenos="11 "></span></a><span class="x">        type="text"</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12"></a><a href="#__codelineno-4-12"><span class="linenos" data-linenos="12 "></span></a><span class="x">        name="username"</span>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13"></a><a href="#__codelineno-4-13"><span class="linenos" data-linenos="13 "></span></a><span class="x">        required</span>
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14"></a><a href="#__codelineno-4-14"><span class="linenos" data-linenos="14 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_target</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/registration'</span><span class="o">,</span> <span class="s1">'username'</span><span class="o">)</span> <span class="cp">}}</span>
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15"></a><a href="#__codelineno-4-15"><span class="linenos" data-linenos="15 "></span></a><span class="x">    &gt;</span>
-</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16"></a><a href="#__codelineno-4-16"><span class="linenos" data-linenos="16 "></span></a><span class="x">    &lt;input</span>
-</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17"></a><a href="#__codelineno-4-17"><span class="linenos" data-linenos="17 "></span></a><span class="x">        type="hidden"</span>
-</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18"></a><a href="#__codelineno-4-18"><span class="linenos" data-linenos="18 "></span></a><span class="x">        name="attestation"</span>
-</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19"></a><a href="#__codelineno-4-19"><span class="linenos" data-linenos="19 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_target</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/registration'</span><span class="o">,</span> <span class="s1">'result'</span><span class="o">)</span> <span class="cp">}}</span>
-</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20"></a><a href="#__codelineno-4-20"><span class="linenos" data-linenos="20 "></span></a><span class="x">    &gt;</span>
-</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21"></a><a href="#__codelineno-4-21"><span class="linenos" data-linenos="21 "></span></a>
-</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22"></a><a href="#__codelineno-4-22"><span class="linenos" data-linenos="22 "></span></a><span class="x">    &lt;button</span>
-</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23"></a><a href="#__codelineno-4-23"><span class="linenos" data-linenos="23 "></span></a><span class="x">        type="button"</span>
-</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24"></a><a href="#__codelineno-4-24"><span class="linenos" data-linenos="24 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_action</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/registration'</span><span class="o">,</span> <span class="s1">'register'</span><span class="o">)</span> <span class="cp">}}</span>
-</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25"></a><a href="#__codelineno-4-25"><span class="linenos" data-linenos="25 "></span></a><span class="x">    &gt;</span>
-</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26"></a><a href="#__codelineno-4-26"><span class="linenos" data-linenos="26 "></span></a><span class="x">        Register</span>
-</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27"></a><a href="#__codelineno-4-27"><span class="linenos" data-linenos="27 "></span></a><span class="x">    &lt;/button&gt;</span>
-</span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28"></a><a href="#__codelineno-4-28"><span class="linenos" data-linenos="28 "></span></a><span class="x">&lt;/form&gt;</span>
+<div class="language-twig highlight"><span class="filename">templates/registration/register.html.twig</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="x">&lt;form</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="x">    action="</span><span class="cp">{{</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'app_register'</span><span class="o">)</span> <span class="cp">}}</span><span class="x">"</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a><a href="#__codelineno-3-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="x">    method="post"</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4"></a><a href="#__codelineno-3-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="x">    </span><span class="cp">{{</span> <span class="nv">stimulus_controller</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/registration'</span><span class="o">,</span> <span class="o">{</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5"></a><a href="#__codelineno-3-5"><span class="linenos" data-linenos=" 5 "></span></a>        <span class="nv">optionsUrl</span><span class="o">:</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'app_register_options'</span><span class="o">),</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6"></a><a href="#__codelineno-3-6"><span class="linenos" data-linenos=" 6 "></span></a>        <span class="nv">submitViaForm</span><span class="o">:</span> <span class="kp">true</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7"></a><a href="#__codelineno-3-7"><span class="linenos" data-linenos=" 7 "></span></a>    <span class="o">})</span> <span class="cp">}}</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8"></a><a href="#__codelineno-3-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="x">&gt;</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9"></a><a href="#__codelineno-3-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="x">    &lt;input</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10"></a><a href="#__codelineno-3-10"><span class="linenos" data-linenos="10 "></span></a><span class="x">        type="text"</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11"></a><a href="#__codelineno-3-11"><span class="linenos" data-linenos="11 "></span></a><span class="x">        name="username"</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12"></a><a href="#__codelineno-3-12"><span class="linenos" data-linenos="12 "></span></a><span class="x">        required</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13"></a><a href="#__codelineno-3-13"><span class="linenos" data-linenos="13 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_target</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/registration'</span><span class="o">,</span> <span class="s1">'username'</span><span class="o">)</span> <span class="cp">}}</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14"></a><a href="#__codelineno-3-14"><span class="linenos" data-linenos="14 "></span></a><span class="x">    &gt;</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15"></a><a href="#__codelineno-3-15"><span class="linenos" data-linenos="15 "></span></a><span class="x">    &lt;input</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16"></a><a href="#__codelineno-3-16"><span class="linenos" data-linenos="16 "></span></a><span class="x">        type="hidden"</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17"></a><a href="#__codelineno-3-17"><span class="linenos" data-linenos="17 "></span></a><span class="x">        name="_attestation"</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18"></a><a href="#__codelineno-3-18"><span class="linenos" data-linenos="18 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_target</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/registration'</span><span class="o">,</span> <span class="s1">'result'</span><span class="o">)</span> <span class="cp">}}</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19"></a><a href="#__codelineno-3-19"><span class="linenos" data-linenos="19 "></span></a><span class="x">    &gt;</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20"></a><a href="#__codelineno-3-20"><span class="linenos" data-linenos="20 "></span></a>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21"></a><a href="#__codelineno-3-21"><span class="linenos" data-linenos="21 "></span></a><span class="x">    &lt;button</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22"></a><a href="#__codelineno-3-22"><span class="linenos" data-linenos="22 "></span></a><span class="x">        type="button"</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23"></a><a href="#__codelineno-3-23"><span class="linenos" data-linenos="23 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_action</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/registration'</span><span class="o">,</span> <span class="s1">'register'</span><span class="o">)</span> <span class="cp">}}</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24"></a><a href="#__codelineno-3-24"><span class="linenos" data-linenos="24 "></span></a><span class="x">    &gt;</span>
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25"></a><a href="#__codelineno-3-25"><span class="linenos" data-linenos="25 "></span></a><span class="x">        Register</span>
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26"></a><a href="#__codelineno-3-26"><span class="linenos" data-linenos="26 "></span></a><span class="x">    &lt;/button&gt;</span>
+</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27"></a><a href="#__codelineno-3-27"><span class="linenos" data-linenos="27 "></span></a><span class="x">&lt;/form&gt;</span>
 </span></code></pre></div>
 <h3 id="authentication-form-example">Authentication form example<a class="headerlink" href="#authentication-form-example" title="Link to this section">&para;</a></h3>
-<div class="language-twig highlight"><span class="filename">templates/security/login.html.twig</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><a href="#__codelineno-5-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="x">&lt;form</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><a href="#__codelineno-5-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="x">    action="</span><span class="cp">{{</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'app_login'</span><span class="o">)</span> <span class="cp">}}</span><span class="x">"</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a><a href="#__codelineno-5-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="x">    method="post"</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4"></a><a href="#__codelineno-5-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="x">    </span><span class="cp">{{</span> <span class="nv">stimulus_controller</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/authentication'</span><span class="o">,</span> <span class="o">{</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5"></a><a href="#__codelineno-5-5"><span class="linenos" data-linenos=" 5 "></span></a>        <span class="nv">optionsUrl</span><span class="o">:</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'webauthn.controller.request.request.login'</span><span class="o">),</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6"></a><a href="#__codelineno-5-6"><span class="linenos" data-linenos=" 6 "></span></a>        <span class="nv">resultUrl</span><span class="o">:</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'app_login'</span><span class="o">),</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7"></a><a href="#__codelineno-5-7"><span class="linenos" data-linenos=" 7 "></span></a>        <span class="nv">submitViaForm</span><span class="o">:</span> <span class="kp">true</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8"></a><a href="#__codelineno-5-8"><span class="linenos" data-linenos=" 8 "></span></a>    <span class="o">})</span> <span class="cp">}}</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9"></a><a href="#__codelineno-5-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="x">&gt;</span>
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10"></a><a href="#__codelineno-5-10"><span class="linenos" data-linenos="10 "></span></a><span class="x">    &lt;input</span>
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11"></a><a href="#__codelineno-5-11"><span class="linenos" data-linenos="11 "></span></a><span class="x">        type="text"</span>
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12"></a><a href="#__codelineno-5-12"><span class="linenos" data-linenos="12 "></span></a><span class="x">        name="username"</span>
-</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13"></a><a href="#__codelineno-5-13"><span class="linenos" data-linenos="13 "></span></a><span class="x">        autocomplete="username webauthn"</span>
-</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14"></a><a href="#__codelineno-5-14"><span class="linenos" data-linenos="14 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_target</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/authentication'</span><span class="o">,</span> <span class="s1">'username'</span><span class="o">)</span> <span class="cp">}}</span>
-</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15"></a><a href="#__codelineno-5-15"><span class="linenos" data-linenos="15 "></span></a><span class="x">    &gt;</span>
-</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16"></a><a href="#__codelineno-5-16"><span class="linenos" data-linenos="16 "></span></a><span class="x">    &lt;input</span>
-</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17"></a><a href="#__codelineno-5-17"><span class="linenos" data-linenos="17 "></span></a><span class="x">        type="hidden"</span>
-</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18"></a><a href="#__codelineno-5-18"><span class="linenos" data-linenos="18 "></span></a><span class="x">        name="assertion"</span>
-</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19"></a><a href="#__codelineno-5-19"><span class="linenos" data-linenos="19 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_target</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/authentication'</span><span class="o">,</span> <span class="s1">'result'</span><span class="o">)</span> <span class="cp">}}</span>
-</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20"></a><a href="#__codelineno-5-20"><span class="linenos" data-linenos="20 "></span></a><span class="x">    &gt;</span>
-</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21"></a><a href="#__codelineno-5-21"><span class="linenos" data-linenos="21 "></span></a>
-</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22"></a><a href="#__codelineno-5-22"><span class="linenos" data-linenos="22 "></span></a><span class="x">    &lt;button</span>
-</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23"></a><a href="#__codelineno-5-23"><span class="linenos" data-linenos="23 "></span></a><span class="x">        type="button"</span>
-</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24"></a><a href="#__codelineno-5-24"><span class="linenos" data-linenos="24 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_action</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/authentication'</span><span class="o">,</span> <span class="s1">'authenticate'</span><span class="o">)</span> <span class="cp">}}</span>
-</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25"></a><a href="#__codelineno-5-25"><span class="linenos" data-linenos="25 "></span></a><span class="x">    &gt;</span>
-</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26"></a><a href="#__codelineno-5-26"><span class="linenos" data-linenos="26 "></span></a><span class="x">        Sign In</span>
-</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27"></a><a href="#__codelineno-5-27"><span class="linenos" data-linenos="27 "></span></a><span class="x">    &lt;/button&gt;</span>
-</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28"></a><a href="#__codelineno-5-28"><span class="linenos" data-linenos="28 "></span></a><span class="x">&lt;/form&gt;</span>
+<div class="language-twig highlight"><span class="filename">templates/security/login.html.twig</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="x">&lt;form</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="x">    action="</span><span class="cp">{{</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'app_login'</span><span class="o">)</span> <span class="cp">}}</span><span class="x">"</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="x">    method="post"</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="x">    </span><span class="cp">{{</span> <span class="nv">stimulus_controller</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/authentication'</span><span class="o">,</span> <span class="o">{</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos=" 5 "></span></a>        <span class="nv">optionsUrl</span><span class="o">:</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'app_login_options'</span><span class="o">),</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos=" 6 "></span></a>        <span class="nv">submitViaForm</span><span class="o">:</span> <span class="kp">true</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a><a href="#__codelineno-4-7"><span class="linenos" data-linenos=" 7 "></span></a>    <span class="o">})</span> <span class="cp">}}</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8"></a><a href="#__codelineno-4-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="x">&gt;</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9"></a><a href="#__codelineno-4-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="x">    &lt;input</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10"></a><a href="#__codelineno-4-10"><span class="linenos" data-linenos="10 "></span></a><span class="x">        type="text"</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11"></a><a href="#__codelineno-4-11"><span class="linenos" data-linenos="11 "></span></a><span class="x">        name="username"</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12"></a><a href="#__codelineno-4-12"><span class="linenos" data-linenos="12 "></span></a><span class="x">        autocomplete="username webauthn"</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13"></a><a href="#__codelineno-4-13"><span class="linenos" data-linenos="13 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_target</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/authentication'</span><span class="o">,</span> <span class="s1">'username'</span><span class="o">)</span> <span class="cp">}}</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14"></a><a href="#__codelineno-4-14"><span class="linenos" data-linenos="14 "></span></a><span class="x">    &gt;</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15"></a><a href="#__codelineno-4-15"><span class="linenos" data-linenos="15 "></span></a><span class="x">    &lt;input</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16"></a><a href="#__codelineno-4-16"><span class="linenos" data-linenos="16 "></span></a><span class="x">        type="hidden"</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17"></a><a href="#__codelineno-4-17"><span class="linenos" data-linenos="17 "></span></a><span class="x">        name="_assertion"</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18"></a><a href="#__codelineno-4-18"><span class="linenos" data-linenos="18 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_target</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/authentication'</span><span class="o">,</span> <span class="s1">'result'</span><span class="o">)</span> <span class="cp">}}</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19"></a><a href="#__codelineno-4-19"><span class="linenos" data-linenos="19 "></span></a><span class="x">    &gt;</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20"></a><a href="#__codelineno-4-20"><span class="linenos" data-linenos="20 "></span></a>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21"></a><a href="#__codelineno-4-21"><span class="linenos" data-linenos="21 "></span></a><span class="x">    &lt;button</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22"></a><a href="#__codelineno-4-22"><span class="linenos" data-linenos="22 "></span></a><span class="x">        type="button"</span>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23"></a><a href="#__codelineno-4-23"><span class="linenos" data-linenos="23 "></span></a><span class="x">        </span><span class="cp">{{</span> <span class="nv">stimulus_action</span><span class="o">(</span><span class="s1">'@web-auth/webauthn-stimulus/authentication'</span><span class="o">,</span> <span class="s1">'authenticate'</span><span class="o">)</span> <span class="cp">}}</span>
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24"></a><a href="#__codelineno-4-24"><span class="linenos" data-linenos="24 "></span></a><span class="x">    &gt;</span>
+</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25"></a><a href="#__codelineno-4-25"><span class="linenos" data-linenos="25 "></span></a><span class="x">        Sign In</span>
+</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26"></a><a href="#__codelineno-4-26"><span class="linenos" data-linenos="26 "></span></a><span class="x">    &lt;/button&gt;</span>
+</span><span id="__span-4-27"><a id="__codelineno-4-27" name="__codelineno-4-27"></a><a href="#__codelineno-4-27"><span class="linenos" data-linenos="27 "></span></a><span class="x">&lt;/form&gt;</span>
 </span></code></pre></div>
+<p>The routes and the controllers of these forms are described in <a href="../../symfony-bundle/firewall/">Firewall</a>.</p>
 <h2 id="controller-options">Controller options<a class="headerlink" href="#controller-options" title="Link to this section">&para;</a></h2>
-<p>The dedicated controllers accept the following options. See the <a href="../user-authentication/">User Authentication</a> and <a href="../user-registration/">User Registration</a> pages for the full list of values, targets, actions and events.</p>
+<p>The controllers accept the following options. See the <a href="../user-authentication/">User Authentication</a> and <a href="../user-registration/">User Registration</a> pages for the full list of values, targets, actions and events.</p>
 <h3 id="registration-options">Registration options<a class="headerlink" href="#registration-options" title="Link to this section">&para;</a></h3>
 <table>
 <thead>
@@ -3545,7 +3509,7 @@
 </table>
 <h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this section">&para;</a></h2>
 <h3 id="could-not-find-package-web-authwebauthn-stimulus-referred-to-from-controllersjson"><code>Could not find package "web-auth/webauthn-stimulus" referred to from controllers.json</code><a class="headerlink" href="#could-not-find-package-web-authwebauthn-stimulus-referred-to-from-controllersjson" title="Link to this section">&para;</a></h3>
-<p>You added <code>@web-auth/webauthn-stimulus</code> to <code>assets/controllers.json</code>. <strong>Remove that entry.</strong> The npm package is not a Symfony UX PHP package — <code>controllers.json</code> is wrong here. Register the controllers from your JS bootstrap file instead, as shown in <a href="#2-register-the-controllers-in-your-stimulus-app">step 2 above</a>.</p>
+<p>You added <code>@web-auth/webauthn-stimulus</code> to <code>assets/controllers.json</code>. <strong>Remove that entry.</strong> The npm package is not a Symfony UX PHP package. Register the controllers from your JS bootstrap file instead, as shown in <a href="#2-register-the-controllers-in-your-stimulus-app">step 2 above</a>.</p>
 <h3 id="controller-not-found">Controller not found<a class="headerlink" href="#controller-not-found" title="Link to this section">&para;</a></h3>
 <p>If you see <em>"application Error: Controller 'web-auth--webauthn-stimulus--authentication' is not registered"</em> (or similar):</p>
 <ol>
@@ -3558,28 +3522,28 @@
 <ol>
 <li>Ensure you're using <strong>HTTPS</strong> (required for WebAuthn).</li>
 <li>Check browser console for specific error messages.</li>
-<li>Verify WebAuthn routes are properly configured in <code>config/routes/webauthn.yaml</code>.</li>
+<li>Verify that <code>optionsUrl</code> and <code>resultUrl</code> match the routes of your controllers.</li>
 <li>Ensure the controller is loaded by checking the browser's network tab.</li>
 </ol>
 <h2 id="https-requirement">HTTPS requirement<a class="headerlink" href="#https-requirement" title="Link to this section">&para;</a></h2>
 <p>WebAuthn <strong>requires HTTPS</strong> to function. For development, use the Symfony CLI for automatic HTTPS:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>symfony<span class="w"> </span>server:ca:install
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>symfony<span class="w"> </span>serve
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>symfony<span class="w"> </span>server:ca:install
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>symfony<span class="w"> </span>serve
 </span></code></pre></div>
 <p>For production, ensure HTTPS is properly configured on your web server.</p>
 <h2 id="next-steps">Next steps<a class="headerlink" href="#next-steps" title="Link to this section">&para;</a></h2>
-<p>Now that the Stimulus Controller is installed, proceed to:</p>
+<p>Now that the Stimulus controllers are installed, proceed to:</p>
 <ol>
-<li><strong><a href="../user-registration/">User Registration</a></strong> — create registration forms</li>
-<li><strong><a href="../user-authentication/">User Authentication</a></strong> — implement login flows</li>
-<li><strong><a href="../additional-authenticators/">Additional Authenticators</a></strong> — allow users to register backup devices</li>
+<li><strong><a href="../user-registration/">User Registration</a></strong>: create registration forms</li>
+<li><strong><a href="../user-authentication/">User Authentication</a></strong>: implement login flows</li>
+<li><strong><a href="../additional-authenticators/">Additional Authenticators</a></strong>: allow users to register backup devices</li>
 </ol>
 <h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Link to this section">&para;</a></h2>
 <ul>
-<li><a href="https://symfony.com/doc/current/frontend/ux.html">Symfony UX Documentation</a> — official UX guide</li>
-<li><a href="https://stimulus.hotwired.dev/">Stimulus Documentation</a> — Stimulus framework reference</li>
-<li><a href="../../symfony-bundle/bundle-installation/">WebAuthn Bundle</a> — backend configuration</li>
-<li><a href="../../prerequisites/javascript/">JavaScript Integration</a> — manual JavaScript implementation</li>
+<li><a href="https://symfony.com/doc/current/frontend/ux.html">Symfony UX Documentation</a>: official UX guide</li>
+<li><a href="https://stimulus.hotwired.dev/">Stimulus Documentation</a>: Stimulus framework reference</li>
+<li><a href="../../symfony-bundle/bundle-installation/">WebAuthn Bundle</a>: backend configuration</li>
+<li><a href="../../prerequisites/javascript/">JavaScript Integration</a>: manual JavaScript implementation</li>
 </ul>
 
 
@@ -3601,7 +3565,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 19, 2026 08:10:48 UTC">November 19, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

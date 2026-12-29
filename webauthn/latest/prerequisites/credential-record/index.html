@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/prerequisites/credential-record/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/prerequisites/credential-record/">
       
       
         <link rel="prev" href="../the-relying-party/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="Credential record · WebAuthn Framework">
   <meta property="og:description" content="Authenticator details and how to manage them">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/prerequisites/credential-record/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/prerequisites/credential-record/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2935,7 +2935,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/prerequisites/credential-record.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/prerequisites/credential-record.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -2949,26 +2949,22 @@
 <ul>
 <li><strong>publicKeyCredentialId</strong>: The unique identifier of the credential (binary string)</li>
 <li><strong>type</strong>: The credential type (always <code>"public-key"</code>)</li>
-<li><strong>transports</strong>: Supported transports (<code>usb</code>, <code>nfc</code>, <code>ble</code>, <code>internal</code>, <code>hybrid</code>, <code>smart-card</code>; <code>cable</code> is still recognised but deprecated since 5.3.0, see the <a href="../../migration/from-v5.2-to-v5.3/">migration guide</a>)</li>
+<li><strong>transports</strong>: Supported transports (<code>usb</code>, <code>nfc</code>, <code>ble</code>, <code>internal</code>, <code>hybrid</code>, <code>smart-card</code>)</li>
 <li><strong>attestationType</strong>: The attestation type used during registration (<code>none</code>, <code>basic</code>, <code>self</code>, <code>attca</code>, <code>anonca</code>)</li>
 <li><strong>trustPath</strong>: The trust path containing certificate chain information</li>
 <li><strong>aaguid</strong>: The Authenticator AAGUID (Authenticator Attestation GUID)</li>
 <li><strong>credentialPublicKey</strong>: The public key in COSE format (binary string)</li>
 <li><strong>userHandle</strong>: The user identifier (binary string)</li>
 <li><strong>counter</strong>: The signature counter to detect cloned authenticators</li>
-<li><strong>backupEligible</strong>: Whether the credential can be backed up (since 5.1)</li>
-<li><strong>backupStatus</strong>: Whether the credential is currently backed up (since 5.1)</li>
-<li><strong>uvInitialized</strong>: Whether user verification was initialized (since 5.1)</li>
+<li><strong>backupEligible</strong>: Whether the credential can be backed up</li>
+<li><strong>backupStatus</strong>: Whether the credential is currently backed up</li>
+<li><strong>uvInitialized</strong>: Whether user verification was initialized</li>
 <li><strong>otherUI</strong>: Optional additional UI hints (array)</li>
-<li><strong>rpId</strong>: The Relying Party ID the credential was scoped to at registration (since 5.4, nullable)</li>
+<li><strong>rpId</strong>: The Relying Party ID the credential was scoped to at registration (nullable)</li>
 </ul>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p><strong>New in v5.4.0:</strong> the optional <code>rpId</code> member added by the specification to the Credential Record structure is recorded during registration. It is mainly useful to Relying Parties adopting Related Origin Requests. It is appended last in the constructor and in <code>create()</code>, so existing call sites keep working, it is omitted from the serialized payload when null, and a payload without the key is still accepted. Records written by an earlier version keep a null value.</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Renamed in v5.3.0:</strong> The class <code>Webauthn\PublicKeyCredentialSource</code> has been renamed to <code>Webauthn\CredentialRecord</code>. The old class name is deprecated and will be removed in version 6.0. <code>PublicKeyCredentialSource</code> now extends <code>CredentialRecord</code> for backward compatibility.</p>
+<p>The <code>rpId</code> member is recorded during registration. It is mainly useful to Relying Parties adopting Related Origin Requests. It is omitted from the serialized payload when null, and a payload without the key is accepted. The records created with a version older than 5.4.0 keep a null value.</p>
 </div>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos=" 2 "></span></a>
@@ -2980,7 +2976,7 @@
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="nv">$credentialRecord</span> <span class="o">=</span> <span class="nv">$authenticatorAttestationResponseValidator</span><span class="o">-&gt;</span><span class="na">check</span><span class="p">(</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a>    <span class="nv">$authenticatorAttestationResponse</span><span class="p">,</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a>    <span class="nv">$publicKeyCredentialCreationOptions</span><span class="p">,</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a>    <span class="s1">'https://example.com'</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a>    <span class="s1">'example.com'</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a><a href="#__codelineno-0-12"><span class="linenos" data-linenos="12 "></span></a><span class="p">);</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a><a href="#__codelineno-0-13"><span class="linenos" data-linenos="13 "></span></a>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a><a href="#__codelineno-0-14"><span class="linenos" data-linenos="14 "></span></a><span class="c1">// Access credential properties</span>
@@ -2993,7 +2989,7 @@
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21"></a><a href="#__codelineno-0-21"><span class="linenos" data-linenos="21 "></span></a><span class="nv">$descriptor</span> <span class="o">=</span> <span class="nv">$credentialRecord</span><span class="o">-&gt;</span><span class="na">getPublicKeyCredentialDescriptor</span><span class="p">();</span>
 </span></code></pre></div>
 <h2 id="credential-record-repository">Credential record repository<a class="headerlink" href="#credential-record-repository" title="Link to this section">&para;</a></h2>
-<p>Since 4.6.0 and except if you use the Symfony bundle, there is no interface to implement or abstract class to extend, making it easy to integrate into your application.</p>
+<p>Except if you use the Symfony bundle, there is no interface to implement or abstract class to extend, making it easy to integrate into your application.</p>
 <p>Your repository needs to provide two main operations:</p>
 <ol>
 <li><strong>Save a credential</strong> after registration or counter update</li>
@@ -3068,7 +3064,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

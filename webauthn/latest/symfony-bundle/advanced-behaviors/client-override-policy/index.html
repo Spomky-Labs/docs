@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/advanced-behaviors/client-override-policy/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/advanced-behaviors/client-override-policy/">
       
       
         <link rel="prev" href="../cross-origin-authentication/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="Client override policy · WebAuthn Framework">
   <meta property="og:description" content="WebAuthn and passkeys for PHP and Symfony. Registration and authentication ceremonies, the Symfony bundle and the Symfony UX components, after WebAuthn Level 3.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/advanced-behaviors/client-override-policy/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/advanced-behaviors/client-override-policy/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2370,28 +2370,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#helper-side-typed-api-54" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Helper-side, typed API (5.4)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#configurable-fields" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2419,17 +2397,6 @@
     <span class="md-ellipsis">
       
         Restrict to platform authenticators only
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#lock-down-all-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Lock down all options
       
     </span>
   </a>
@@ -2959,28 +2926,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#helper-side-typed-api-54" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Helper-side, typed API (5.4)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configuration" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configuration
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#configurable-fields" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3008,17 +2953,6 @@
     <span class="md-ellipsis">
       
         Restrict to platform authenticators only
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#lock-down-all-options" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Lock down all options
       
     </span>
   </a>
@@ -3091,7 +3025,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/symfony-bundle/advanced-behaviors/client-override-policy.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/symfony-bundle/advanced-behaviors/client-override-policy.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3100,213 +3034,145 @@
 
 
 <h1 id="client-override-policy">Client override policy<a class="headerlink" href="#client-override-policy" title="Link to this section">&para;</a></h1>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>New in v5.3.0</strong></p>
-</div>
-<p>The Client Override Policy provides granular control over which WebAuthn options clients can override via request parameters. This allows you to define strict server-side defaults while optionally allowing clients to customize specific fields within constrained boundaries.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Deprecated in v5.4.0:</strong> the <code>webauthn.client_override_policy</code> YAML node is removed in 6.0.0, together with the profiles it applies to. When you build options through the <a href="../../options-helpers/">Options Helpers</a>, attach the policy with <code>withClientOverrides(...)</code> and use the typed <code>ClientOverridePolicy::fromRules()</code> factory documented under <em>Client overrides</em> on that page. The YAML node keeps working in 5.4.</p>
-</div>
+<p>By default, the options are decided by the server alone, and what the client sends in the request is ignored. The Client Override Policy lets the client choose some of the options, within the values you accept.</p>
 <h2 id="overview">Overview<a class="headerlink" href="#overview" title="Link to this section">&para;</a></h2>
-<p>When building WebAuthn options from a profile, the server uses configured defaults. With the Client Override Policy, you can control whether HTTP request parameters can override these defaults and which values are acceptable.</p>
-<p>Each policy field has:
-* <strong>enabled</strong>: Whether the client can override this field at all
-* <strong>allowed_values</strong>: An optional list of accepted values (if omitted, all valid values are allowed)</p>
-<h2 id="helper-side-typed-api-54">Helper-side, typed API (5.4)<a class="headerlink" href="#helper-side-typed-api-54" title="Link to this section">&para;</a></h2>
-<p><code>ClientOverridePolicy::fromRules()</code> and <code>ClientOverrideRule</code> give you a named-argument, typed alternative to the YAML / nested-array form. Both shapes are first-class: pick whichever fits your use case best.</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">use</span> <span class="nx">Webauthn\Bundle\Policy\ClientOverridePolicy</span><span class="p">;</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">use</span> <span class="nx">Webauthn\Bundle\Policy\ClientOverrideRule</span><span class="p">;</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nv">$policy</span> <span class="o">=</span> <span class="nx">ClientOverridePolicy</span><span class="o">::</span><span class="na">fromRules</span><span class="p">(</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="nx">userVerification</span><span class="o">:</span>        <span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">restrictTo</span><span class="p">([</span><span class="s1">'preferred'</span><span class="p">,</span> <span class="s1">'required'</span><span class="p">]),</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="nx">authenticatorAttachment</span><span class="o">:</span> <span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">restrictTo</span><span class="p">([</span><span class="s1">'platform'</span><span class="p">,</span> <span class="s1">'cross-platform'</span><span class="p">]),</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="nx">residentKey</span><span class="o">:</span>             <span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">any</span><span class="p">(),</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="nx">extensions</span><span class="o">:</span>              <span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">any</span><span class="p">(),</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">);</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="o">-&gt;</span><span class="na">forCreation</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">guesser</span><span class="p">)</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="o">-&gt;</span><span class="na">withClientOverrides</span><span class="p">(</span><span class="nv">$policy</span><span class="p">)</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
+<p>A policy is a <code>Webauthn\Bundle\Policy\ClientOverridePolicy</code> object, attached to a builder of the <a href="../../options-helpers/">Options Helpers</a> with <code>withClientOverrides()</code>. It holds one rule per field the client can override:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="k">use</span> <span class="nx">Webauthn\Bundle\Policy\ClientOverridePolicy</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="k">use</span> <span class="nx">Webauthn\Bundle\Policy\ClientOverrideRule</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos=" 3 "></span></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="nv">$policy</span> <span class="o">=</span> <span class="nx">ClientOverridePolicy</span><span class="o">::</span><span class="na">fromRules</span><span class="p">(</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos=" 5 "></span></a>    <span class="nx">userVerification</span><span class="o">:</span>        <span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">restrictTo</span><span class="p">([</span><span class="s1">'preferred'</span><span class="p">,</span> <span class="s1">'required'</span><span class="p">]),</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos=" 6 "></span></a>    <span class="nx">authenticatorAttachment</span><span class="o">:</span> <span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">restrictTo</span><span class="p">([</span><span class="s1">'platform'</span><span class="p">,</span> <span class="s1">'cross-platform'</span><span class="p">]),</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos=" 7 "></span></a>    <span class="nx">residentKey</span><span class="o">:</span>             <span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">any</span><span class="p">(),</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a>    <span class="nx">extensions</span><span class="o">:</span>              <span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">any</span><span class="p">(),</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="p">);</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a><span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a><a href="#__codelineno-0-12"><span class="linenos" data-linenos="12 "></span></a>    <span class="o">-&gt;</span><span class="na">forCreation</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">guesser</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a><a href="#__codelineno-0-13"><span class="linenos" data-linenos="13 "></span></a>    <span class="o">-&gt;</span><span class="na">withClientOverrides</span><span class="p">(</span><span class="nv">$policy</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a><a href="#__codelineno-0-14"><span class="linenos" data-linenos="14 "></span></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
 </span></code></pre></div>
 <ul>
-<li>Pass <code>null</code> (the default) for fields the client must NOT be able to override. A policy built in PHP has no defaults: the defaults listed below only apply to the YAML node.</li>
+<li>A field without a rule cannot be overridden. A policy has no defaults.</li>
+<li><code>ClientOverrideRule::restrictTo($allowedValues)</code> accepts the values of the list.</li>
 <li><code>ClientOverrideRule::any()</code> accepts any value the client submits.</li>
-<li><code>ClientOverrideRule::restrictTo($allowedValues)</code> restricts to a list.</li>
 </ul>
-<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this section">&para;</a></h2>
-<p>The example below shows every field with an explicit value. You only need to declare the fields you want to change, the rest fall back to the <a href="#configurable-fields">defaults</a> listed in the next section. The <code>client_override_policy</code> node sits at the root of the configuration and applies to every creation and request profile.</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="nt">client_override_policy</span><span class="p">:</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a><a href="#__codelineno-1-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="nt">user_verification</span><span class="p">:</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a><a href="#__codelineno-1-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5"></a><a href="#__codelineno-1-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">            </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'required'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'preferred'</span><span class="p p-Indicator">]</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6"></a><a href="#__codelineno-1-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">        </span><span class="nt">authenticator_attachment</span><span class="p">:</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7"></a><a href="#__codelineno-1-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8"></a><a href="#__codelineno-1-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">            </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'platform'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'cross-platform'</span><span class="p p-Indicator">]</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9"></a><a href="#__codelineno-1-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">        </span><span class="nt">resident_key</span><span class="p">:</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10"></a><a href="#__codelineno-1-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11"></a><a href="#__codelineno-1-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">            </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'required'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'preferred'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'discouraged'</span><span class="p p-Indicator">]</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12"></a><a href="#__codelineno-1-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">        </span><span class="nt">attestation_conveyance</span><span class="p">:</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13"></a><a href="#__codelineno-1-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14"></a><a href="#__codelineno-1-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">            </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'indirect'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'direct'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'enterprise'</span><span class="p p-Indicator">]</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15"></a><a href="#__codelineno-1-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">        </span><span class="nt">extensions</span><span class="p">:</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16"></a><a href="#__codelineno-1-16"><span class="linenos" data-linenos="16 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17"></a><a href="#__codelineno-1-17"><span class="linenos" data-linenos="17 "></span></a><span class="w">        </span><span class="nt">mediation</span><span class="p">:</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18"></a><a href="#__codelineno-1-18"><span class="linenos" data-linenos="18 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">   </span><span class="c1"># disabled by default; opt-in</span>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19"></a><a href="#__codelineno-1-19"><span class="linenos" data-linenos="19 "></span></a><span class="w">            </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'default'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'conditional'</span><span class="p p-Indicator">]</span>
-</span></code></pre></div>
+<p>A policy can also be built from an array, for instance when it is stored in a parameter or in a database. See <a href="../../options-helpers/#nested-array-form">Nested-array form</a>.</p>
+<p>The request of the client must be sent as JSON, with <code>Content-Type: application/json</code>.</p>
 <h2 id="configurable-fields">Configurable fields<a class="headerlink" href="#configurable-fields" title="Link to this section">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Default</th>
-<th>Default Allowed Values</th>
-<th>Description</th>
+<th>Argument of <code>fromRules()</code></th>
+<th>Key of the array</th>
+<th>Member sent by the client</th>
+<th>Applies to</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><code>userVerification</code></td>
 <td><code>user_verification</code></td>
-<td><strong>disabled</strong></td>
-<td><code>required</code>, <code>preferred</code></td>
-<td>Whether the client can request a specific user verification level. Disabled by default to prevent downgrade attacks; <code>discouraged</code> is excluded from the defaults even when you enable the override.</td>
+<td><code>userVerification</code></td>
+<td>Creation and request</td>
 </tr>
 <tr>
+<td><code>authenticatorAttachment</code></td>
 <td><code>authenticator_attachment</code></td>
-<td>enabled</td>
-<td><code>platform</code>, <code>cross-platform</code></td>
-<td>Whether the client can request a specific authenticator type</td>
+<td><code>authenticatorAttachment</code></td>
+<td>Creation</td>
 </tr>
 <tr>
+<td><code>residentKey</code></td>
 <td><code>resident_key</code></td>
-<td>enabled</td>
-<td><code>required</code>, <code>preferred</code>, <code>discouraged</code></td>
-<td>Whether the client can request resident key behavior</td>
+<td><code>residentKey</code></td>
+<td>Creation</td>
 </tr>
 <tr>
+<td><code>attestationConveyance</code></td>
 <td><code>attestation_conveyance</code></td>
-<td>enabled</td>
-<td><code>indirect</code>, <code>direct</code>, <code>enterprise</code></td>
-<td>Whether the client can request attestation preference. <code>none</code> is left out of the defaults since v5.3.13, and an <code>enterprise</code> conveyance of the server is never replaced, see below.</td>
+<td><code>attestation</code></td>
+<td>Creation</td>
 </tr>
 <tr>
 <td><code>extensions</code></td>
-<td>enabled</td>
-<td>N/A</td>
-<td>Whether the client can add extensions to those of the profile. The extensions of the profile are never removed nor replaced.</td>
+<td><code>extensions</code></td>
+<td><code>extensions</code></td>
+<td>Creation and request</td>
 </tr>
 <tr>
 <td><code>mediation</code></td>
-<td><strong>disabled</strong></td>
-<td><code>default</code>, <code>conditional</code></td>
-<td>Whether the client can request the <a href="../../../pure-php/advanced-behaviours/conditional-create/">Conditional Create</a> flow (auto-register), opt-in.</td>
+<td><code>mediation</code></td>
+<td><code>mediation</code></td>
+<td>Creation</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p><strong>Changed in v5.4.0:</strong> the client can no longer remove nor replace the extensions of the profile. The extensions it sends are added to them, and an extension the profile already sets keeps the value of the profile. Until then, the extensions sent by the client replaced those of the profile: a client that posted <code>{"extensions": {}}</code> received options without any of them.</p>
+<p>The extensions sent by the client are <strong>added</strong> to those set with <code>withExtensions()</code>. The client can neither remove nor replace an extension of the server.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong>Why <code>user_verification</code> is disabled by default.</strong> Allowing a client to override the user verification requirement makes it possible to request <code>discouraged</code> against a profile that mandates <code>required</code>, which silently weakens the security guarantee. If you enable this override, keep <code>discouraged</code> out of <code>allowed_values</code> and <strong>always re-check the <code>UV</code> flag at the application layer</strong> — see <a href="../../../webauthn-in-a-nutshell/user-verification/#checking-the-uv-flag">User Verification</a>.</p>
+<p><strong>Be careful with the user verification.</strong> Accepting <code>discouraged</code> lets a client weaken an endpoint that asks for <code>required</code>. Keep <code>discouraged</code> out of the accepted values and <strong>always re-check the <code>UV</code> flag at the application layer</strong>, see <a href="../../../webauthn-in-a-nutshell/user-verification/#checking-the-uv-flag">User Verification</a>.</p>
 </div>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>Changed in v5.3.13:</strong> <code>none</code> is no longer in the default allowed values of <code>attestation_conveyance</code> (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-473f-pfcw-p4h2">GHSA-473f-pfcw-p4h2</a>). Until then, a client could ask for <code>none</code> against a profile that requests an attestation: the stored options then said that no attestation was requested, the metadata checks (status reports, certificate chain, attestation type) were skipped, and the credential record still stored the attestation type, the trust path and the AAGUID sent by the authenticator.</p>
-<p>A client that asks for <code>none</code> now gets the conveyance of the profile. <code>indirect</code>, <code>direct</code> and <code>enterprise</code> can still be requested, and each of them is verified. To let the client waive the attestation again, list <code>none</code> explicitly, and do not rely on the attestation of the resulting credential records:</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nt">client_override_policy</span><span class="p">:</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="nt">attestation_conveyance</span><span class="p">:</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">            </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'none'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'indirect'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'direct'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'enterprise'</span><span class="p p-Indicator">]</span>
+<p><strong>Do not accept <code>none</code> for the attestation conveyance</strong> if you rely on the attestation (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-473f-pfcw-p4h2">GHSA-473f-pfcw-p4h2</a>). With <code>none</code>, the stored options say that no attestation was requested: the metadata checks (status reports, certificate chain, attestation type) are skipped, and the credential record still stores the attestation type, the trust path and the AAGUID sent by the authenticator. <code>ClientOverrideRule::any()</code> accepts <code>none</code> too. To let the client ask for more attestation only, list the other values:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">restrictTo</span><span class="p">([</span><span class="s1">'indirect'</span><span class="p">,</span> <span class="s1">'direct'</span><span class="p">,</span> <span class="s1">'enterprise'</span><span class="p">])</span>
 </span></code></pre></div>
 </div>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>The <code>enterprise</code> conveyance of the server is never replaced.</strong> When the profile, the creation controller or the options helper asks for <code>enterprise</code>, the options keep it whatever the client sends and whatever the allowed values are, <code>none</code> included. The <a href="../attestation-and-metadata-statement/#enterprise-attestation">trust anchors pinned for enterprise attestations</a> apply when the stored options say <code>enterprise</code>, so this choice cannot be left to the client. Up to v5.3.x, a client could replace <code>enterprise</code> with another allowed value. To offer another conveyance, use a profile, a creation controller or a helper call that does not ask for <code>enterprise</code>, selected on the server.</p>
-<p>A custom <code>PublicKeyCredentialCreationOptionsBuilder</code> that calls <code>ClientOverridePolicy::getEffectiveValue()</code> has to pass the conveyance of the server as the third argument to get this guarantee.</p>
+<p><strong>The <code>enterprise</code> conveyance of the server is never replaced.</strong> When the builder asks for <code>enterprise</code>, the options keep it whatever the client sends and whatever the rule accepts, <code>none</code> included. The <a href="../attestation-and-metadata-statement/#enterprise-attestation">trust anchors pinned for enterprise attestations</a> apply when the stored options say <code>enterprise</code>, so this choice cannot be left to the client. To offer another conveyance, use another endpoint that does not ask for <code>enterprise</code>, selected on the server.</p>
+<p>If you call <code>ClientOverridePolicy::getEffectiveValue()</code> yourself, pass the conveyance of the server as the third argument to get this guarantee.</p>
 </div>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>Changed in v5.3.15:</strong> overriding one member of <code>authenticatorSelection</code> keeps the other members of the profile (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-2989-5cjp-qc2p">GHSA-2989-5cjp-qc2p</a>). Until then, a request that carried <code>authenticatorAttachment</code> or <code>residentKey</code>, two members the client can override by default, made the bundle rebuild the criteria from the client values alone: <code>userVerification</code> fell back to <code>preferred</code>, and <code>residentKey</code> to the client value or to no value at all. The stored options then said <code>preferred</code>, so a profile configured with <code>user_verification: required</code> accepted a credential created without user verification. The hardening of v5.3.1 (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-h4fw-6r7f-w494">GHSA-h4fw-6r7f-w494</a>) only covered the <code>userVerification</code> member.</p>
-<p>Each member now keeps the value of the profile, unless the client sent a value that the policy allows for that very member. On a profile that requires user verification, a registration without user verification is refused whatever the client sends. On earlier versions, disable the two overrides to get the same result:</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="nt">client_override_policy</span><span class="p">:</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="nt">authenticator_attachment</span><span class="p">:</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="nt">resident_key</span><span class="p">:</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span></code></pre></div>
+<p>The members of <code>authenticatorSelection</code> are resolved one by one. A client that overrides the attachment or the resident key leaves the user verification requirement of the server as it is (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-2989-5cjp-qc2p">GHSA-2989-5cjp-qc2p</a>, <a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-h4fw-6r7f-w494">GHSA-h4fw-6r7f-w494</a>). If you build the options from the request yourself, instead of using the helpers, keep the same rule.</p>
 </div>
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Link to this section">&para;</a></h2>
 <h3 id="restrict-to-platform-authenticators-only">Restrict to platform authenticators only<a class="headerlink" href="#restrict-to-platform-authenticators-only" title="Link to this section">&para;</a></h3>
-<p>Force platform authenticators (like Touch ID, Windows Hello) and prevent clients from requesting cross-platform authenticators:</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="nt">passkeys_only</span><span class="p">:</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">                </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">'example.com'</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">            </span><span class="nt">authenticator_selection_criteria</span><span class="p">:</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a><a href="#__codelineno-4-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">                </span><span class="nt">authenticator_attachment</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8"></a><a href="#__codelineno-4-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">    </span><span class="nt">client_override_policy</span><span class="p">:</span>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9"></a><a href="#__codelineno-4-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">        </span><span class="nt">authenticator_attachment</span><span class="p">:</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10"></a><a href="#__codelineno-4-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">  </span><span class="c1"># Client cannot change this</span>
-</span></code></pre></div>
-<h3 id="lock-down-all-options">Lock down all options<a class="headerlink" href="#lock-down-all-options" title="Link to this section">&para;</a></h3>
-<p>For high-security scenarios, disable all client overrides:</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><a href="#__codelineno-5-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><a href="#__codelineno-5-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a><a href="#__codelineno-5-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="nt">high_security</span><span class="p">:</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4"></a><a href="#__codelineno-5-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5"></a><a href="#__codelineno-5-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">                </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">'example.com'</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6"></a><a href="#__codelineno-5-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">            </span><span class="nt">authenticator_selection_criteria</span><span class="p">:</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7"></a><a href="#__codelineno-5-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">                </span><span class="nt">user_verification</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">required</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8"></a><a href="#__codelineno-5-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">                </span><span class="nt">require_resident_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9"></a><a href="#__codelineno-5-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">    </span><span class="nt">client_override_policy</span><span class="p">:</span>
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10"></a><a href="#__codelineno-5-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">        </span><span class="nt">user_verification</span><span class="p">:</span>
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11"></a><a href="#__codelineno-5-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12"></a><a href="#__codelineno-5-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">        </span><span class="nt">authenticator_attachment</span><span class="p">:</span>
-</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13"></a><a href="#__codelineno-5-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14"></a><a href="#__codelineno-5-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">        </span><span class="nt">resident_key</span><span class="p">:</span>
-</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15"></a><a href="#__codelineno-5-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16"></a><a href="#__codelineno-5-16"><span class="linenos" data-linenos="16 "></span></a><span class="w">        </span><span class="nt">attestation_conveyance</span><span class="p">:</span>
-</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17"></a><a href="#__codelineno-5-17"><span class="linenos" data-linenos="17 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18"></a><a href="#__codelineno-5-18"><span class="linenos" data-linenos="18 "></span></a><span class="w">        </span><span class="nt">extensions</span><span class="p">:</span>
-</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19"></a><a href="#__codelineno-5-19"><span class="linenos" data-linenos="19 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<p>Force platform authenticators (like Touch ID, Windows Hello). Without a policy, the client cannot change this:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">use</span> <span class="nx">Webauthn\AuthenticatorSelectionCriteria</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a><a href="#__codelineno-2-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="o">-&gt;</span><span class="na">forCreation</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">guesser</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a><a href="#__codelineno-2-5"><span class="linenos" data-linenos="5 "></span></a>    <span class="o">-&gt;</span><span class="na">withAuthenticatorSelectionCriteria</span><span class="p">(</span><span class="nx">AuthenticatorSelectionCriteria</span><span class="o">::</span><span class="na">create</span><span class="p">(</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a><a href="#__codelineno-2-6"><span class="linenos" data-linenos="6 "></span></a>        <span class="nx">AuthenticatorSelectionCriteria</span><span class="o">::</span><span class="na">AUTHENTICATOR_ATTACHMENT_PLATFORM</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7"></a><a href="#__codelineno-2-7"><span class="linenos" data-linenos="7 "></span></a>    <span class="p">))</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8"></a><a href="#__codelineno-2-8"><span class="linenos" data-linenos="8 "></span></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
 </span></code></pre></div>
 <h3 id="allow-only-specific-verification-levels">Allow only specific verification levels<a class="headerlink" href="#allow-only-specific-verification-levels" title="Link to this section">&para;</a></h3>
 <p>Allow the client to choose between <code>required</code> and <code>preferred</code>, but not <code>discouraged</code>:</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><a href="#__codelineno-6-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a><a href="#__codelineno-6-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">client_override_policy</span><span class="p">:</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><a href="#__codelineno-6-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">user_verification</span><span class="p">:</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a><a href="#__codelineno-6-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a><a href="#__codelineno-6-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">            </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'required'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'preferred'</span><span class="p p-Indicator">]</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos="2 "></span></a>    <span class="o">-&gt;</span><span class="na">forRequest</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a><a href="#__codelineno-3-3"><span class="linenos" data-linenos="3 "></span></a>    <span class="o">-&gt;</span><span class="na">withClientOverrides</span><span class="p">(</span><span class="nx">ClientOverridePolicy</span><span class="o">::</span><span class="na">fromRules</span><span class="p">(</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4"></a><a href="#__codelineno-3-4"><span class="linenos" data-linenos="4 "></span></a>        <span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">restrictTo</span><span class="p">([</span><span class="s1">'required'</span><span class="p">,</span> <span class="s1">'preferred'</span><span class="p">])</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5"></a><a href="#__codelineno-3-5"><span class="linenos" data-linenos="5 "></span></a>    <span class="p">))</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6"></a><a href="#__codelineno-3-6"><span class="linenos" data-linenos="6 "></span></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
 </span></code></pre></div>
 <h3 id="opt-in-conditional-create-from-the-client">Opt-in conditional create from the client<a class="headerlink" href="#opt-in-conditional-create-from-the-client" title="Link to this section">&para;</a></h3>
-<p>Conditional mediation is one of the two overrides <strong>disabled by default</strong>, with <code>user_verification</code>. Enable it if you want the JavaScript client to request the <a href="../../../pure-php/advanced-behaviours/conditional-create/">Conditional Create</a> flow without the profile being permanently configured for it:</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><a href="#__codelineno-7-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a><a href="#__codelineno-7-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">client_override_policy</span><span class="p">:</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a><a href="#__codelineno-7-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">mediation</span><span class="p">:</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4"></a><a href="#__codelineno-7-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5"></a><a href="#__codelineno-7-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">            </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'default'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'conditional'</span><span class="p p-Indicator">]</span>
+<p>Let the JavaScript client request the <a href="../../../pure-php/advanced-behaviours/conditional-create/">Conditional Create</a> flow:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos="2 "></span></a>    <span class="o">-&gt;</span><span class="na">forCreation</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">guesser</span><span class="p">)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos="3 "></span></a>    <span class="o">-&gt;</span><span class="na">withClientOverrides</span><span class="p">(</span><span class="nx">ClientOverridePolicy</span><span class="o">::</span><span class="na">fromRules</span><span class="p">(</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos="4 "></span></a>        <span class="nx">mediation</span><span class="o">:</span> <span class="nx">ClientOverrideRule</span><span class="o">::</span><span class="na">restrictTo</span><span class="p">([</span><span class="s1">'default'</span><span class="p">,</span> <span class="s1">'conditional'</span><span class="p">])</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos="5 "></span></a>    <span class="p">))</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos="6 "></span></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
 </span></code></pre></div>
 <h2 id="how-it-works">How it works<a class="headerlink" href="#how-it-works" title="Link to this section">&para;</a></h2>
 <p>The <code>ClientOverridePolicy</code> class determines the effective value for each field:</p>
 <ol>
-<li>If no request value is provided, the profile default is used</li>
-<li>If the override is disabled for that field, the profile default is used</li>
-<li>If the request value is not in the <code>allowed_values</code> list, the profile default is used</li>
+<li>If no request value is provided, the value of the server is used</li>
+<li>If the field has no rule, the value of the server is used</li>
+<li>If the request value is not accepted by the rule, the value of the server is used</li>
 <li>Otherwise, the request value is used</li>
 </ol>
-<p>The members of <code>authenticatorSelection</code> (<code>user_verification</code>, <code>authenticator_attachment</code> and <code>resident_key</code>) go through these rules one by one: a client that overrides one of them leaves the others to the profile. Until v5.3.15, overriding one member reset the others, see the warning above. The <a href="../../options-helpers/#behaviour">options helpers</a> apply the same rule to the criteria set with <code>withAuthenticatorSelectionCriteria()</code>.</p>
 <p>This ensures that the server always maintains control over the final options, while allowing controlled flexibility for client-side customization.</p>
 <h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Link to this section">&para;</a></h2>
 <ul>
-<li><a href="../../configuration-references/">Configuration References</a> - Full bundle configuration</li>
+<li><a href="../../options-helpers/#client-overrides">Options Helpers</a> - The builders the policy is attached to</li>
 <li><a href="../authenticator-selection-criteria/">Authenticator Selection Criteria</a> - Selection criteria details</li>
 <li><a href="../user-verification/">User Verification</a> - User verification options</li>
 </ul>
@@ -3330,7 +3196,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 10:33:56 UTC">December 4, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

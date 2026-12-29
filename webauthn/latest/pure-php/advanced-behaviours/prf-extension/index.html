@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/pure-php/advanced-behaviours/prf-extension/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/pure-php/advanced-behaviours/prf-extension/">
       
       
         <link rel="prev" href="../secure-payment-confirmation/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="PRF extension · WebAuthn Framework">
   <meta property="og:description" content="WebAuthn and passkeys for PHP and Symfony. Registration and authentication ceremonies, the Symfony bundle and the Symfony UX components, after WebAuthn Level 3.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/pure-php/advanced-behaviours/prf-extension/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/pure-php/advanced-behaviours/prf-extension/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -3103,7 +3103,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/pure-php/advanced-behaviours/prf-extension.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/pure-php/advanced-behaviours/prf-extension.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3112,10 +3112,6 @@
 
 
 <h1 id="prf-extension">PRF extension<a class="headerlink" href="#prf-extension" title="Link to this section">&para;</a></h1>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>Changed in v5.4.0:</strong> <code>PseudoRandomFunctionInputExtensionBuilder</code> is available since v5.2.0. Version 5.4.0 makes <code>build()</code> reject a builder without any input, adds <code>requiresMultipleCredentialEvaluation()</code> and the opt-in <code>PseudoRandomFunctionOutputChecker</code>, and fixes the PRF handling of the legacy Stimulus controller.</p>
-</div>
 <p>The <a href="https://www.w3.org/TR/webauthn-3/#prf-extension">WebAuthn Pseudo-Random Function (PRF) extension</a> lets the relying party derive an authenticator-bound, salt-bound secret on the client. Because the secret is a deterministic function of <code>(credential, salt)</code>, it is the building block for <strong>client-side encryption</strong>: the authenticator returns the same bytes for the same salt as long as the credential lives, the relying party never sees them, and yet the user can decrypt their own data after a fresh assertion.</p>
 <p>The framework ships a fluent builder for the <code>prf</code> extension input plus first-class handling on the Stimulus side. The output is left to the application — what you do with <code>clientExtensionResults.prf.results.first</code> (typically: feed it through HKDF and use the output as an AES-GCM key) is yours to design.</p>
 <div class="admonition danger">
@@ -3189,14 +3185,13 @@
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>The create-time eval case (<code>eval</code> set during a registration ceremony) needs the same level of support, but the builder cannot tell which ceremony its output will attach to, so flagging that case is the responsibility of the caller.</p>
-<p><code>requiresHmacSecretMc()</code> is the former name of the method. It named a CTAP extension in an API that is implementation agnostic, so it is deprecated since v5.4.0 and removed in 6.0.0. It still delegates to the new method.</p>
 </div>
 <h2 id="reading-the-prf-output">Reading the PRF output<a class="headerlink" href="#reading-the-prf-output" title="Link to this section">&para;</a></h2>
 <p>The browser surfaces the PRF result in the assertion's <code>clientExtensionResults.prf.results.first</code> (and optionally <code>.second</code>) as <code>ArrayBuffer</code>. Verifying the assertion through <code>AuthenticatorAssertionResponseValidator::check(...)</code> does not consume the output: the page reads it from <code>credential.getClientExtensionResults().prf.results</code> and pipes it into your application-level KDF, typically with Web Crypto.</p>
 <p>With the Stimulus controllers, read the results from the <code>credential</code> events, see <a href="#stimulus-integration">Stimulus integration</a>. They are never sent to the server.</p>
 <h3 id="prf-results-never-reach-the-server">PRF results never reach the server<a class="headerlink" href="#prf-results-never-reach-the-server" title="Link to this section">&para;</a></h3>
 <p>WebAuthn Level 3 states that authenticator extension outputs must not contain cleartext PRF outputs: the authenticator data is signed, so the client cannot strip anything from it before the credential is sent to the Relying Party. A conforming authenticator therefore exchanges the results outside of the authenticator data, and a <code>prf</code> entry appearing in the authenticator extension outputs signals a broken or hostile authenticator. Its value must not be treated as key material.</p>
-<p><code>Webauthn\AuthenticationExtensions\PseudoRandomFunctionOutputChecker</code> rejects such a response. It is not registered by default, since turning a previously accepted ceremony into a hard failure does not belong in a minor release. Opt in with:</p>
+<p><code>Webauthn\AuthenticationExtensions\PseudoRandomFunctionOutputChecker</code> rejects such a response. It is not registered by default. Opt in with:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos="1 "></span></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos="2 "></span></a>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
@@ -3230,15 +3225,11 @@
 <p><code>unlockVault()</code> stands for your own code: <code>first</code> and <code>second</code> are base64url strings, typically decoded and fed through HKDF with Web Crypto, and <code>second</code> is only present when a second salt was sent. The events bubble, so a listener on <code>document</code> receives them, and they are dispatched before the credential is sent.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>Changed in v5.3.15:</strong> the <code>authentication</code> and <code>registration</code> controllers no longer send <code>clientExtensionResults.prf.results</code> to the server (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-79w9-wmw2-9hh3">GHSA-79w9-wmw2-9hh3</a>). Until then they sent the whole credential to <code>resultUrl</code>, or wrote it into the <code>result</code> field, with the PRF results encoded as base64url strings: every ceremony that evaluated PRF handed these secrets to the backend and to anything reading its requests (access logs, traces, error reports).</p>
-<p>The request body, the <code>result</code> field and the <code>webauthn:authentication:verify:request</code> and <code>webauthn:registration:verify:request</code> events now carry a copy of the credential without <code>prf.results</code>. The other outputs, such as <code>prf.enabled</code>, are kept, and the <code>credential</code> events still carry the results. The library never read them on the server side: code of your own that did has to read them from the <code>credential</code> events instead.</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The legacy combined controller (<code>@web-auth/webauthn-stimulus</code>) had two bugs in the legacy code path that were fixed in v5.4.0: it passed the wrong sub-object to the PRF input importer, and it read <code>prf.result</code> (singular) instead of <code>prf.results</code>. Make sure you are on v5.4.0 if you depend on PRF on the legacy controller. It then hands the encoded results to the <code>webauthn:authenticator:response</code> listeners (<code>event.detail.response.clientExtensionResults.prf.results</code>) and, like the dedicated controllers, leaves them out of the requests and of the result fields.</p>
+<p>The controllers never send <code>clientExtensionResults.prf.results</code> to the server (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-79w9-wmw2-9hh3">GHSA-79w9-wmw2-9hh3</a>): these secrets would otherwise reach the backend and anything reading its requests (access logs, traces, error reports). If you write your own JavaScript, remove them from the credential before you send it.</p>
+<p>The request body, the <code>result</code> field and the <code>webauthn:authentication:verify:request</code> and <code>webauthn:registration:verify:request</code> events carry a copy of the credential without <code>prf.results</code>. The other outputs, such as <code>prf.enabled</code>, are kept. Only the <code>credential</code> events carry the results.</p>
 </div>
 <h2 id="symfony-bundle">Symfony bundle<a class="headerlink" href="#symfony-bundle" title="Link to this section">&para;</a></h2>
-<p>The bundle has no dedicated PRF configuration: the creation and request profiles are deprecated since v5.4.0. Build the extension in your options controller and attach it with <code>withExtensions()</code> on the builder returned by the <a href="../../../symfony-bundle/options-helpers/">Options Helpers</a>, on <code>forCreation()</code> and <code>forRequest()</code> alike:</p>
+<p>The bundle has no dedicated PRF configuration. Build the extension in your options controller and attach it with <code>withExtensions()</code> on the builder returned by the <a href="../../../symfony-bundle/options-helpers/">Options Helpers</a>, on <code>forCreation()</code> and <code>forRequest()</code> alike:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><a href="#__codelineno-7-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="k">use</span> <span class="nx">Symfony\Component\HttpFoundation\JsonResponse</span><span class="p">;</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a><a href="#__codelineno-7-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="k">use</span> <span class="nx">Symfony\Component\HttpFoundation\Request</span><span class="p">;</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a><a href="#__codelineno-7-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="k">use</span> <span class="nx">Symfony\Component\Routing\Attribute\Route</span><span class="p">;</span>
@@ -3291,7 +3282,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 19, 2026 11:45:21 UTC">November 19, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

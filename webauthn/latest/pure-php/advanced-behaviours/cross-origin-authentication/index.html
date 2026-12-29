@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/pure-php/advanced-behaviours/cross-origin-authentication/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/pure-php/advanced-behaviours/cross-origin-authentication/">
       
       
         <link rel="prev" href="../authenticator-counter/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="Cross origin authentication · WebAuthn Framework">
   <meta property="og:description" content="WebAuthn and passkeys for PHP and Symfony. Registration and authentication ceremonies, the Symfony bundle and the Symfony UX components, after WebAuthn Level 3.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/pure-php/advanced-behaviours/cross-origin-authentication/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/pure-php/advanced-behaviours/cross-origin-authentication/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -3081,7 +3081,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/pure-php/advanced-behaviours/cross-origin-authentication.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/pure-php/advanced-behaviours/cross-origin-authentication.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3091,22 +3091,22 @@
 
 <h1 id="cross-origin-authentication">Cross origin authentication<a class="headerlink" href="#cross-origin-authentication" title="Link to this section">&para;</a></h1>
 <h2 id="default-behavior">Default behavior<a class="headerlink" href="#default-behavior" title="Link to this section">&para;</a></h2>
-<p>By default, the current host is used, and the origin parameter returned in the WebAuthn authenticator response must be identical. Additionally, only the HTTPS scheme is allowed. This may cause issues in several situations, such as:</p>
+<p>By default, only an HTTPS origin on the host of the request is accepted, and this host must be the Relying Party ID or one of its subdomains. The host of the origin must be identical to the host given to the validator: a page on <code>app.example.com</code> cannot be verified on <code>example.com</code>, even when the Relying Party ID covers both. The port is not compared. This may cause issues in several situations, such as:</p>
 <ul>
-<li><strong>Using multiple origins</strong>: If your application is accessible from multiple domains (e.g., <code>example.com</code> and <code>app.example.com</code>), the default behavior will reject authentication attempts from different origins.</li>
+<li><strong>Using multiple origins</strong>: If your application is accessible from multiple domains (e.g., <code>example.com</code> and <code>app.example.com</code>), the default behavior will reject the responses created on another origin than the one that verifies them. A <a href="https://www.w3.org/TR/webauthn-3/#sctn-related-origins">related origin</a> outside the Relying Party ID is always rejected.</li>
 <li><strong>Supporting native applications</strong>: Companion applications on mobile or desktop may use different schemes (e.g., <code>android:apk-key-hash://</code> or <code>ios:bundle-id://</code>), which are not covered by the default host-based validation.</li>
-<li><strong>Subdomain authentication</strong>: Some deployments use a wildcard subdomain approach (e.g., <code>tenant1.example.com</code>, <code>tenant2.example.com</code>), but strict origin checking will reject authentication if the relying party ID does not match exactly.</li>
+<li><strong>Subdomain authentication</strong>: Some deployments use a wildcard subdomain approach (e.g., <code>tenant1.example.com</code>, <code>tenant2.example.com</code>), but strict origin checking will reject a response created on a subdomain and verified on another host.</li>
 <li><strong>Development and testing environments</strong>: Local development often uses <code>http://localhost</code>, which is not allowed by default due to the HTTPS requirement.</li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The host given to the validator usually comes from the request, so from the client. When you set no allowed origins, check it against the hosts of your application first, for example with the <a href="https://symfony.com/doc/current/reference/configuration/framework.html#trusted-hosts"><code>trusted_hosts</code></a> option of Symfony.</p>
+</div>
 <h2 id="customizing-allowed-origins">Customizing allowed origins<a class="headerlink" href="#customizing-allowed-origins" title="Link to this section">&para;</a></h2>
 <p>To handle these cases, you can explicitly define a list of allowed origins when configuring the WebAuthn authentication process using the method <code>setAllowedOrigins</code>.</p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>The method <code>setSecuredRelyingPartyId</code> is deprecated since 5.2.0</p>
-</div>
 <h3 id="allowing-multiple-origins">Allowing multiple origins<a class="headerlink" href="#allowing-multiple-origins" title="Link to this section">&para;</a></h3>
 <p>If your application supports multiple domains, specify them explicitly:</p>
-<p>This ensures that authentication requests coming from any of these origins are accepted.</p>
+<p>This ensures that authentication requests coming from any of these origins are accepted. The list replaces the default check: add the origin of the application itself.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="o">&lt;?</span><span class="nx">php</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos=" 2 "></span></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
@@ -3135,7 +3135,7 @@
 <p>With this setting, authentication requests from <code>https://sub.acme.com</code> will be considered valid.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p>Do not use TLD and the sub domain flag together! <code>$csmFactory-&gt;setSecuredRelyingPartyId(['com'], true);</code></p>
+<p>Do not use TLD and the sub domain flag together! <code>$csmFactory-&gt;setAllowedOrigins(['https://com'], true);</code> accepts every <code>.com</code> domain.</p>
 </div>
 <h3 id="supporting-native-applications">Supporting native applications<a class="headerlink" href="#supporting-native-applications" title="Link to this section">&para;</a></h3>
 <p>For native applications, origins are different from traditional web URLs. If your application integrates with mobile apps, ensure that relevant origins are included:</p>
@@ -3155,8 +3155,8 @@
 <p>This configuration allows authentication responses from web browsers and native applications.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p><strong>Changed in v5.3.3:</strong> an entry that is not a URL, i.e. that has a scheme but no host, such as <code>android:apk-key-hash:&lt;base64&gt;</code>, is stored as is and compared verbatim with the <code>origin</code> field of the client data. Entries made of a host only, such as <code>acme.com</code>, are still normalized to <code>https://acme.com</code> because WebAuthn requires TLS.</p>
-<p>Copy the facet identifier exactly as the application sends it. Before v5.3.3 these entries went through the host normalization and were turned into unusable origins such as <code>https://android:apk-key-hash:...</code>, so they never matched.</p>
+<p>An entry that is not a URL, i.e. that has a scheme but no host, such as <code>android:apk-key-hash:&lt;base64&gt;</code>, is stored as is and compared verbatim with the <code>origin</code> field of the client data. Entries made of a host only, such as <code>acme.com</code>, are still normalized to <code>https://acme.com</code> because WebAuthn requires TLS.</p>
+<p>Copy the facet identifier exactly as the application sends it.</p>
 </div>
 <h3 id="enabling-httplocalhost-for-development">Enabling <code>http://localhost</code> for development<a class="headerlink" href="#enabling-httplocalhost-for-development" title="Link to this section">&para;</a></h3>
 <p>During local development, you may need to allow <code>http://localhost</code>. Since WebAuthn generally requires HTTPS, this is an exception for local testing. To allow it:</p>
@@ -3176,8 +3176,8 @@
 <p>When the ceremony takes place in a cross-origin iframe, for example a page of <code>auth.example.com</code> embedded in <code>app.example.com</code>, the browser sets <code>crossOrigin</code> to <code>true</code> in the client data and adds the origin of the embedding page in a <code>topOrigin</code> field.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>Changed in v5.3.4:</strong> a response that carries a <code>topOrigin</code> is rejected unless a <code>TopOriginValidator</code> is configured. Previous versions accepted such a response without checking anything, which means any site embedding your ceremony in an iframe was accepted.</p>
-<p>Applications that do not use iframes have nothing to do: a same-origin ceremony has no <code>topOrigin</code> at all. Applications that are legitimately embedded must opt in with one of the validators below, otherwise their ceremonies now fail.</p>
+<p>A response that carries a <code>topOrigin</code> is rejected unless a <code>TopOriginValidator</code> is configured. Accepting it without any check would mean that any site can embed your ceremony in an iframe.</p>
+<p>Applications that do not use iframes have nothing to do: a same-origin ceremony has no <code>topOrigin</code> at all. Applications that are legitimately embedded must opt in with one of the validators below, otherwise their ceremonies fail.</p>
 </div>
 <p>The step also rejects a response whose client data carries a <code>topOrigin</code> while <code>crossOrigin</code> is <code>false</code>, as the two fields contradict each other.</p>
 <h3 id="using-the-built-in-host-validator">Using the built-in host validator<a class="headerlink" href="#using-the-built-in-host-validator" title="Link to this section">&para;</a></h3>
@@ -3264,7 +3264,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

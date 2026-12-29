@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/configuration-references/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/configuration-references/">
       
       
         <link rel="prev" href="../verification-helpers/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="Configuration references · WebAuthn Framework">
   <meta property="og:description" content="WebAuthn and passkeys for PHP and Symfony. Registration and authentication ceremonies, the Symfony bundle and the Symfony UX components, after WebAuthn Level 3.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/configuration-references/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/configuration-references/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -1975,10 +1975,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#creation-profiles" class="md-nav__link">
+  <a href="#settings-of-a-registration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Creation profiles
+        Settings of a registration
       
     </span>
   </a>
@@ -1986,10 +1986,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#request-profiles" class="md-nav__link">
+  <a href="#settings-of-an-authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Request profiles
+        Settings of an authentication
       
     </span>
   </a>
@@ -2881,10 +2881,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#creation-profiles" class="md-nav__link">
+  <a href="#settings-of-a-registration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Creation profiles
+        Settings of a registration
       
     </span>
   </a>
@@ -2892,10 +2892,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#request-profiles" class="md-nav__link">
+  <a href="#settings-of-an-authentication" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Request profiles
+        Settings of an authentication
       
     </span>
   </a>
@@ -2935,7 +2935,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/symfony-bundle/configuration-references.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/symfony-bundle/configuration-references.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -2945,138 +2945,56 @@
 
 <h1 id="configuration-references">Configuration references<a class="headerlink" href="#configuration-references" title="Link to this section">&para;</a></h1>
 <h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this section">&para;</a></h2>
-<p>With Flex, you have a minimal configuration file installed through a Flex Recipe. You must set the repositories you have just created. You also have to modify the environment variable <code>RELYING_PARTY_ID</code>.</p>
+<p>With Flex, you have a minimal configuration file installed through a Flex Recipe. You must set the repositories you have just created.</p>
 <p>You may also need to adjust other parameters.</p>
-<p>If you don't use Flex, hereafter an example of configuration file:</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Deprecated in v5.4.0:</strong> <code>creation_profiles</code>, <code>request_profiles</code>, <code>controllers</code>, <code>client_override_policy</code>, <code>allowed_origins</code> and <code>allow_subdomains</code> are superseded by the <a href="../options-helpers/">options helpers</a> and the <a href="../verification-helpers/">verification helpers</a>, and removed in 6.0.0. They keep working in 5.4. See <a href="../../migration/from-v5.3-to-v5.4/">From 5.3 to 5.4</a>.</p>
-</div>
+<p>If you don't use Flex, hereafter an example of configuration file. The commented lines show the default values, or an example when there is none:</p>
 <div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="c1">#    logger: null # PSR-3 compatible logging service</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="nt">credential_repository</span><span class="p">:</span><span class="w"> </span><span class="s">'Webauthn\Bundle\Repository\DummyPublicKeyCredentialSourceRepository'</span><span class="w"> </span><span class="c1"># CREATE YOUR REPOSITORY AND CHANGE THIS!</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">    </span><span class="nt">user_repository</span><span class="p">:</span><span class="w"> </span><span class="s">'Webauthn\Bundle\Repository\DummyPublicKeyCredentialUserEntityRepository'</span><span class="w"> </span><span class="c1"># CREATE YOUR REPOSITORY AND CHANGE THIS!</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="c1">#    allowed_origins: # List of allowed origins for WebAuthn operations (new in 5.2.0, deprecated in 5.4.0)</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="c1">#        - 'https://example.com'</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="c1">#        - 'https://app.example.com'</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="c1">#        - 'android:apk-key-hash://your-app-hash' # For Android FIDO2</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="c1">#        - 'ios:bundle-id://your.bundle.id' # For iOS</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a><span class="c1">#    allow_subdomains: false # Allow subdomains when validating origins (new in 5.2.0, deprecated in 5.4.0)</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a><span class="c1">#    ceremony_origin_pinning: false # Also require the response to come from the origin the ceremony started on (new in 5.4.0)</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a><a href="#__codelineno-0-12"><span class="linenos" data-linenos="12 "></span></a><span class="c1">#    related_origins: # Settings of the /.well-known/webauthn endpoint (new in 5.4.0)</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a><a href="#__codelineno-0-13"><span class="linenos" data-linenos="13 "></span></a><span class="c1">#        public_suffix_resolver: null # Service implementing Webauthn\Util\PublicSuffixResolver, e.g. Webauthn\Util\PdpPublicSuffixResolver</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a><a href="#__codelineno-0-14"><span class="linenos" data-linenos="14 "></span></a><span class="c1">#        label_limit_check: true # Warn when the published origins resolve to more than 5 distinct eTLD+1 labels</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15"></a><a href="#__codelineno-0-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span><span class="w"> </span><span class="c1"># Authenticator registration profiles (deprecated in 5.4.0)</span>
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16"></a><a href="#__codelineno-0-16"><span class="linenos" data-linenos="16 "></span></a><span class="w">        </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="c1"># Unique name of the profile</span>
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17"></a><a href="#__codelineno-0-17"><span class="linenos" data-linenos="17 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span><span class="w"> </span><span class="c1"># Relying Party information</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18"></a><a href="#__codelineno-0-18"><span class="linenos" data-linenos="18 "></span></a><span class="w">                </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">'%env(RELYING_PARTY_ID)%'</span><span class="w"> </span><span class="c1"># Please adapt the env file with the correct relying party ID or set null</span>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19"></a><a href="#__codelineno-0-19"><span class="linenos" data-linenos="19 "></span></a><span class="c1">#                name: '%env(RELYING_PARTY_NAME)%' # Deprecated since 5.3.0. The serialized options default it to the rp ID</span>
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20"></a><a href="#__codelineno-0-20"><span class="linenos" data-linenos="20 "></span></a><span class="c1">#                icon: null # Secured image (data:// scheme)</span>
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21"></a><a href="#__codelineno-0-21"><span class="linenos" data-linenos="21 "></span></a><span class="c1">#            challenge_length: 32</span>
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22"></a><a href="#__codelineno-0-22"><span class="linenos" data-linenos="22 "></span></a><span class="c1">#            timeout: 60000</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23"></a><a href="#__codelineno-0-23"><span class="linenos" data-linenos="23 "></span></a><span class="c1">#            hide_existing_credentials: false # Hide existing credentials during registration (new in 5.3.0)</span>
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24"></a><a href="#__codelineno-0-24"><span class="linenos" data-linenos="24 "></span></a><span class="c1">#            conditional_create: false # Enable Conditional Create for auto-registration (new in 5.3.0)</span>
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25"></a><a href="#__codelineno-0-25"><span class="linenos" data-linenos="25 "></span></a><span class="c1">#            authenticator_selection_criteria:</span>
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26"></a><a href="#__codelineno-0-26"><span class="linenos" data-linenos="26 "></span></a><span class="c1">#                authenticator_attachment: !php/const Webauthn\AuthenticatorSelectionCriteria::AUTHENTICATOR_ATTACHMENT_NO_PREFERENCE</span>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27"></a><a href="#__codelineno-0-27"><span class="linenos" data-linenos="27 "></span></a><span class="c1">#                require_resident_key: false</span>
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28"></a><a href="#__codelineno-0-28"><span class="linenos" data-linenos="28 "></span></a><span class="c1">#                user_verification: !php/const Webauthn\AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_PREFERRED</span>
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29"></a><a href="#__codelineno-0-29"><span class="linenos" data-linenos="29 "></span></a><span class="c1">#            hints: [] # WebAuthn hints: security-key, client-device, hybrid (new in 5.3.0)</span>
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30"></a><a href="#__codelineno-0-30"><span class="linenos" data-linenos="30 "></span></a><span class="c1">#            extensions:</span>
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31"></a><a href="#__codelineno-0-31"><span class="linenos" data-linenos="31 "></span></a><span class="c1">#                loc: true</span>
-</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32"></a><a href="#__codelineno-0-32"><span class="linenos" data-linenos="32 "></span></a><span class="c1">#            public_key_credential_parameters: # You should not change this list</span>
-</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33"></a><a href="#__codelineno-0-33"><span class="linenos" data-linenos="33 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_EDDSA #Order is important. Preferred algorithms go first</span>
-</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34"></a><a href="#__codelineno-0-34"><span class="linenos" data-linenos="34 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_ES256</span>
-</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35"></a><a href="#__codelineno-0-35"><span class="linenos" data-linenos="35 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_ES256K</span>
-</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36"></a><a href="#__codelineno-0-36"><span class="linenos" data-linenos="36 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_ES384</span>
-</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37"></a><a href="#__codelineno-0-37"><span class="linenos" data-linenos="37 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_ES512</span>
-</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38"></a><a href="#__codelineno-0-38"><span class="linenos" data-linenos="38 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_RS256</span>
-</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39"></a><a href="#__codelineno-0-39"><span class="linenos" data-linenos="39 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_RS384</span>
-</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40"></a><a href="#__codelineno-0-40"><span class="linenos" data-linenos="40 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_RS512</span>
-</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41"></a><a href="#__codelineno-0-41"><span class="linenos" data-linenos="41 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_PS256</span>
-</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42"></a><a href="#__codelineno-0-42"><span class="linenos" data-linenos="42 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_PS384</span>
-</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43"></a><a href="#__codelineno-0-43"><span class="linenos" data-linenos="43 "></span></a><span class="c1">#                - !php/const Cose\Algorithms::COSE_ALGORITHM_PS512</span>
-</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44"></a><a href="#__codelineno-0-44"><span class="linenos" data-linenos="44 "></span></a><span class="c1">#            attestation_conveyance: !php/const Webauthn\PublicKeyCredentialCreationOptions::ATTESTATION_CONVEYANCE_PREFERENCE_NONE</span>
-</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45"></a><a href="#__codelineno-0-45"><span class="linenos" data-linenos="45 "></span></a><span class="w">    </span><span class="nt">request_profiles</span><span class="p">:</span><span class="w"> </span><span class="c1"># Authentication profiles (deprecated in 5.4.0)</span>
-</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46"></a><a href="#__codelineno-0-46"><span class="linenos" data-linenos="46 "></span></a><span class="w">        </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="c1"># Unique name of the profile</span>
-</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47"></a><a href="#__codelineno-0-47"><span class="linenos" data-linenos="47 "></span></a><span class="w">            </span><span class="nt">rp_id</span><span class="p">:</span><span class="w"> </span><span class="s">'%env(RELYING_PARTY_ID)%'</span><span class="w"> </span><span class="c1"># Please adapt the env file with the correct relying party ID or set null</span>
-</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48"></a><a href="#__codelineno-0-48"><span class="linenos" data-linenos="48 "></span></a><span class="c1">#            challenge_length: 32</span>
-</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49"></a><a href="#__codelineno-0-49"><span class="linenos" data-linenos="49 "></span></a><span class="c1">#            timeout: 60000</span>
-</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50"></a><a href="#__codelineno-0-50"><span class="linenos" data-linenos="50 "></span></a><span class="c1">#            user_verification: !php/const Webauthn\AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_PREFERRED</span>
-</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51"></a><a href="#__codelineno-0-51"><span class="linenos" data-linenos="51 "></span></a><span class="c1">#            hints: [] # WebAuthn hints: security-key, client-device, hybrid (new in 5.3.0)</span>
-</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52"></a><a href="#__codelineno-0-52"><span class="linenos" data-linenos="52 "></span></a><span class="c1">#            extensions:</span>
-</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53"></a><a href="#__codelineno-0-53"><span class="linenos" data-linenos="53 "></span></a><span class="c1">#                loc: true</span>
-</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54"></a><a href="#__codelineno-0-54"><span class="linenos" data-linenos="54 "></span></a><span class="c1">#    client_override_policy: # Granular control over client overrides, applied to every profile (new in 5.3.0, deprecated in 5.4.0)</span>
-</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55"></a><a href="#__codelineno-0-55"><span class="linenos" data-linenos="55 "></span></a><span class="c1">#        user_verification:</span>
-</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56"></a><a href="#__codelineno-0-56"><span class="linenos" data-linenos="56 "></span></a><span class="c1">#            enabled: false</span>
-</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57"></a><a href="#__codelineno-0-57"><span class="linenos" data-linenos="57 "></span></a><span class="c1">#            allowed_values: ['required', 'preferred']</span>
-</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58"></a><a href="#__codelineno-0-58"><span class="linenos" data-linenos="58 "></span></a><span class="c1">#        authenticator_attachment:</span>
-</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59"></a><a href="#__codelineno-0-59"><span class="linenos" data-linenos="59 "></span></a><span class="c1">#            enabled: true</span>
-</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60"></a><a href="#__codelineno-0-60"><span class="linenos" data-linenos="60 "></span></a><span class="c1">#            allowed_values: ['platform', 'cross-platform']</span>
-</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61"></a><a href="#__codelineno-0-61"><span class="linenos" data-linenos="61 "></span></a><span class="c1">#        resident_key:</span>
-</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62"></a><a href="#__codelineno-0-62"><span class="linenos" data-linenos="62 "></span></a><span class="c1">#            enabled: true</span>
-</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63"></a><a href="#__codelineno-0-63"><span class="linenos" data-linenos="63 "></span></a><span class="c1">#            allowed_values: ['required', 'preferred', 'discouraged']</span>
-</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64"></a><a href="#__codelineno-0-64"><span class="linenos" data-linenos="64 "></span></a><span class="c1">#        attestation_conveyance:</span>
-</span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65"></a><a href="#__codelineno-0-65"><span class="linenos" data-linenos="65 "></span></a><span class="c1">#            enabled: true</span>
-</span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66"></a><a href="#__codelineno-0-66"><span class="linenos" data-linenos="66 "></span></a><span class="c1">#            allowed_values: ['indirect', 'direct', 'enterprise'] # 'none' is left out by default since 5.3.13</span>
-</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67"></a><a href="#__codelineno-0-67"><span class="linenos" data-linenos="67 "></span></a><span class="c1">#        extensions:</span>
-</span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68"></a><a href="#__codelineno-0-68"><span class="linenos" data-linenos="68 "></span></a><span class="c1">#            enabled: true</span>
-</span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69"></a><a href="#__codelineno-0-69"><span class="linenos" data-linenos="69 "></span></a><span class="c1">#        mediation: # Opt-in: let the client request a Conditional Create flow</span>
-</span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70"></a><a href="#__codelineno-0-70"><span class="linenos" data-linenos="70 "></span></a><span class="c1">#            enabled: false</span>
-</span><span id="__span-0-71"><a id="__codelineno-0-71" name="__codelineno-0-71"></a><a href="#__codelineno-0-71"><span class="linenos" data-linenos="71 "></span></a><span class="c1">#            allowed_values: ['default', 'conditional']</span>
-</span><span id="__span-0-72"><a id="__codelineno-0-72" name="__codelineno-0-72"></a><a href="#__codelineno-0-72"><span class="linenos" data-linenos="72 "></span></a><span class="c1">#    passkey_endpoints: # .well-known/passkey-endpoints discovery (new in 5.3.0)</span>
-</span><span id="__span-0-73"><a id="__codelineno-0-73" name="__codelineno-0-73"></a><a href="#__codelineno-0-73"><span class="linenos" data-linenos="73 "></span></a><span class="c1">#        enabled: false</span>
-</span><span id="__span-0-74"><a id="__codelineno-0-74" name="__codelineno-0-74"></a><a href="#__codelineno-0-74"><span class="linenos" data-linenos="74 "></span></a><span class="c1">#        enroll: 'https://example.com/passkeys/register'</span>
-</span><span id="__span-0-75"><a id="__codelineno-0-75" name="__codelineno-0-75"></a><a href="#__codelineno-0-75"><span class="linenos" data-linenos="75 "></span></a><span class="c1">#        manage: 'https://example.com/passkeys/manage'</span>
-</span><span id="__span-0-76"><a id="__codelineno-0-76" name="__codelineno-0-76"></a><a href="#__codelineno-0-76"><span class="linenos" data-linenos="76 "></span></a><span class="c1">#        prf_usage_details: 'https://example.com/passkeys/prf-info'</span>
-</span><span id="__span-0-77"><a id="__codelineno-0-77" name="__codelineno-0-77"></a><a href="#__codelineno-0-77"><span class="linenos" data-linenos="77 "></span></a><span class="c1">#    metadata:</span>
-</span><span id="__span-0-78"><a id="__codelineno-0-78" name="__codelineno-0-78"></a><a href="#__codelineno-0-78"><span class="linenos" data-linenos="78 "></span></a><span class="c1">#        enabled: false</span>
-</span><span id="__span-0-79"><a id="__codelineno-0-79" name="__codelineno-0-79"></a><a href="#__codelineno-0-79"><span class="linenos" data-linenos="79 "></span></a><span class="c1">#        mds_repository: 'App\Repository\MetadataStatementRepository'</span>
-</span><span id="__span-0-80"><a id="__codelineno-0-80" name="__codelineno-0-80"></a><a href="#__codelineno-0-80"><span class="linenos" data-linenos="80 "></span></a><span class="c1">#        status_report_repository: 'App\Repository\StatusReportRepository'</span>
-</span><span id="__span-0-81"><a id="__codelineno-0-81" name="__codelineno-0-81"></a><a href="#__codelineno-0-81"><span class="linenos" data-linenos="81 "></span></a><span class="c1">#        certificate_chain_checker: 'App\Security\CertificateChainChecker'</span>
-</span><span id="__span-0-82"><a id="__codelineno-0-82" name="__codelineno-0-82"></a><a href="#__codelineno-0-82"><span class="linenos" data-linenos="82 "></span></a><span class="c1">#        require_statement: true # Refuse a full attestation whose AAGUID has no Metadata Statement (new in 5.4.0)</span>
-</span><span id="__span-0-83"><a id="__codelineno-0-83" name="__codelineno-0-83"></a><a href="#__codelineno-0-83"><span class="linenos" data-linenos="83 "></span></a><span class="c1">#        tpm_acknowledge_insecure_algorithm: false # Acknowledge RS1 (SHA-1) for the TPM attestation statements (new in 5.3.12)</span>
-</span><span id="__span-0-84"><a id="__codelineno-0-84" name="__codelineno-0-84"></a><a href="#__codelineno-0-84"><span class="linenos" data-linenos="84 "></span></a><span class="c1">#        enterprise_attestation_trust_anchors: [] # PEM or Base64-encoded DER roots of the enterprise attestations (new in 5.4.0)</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="nt">credential_repository</span><span class="p">:</span><span class="w"> </span><span class="s">'App\Repository\WebauthnCredentialRepository'</span><span class="w"> </span><span class="c1"># CREATE YOUR REPOSITORY AND CHANGE THIS!</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">    </span><span class="nt">user_repository</span><span class="p">:</span><span class="w"> </span><span class="s">'App\Repository\WebauthnUserEntityRepository'</span><span class="w"> </span><span class="c1"># CREATE YOUR REPOSITORY AND CHANGE THIS!</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="c1">#    logger: 'webauthn.logger.default' # PSR-3 compatible logging service</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="c1">#    clock: 'webauthn.clock.default' # PSR-20 clock</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="c1">#    event_dispatcher: 'Psr\EventDispatcher\EventDispatcherInterface' # PSR-14 event dispatcher</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="c1">#    http_client: 'webauthn.http_client.default' # Symfony HTTP client</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="c1">#    options_storage: 'Webauthn\Bundle\Security\Storage\SessionStorage' # Where the options wait for the response</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="c1">#    fake_credential_generator: 'Webauthn\SimpleFakeCredentialGenerator' # Service used against username enumeration</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a><a href="#__codelineno-0-10"><span class="linenos" data-linenos="10 "></span></a><span class="c1">#    counter_checker: 'Webauthn\Counter\ThrowExceptionIfInvalid' # Service that checks the signature counter</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a><a href="#__codelineno-0-11"><span class="linenos" data-linenos="11 "></span></a><span class="c1">#    top_origin_validator: null # Service implementing Webauthn\CeremonyStep\TopOriginValidator</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a><a href="#__codelineno-0-12"><span class="linenos" data-linenos="12 "></span></a><span class="c1">#    ceremony_origin_pinning: false # Also require the response to come from the origin the ceremony started on</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a><a href="#__codelineno-0-13"><span class="linenos" data-linenos="13 "></span></a><span class="c1">#    related_origins: # Settings of the /.well-known/webauthn endpoint</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a><a href="#__codelineno-0-14"><span class="linenos" data-linenos="14 "></span></a><span class="c1">#        origins: [] # Origins to publish. Without any, the endpoint is not served</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15"></a><a href="#__codelineno-0-15"><span class="linenos" data-linenos="15 "></span></a><span class="c1">#        public_suffix_resolver: null # Service implementing Webauthn\Util\PublicSuffixResolver, e.g. Webauthn\Util\PdpPublicSuffixResolver</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16"></a><a href="#__codelineno-0-16"><span class="linenos" data-linenos="16 "></span></a><span class="c1">#        label_limit_check: true # Warn when the published origins resolve to more than 5 distinct eTLD+1 labels</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17"></a><a href="#__codelineno-0-17"><span class="linenos" data-linenos="17 "></span></a><span class="c1">#    passkey_endpoints: # .well-known/passkey-endpoints discovery</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18"></a><a href="#__codelineno-0-18"><span class="linenos" data-linenos="18 "></span></a><span class="c1">#        enabled: false</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19"></a><a href="#__codelineno-0-19"><span class="linenos" data-linenos="19 "></span></a><span class="c1">#        enroll: 'https://example.com/passkeys/register'</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20"></a><a href="#__codelineno-0-20"><span class="linenos" data-linenos="20 "></span></a><span class="c1">#        manage: 'https://example.com/passkeys/manage'</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21"></a><a href="#__codelineno-0-21"><span class="linenos" data-linenos="21 "></span></a><span class="c1">#        prf_usage_details: 'https://example.com/passkeys/prf-info'</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22"></a><a href="#__codelineno-0-22"><span class="linenos" data-linenos="22 "></span></a><span class="c1">#    metadata:</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23"></a><a href="#__codelineno-0-23"><span class="linenos" data-linenos="23 "></span></a><span class="c1">#        enabled: false</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24"></a><a href="#__codelineno-0-24"><span class="linenos" data-linenos="24 "></span></a><span class="c1">#        mds_repository: 'App\Repository\MetadataStatementRepository'</span>
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25"></a><a href="#__codelineno-0-25"><span class="linenos" data-linenos="25 "></span></a><span class="c1">#        status_report_repository: 'App\Repository\StatusReportRepository'</span>
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26"></a><a href="#__codelineno-0-26"><span class="linenos" data-linenos="26 "></span></a><span class="c1">#        certificate_chain_checker: 'Webauthn\MetadataService\CertificateChain\PhpCertificateChainValidator'</span>
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27"></a><a href="#__codelineno-0-27"><span class="linenos" data-linenos="27 "></span></a><span class="c1">#        require_statement: true # Refuse a full attestation whose AAGUID has no Metadata Statement</span>
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28"></a><a href="#__codelineno-0-28"><span class="linenos" data-linenos="28 "></span></a><span class="c1">#        enterprise_attestation_trust_anchors: [] # PEM or Base64-encoded DER roots of the enterprise attestations</span>
 </span></code></pre></div>
-<h3 id="creation-profiles">Creation profiles<a class="headerlink" href="#creation-profiles" title="Link to this section">&para;</a></h3>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Deprecated in v5.4.0:</strong> use the <a href="../options-helpers/">options helpers</a> instead. The section is removed in 6.0.0.</p>
-</div>
-<div class="admonition success">
-<p class="admonition-title">Success</p>
-<p>If you don't create the <code>creation_profiles</code> section, a <code>default</code> profile is set.</p>
-</div>
+<p>The configuration only holds the services and the settings shared by every ceremony. The Relying Party ID, the allowed origins and the requirements of a ceremony are set in your controllers, with the <a href="../options-helpers/">Options Helpers</a> and the <a href="../verification-helpers/">Verification Helpers</a>.</p>
+<h3 id="settings-of-a-registration">Settings of a registration<a class="headerlink" href="#settings-of-a-registration" title="Link to this section">&para;</a></h3>
+<p>The examples below use the builder returned by <code>forCreation()</code>. <code>$this-&gt;options</code> is the autowired <code>Webauthn\Bundle\Service\WebauthnOptionsResponse</code>, and <code>$this-&gt;guesser</code> a <code>UserEntityGuesser</code>.</p>
 <h4 id="relying-party-rp">Relying party (rp)<a class="headerlink" href="#relying-party-rp" title="Link to this section">&para;</a></h4>
-<p>The Relying Party corresponds to your application. Please refer <a href="../../prerequisites/the-relying-party/">to this page</a> for more information.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The parameter <code>id</code> is optional but highly recommended.</p>
-</div>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>The parameters <code>name</code> and <code>icon</code> are deprecated (since 5.3.0 and 5.1.0 respectively) and are removed in 6.0.0. Since 5.3.7, a profile without <code>rp.name</code> produces options where the <code>name</code> member defaults to the Relying Party ID, and no deprecation is triggered.</p>
-</div>
+<p>The Relying Party corresponds to your application. Its ID is the first argument of <code>forCreation()</code> and <code>forRequest()</code>. Please refer <a href="../../prerequisites/the-relying-party/">to this page</a> for more information.</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nv">$builder</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span><span class="o">-&gt;</span><span class="na">forCreation</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">,</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">guesser</span><span class="p">);</span>
+</span></code></pre></div>
 <h4 id="challenge-length">Challenge length<a class="headerlink" href="#challenge-length" title="Link to this section">&para;</a></h4>
-<p>By default, the length of the challenge is 32 bytes. You may need to select a smaller or higher length. This length can be configured for each profile:</p>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a><a href="#__codelineno-1-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a><a href="#__codelineno-1-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5"></a><a href="#__codelineno-1-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'ACME</span><span class="nv"> </span><span class="s">WebAuthn</span><span class="nv"> </span><span class="s">Server'</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6"></a><a href="#__codelineno-1-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">            </span><span class="nt">challenge_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<p>By default, the length of the challenge is 32 bytes. You may need to select a smaller or higher length:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">$builder</span> <span class="o">=</span> <span class="nv">$builder</span><span class="o">-&gt;</span><span class="na">withChallengeLength</span><span class="p">(</span><span class="mi">64</span><span class="p">);</span>
 </span></code></pre></div>
 <h4 id="timeout">Timeout<a class="headerlink" href="#timeout" title="Link to this section">&para;</a></h4>
-<p>The default timeout is set to 60 seconds (60 000 milliseconds). You can change this value as follows:</p>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a><a href="#__codelineno-2-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a><a href="#__codelineno-2-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'ACME</span><span class="nv"> </span><span class="s">WebAuthn</span><span class="nv"> </span><span class="s">Server'</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a><a href="#__codelineno-2-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">            </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30000</span>
+<p>By default, no timeout is set and the browser decides. The value is in milliseconds:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">$builder</span> <span class="o">=</span> <span class="nv">$builder</span><span class="o">-&gt;</span><span class="na">withTimeout</span><span class="p">(</span><span class="mi">300</span><span class="nx">_000</span><span class="p">);</span>
 </span></code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p>For v4.0+, the timeout is set to <code>null</code>. The values recommended by the specification are as follows:</p>
+<p>The values recommended by the specification are as follows:</p>
 <ul>
 <li>If the user verification is <code>discouraged</code>, timeout should be between 30 and 180 seconds</li>
 <li>If the user verification is <code>preferred</code> or <code>required</code>, the range is 300 to 600 seconds (5 to 10 minutes)</li>
@@ -3085,18 +3003,16 @@
 </div>
 <h4 id="authenticator-selection-criteria">Authenticator selection criteria<a class="headerlink" href="#authenticator-selection-criteria" title="Link to this section">&para;</a></h4>
 <p>This set of options allows you to select authenticators depending on their capabilities. The values are described in <a href="../../pure-php/advanced-behaviours/authenticator-selection-criteria/">the advanced concepts</a> of the protocol.</p>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a><a href="#__codelineno-3-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4"></a><a href="#__codelineno-3-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5"></a><a href="#__codelineno-3-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'ACME</span><span class="nv"> </span><span class="s">WebAuthn</span><span class="nv"> </span><span class="s">Server'</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6"></a><a href="#__codelineno-3-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">            </span><span class="nt">authenticator_selection_criteria</span><span class="p">:</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7"></a><a href="#__codelineno-3-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">                </span><span class="nt">authenticator_attachment</span><span class="p">:</span><span class="w"> </span><span class="kt">!php/const</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Webauthn\AuthenticatorSelectionCriteria::AUTHENTICATOR_ATTACHMENT_PLATFORM</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8"></a><a href="#__codelineno-3-8"><span class="linenos" data-linenos="8 "></span></a><span class="w">                </span><span class="nt">require_resident_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9"></a><a href="#__codelineno-3-9"><span class="linenos" data-linenos="9 "></span></a><span class="w">                </span><span class="nt">user_verification</span><span class="p">:</span><span class="w"> </span><span class="kt">!php/const</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Webauthn\AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">use</span> <span class="nx">Webauthn\AuthenticatorSelectionCriteria</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos="2 "></span></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos="3 "></span></a><span class="nv">$builder</span> <span class="o">=</span> <span class="nv">$builder</span><span class="o">-&gt;</span><span class="na">withAuthenticatorSelectionCriteria</span><span class="p">(</span><span class="nx">AuthenticatorSelectionCriteria</span><span class="o">::</span><span class="na">create</span><span class="p">(</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="nx">AuthenticatorSelectionCriteria</span><span class="o">::</span><span class="na">AUTHENTICATOR_ATTACHMENT_PLATFORM</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos="5 "></span></a>    <span class="nx">AuthenticatorSelectionCriteria</span><span class="o">::</span><span class="na">USER_VERIFICATION_REQUIREMENT_REQUIRED</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos="6 "></span></a>    <span class="nx">AuthenticatorSelectionCriteria</span><span class="o">::</span><span class="na">RESIDENT_KEY_REQUIREMENT_REQUIRED</span><span class="p">,</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a><a href="#__codelineno-4-7"><span class="linenos" data-linenos="7 "></span></a><span class="p">));</span>
 </span></code></pre></div>
 <h4 id="public-key-credential-parameters">Public key credential parameters<a class="headerlink" href="#public-key-credential-parameters" title="Link to this section">&para;</a></h4>
-<p>This option indicates the algorithms allowed for your application. By default, a large list of algorithms is defined, but you can add custom algorithms or reduce the list.</p>
+<p>This option indicates the algorithms allowed for your application. By default, a <a href="../options-helpers/#defaults">large list of algorithms</a> is defined, but you can add custom algorithms or reduce the list.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>The order is important. Preferred algorithms go first.</p>
@@ -3105,158 +3021,95 @@
 <p class="admonition-title">Warning</p>
 <p>It is not recommended to change the default list unless you exactly know what you are doing.</p>
 </div>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'ACME</span><span class="nv"> </span><span class="s">WebAuthn</span><span class="nv"> </span><span class="s">Server'</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">            </span><span class="nt">public_key_credential_parameters</span><span class="p">:</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a><a href="#__codelineno-4-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="kt">!php/const</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cose\Algorithms::COSE_ALGORITHM_ES256</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8"></a><a href="#__codelineno-4-8"><span class="linenos" data-linenos="8 "></span></a><span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="kt">!php/const</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cose\Algorithms::COSE_ALGORITHM_RS256</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><a href="#__codelineno-5-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">use</span> <span class="nx">Cose\Algorithms</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><a href="#__codelineno-5-2"><span class="linenos" data-linenos="2 "></span></a><span class="k">use</span> <span class="nx">Webauthn\PublicKeyCredentialParameters</span><span class="p">;</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a><a href="#__codelineno-5-3"><span class="linenos" data-linenos="3 "></span></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4"></a><a href="#__codelineno-5-4"><span class="linenos" data-linenos="4 "></span></a><span class="nv">$builder</span> <span class="o">=</span> <span class="nv">$builder</span><span class="o">-&gt;</span><span class="na">withPubKeyCredParams</span><span class="p">([</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5"></a><a href="#__codelineno-5-5"><span class="linenos" data-linenos="5 "></span></a>    <span class="nx">PublicKeyCredentialParameters</span><span class="o">::</span><span class="na">createPk</span><span class="p">(</span><span class="nx">Algorithms</span><span class="o">::</span><span class="na">COSE_ALGORITHM_ES256</span><span class="p">),</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6"></a><a href="#__codelineno-5-6"><span class="linenos" data-linenos="6 "></span></a>    <span class="nx">PublicKeyCredentialParameters</span><span class="o">::</span><span class="na">createPk</span><span class="p">(</span><span class="nx">Algorithms</span><span class="o">::</span><span class="na">COSE_ALGORITHM_RS256</span><span class="p">),</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7"></a><a href="#__codelineno-5-7"><span class="linenos" data-linenos="7 "></span></a><span class="p">]);</span>
 </span></code></pre></div>
 <h4 id="signature-verification-algorithms">Signature verification algorithms<a class="headerlink" href="#signature-verification-algorithms" title="Link to this section">&para;</a></h4>
 <p>The parameters above list the algorithms offered to the authenticator during the registration. The signatures themselves are verified by <code>webauthn.cose.algorithm.manager</code>, which the bundle fills with one service per supported algorithm. Any service implementing <code>Cose\Algorithm\Algorithm</code> is collected automatically, so declaring one is enough to add an algorithm to that manager.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>Backward compatibility break in v5.3.8:</strong> the bundle no longer registers <code>RS1</code> (RSASSA-PKCS1-v1_5 with SHA-1). SHA-1 is no longer acceptable for digital signatures, and building the algorithm emits an <code>E_USER_WARNING</code> that the Symfony error handler turns into an exception, so every ceremony answered with a 500 in the dev environment.</p>
-<p><code>RS1</code> was never offered at the registration, as <code>public_key_credential_parameters</code> is empty by default. The applications that added <code>Cose\Algorithms::COSE_ALGORITHM_RS1</code> to that list are the only ones affected: without the service, the assertions signed by the credentials they registered are rejected.</p>
+<p>The bundle does not register <code>RS1</code> (RSASSA-PKCS1-v1_5 with SHA-1), because SHA-1 is no longer acceptable for digital signatures. The assertions signed by a credential registered with <code>RS1</code> are rejected: ask the users concerned to register a new authenticator.</p>
 </div>
-<p>If you are in that situation, declare the algorithm yourself. Autoconfiguration adds it back to the manager.</p>
-<div class="language-yaml highlight"><span class="filename">config/services.yaml</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><a href="#__codelineno-5-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">services</span><span class="p">:</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><a href="#__codelineno-5-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">webauthn.cose.algorithm.RS1</span><span class="p">:</span>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a><a href="#__codelineno-5-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">class</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Cose\Algorithm\Signature\RSA\RS1</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4"></a><a href="#__codelineno-5-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">        </span><span class="nt">arguments</span><span class="p">:</span>
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5"></a><a href="#__codelineno-5-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># Acknowledge that the algorithm is insecure</span>
-</span></code></pre></div>
-<p>The algorithm manager does not verify the TPM attestation statements. For the TPMs that sign theirs with <code>RS1</code>, see <code>tpm_acknowledge_insecure_algorithm</code> on the <a href="../advanced-behaviors/attestation-and-metadata-statement/">attestation and metadata statement page</a> (new in v5.3.12).</p>
 <h4 id="attestation-conveyance">Attestation conveyance<a class="headerlink" href="#attestation-conveyance" title="Link to this section">&para;</a></h4>
 <p>If you need the <a href="../../webauthn-in-a-nutshell/attestation-and-metadata-statement/">attestation of the authenticator</a>, you can specify the preference regarding attestation conveyance during credential generation.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>The use of Attestation Statements is generally not recommended unless you REALLY need this information.</p>
 </div>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><a href="#__codelineno-6-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a><a href="#__codelineno-6-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><a href="#__codelineno-6-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a><a href="#__codelineno-6-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a><a href="#__codelineno-6-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'ACME</span><span class="nv"> </span><span class="s">WebAuthn</span><span class="nv"> </span><span class="s">Server'</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6"></a><a href="#__codelineno-6-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">            </span><span class="nt">attestation_conveyance</span><span class="p">:</span><span class="w"> </span><span class="kt">!php/const</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Webauthn\PublicKeyCredentialCreationOptions::ATTESTATION_CONVEYANCE_PREFERENCE_DIRECT</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><a href="#__codelineno-6-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">use</span> <span class="nx">Webauthn\PublicKeyCredentialCreationOptions</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a><a href="#__codelineno-6-2"><span class="linenos" data-linenos="2 "></span></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><a href="#__codelineno-6-3"><span class="linenos" data-linenos="3 "></span></a><span class="nv">$builder</span> <span class="o">=</span> <span class="nv">$builder</span><span class="o">-&gt;</span><span class="na">withAttestation</span><span class="p">(</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a><a href="#__codelineno-6-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="nx">PublicKeyCredentialCreationOptions</span><span class="o">::</span><span class="na">ATTESTATION_CONVEYANCE_PREFERENCE_DIRECT</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a><a href="#__codelineno-6-5"><span class="linenos" data-linenos="5 "></span></a><span class="p">);</span>
 </span></code></pre></div>
+<p>The other formats than <code>none</code> need the <code>metadata</code> section. See <a href="../advanced-behaviors/attestation-and-metadata-statement/">Attestation and metadata statement</a>.</p>
 <h4 id="hints">Hints<a class="headerlink" href="#hints" title="Link to this section">&para;</a></h4>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>New in v5.3.0:</strong> Support for WebAuthn hints to guide user authentication choices.</p>
-</div>
 <p>Hints provide guidance to the user agent about how the user might authenticate. This can help improve the user experience by suggesting the most appropriate authentication method.</p>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><a href="#__codelineno-7-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a><a href="#__codelineno-7-2"><span class="linenos" data-linenos=" 2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a><a href="#__codelineno-7-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4"></a><a href="#__codelineno-7-4"><span class="linenos" data-linenos=" 4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5"></a><a href="#__codelineno-7-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'ACME</span><span class="nv"> </span><span class="s">WebAuthn</span><span class="nv"> </span><span class="s">Server'</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6"></a><a href="#__codelineno-7-6"><span class="linenos" data-linenos=" 6 "></span></a><span class="w">            </span><span class="nt">hints</span><span class="p">:</span>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7"></a><a href="#__codelineno-7-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'security-key'</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8"></a><a href="#__codelineno-7-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'client-device'</span>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9"></a><a href="#__codelineno-7-9"><span class="linenos" data-linenos=" 9 "></span></a><span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'hybrid'</span>
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10"></a><a href="#__codelineno-7-10"><span class="linenos" data-linenos="10 "></span></a><span class="w">    </span><span class="nt">request_profiles</span><span class="p">:</span>
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11"></a><a href="#__codelineno-7-11"><span class="linenos" data-linenos="11 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span>
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12"></a><a href="#__codelineno-7-12"><span class="linenos" data-linenos="12 "></span></a><span class="w">            </span><span class="nt">rp_id</span><span class="p">:</span><span class="w"> </span><span class="s">'example.com'</span>
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13"></a><a href="#__codelineno-7-13"><span class="linenos" data-linenos="13 "></span></a><span class="w">            </span><span class="nt">hints</span><span class="p">:</span>
-</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14"></a><a href="#__codelineno-7-14"><span class="linenos" data-linenos="14 "></span></a><span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'security-key'</span>
-</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15"></a><a href="#__codelineno-7-15"><span class="linenos" data-linenos="15 "></span></a><span class="w">                </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'client-device'</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><a href="#__codelineno-7-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">use</span> <span class="nx">Webauthn\PublicKeyCredentialOptions</span><span class="p">;</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a><a href="#__codelineno-7-2"><span class="linenos" data-linenos="2 "></span></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a><a href="#__codelineno-7-3"><span class="linenos" data-linenos="3 "></span></a><span class="nv">$builder</span> <span class="o">=</span> <span class="nv">$builder</span><span class="o">-&gt;</span><span class="na">withHints</span><span class="p">([</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4"></a><a href="#__codelineno-7-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="nx">PublicKeyCredentialOptions</span><span class="o">::</span><span class="na">HINT_SECURITY_KEY</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5"></a><a href="#__codelineno-7-5"><span class="linenos" data-linenos="5 "></span></a>    <span class="nx">PublicKeyCredentialOptions</span><span class="o">::</span><span class="na">HINT_CLIENT_DEVICE</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6"></a><a href="#__codelineno-7-6"><span class="linenos" data-linenos="6 "></span></a>    <span class="nx">PublicKeyCredentialOptions</span><span class="o">::</span><span class="na">HINT_HYBRID</span><span class="p">,</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7"></a><a href="#__codelineno-7-7"><span class="linenos" data-linenos="7 "></span></a><span class="p">]);</span>
 </span></code></pre></div>
-<p>Available hint values:
-- <code>security-key</code>: External security key (like YubiKey)
-- <code>client-device</code>: Platform authenticator (like Touch ID, Windows Hello)
-- <code>hybrid</code>: Hybrid transport (like phone as authenticator)</p>
+<p>Available hint values:</p>
+<ul>
+<li><code>security-key</code>: External security key (like YubiKey)</li>
+<li><code>client-device</code>: Platform authenticator (like Touch ID, Windows Hello)</li>
+<li><code>hybrid</code>: Hybrid transport (like phone as authenticator)</li>
+</ul>
 <h4 id="hide-existing-credentials">Hide existing credentials<a class="headerlink" href="#hide-existing-credentials" title="Link to this section">&para;</a></h4>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>New in v5.3.0:</strong> Exposed in bundle configuration.</p>
-</div>
-<p>When set to <code>true</code>, the server will automatically add the user's existing credentials to the <code>excludeCredentials</code> list in the creation options. This prevents the user from re-registering the same authenticator.</p>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a><a href="#__codelineno-8-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a><a href="#__codelineno-8-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3"></a><a href="#__codelineno-8-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4"></a><a href="#__codelineno-8-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5"></a><a href="#__codelineno-8-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'ACME</span><span class="nv"> </span><span class="s">WebAuthn</span><span class="nv"> </span><span class="s">Server'</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6"></a><a href="#__codelineno-8-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">            </span><span class="nt">hide_existing_credentials</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<p>By default, the credentials the user already has are listed in the <code>excludeCredentials</code> member of the options, which prevents the user from registering the same authenticator twice. Call <code>withHideExistingCredentials()</code> to leave the list empty:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nv">$builder</span> <span class="o">=</span> <span class="nv">$builder</span><span class="o">-&gt;</span><span class="na">withHideExistingCredentials</span><span class="p">();</span>
 </span></code></pre></div>
-<h4 id="conditional-create">Conditional create<a class="headerlink" href="#conditional-create" title="Link to this section">&para;</a></h4>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>New in v5.3.0</strong></p>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p>Hide them when the endpoint is reachable by anonymous users: the list would reveal that the username exists and has credentials.</p>
 </div>
-<p>Enable Conditional Create (auto-register) for a profile. When <code>true</code>, user presence can be <code>false</code> during registration, allowing silent credential creation after the user has authenticated via another method (e.g., password).</p>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a><a href="#__codelineno-9-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2"></a><a href="#__codelineno-9-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3"></a><a href="#__codelineno-9-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">passkey_upgrade</span><span class="p">:</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4"></a><a href="#__codelineno-9-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5"></a><a href="#__codelineno-9-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">                </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="s">'example.com'</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6"></a><a href="#__codelineno-9-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">            </span><span class="nt">conditional_create</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7"></a><a href="#__codelineno-9-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">            </span><span class="nt">authenticator_selection_criteria</span><span class="p">:</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8"></a><a href="#__codelineno-9-8"><span class="linenos" data-linenos="8 "></span></a><span class="w">                </span><span class="nt">require_resident_key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<h4 id="conditional-create">Conditional create<a class="headerlink" href="#conditional-create" title="Link to this section">&para;</a></h4>
+<p>With the <code>conditional</code> mediation, user presence can be <code>false</code> during registration, allowing silent credential creation after the user has authenticated via another method (e.g., password).</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1"></a><a href="#__codelineno-9-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">use</span> <span class="nx">Webauthn\PublicKeyCredentialCreationOptions</span><span class="p">;</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2"></a><a href="#__codelineno-9-2"><span class="linenos" data-linenos="2 "></span></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3"></a><a href="#__codelineno-9-3"><span class="linenos" data-linenos="3 "></span></a><span class="nv">$builder</span> <span class="o">=</span> <span class="nv">$builder</span><span class="o">-&gt;</span><span class="na">withMediation</span><span class="p">(</span><span class="nx">PublicKeyCredentialCreationOptions</span><span class="o">::</span><span class="na">MEDIATION_CONDITIONAL</span><span class="p">);</span>
 </span></code></pre></div>
 <p>See <a href="../../pure-php/advanced-behaviours/conditional-create/">Conditional Create</a> for detailed usage.</p>
 <h4 id="client-override-policy">Client override policy<a class="headerlink" href="#client-override-policy" title="Link to this section">&para;</a></h4>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>New in v5.3.0</strong></p>
-</div>
-<p>Control which WebAuthn options can be overridden by client request parameters. The <code>client_override_policy</code> node sits at the root of the configuration and applies to every profile. See <a href="../advanced-behaviors/client-override-policy/">Client Override Policy</a> for detailed configuration.</p>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a><a href="#__codelineno-10-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a><a href="#__codelineno-10-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">client_override_policy</span><span class="p">:</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3"></a><a href="#__codelineno-10-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">user_verification</span><span class="p">:</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4"></a><a href="#__codelineno-10-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5"></a><a href="#__codelineno-10-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">            </span><span class="nt">allowed_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'required'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'preferred'</span><span class="p p-Indicator">]</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6"></a><a href="#__codelineno-10-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">        </span><span class="nt">authenticator_attachment</span><span class="p">:</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7"></a><a href="#__codelineno-10-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">            </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">  </span><span class="c1"># Prevent client override</span>
-</span></code></pre></div>
+<p>By default, nothing in the request of the client changes the options. Attach a policy with <code>withClientOverrides()</code> to let the client choose some of them. See <a href="../advanced-behaviors/client-override-policy/">Client Override Policy</a>.</p>
 <h4 id="extensions">Extensions<a class="headerlink" href="#extensions" title="Link to this section">&para;</a></h4>
-<p>You can set as many extensions as you want in the profile. Please also <a href="../../webauthn-in-a-nutshell/extensions/">refer to this page</a> for more information.</p>
+<p>You can set as many extensions as you want. Please also <a href="../../webauthn-in-a-nutshell/extensions/">refer to this page</a> for more information.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p>The example below is totally fictive. Some extensions are <a href="https://www.w3.org/TR/webauthn/#sctn-defined-extensions">defined in the specification</a> but the support depends on the authenticators, on the browsers and on the relying parties (your applications).</p>
+<p>Some extensions are <a href="https://www.w3.org/TR/webauthn/#sctn-defined-extensions">defined in the specification</a> but the support depends on the authenticators, on the browsers and on the relying parties (your applications).</p>
 </div>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a><a href="#__codelineno-11-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2"></a><a href="#__codelineno-11-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">creation_profiles</span><span class="p">:</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3"></a><a href="#__codelineno-11-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4"></a><a href="#__codelineno-11-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">rp</span><span class="p">:</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5"></a><a href="#__codelineno-11-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">                </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="s">'ACME</span><span class="nv"> </span><span class="s">WebAuthn</span><span class="nv"> </span><span class="s">Server'</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6"></a><a href="#__codelineno-11-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">            </span><span class="nt">extensions</span><span class="p">:</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7"></a><a href="#__codelineno-11-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">                </span><span class="nt">loc</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8"></a><a href="#__codelineno-11-8"><span class="linenos" data-linenos="8 "></span></a><span class="w">                </span><span class="nt">txAuthSimple</span><span class="p">:</span><span class="w"> </span><span class="s">'Please</span><span class="nv"> </span><span class="s">add</span><span class="nv"> </span><span class="s">your</span><span class="nv"> </span><span class="s">new</span><span class="nv"> </span><span class="s">authenticator'</span>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1"></a><a href="#__codelineno-10-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">use</span> <span class="nx">Webauthn\AuthenticationExtensions\AuthenticationExtension</span><span class="p">;</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2"></a><a href="#__codelineno-10-2"><span class="linenos" data-linenos="2 "></span></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3"></a><a href="#__codelineno-10-3"><span class="linenos" data-linenos="3 "></span></a><span class="nv">$builder</span> <span class="o">=</span> <span class="nv">$builder</span><span class="o">-&gt;</span><span class="na">withExtensions</span><span class="p">([</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4"></a><a href="#__codelineno-10-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="nx">AuthenticationExtension</span><span class="o">::</span><span class="na">create</span><span class="p">(</span><span class="s1">'credProps'</span><span class="p">,</span> <span class="k">true</span><span class="p">),</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5"></a><a href="#__codelineno-10-5"><span class="linenos" data-linenos="5 "></span></a><span class="p">]);</span>
 </span></code></pre></div>
-<h3 id="request-profiles">Request profiles<a class="headerlink" href="#request-profiles" title="Link to this section">&para;</a></h3>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Deprecated in v5.4.0:</strong> use the <a href="../options-helpers/">options helpers</a> instead. The section is removed in 6.0.0.</p>
-</div>
-<div class="admonition success">
-<p class="admonition-title">Success</p>
-<p>If you don't create the <code>request_profiles</code> section, a <code>default</code> profile is set.</p>
-</div>
-<p>The parameters for the request profiles (i.e. the authentication) are very similar to the creation profiles. The only difference is that you don't need all the detail of the Relying Party, but only its ID (i.e. its domain).</p>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1"></a><a href="#__codelineno-12-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2"></a><a href="#__codelineno-12-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">request_profiles</span><span class="p">:</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3"></a><a href="#__codelineno-12-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4"></a><a href="#__codelineno-12-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="nt">rp_id</span><span class="p">:</span><span class="w"> </span><span class="s">'example.com'</span>
+<h3 id="settings-of-an-authentication">Settings of an authentication<a class="headerlink" href="#settings-of-an-authentication" title="Link to this section">&para;</a></h3>
+<p>The builder returned by <code>forRequest()</code> shares <code>withChallengeLength()</code>, <code>withTimeout()</code>, <code>withAttestation()</code>, <code>withHints()</code>, <code>withClientOverrides()</code> and <code>withExtensions()</code> with the one above. The user verification has its own setter:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1"></a><a href="#__codelineno-11-1"><span class="linenos" data-linenos="1 "></span></a><span class="k">use</span> <span class="nx">Webauthn\PublicKeyCredentialRequestOptions</span><span class="p">;</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2"></a><a href="#__codelineno-11-2"><span class="linenos" data-linenos="2 "></span></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3"></a><a href="#__codelineno-11-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4"></a><a href="#__codelineno-11-4"><span class="linenos" data-linenos="4 "></span></a>    <span class="o">-&gt;</span><span class="na">forRequest</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">)</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5"></a><a href="#__codelineno-11-5"><span class="linenos" data-linenos="5 "></span></a>    <span class="o">-&gt;</span><span class="na">withUserVerification</span><span class="p">(</span><span class="nx">PublicKeyCredentialRequestOptions</span><span class="o">::</span><span class="na">USER_VERIFICATION_REQUIREMENT_REQUIRED</span><span class="p">)</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6"></a><a href="#__codelineno-11-6"><span class="linenos" data-linenos="6 "></span></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
 </span></code></pre></div>
-<p>Please note that all parameters are optional. The following configuration is perfectly valid. However, and as mentioned above, the parameter <code>id</code> is highly recommended.</p>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1"></a><a href="#__codelineno-13-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2"></a><a href="#__codelineno-13-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">request_profiles</span><span class="p">:</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3"></a><a href="#__codelineno-13-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">acme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~</span>
-</span></code></pre></div>
+<p>See <a href="../options-helpers/#configuring-the-ceremony">Options Helpers</a> for the complete list.</p>
 <h3 id="passkey-endpoints">Passkey endpoints<a class="headerlink" href="#passkey-endpoints" title="Link to this section">&para;</a></h3>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>New in v5.3.0</strong></p>
-</div>
 <p>Enable the <code>.well-known/passkey-endpoints</code> discovery endpoint. See <a href="../advanced-behaviors/passkey-endpoints/">Passkey Endpoints</a> for detailed configuration.</p>
-<div class="language-yaml highlight"><span class="filename">app/config/webauthn.yaml</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1"></a><a href="#__codelineno-14-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2"></a><a href="#__codelineno-14-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">passkey_endpoints</span><span class="p">:</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3"></a><a href="#__codelineno-14-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4"></a><a href="#__codelineno-14-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">        </span><span class="nt">enroll</span><span class="p">:</span><span class="w"> </span><span class="s">'https://example.com/passkeys/register'</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5"></a><a href="#__codelineno-14-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">        </span><span class="nt">manage</span><span class="p">:</span><span class="w"> </span><span class="s">'https://example.com/passkeys/manage'</span>
+<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1"></a><a href="#__codelineno-12-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2"></a><a href="#__codelineno-12-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">passkey_endpoints</span><span class="p">:</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3"></a><a href="#__codelineno-12-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4"></a><a href="#__codelineno-12-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">        </span><span class="nt">enroll</span><span class="p">:</span><span class="w"> </span><span class="s">'https://example.com/passkeys/register'</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5"></a><a href="#__codelineno-12-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">        </span><span class="nt">manage</span><span class="p">:</span><span class="w"> </span><span class="s">'https://example.com/passkeys/manage'</span>
 </span></code></pre></div>
 
 
@@ -3278,7 +3131,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 19, 2026 08:10:48 UTC">November 19, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

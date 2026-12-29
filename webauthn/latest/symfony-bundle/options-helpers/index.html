@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/options-helpers/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/options-helpers/">
       
       
         <link rel="prev" href="../firewall/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="Options helpers (custom controllers) · WebAuthn Framework">
   <meta property="og:description" content="WebAuthn and passkeys for PHP and Symfony. Registration and authentication ceremonies, the Symfony bundle and the Symfony UX components, after WebAuthn Level 3.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/options-helpers/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/options-helpers/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2118,10 +2118,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#migration-from-creation_profiles-request_profiles" class="md-nav__link">
+  <a href="#migration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Migration from creation_profiles / request_profiles
+        Migration
       
     </span>
   </a>
@@ -3263,10 +3263,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#migration-from-creation_profiles-request_profiles" class="md-nav__link">
+  <a href="#migration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Migration from creation_profiles / request_profiles
+        Migration
       
     </span>
   </a>
@@ -3301,7 +3301,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/symfony-bundle/options-helpers.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/symfony-bundle/options-helpers.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3310,11 +3310,7 @@
 
 
 <h1 id="options-helpers-custom-controllers">Options helpers (custom controllers)<a class="headerlink" href="#options-helpers-custom-controllers" title="Link to this section">&para;</a></h1>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>New in v5.4.0</strong></p>
-</div>
-<p>The bundle ships an autowired helper that lets you write your own attestation/assertion <em>options</em> controllers without touching a single line of bundle configuration. This is the recommended path going forward: the controllers shipped with the bundle (<code>AttestationRequestController</code> / <code>AssertionRequestController</code>, driven by <code>creation_profiles</code> / <code>request_profiles</code>) are deprecated since 5.4.0 and removed in 6.0.0. They keep working in 5.4, but the helper is more flexible and clearer.</p>
+<p>The bundle ships an autowired helper to write your own attestation/assertion <em>options</em> controllers without touching a single line of bundle configuration. The bundle has no controller of its own for the ceremonies: your application owns the routes, and the helper builds, stores and serializes the options.</p>
 <h2 id="the-entry-point">The entry point<a class="headerlink" href="#the-entry-point" title="Link to this section">&para;</a></h2>
 <p><code>Webauthn\Bundle\Service\WebauthnOptionsResponse</code> is autowired and public. It exposes two factory methods, one per ceremony, returning a fluent builder:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span><span class="o">-&gt;</span><span class="na">forCreation</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$rpId</span><span class="p">,</span> <span class="nx">PublicKeyCredentialUserEntity</span><span class="o">|</span><span class="nx">UserEntityGuesser</span> <span class="nv">$user</span><span class="p">)</span><span class="o">:</span> <span class="nx">WebauthnCreationOptionsBuilder</span>
@@ -3365,7 +3361,7 @@
 </span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27"></a><a href="#__codelineno-1-27"><span class="linenos" data-linenos="27 "></span></a>    <span class="p">}</span>
 </span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28"></a><a href="#__codelineno-1-28"><span class="linenos" data-linenos="28 "></span></a><span class="p">}</span>
 </span></code></pre></div>
-<p><code>NewUserEntityGuesser</code> is a class <strong>you write</strong> that implements <code>Webauthn\Bundle\Security\Guesser\UserEntityGuesser</code>. It reads the username from the body, generates a user handle, and returns a <code>PublicKeyCredentialUserEntity</code>. The bundle does not ship a generic implementation: that logic is application-specific.</p>
+<p><code>NewUserEntityGuesser</code> is a class <strong>you write</strong> that implements <code>Webauthn\Bundle\Security\Guesser\UserEntityGuesser</code>. It reads the username from the body, generates a user handle, and returns a <code>PublicKeyCredentialUserEntity</code>. The bundle ships two guessers you can use instead: <code>RequestBodyUserEntityGuesser</code> for a new user, when your user entity repository implements <code>CanGenerateUserEntity</code>, and <code>CurrentUserEntityGuesser</code> for the signed-in user (see <a href="../advanced-behaviors/register-authenticators/">Register authenticators</a>).</p>
 <h3 id="authentication-userless-passkeys">Authentication, userless (passkeys)<a class="headerlink" href="#authentication-userless-passkeys" title="Link to this section">&para;</a></h3>
 <div class="language-php highlight"><span class="filename">src/Controller/Webauthn/LoginOptionsController.php</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="p">#[</span><span class="nd">Route</span><span class="p">(</span><span class="s1">'/webauthn/login/options'</span><span class="p">,</span> <span class="nx">methods</span><span class="o">:</span> <span class="p">[</span><span class="s1">'POST'</span><span class="p">])]</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a><span class="k">public</span> <span class="k">function</span> <span class="fm">__invoke</span><span class="p">(</span><span class="nx">Request</span> <span class="nv">$request</span><span class="p">)</span><span class="o">:</span> <span class="nd">JsonResponse</span>
@@ -3461,10 +3457,6 @@
 <tr>
 <td><code>withAuthenticatorSelectionCriteria(AuthenticatorSelectionCriteria)</code></td>
 <td>none</td>
-</tr>
-<tr>
-<td><code>withRpName(string)</code></td>
-<td>the RP ID passed to <code>forCreation()</code></td>
 </tr>
 <tr>
 <td><code>withPubKeyCredParams(array)</code></td>
@@ -3566,7 +3558,7 @@
 <li>Pass <code>null</code> (the default) for fields the client must NOT be able to override</li>
 </ul>
 <h3 id="nested-array-form">Nested-array form<a class="headerlink" href="#nested-array-form" title="Link to this section">&para;</a></h3>
-<p>The legacy <code>array&lt;string, array{enabled, allowed_values?}&gt;</code> shape stays supported as a first-class API; it can be useful when the policy is loaded from a config file or a database row:</p>
+<p>The <code>array&lt;string, array{enabled, allowed_values?}&gt;</code> shape can be useful when the policy is loaded from a config file or a database row:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a><a href="#__codelineno-8-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a><a href="#__codelineno-8-2"><span class="linenos" data-linenos=" 2 "></span></a>    <span class="o">-&gt;</span><span class="na">forRequest</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">)</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3"></a><a href="#__codelineno-8-3"><span class="linenos" data-linenos=" 3 "></span></a>    <span class="o">-&gt;</span><span class="na">withUser</span><span class="p">(</span><span class="nv">$user</span><span class="p">)</span>
@@ -3579,11 +3571,11 @@
 </span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10"></a><a href="#__codelineno-8-10"><span class="linenos" data-linenos="10 "></span></a>    <span class="p">]))</span>
 </span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11"></a><a href="#__codelineno-8-11"><span class="linenos" data-linenos="11 "></span></a>    <span class="o">-&gt;</span><span class="na">build</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
 </span></code></pre></div>
-<p>The constructor also accepts a mix of typed <code>ClientOverrideRule</code> entries and legacy <code>{enabled, allowed_values?}</code> arrays in the same call.</p>
+<p>The constructor also accepts a mix of typed <code>ClientOverrideRule</code> entries and <code>{enabled, allowed_values?}</code> arrays in the same call.</p>
 <h3 id="behaviour">Behaviour<a class="headerlink" href="#behaviour" title="Link to this section">&para;</a></h3>
 <p>If the client posts <code>{"userVerification": "required"}</code>, the merged options carry <code>required</code>. If it posts <code>"discouraged"</code>, the policy rejects it (not in the allow-list) and the value set on the builder wins. Anything outside the policy keys is ignored regardless of what the body contains.</p>
 <ul>
-<li>A policy built in PHP has no defaults: a field without a rule cannot be overridden. In the nested-array form, <code>['enabled' =&gt; true]</code> without <code>allowed_values</code> accepts any value.</li>
+<li>A policy has no defaults: a field without a rule cannot be overridden. In the nested-array form, <code>['enabled' =&gt; true]</code> without <code>allowed_values</code> accepts any value.</li>
 <li>The request builder honours <code>user_verification</code> and <code>extensions</code> only. <code>authenticator_attachment</code>, <code>resident_key</code>, <code>attestation_conveyance</code> and <code>mediation</code> apply to the creation builder.</li>
 <li>The creation builder resolves the members of <code>authenticatorSelection</code> one by one. <code>user_verification</code>, <code>authenticator_attachment</code> and <code>resident_key</code> each keep the value set with <code>withAuthenticatorSelectionCriteria()</code>, or the WebAuthn default when no criteria were set (no attachment, <code>preferred</code>, no resident key preference), unless the client sent a value that the policy allows for that very member. Overriding the attachment or the resident key therefore never resets the user verification requirement. When the client changes no member, the criteria set on the builder are kept as they are, and a builder without criteria still issues options without <code>authenticatorSelection</code>.</li>
 <li>The extensions sent by the client are <strong>added</strong> to those set with <code>withExtensions()</code>: an extension set on the builder keeps its value, and the client can neither remove nor replace it. <code>allowed_values</code> does not apply to <code>extensions</code>: the rule only says whether the client can add extensions.</li>
@@ -3591,7 +3583,7 @@
 <p>See <a href="../advanced-behaviors/client-override-policy/">Client Override Policy</a> for the full list of overridable fields.</p>
 <h2 id="storage">Storage<a class="headerlink" href="#storage" title="Link to this section">&para;</a></h2>
 <p>The helper persists the produced options in the bundle's <code>OptionsStorage</code> automatically before returning the response. Forgetting to store options is a frequent source of <em>"challenge mismatch"</em> errors when the response controller validates the assertion later: the helper removes that risk.</p>
-<p>The stored options carry a scope, <code>helpers</code> by default, and only a <a href="../verification-helpers/#scopes">verifier</a> bound to the same scope redeems them. When two pairs of endpoints have different requirements, for instance a login and a step-up that requires user verification, give each pair a scope of its own with <code>withScope()</code>, on the options builder and on the verifier alike.</p>
+<p>The stored options carry a scope, <code>helpers</code> by default, and only a <a href="../verification-helpers/#scopes">verifier</a> bound to the same scope redeems them. When two pairs of endpoints have different requirements, for instance a login and a step-up that requires user verification, give each pair a scope of its own with <code>withScope()</code>, on the options builder and on the verifier alike. When the response is read by an authenticator of the firewall, give the same scope to its <a href="../firewall/#scope-of-the-options"><code>WebauthnBadge</code></a>.</p>
 <p>If you want to bypass the helper's storage and call <code>OptionsStorage</code> yourself (e.g. to attach extra metadata), you can build the options classes directly using the lib API and skip the helper entirely.</p>
 <h2 id="why-a-single-entry-point">Why a single entry point?<a class="headerlink" href="#why-a-single-entry-point" title="Link to this section">&para;</a></h2>
 <p><code>WebauthnOptionsResponse</code> is the only service you inject in your controller. The two builders it returns are typed (<code>WebauthnCreationOptionsBuilder</code> and <code>WebauthnRequestOptionsBuilder</code>), so the IDE autocomplete only proposes the setters that make sense for the ceremony at hand.</p>
@@ -3600,13 +3592,13 @@
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span><span class="o">-&gt;</span><span class="na">forRequest</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">withUiMode</span><span class="p">(</span><span class="o">...</span><span class="p">);</span>        <span class="c1">// ✅ request has uiMode</span>
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">options</span><span class="o">-&gt;</span><span class="na">forCreation</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">withUiMode</span><span class="p">(</span><span class="o">...</span><span class="p">);</span>       <span class="c1">// ❌ does not exist on creation</span>
 </span></code></pre></div>
-<h2 id="migration-from-creation_profiles-request_profiles">Migration from <code>creation_profiles</code> / <code>request_profiles</code><a class="headerlink" href="#migration-from-creation_profiles-request_profiles" title="Link to this section">&para;</a></h2>
-<p>The profile-driven controllers are deprecated since 5.4.0 and removed in 6.0.0. The migration path is straightforward: write a controller of your own that calls the helper, then drop the matching <code>webauthn.controllers.creation.&lt;name&gt;</code> / <code>webauthn.controllers.request.&lt;name&gt;</code> config block. The route name(s) you previously had can be re-bound to your controller via the <code>#[Route]</code> attribute.</p>
+<h2 id="migration">Migration<a class="headerlink" href="#migration" title="Link to this section">&para;</a></h2>
+<p>If your application still uses the <code>creation_profiles</code>, <code>request_profiles</code> and <code>controllers</code> sections of the version 5.4, see <a href="../../migration/from-v5.4-to-v6.0/">the migration guide</a>.</p>
 <h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Link to this section">&para;</a></h2>
 <ul>
 <li><a href="../advanced-behaviors/client-override-policy/">Client Override Policy</a>: what the client can request when a policy is set</li>
 <li><a href="../../pure-php/advanced-behaviours/conditional-create/">Conditional Create</a>: the <code>withMediation('conditional')</code> flow</li>
-<li><a href="../../pure-php/advanced-behaviours/signal-api/">Signal API</a>: same <em>helpers &gt; config</em> pattern, applied to the post-ceremony signals</li>
+<li><a href="../../pure-php/advanced-behaviours/signal-api/">Signal API</a>: the helpers that build the post-ceremony signals</li>
 </ul>
 
 
@@ -3628,7 +3620,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 19, 2026 18:21:45 UTC">November 19, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

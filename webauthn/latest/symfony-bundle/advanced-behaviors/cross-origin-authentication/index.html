@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/advanced-behaviors/cross-origin-authentication/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/advanced-behaviors/cross-origin-authentication/">
       
       
         <link rel="prev" href="../authenticator-counter/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="Cross origin authentication · WebAuthn Framework">
   <meta property="og:description" content="WebAuthn and passkeys for PHP and Symfony. Registration and authentication ceremonies, the Symfony bundle and the Symfony UX components, after WebAuthn Level 3.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/advanced-behaviors/cross-origin-authentication/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/advanced-behaviors/cross-origin-authentication/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2331,13 +2331,41 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#configuration" class="md-nav__link">
+  <a href="#default-behavior" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Configuration
+        Default behavior
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#allowed-origins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Allowed origins
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Allowed origins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#origins-of-the-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Origins of the firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2354,10 +2382,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#choosing-what-to-put-in-the-allow-list" class="md-nav__link">
+  <a href="#choosing-the-allowed-origins" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Choosing what to put in the allow list
+        Choosing the allowed origins
       
     </span>
   </a>
@@ -2882,13 +2910,41 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#configuration" class="md-nav__link">
+  <a href="#default-behavior" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Configuration
+        Default behavior
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#allowed-origins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Allowed origins
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Allowed origins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#origins-of-the-firewall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Origins of the firewall
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2905,10 +2961,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#choosing-what-to-put-in-the-allow-list" class="md-nav__link">
+  <a href="#choosing-the-allowed-origins" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Choosing what to put in the allow list
+        Choosing the allowed origins
       
     </span>
   </a>
@@ -2959,7 +3015,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/symfony-bundle/advanced-behaviors/cross-origin-authentication.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/symfony-bundle/advanced-behaviors/cross-origin-authentication.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -2969,81 +3025,98 @@
 
 <h1 id="cross-origin-authentication">Cross origin authentication<a class="headerlink" href="#cross-origin-authentication" title="Link to this section">&para;</a></h1>
 <p>Please <a href="../../../pure-php/advanced-behaviours/cross-origin-authentication/">refer to this page</a> to know more about the Cross Origin Authentication.</p>
-<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Link to this section">&para;</a></h2>
-<p>The configuration of the allowed domains can be done as follows.</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">allowed_origins</span><span class="p">:</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://acme.com'</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://acme.fr'</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'android:apk-key-hash://your-app-hash'</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'ios:bundle-id://your.bundle.id'</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">    </span><span class="nt">allow_subdomains</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span></code></pre></div>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>Changed in v5.3.3:</strong> entries that are not URLs, such as <code>android:apk-key-hash:&lt;base64&gt;</code>, are compared verbatim with the origin sent by the client. Entries made of a host only are normalized to <code>https://</code>.</p>
-</div>
+<h2 id="default-behavior">Default behavior<a class="headerlink" href="#default-behavior" title="Link to this section">&para;</a></h2>
+<p>Without any setting, a ceremony only accepts an HTTPS origin on the host of the request, and this host must be the Relying Party ID or one of its subdomains. The port is not compared. An application whose pages and endpoints share the same host, covered by its Relying Party ID, has no origin to list.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong>Deprecated in v5.4.0:</strong> <code>allowed_origins</code> and <code>allow_subdomains</code> are removed in 6.0.0. Pass the list to <code>withAllowedOrigins()</code> and <code>withAllowSubdomains()</code> on the <a href="../../verification-helpers/">verification helpers</a> instead. The node also publishes the <a href="#related-origin-requests">Related Origin Requests</a> endpoint, which the helpers do not replace: keep it if your application relies on that endpoint. See <a href="../../../migration/from-v5.3-to-v5.4/#webauthnallowed_origins-webauthnallow_subdomains">From 5.3 to 5.4</a>.</p>
+<p>The host of the request comes from the client. When you give no allowed origins, configure <a href="https://symfony.com/doc/current/reference/configuration/framework.html#trusted-hosts"><code>framework.trusted_hosts</code></a> so that Symfony refuses the requests sent to another host than yours.</p>
 </div>
-<h2 id="ceremony-origin-pinning">Ceremony origin pinning<a class="headerlink" href="#ceremony-origin-pinning" title="Link to this section">&para;</a></h2>
+<h2 id="allowed-origins">Allowed origins<a class="headerlink" href="#allowed-origins" title="Link to this section">&para;</a></h2>
+<p>Set the origins on the <a href="../../verification-helpers/#configuring-the-ceremony">verification helper</a> of each result endpoint:</p>
+<div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><a href="#__codelineno-0-1"><span class="linenos" data-linenos="1 "></span></a><span class="nv">$result</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">verifier</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a>    <span class="o">-&gt;</span><span class="na">forAssertion</span><span class="p">(</span><span class="s1">'acme.com'</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos="3 "></span></a>    <span class="o">-&gt;</span><span class="na">withAllowedOrigins</span><span class="p">([</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos="4 "></span></a>        <span class="s1">'https://acme.com'</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos="5 "></span></a>        <span class="s1">'https://acme.fr'</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos="6 "></span></a>        <span class="s1">'android:apk-key-hash://your-app-hash'</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos="7 "></span></a>        <span class="s1">'ios:bundle-id://your.bundle.id'</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><a href="#__codelineno-0-8"><span class="linenos" data-linenos="8 "></span></a>    <span class="p">])</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><a href="#__codelineno-0-9"><span class="linenos" data-linenos="9 "></span></a>    <span class="o">-&gt;</span><span class="na">verify</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
+</span></code></pre></div>
+<p>The list replaces the default check, so it must contain the origin of the application itself. Add <code>-&gt;withAllowSubdomains()</code> to also accept the subdomains of the listed origins. It has no effect without <code>withAllowedOrigins()</code>.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
-<p><strong>New in v5.4.0</strong></p>
+<p>Entries that are not URLs, such as <code>android:apk-key-hash:&lt;base64&gt;</code>, are compared verbatim with the origin sent by the client. Entries made of a host only are normalized to <code>https://</code>.</p>
 </div>
-<p>The allow list is checked against the union of its entries: any origin it contains is accepted for any ceremony. Origins sharing a Relying Party ID rarely share a trust level though, and an assertion obtained on the lowest-trust one (an XSS on a marketing site, a customer-provisioned subdomain) is replayable against the highest-trust one.</p>
+<p>If several controllers share the same list, keep it in a parameter of your application:</p>
+<div class="language-yaml highlight"><span class="filename">config/services.yaml</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">parameters</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">app.webauthn.origins</span><span class="p">:</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3"></a><a href="#__codelineno-1-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://acme.com'</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4"></a><a href="#__codelineno-1-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://acme.fr'</span>
+</span></code></pre></div>
+<h3 id="origins-of-the-firewall">Origins of the firewall<a class="headerlink" href="#origins-of-the-firewall" title="Link to this section">&para;</a></h3>
+<p>The custom authenticator of the <a href="../../firewall/">firewall</a> does not use the verification helpers, and the bundle has no option for its origins. Set them on the <code>CeremonyStepManagerFactory</code> service, which builds the ceremonies of the whole application:</p>
+<div class="language-yaml highlight"><span class="filename">config/services.yaml</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">services</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">Webauthn\CeremonyStep\CeremonyStepManagerFactory</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">autowire</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a><a href="#__codelineno-2-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">        </span><span class="nt">autoconfigure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a><a href="#__codelineno-2-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">        </span><span class="nt">calls</span><span class="p">:</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a><a href="#__codelineno-2-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">setAllowedOrigins</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'%app.webauthn.origins%'</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+<p>This definition replaces the one of the bundle, which completes it with the rest of the configuration. The list then also applies to the verification helpers that do not call <code>withAllowedOrigins()</code>.</p>
+<h2 id="ceremony-origin-pinning">Ceremony origin pinning<a class="headerlink" href="#ceremony-origin-pinning" title="Link to this section">&para;</a></h2>
+<p>The list of allowed origins is checked as a whole: any origin it contains is accepted for any ceremony. Origins sharing a Relying Party ID rarely share a trust level though, and an assertion obtained on the lowest-trust one (an XSS on a marketing site, a customer-provisioned subdomain) is replayable against the highest-trust one.</p>
 <p>Ceremony origin pinning closes that window. The options request records the origin it was served on next to the challenge, and the response is then required to come from that very origin:</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2"></a><a href="#__codelineno-1-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">ceremony_origin_pinning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">ceremony_origin_pinning</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span></code></pre></div>
 <p>The option is the application-wide default of <code>WebauthnAttestationVerifier::withCeremonyOriginPinning()</code> and <code>WebauthnAssertionVerifier::withCeremonyOriginPinning()</code>, so a single endpoint can opt in or out. See the <a href="../../verification-helpers/#configuring-the-ceremony">Verification Helpers</a> page.</p>
-<p>The check is additive: the allow list still runs first, so pinning only narrows what is accepted.</p>
+<p>The check is additive: the allowed origins are still checked, so pinning only narrows what is accepted. It applies to the verification helpers only, not to the authenticator of the firewall.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Pinning fails closed, which is why it is opt-in and defaults to <code>false</code>. A ceremony stored without an origin is rejected, which covers the options generated by a previous version of the bundle and still held in the cache during a deployment. Keep it disabled for native application facets (<code>android:apk-key-hash:...</code>) and for any flow whose options request and ceremony do not share an origin.</p>
+<p>Pinning fails closed, which is why it is opt-in and defaults to <code>false</code>. A ceremony stored without an origin is rejected. Keep it disabled for native application facets (<code>android:apk-key-hash:...</code>) and for any flow whose options request and ceremony do not share an origin.</p>
 <p>An <code>OptionsStorage</code> of your own must keep the origin of each <code>Item</code> (<code>getCeremonyOrigin()</code>) and its scope (<code>getScope()</code>), and rebuild the item with <code>Item::create($options, $userEntity, $ceremonyOrigin)-&gt;withScope($scope)</code>. Otherwise every pinned ceremony is rejected, and the options lose the binding to the endpoint that issued them.</p>
 </div>
-<h3 id="choosing-what-to-put-in-the-allow-list">Choosing what to put in the allow list<a class="headerlink" href="#choosing-what-to-put-in-the-allow-list" title="Link to this section">&para;</a></h3>
+<h3 id="choosing-the-allowed-origins">Choosing the allowed origins<a class="headerlink" href="#choosing-the-allowed-origins" title="Link to this section">&para;</a></h3>
 <ul>
-<li>List only the origins that share the trust level of the endpoint, and prefer several narrow lists, per controller or per verifier through the helpers, over a single broad one.</li>
-<li>Keep <code>allow_subdomains</code> to <code>false</code> whenever a subdomain can be controlled by a third party (customer-provisioned hostnames, user content, staging hosts). An assertion obtained on such a subdomain would otherwise be accepted on the high-trust origin.</li>
+<li>List only the origins that share the trust level of the endpoint, and prefer several narrow lists, one per verifier, over a single broad one.</li>
+<li>Do not call <code>withAllowSubdomains()</code> when a subdomain can be controlled by a third party (customer-provisioned hostnames, user content, staging hosts). An assertion obtained on such a subdomain would otherwise be accepted on the high-trust origin.</li>
 </ul>
 <h2 id="top-origin-validation-cross-origin-iframes">Top origin validation (cross-origin iframes)<a class="headerlink" href="#top-origin-validation-cross-origin-iframes" title="Link to this section">&para;</a></h2>
 <p>When the ceremony runs in a cross-origin iframe, the client data contains the origin of the embedding page in a <code>topOrigin</code> field.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
-<p><strong>Changed in v5.3.4:</strong> such a response is rejected unless a top origin validator is configured. Applications that do not use iframes are not affected, as a same-origin ceremony carries no <code>topOrigin</code>.</p>
+<p>Such a response is rejected unless a top origin validator is configured. Applications that do not use iframes are not affected, as a same-origin ceremony carries no <code>topOrigin</code>.</p>
 </div>
 <p>Write a service implementing <code>Webauthn\CeremonyStep\TopOriginValidator</code>:</p>
-<div class="language-php highlight"><span class="filename">src/Security/MyTopOriginValidator.php</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="o">&lt;?</span><span class="nx">php</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos=" 2 "></span></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a><a href="#__codelineno-2-4"><span class="linenos" data-linenos=" 4 "></span></a>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a><a href="#__codelineno-2-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="k">namespace</span> <span class="nx">App\Security</span><span class="p">;</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a><a href="#__codelineno-2-6"><span class="linenos" data-linenos=" 6 "></span></a>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7"></a><a href="#__codelineno-2-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="k">use</span> <span class="nx">Webauthn\CeremonyStep\TopOriginValidator</span><span class="p">;</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8"></a><a href="#__codelineno-2-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="k">use</span> <span class="nx">Webauthn\Exception\AuthenticatorResponseVerificationException</span><span class="p">;</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9"></a><a href="#__codelineno-2-9"><span class="linenos" data-linenos=" 9 "></span></a>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10"></a><a href="#__codelineno-2-10"><span class="linenos" data-linenos="10 "></span></a><span class="k">final</span> <span class="k">readonly</span> <span class="k">class</span> <span class="nc">MyTopOriginValidator</span> <span class="k">implements</span> <span class="nx">TopOriginValidator</span>
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11"></a><a href="#__codelineno-2-11"><span class="linenos" data-linenos="11 "></span></a><span class="p">{</span>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12"></a><a href="#__codelineno-2-12"><span class="linenos" data-linenos="12 "></span></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">validate</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$topOrigin</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13"></a><a href="#__codelineno-2-13"><span class="linenos" data-linenos="13 "></span></a>    <span class="p">{</span>
-</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14"></a><a href="#__codelineno-2-14"><span class="linenos" data-linenos="14 "></span></a>        <span class="nv">$allowed</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15"></a><a href="#__codelineno-2-15"><span class="linenos" data-linenos="15 "></span></a>            <span class="s1">'https://app.example.com'</span><span class="p">,</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16"></a><a href="#__codelineno-2-16"><span class="linenos" data-linenos="16 "></span></a>            <span class="s1">'https://dashboard.example.com'</span><span class="p">,</span>
-</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17"></a><a href="#__codelineno-2-17"><span class="linenos" data-linenos="17 "></span></a>        <span class="p">];</span>
-</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18"></a><a href="#__codelineno-2-18"><span class="linenos" data-linenos="18 "></span></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nb">in_array</span><span class="p">(</span><span class="nv">$topOrigin</span><span class="p">,</span> <span class="nv">$allowed</span><span class="p">,</span> <span class="k">true</span><span class="p">))</span> <span class="p">{</span>
-</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19"></a><a href="#__codelineno-2-19"><span class="linenos" data-linenos="19 "></span></a>            <span class="k">throw</span> <span class="nx">AuthenticatorResponseVerificationException</span><span class="o">::</span><span class="na">create</span><span class="p">(</span>
-</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20"></a><a href="#__codelineno-2-20"><span class="linenos" data-linenos="20 "></span></a>                <span class="s1">'The top origin is not allowed.'</span>
-</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21"></a><a href="#__codelineno-2-21"><span class="linenos" data-linenos="21 "></span></a>            <span class="p">);</span>
-</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22"></a><a href="#__codelineno-2-22"><span class="linenos" data-linenos="22 "></span></a>        <span class="p">}</span>
-</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23"></a><a href="#__codelineno-2-23"><span class="linenos" data-linenos="23 "></span></a>    <span class="p">}</span>
-</span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24"></a><a href="#__codelineno-2-24"><span class="linenos" data-linenos="24 "></span></a><span class="p">}</span>
+<div class="language-php highlight"><span class="filename">src/Security/MyTopOriginValidator.php</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos=" 1 "></span></a><span class="o">&lt;?</span><span class="nx">php</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos=" 2 "></span></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos=" 3 "></span></a><span class="k">declare</span><span class="p">(</span><span class="nx">strict_types</span><span class="o">=</span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos=" 4 "></span></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos=" 5 "></span></a><span class="k">namespace</span> <span class="nx">App\Security</span><span class="p">;</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos=" 6 "></span></a>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a><a href="#__codelineno-4-7"><span class="linenos" data-linenos=" 7 "></span></a><span class="k">use</span> <span class="nx">Webauthn\CeremonyStep\TopOriginValidator</span><span class="p">;</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8"></a><a href="#__codelineno-4-8"><span class="linenos" data-linenos=" 8 "></span></a><span class="k">use</span> <span class="nx">Webauthn\Exception\AuthenticatorResponseVerificationException</span><span class="p">;</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9"></a><a href="#__codelineno-4-9"><span class="linenos" data-linenos=" 9 "></span></a>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10"></a><a href="#__codelineno-4-10"><span class="linenos" data-linenos="10 "></span></a><span class="k">final</span> <span class="k">readonly</span> <span class="k">class</span> <span class="nc">MyTopOriginValidator</span> <span class="k">implements</span> <span class="nx">TopOriginValidator</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11"></a><a href="#__codelineno-4-11"><span class="linenos" data-linenos="11 "></span></a><span class="p">{</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12"></a><a href="#__codelineno-4-12"><span class="linenos" data-linenos="12 "></span></a>    <span class="k">public</span> <span class="k">function</span> <span class="nf">validate</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$topOrigin</span><span class="p">)</span><span class="o">:</span> <span class="nx">void</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13"></a><a href="#__codelineno-4-13"><span class="linenos" data-linenos="13 "></span></a>    <span class="p">{</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14"></a><a href="#__codelineno-4-14"><span class="linenos" data-linenos="14 "></span></a>        <span class="nv">$allowed</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15"></a><a href="#__codelineno-4-15"><span class="linenos" data-linenos="15 "></span></a>            <span class="s1">'https://app.example.com'</span><span class="p">,</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16"></a><a href="#__codelineno-4-16"><span class="linenos" data-linenos="16 "></span></a>            <span class="s1">'https://dashboard.example.com'</span><span class="p">,</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17"></a><a href="#__codelineno-4-17"><span class="linenos" data-linenos="17 "></span></a>        <span class="p">];</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18"></a><a href="#__codelineno-4-18"><span class="linenos" data-linenos="18 "></span></a>        <span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="nb">in_array</span><span class="p">(</span><span class="nv">$topOrigin</span><span class="p">,</span> <span class="nv">$allowed</span><span class="p">,</span> <span class="k">true</span><span class="p">))</span> <span class="p">{</span>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19"></a><a href="#__codelineno-4-19"><span class="linenos" data-linenos="19 "></span></a>            <span class="k">throw</span> <span class="nx">AuthenticatorResponseVerificationException</span><span class="o">::</span><span class="na">create</span><span class="p">(</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20"></a><a href="#__codelineno-4-20"><span class="linenos" data-linenos="20 "></span></a>                <span class="s1">'The top origin is not allowed.'</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21"></a><a href="#__codelineno-4-21"><span class="linenos" data-linenos="21 "></span></a>            <span class="p">);</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22"></a><a href="#__codelineno-4-22"><span class="linenos" data-linenos="22 "></span></a>        <span class="p">}</span>
+</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23"></a><a href="#__codelineno-4-23"><span class="linenos" data-linenos="23 "></span></a>    <span class="p">}</span>
+</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24"></a><a href="#__codelineno-4-24"><span class="linenos" data-linenos="24 "></span></a><span class="p">}</span>
 </span></code></pre></div>
 <p>Then declare it with the <code>top_origin_validator</code> option:</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">top_origin_validator</span><span class="p">:</span><span class="w"> </span><span class="s">'App\Security\MyTopOriginValidator'</span>
+<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><a href="#__codelineno-5-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><a href="#__codelineno-5-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">top_origin_validator</span><span class="p">:</span><span class="w"> </span><span class="s">'App\Security\MyTopOriginValidator'</span>
 </span></code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
@@ -3052,20 +3125,23 @@
 <p>A verification helper can use another validator for one endpoint with <code>withTopOriginValidator($validator)</code>, or disable the validation there with <code>withTopOriginValidator(null)</code>. See <a href="../../verification-helpers/#configuring-the-ceremony">Verification Helpers</a>.</p>
 <p>See <a href="../../../pure-php/advanced-behaviours/cross-origin-authentication/#top-origin-validation-cross-origin-iframes">the pure PHP documentation</a> for the built-in <code>HostTopOriginValidator</code> and more details.</p>
 <h2 id="related-origin-requests">Related Origin Requests<a class="headerlink" href="#related-origin-requests" title="Link to this section">&para;</a></h2>
-<p>When the <code>allowed_origins</code> parameter is set, the path <code>/.well-known/webauthn</code> is enabled. It returns the list as a JSON object, <code>{"origins": [...]}</code>, which the clients read to let the origins of other registrable domains use your Relying Party ID.</p>
+<p>The clients read the path <code>/.well-known/webauthn</code> to let the origins of other registrable domains use your Relying Party ID. List these origins to serve it:</p>
+<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><a href="#__codelineno-6-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a><a href="#__codelineno-6-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">related_origins</span><span class="p">:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><a href="#__codelineno-6-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">origins</span><span class="p">:</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a><a href="#__codelineno-6-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://acme.com'</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a><a href="#__codelineno-6-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://acme.fr'</span>
+</span></code></pre></div>
+<p>The endpoint returns the list as a JSON object, <code>{"origins": [...]}</code>. It is not served when the list is empty. The list is only published: it does not change the origins your endpoints accept, so give them to <code>withAllowedOrigins()</code> as well.</p>
 <p>The clients only process the first five distinct eTLD+1 labels (registrable domains) of that list, and silently ignore the origins beyond.</p>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>New in v5.4.0</strong></p>
-</div>
 <p>The bundle checks the published list when the cache is warmed up, and logs a warning naming the origins the clients will ignore. Nothing is refused: the endpoint still publishes the whole list. The check needs a service that resolves the public suffix of a host. The library provides <code>Webauthn\Util\PdpPublicSuffixResolver</code>, which adapts <a href="https://github.com/jeremykendall/php-domain-parser"><code>jeremykendall/php-domain-parser</code></a> (a suggested dependency, install it yourself):</p>
-<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1"></a><a href="#__codelineno-4-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2"></a><a href="#__codelineno-4-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">allowed_origins</span><span class="p">:</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3"></a><a href="#__codelineno-4-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://acme.com'</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4"></a><a href="#__codelineno-4-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://acme.fr'</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5"></a><a href="#__codelineno-4-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">    </span><span class="nt">related_origins</span><span class="p">:</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6"></a><a href="#__codelineno-4-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">        </span><span class="nt">public_suffix_resolver</span><span class="p">:</span><span class="w"> </span><span class="s">'Webauthn\Util\PdpPublicSuffixResolver'</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7"></a><a href="#__codelineno-4-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">        </span><span class="nt">label_limit_check</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># default</span>
+<div class="language-yaml highlight"><span class="filename">config/packages/webauthn.yaml</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><a href="#__codelineno-7-1"><span class="linenos" data-linenos="1 "></span></a><span class="nt">webauthn</span><span class="p">:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a><a href="#__codelineno-7-2"><span class="linenos" data-linenos="2 "></span></a><span class="w">    </span><span class="nt">related_origins</span><span class="p">:</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a><a href="#__codelineno-7-3"><span class="linenos" data-linenos="3 "></span></a><span class="w">        </span><span class="nt">origins</span><span class="p">:</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4"></a><a href="#__codelineno-7-4"><span class="linenos" data-linenos="4 "></span></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://acme.com'</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5"></a><a href="#__codelineno-7-5"><span class="linenos" data-linenos="5 "></span></a><span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">'https://acme.fr'</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6"></a><a href="#__codelineno-7-6"><span class="linenos" data-linenos="6 "></span></a><span class="w">        </span><span class="nt">public_suffix_resolver</span><span class="p">:</span><span class="w"> </span><span class="s">'Webauthn\Util\PdpPublicSuffixResolver'</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7"></a><a href="#__codelineno-7-7"><span class="linenos" data-linenos="7 "></span></a><span class="w">        </span><span class="nt">label_limit_check</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w"> </span><span class="c1"># default</span>
 </span></code></pre></div>
 <p><code>PdpPublicSuffixResolver</code> takes a <code>Pdp\PublicSuffixList</code>: declare the service with the list your application loads, or implement <code>Webauthn\Util\PublicSuffixResolver</code> yourself. Without a resolver, no check runs. Set <code>label_limit_check</code> to <code>false</code> to disable it.</p>
 
@@ -3088,7 +3164,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 19, 2026 08:10:48 UTC">November 19, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

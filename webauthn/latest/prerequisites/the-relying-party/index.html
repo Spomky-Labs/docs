@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/prerequisites/the-relying-party/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/prerequisites/the-relying-party/">
       
       
         <link rel="prev" href="../../webauthn-in-a-nutshell/extensions/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="The relying party · WebAuthn Framework">
   <meta property="og:description" content="aka the application you are interacting with">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/prerequisites/the-relying-party/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/prerequisites/the-relying-party/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -883,17 +883,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#relying-party-name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Relying party name
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#relying-party-id" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -922,10 +911,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#relying-party-icon" class="md-nav__link">
+  <a href="#relying-party-name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Relying party icon
+        Relying party name
       
     </span>
   </a>
@@ -2869,17 +2858,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#relying-party-name" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Relying party name
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#relying-party-id" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2908,10 +2886,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#relying-party-icon" class="md-nav__link">
+  <a href="#relying-party-name" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Relying party icon
+        Relying party name
       
     </span>
   </a>
@@ -2935,7 +2913,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/prerequisites/the-relying-party.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/prerequisites/the-relying-party.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -2950,33 +2928,12 @@
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><a href="#__codelineno-0-2"><span class="linenos" data-linenos="2 "></span></a>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><a href="#__codelineno-0-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">use</span> <span class="nx">Webauthn\PublicKeyCredentialRpEntity</span><span class="p">;</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><a href="#__codelineno-0-4"><span class="linenos" data-linenos="4 "></span></a>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos="5 "></span></a><span class="nv">$rpEntity</span> <span class="o">=</span> <span class="nx">PublicKeyCredentialRpEntity</span><span class="o">::</span><span class="na">create</span><span class="p">(</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><a href="#__codelineno-0-6"><span class="linenos" data-linenos="6 "></span></a>    <span class="s1">''</span> <span class="c1">// The application name. See below: this parameter is deprecated</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><a href="#__codelineno-0-7"><span class="linenos" data-linenos="7 "></span></a><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><a href="#__codelineno-0-5"><span class="linenos" data-linenos="5 "></span></a><span class="nv">$rpEntity</span> <span class="o">=</span> <span class="nx">PublicKeyCredentialRpEntity</span><span class="o">::</span><span class="na">create</span><span class="p">(</span><span class="s1">'acme.com'</span><span class="p">);</span>
 </span></code></pre></div>
 <p>This <code>$rpEntity</code> object will be useful for the next steps.</p>
-<h2 id="relying-party-name">Relying party name<a class="headerlink" href="#relying-party-name" title="Link to this section">&para;</a></h2>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Deprecated since v5.3.0</strong></p>
-<p>The <code>name</code> of the Relying Party is removed in 6.0.0. Passing a non-empty value triggers a deprecation notice. The <code>PublicKeyCredentialUserEntity</code> name is not concerned: it remains a first-class field.</p>
-</div>
-<p>The W3C IDL still requires a <code>name</code> member in the serialized options. Since v5.3.7, the serializer fills that member with the Relying Party ID when the entity carries an empty name, so an entity created with <code>PublicKeyCredentialRpEntity::create('', 'acme.com')</code> reaches the browser as:</p>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme.com"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme.com"</span><span class="p">}</span>
-</span></code></pre></div>
-<p>An entity with neither a name nor an ID still serializes to nothing.</p>
 <h2 id="relying-party-id">Relying party ID<a class="headerlink" href="#relying-party-id" title="Link to this section">&para;</a></h2>
-<p>In the example above, we created a simple relying party object. The relying party may also have an ID that corresponds to the domain applicable for that <code>rp</code>. By default, the relying party ID is <code>null</code> i.e. the current domain will be used.</p>
-<p>It may be useful to specify the <code>rp</code> ID, especially if your application has several sub-domains. The rp ID can be set during the creation of the object as 2<sup>nd</sup> constructor parameter.</p>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1"></a><a href="#__codelineno-2-1"><span class="linenos" data-linenos="1 "></span></a><span class="o">&lt;?</span><span class="nx">php</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2"></a><a href="#__codelineno-2-2"><span class="linenos" data-linenos="2 "></span></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3"></a><a href="#__codelineno-2-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">use</span> <span class="nx">Webauthn\PublicKeyCredentialRpEntity</span><span class="p">;</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4"></a><a href="#__codelineno-2-4"><span class="linenos" data-linenos="4 "></span></a>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5"></a><a href="#__codelineno-2-5"><span class="linenos" data-linenos="5 "></span></a><span class="nv">$rpEntity</span> <span class="o">=</span> <span class="nx">PublicKeyCredentialRpEntity</span><span class="o">::</span><span class="na">create</span><span class="p">(</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6"></a><a href="#__codelineno-2-6"><span class="linenos" data-linenos="6 "></span></a>    <span class="s1">''</span><span class="p">,</span>        <span class="c1">// The application name (deprecated, keep it empty)</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7"></a><a href="#__codelineno-2-7"><span class="linenos" data-linenos="7 "></span></a>    <span class="s1">'acme.com'</span> <span class="c1">// The application ID = the domain</span>
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8"></a><a href="#__codelineno-2-8"><span class="linenos" data-linenos="8 "></span></a><span class="p">);</span>
-</span></code></pre></div>
+<p>The only argument is the ID of the relying party, that corresponds to the domain applicable for that <code>rp</code>. By default, the relying party ID is <code>null</code> i.e. the current domain will be used.</p>
+<p>It may be useful to specify the <code>rp</code> ID, especially if your application has several sub-domains. An empty string is refused: pass <code>null</code>, or nothing, when you do not want to set it.</p>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
 <p>Even if it is optional, we highly recommend setting the application ID</p>
@@ -3007,31 +2964,11 @@
 <p class="admonition-title">Info</p>
 <p>Discussion is ongoing for associating authenticators to multiple RP IDs such as <code>my-company.com</code>, <code>meine-firma.de</code> and <code>ma-compagnie.fr</code></p>
 </div>
-<h2 id="relying-party-icon">Relying party icon<a class="headerlink" href="#relying-party-icon" title="Link to this section">&para;</a></h2>
-<p>Your application may also have a logo. You can indicate this logo as third argument. Please note that for safety reasons this icon should be an authenticated URL, i.e. an image that uses the <code>data</code> scheme.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Deprecated since v5.1.0</strong></p>
-<p>The <code>icon</code> is removed from the specification and is removed from the entities in 6.0.0.</p>
-</div>
-<div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1"></a><a href="#__codelineno-3-1"><span class="linenos" data-linenos="1 "></span></a><span class="o">&lt;?</span><span class="nx">php</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2"></a><a href="#__codelineno-3-2"><span class="linenos" data-linenos="2 "></span></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3"></a><a href="#__codelineno-3-3"><span class="linenos" data-linenos="3 "></span></a><span class="k">use</span> <span class="nx">Webauthn\PublicKeyCredentialRpEntity</span><span class="p">;</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4"></a><a href="#__codelineno-3-4"><span class="linenos" data-linenos="4 "></span></a>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5"></a><a href="#__codelineno-3-5"><span class="linenos" data-linenos="5 "></span></a><span class="nv">$rpEntity</span> <span class="o">=</span> <span class="nx">PublicKeyCredentialRpEntity</span><span class="o">::</span><span class="na">create</span><span class="p">(</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6"></a><a href="#__codelineno-3-6"><span class="linenos" data-linenos="6 "></span></a>    <span class="s1">''</span><span class="p">,</span>
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7"></a><a href="#__codelineno-3-7"><span class="linenos" data-linenos="7 "></span></a>    <span class="s1">'acme.com'</span><span class="p">,</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8"></a><a href="#__codelineno-3-8"><span class="linenos" data-linenos="8 "></span></a>    <span class="s1">'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAAC6V+0/AAAAwFBMVEXm7NK41k3w8fDv7+q01Tyy0zqv0DeqyjOszDWnxjClxC6iwCu11z6y1DvA2WbY4rCAmSXO3JZDTxOiwC3q7tyryzTs7uSqyi6tzTCmxSukwi9aaxkWGga+3FLv8Ozh6MTT36MrMwywyVBziSC01TbT5ZW9z3Xi6Mq2y2Xu8Oioxy7f572qxzvI33Tb6KvR35ilwTmvykiwzzvV36/G2IPw8O++02+btyepyDKvzzifvSmw0TmtzTbw8PAAAADx8fEC59dUAAAA50lEQVQYV13RaXPCIBAG4FiVqlhyX5o23vfVqUq6mvD//1XZJY5T9xPzzLuwgKXKslQvZSG+6UXgCnFePtBE7e/ivXP/nRvUUl7UqNclvO3rpLqofPDAD8xiu2pOntjamqRy/RqZxs81oeVzwpCwfyA8A+8mLKFku9XfI0YnSKXnSYZ7ahSII+AwrqoMmEFKriAeVrqGM4O4Z+ADZIhjg3R6LtMpWuW0ERs5zunKVHdnnnMLNQqaUS0kyKkjE1aE98b8y9x9JYHH8aZXFMKO6JFMEvhucj3Wj0kY2D92HlHbE/9Vk77mD6srRZqmVEAZAAAAAElFTkSuQmCC'</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9"></a><a href="#__codelineno-3-9"><span class="linenos" data-linenos="9 "></span></a><span class="p">);</span>
+<h2 id="relying-party-name">Relying party name<a class="headerlink" href="#relying-party-name" title="Link to this section">&para;</a></h2>
+<p>The relying party has no name of its own. The W3C IDL still requires a <code>name</code> member in the serialized options, so the serializer fills it with the Relying Party ID. The entity created above reaches the browser as:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1"></a><a href="#__codelineno-1-1"><span class="linenos" data-linenos="1 "></span></a><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme.com"</span><span class="p">,</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme.com"</span><span class="p">}</span>
 </span></code></pre></div>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p>The WebAuthn specification does not set any limit for the length of the third argument.</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The icon may be ignored by browsers, especially if its length is greater than 128 bytes.</p>
-</div>
+<p>An entity without an ID serializes to nothing.</p>
 
 
 
@@ -3052,7 +2989,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     

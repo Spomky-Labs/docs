@@ -12,7 +12,7 @@
         <meta name="author" content="Spomky-Labs">
       
       
-        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/verification-helpers/">
+        <link rel="canonical" href="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/verification-helpers/">
       
       
         <link rel="prev" href="../options-helpers/">
@@ -75,8 +75,8 @@
   <meta property="og:site_name" content="WebAuthn Framework">
   <meta property="og:title" content="Verification helpers (custom controllers) · WebAuthn Framework">
   <meta property="og:description" content="WebAuthn and passkeys for PHP and Symfony. Registration and authentication ceremonies, the Symfony bundle and the Symfony UX components, after WebAuthn Level 3.">
-  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/5.4/symfony-bundle/verification-helpers/">
-  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/5.4/assets/brand/og-slabs-1200x630.png">
+  <meta property="og:url" content="https://docs.spomky-labs.com/webauthn/6.0/symfony-bundle/verification-helpers/">
+  <meta property="og:image" content="https://docs.spomky-labs.com/webauthn/6.0/assets/brand/og-slabs-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Slabs. Security you can build on.">
@@ -127,7 +127,7 @@
             <div class="md-banner__inner md-grid md-typeset">
               
   
-  You are reading the documentation of version 5.4, which is not the latest one.
+  You are reading the documentation of version 6.0, which is not the latest one.
   <a href="../../.."><strong>Read the latest version</strong></a>, or pick another one from the
   version menu in the header.
 
@@ -2102,10 +2102,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#migration-from-attestationresponsecontroller-assertionresponsecontroller" class="md-nav__link">
+  <a href="#migration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Migration from AttestationResponseController / AssertionResponseController
+        Migration
       
     </span>
   </a>
@@ -3175,10 +3175,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#migration-from-attestationresponsecontroller-assertionresponsecontroller" class="md-nav__link">
+  <a href="#migration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Migration from AttestationResponseController / AssertionResponseController
+        Migration
       
     </span>
   </a>
@@ -3213,7 +3213,7 @@
 
 
   
-    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/5.4/docs/symfony-bundle/verification-helpers.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Spomky-Labs/docs/edit/main/projects/webauthn/6.0/docs/symfony-bundle/verification-helpers.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.06 9 .94.94L5.92 19H5v-.92zm3.6-6c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29m-3.6 3.19L3 17.25V21h3.75L17.81 9.94z"/></svg>
     </a>
@@ -3222,11 +3222,7 @@
 
 
 <h1 id="verification-helpers-custom-controllers">Verification helpers (custom controllers)<a class="headerlink" href="#verification-helpers-custom-controllers" title="Link to this section">&para;</a></h1>
-<div class="admonition info">
-<p class="admonition-title">Info</p>
-<p><strong>New in v5.4.0</strong></p>
-</div>
-<p>Companion of the <a href="../options-helpers/">Options Helpers</a> for the <strong>response side</strong>: instead of routing your <code>/attestation/response</code> and <code>/assertion/response</code> endpoints through the bundle's <code>AttestationResponseController</code> / <code>AssertionResponseController</code> (driven by the <code>controllers</code> configuration, deprecated since 5.4.0 and removed in 6.0.0), you write your own controllers and call a single helper to deserialise the body, validate the ceremony and return a typed result. Your controller stays in charge of what to do with that result (login, redirect, JSON envelope, Signal API payload, etc.).</p>
+<p>Companion of the <a href="../options-helpers/">Options Helpers</a> for the <strong>response side</strong>: you write your own controllers and call a single helper to deserialise the body, validate the ceremony and return a typed result. Your controller stays in charge of what to do with that result (login, redirect, JSON envelope, Signal API payload, etc.).</p>
 <h2 id="the-entry-point">The entry point<a class="headerlink" href="#the-entry-point" title="Link to this section">&para;</a></h2>
 <p><code>Webauthn\Bundle\Service\WebauthnResponseVerifier</code> is autowired and public. It exposes two factory methods, one per ceremony, returning a fluent verifier:</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">verifier</span><span class="o">-&gt;</span><span class="na">forAttestation</span><span class="p">(</span><span class="nx">string</span> <span class="nv">$rpId</span><span class="p">)</span><span class="o">:</span> <span class="nx">WebauthnAttestationVerifier</span>
@@ -3241,8 +3237,8 @@
 <h3 id="defaults">Defaults<a class="headerlink" href="#defaults" title="Link to this section">&para;</a></h3>
 <ul>
 <li>On attestation, the validated credential record is persisted automatically through your <code>CredentialRecordRepositoryInterface</code> (which must also implement <code>CanSaveCredentialRecord</code>). Disable with <code>withSaveCredential(false)</code> if your controller wants to own persistence.</li>
-<li>On attestation, if the stored creation options carry the W3C <code>mediation: conditional</code> flag, the verifier automatically switches to the <em>conditional creation</em> ceremony manager (which relaxes User Verification per the spec). Nothing extra to do on the controller side.</li>
-<li>On assertion, the credential matching the response's <code>rawId</code> is fetched via <code>CredentialRecordRepositoryInterface::findOneByCredentialId()</code>. Counter, backup state and <code>uvInitialized</code> are updated in place; persistence of these updates is left to the repository (Doctrine flushes through the unit of work, exactly like the legacy controller).</li>
+<li>On attestation, if the stored creation options carry the W3C <code>mediation: conditional</code> flag, the verifier automatically switches to the <em>conditional creation</em> ceremony manager (which relaxes the User Presence and User Verification checks). Nothing extra to do on the controller side.</li>
+<li>On assertion, the credential matching the response's <code>rawId</code> is fetched via <code>CredentialRecordRepositoryInterface::findOneByCredentialId()</code>. Counter, backup state and <code>uvInitialized</code> are updated in place on the credential record, and the verifier does not save it. When your repository returns the managed Doctrine entity itself, a flush is enough. When it converts your entity into a <code>CredentialRecord</code>, as <a href="../credential-record-repository/">in this documentation</a>, call <code>saveCredentialRecord($result-&gt;credentialRecord)</code>: otherwise the counter never moves and a cloned authenticator is not detected.</li>
 </ul>
 <h2 id="minimal-controllers">Minimal controllers<a class="headerlink" href="#minimal-controllers" title="Link to this section">&para;</a></h2>
 <h3 id="registration-response">Registration response<a class="headerlink" href="#registration-response" title="Link to this section">&para;</a></h3>
@@ -3295,11 +3291,14 @@
 </span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9"></a><a href="#__codelineno-2-9"><span class="linenos" data-linenos=" 9 "></span></a>        <span class="nd">return</span> <span class="nd">new</span> <span class="nd">JsonResponse</span><span class="p">([</span><span class="s1">'error'</span> <span class="o">=&gt;</span> <span class="nv">$exception</span><span class="o">-&gt;</span><span class="na">getMessage</span><span class="p">()],</span> <span class="mi">401</span><span class="p">);</span>
 </span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10"></a><a href="#__codelineno-2-10"><span class="linenos" data-linenos="10 "></span></a>    <span class="p">}</span>
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11"></a><a href="#__codelineno-2-11"><span class="linenos" data-linenos="11 "></span></a>
-</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12"></a><a href="#__codelineno-2-12"><span class="linenos" data-linenos="12 "></span></a>    <span class="c1">// Log the user in. Up to you: WebauthnToken, your own UserChecker, etc.</span>
-</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13"></a><a href="#__codelineno-2-13"><span class="linenos" data-linenos="13 "></span></a>    <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">loginUser</span><span class="p">(</span><span class="nv">$result</span><span class="o">-&gt;</span><span class="na">credentialRecord</span><span class="p">,</span> <span class="nv">$result</span><span class="o">-&gt;</span><span class="na">userEntity</span><span class="p">);</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12"></a><a href="#__codelineno-2-12"><span class="linenos" data-linenos="12 "></span></a>    <span class="c1">// Save the counter and the backup state updated by the verification</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13"></a><a href="#__codelineno-2-13"><span class="linenos" data-linenos="13 "></span></a>    <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">credentialRecords</span><span class="o">-&gt;</span><span class="na">saveCredentialRecord</span><span class="p">(</span><span class="nv">$result</span><span class="o">-&gt;</span><span class="na">credentialRecord</span><span class="p">);</span>
 </span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14"></a><a href="#__codelineno-2-14"><span class="linenos" data-linenos="14 "></span></a>
-</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15"></a><a href="#__codelineno-2-15"><span class="linenos" data-linenos="15 "></span></a>    <span class="nd">return</span> <span class="nd">new</span> <span class="nd">JsonResponse</span><span class="p">([</span><span class="s1">'status'</span> <span class="o">=&gt;</span> <span class="s1">'authenticated'</span><span class="p">]);</span>
-</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16"></a><a href="#__codelineno-2-16"><span class="linenos" data-linenos="16 "></span></a><span class="p">}</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15"></a><a href="#__codelineno-2-15"><span class="linenos" data-linenos="15 "></span></a>    <span class="c1">// Log the user in. Up to you: WebauthnToken, your own UserChecker, etc.</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16"></a><a href="#__codelineno-2-16"><span class="linenos" data-linenos="16 "></span></a>    <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">loginUser</span><span class="p">(</span><span class="nv">$result</span><span class="o">-&gt;</span><span class="na">credentialRecord</span><span class="p">,</span> <span class="nv">$result</span><span class="o">-&gt;</span><span class="na">userEntity</span><span class="p">);</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17"></a><a href="#__codelineno-2-17"><span class="linenos" data-linenos="17 "></span></a>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18"></a><a href="#__codelineno-2-18"><span class="linenos" data-linenos="18 "></span></a>    <span class="nd">return</span> <span class="nd">new</span> <span class="nd">JsonResponse</span><span class="p">([</span><span class="s1">'status'</span> <span class="o">=&gt;</span> <span class="s1">'authenticated'</span><span class="p">]);</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19"></a><a href="#__codelineno-2-19"><span class="linenos" data-linenos="19 "></span></a><span class="p">}</span>
 </span></code></pre></div>
 <p><code>allowCredentials</code>, the user handle, the host and the challenge are all checked under the hood through the underlying validators and ceremony steps. Nothing else to wire on the controller side.</p>
 <h2 id="configuring-the-ceremony">Configuring the ceremony<a class="headerlink" href="#configuring-the-ceremony" title="Link to this section">&para;</a></h2>
@@ -3315,11 +3314,11 @@
 <tbody>
 <tr>
 <td><code>withAllowedOrigins(array)</code></td>
-<td>the global <code>webauthn.allowed_origins</code> configuration</td>
+<td>an HTTPS origin on the host of the request, when it is the Relying Party ID or one of its subdomains</td>
 </tr>
 <tr>
 <td><code>withAllowSubdomains(bool = true)</code></td>
-<td><code>false</code> when <code>withAllowedOrigins()</code> is called; ignored otherwise</td>
+<td><code>false</code>; ignored without <code>withAllowedOrigins()</code></td>
 </tr>
 <tr>
 <td><code>withCeremonyOriginPinning(bool = true)</code></td>
@@ -3343,25 +3342,26 @@
 </tr>
 </tbody>
 </table>
-<p><code>withAllowedOrigins(...)</code> / <code>withAllowSubdomains(bool)</code> override the accepted origins. <code>withAllowSubdomains()</code> only applies together with <code>withAllowedOrigins()</code>: called alone, it is ignored and the global settings apply, and the global <code>webauthn.allow_subdomains</code> does not apply to a list set with <code>withAllowedOrigins()</code>. When set, the verifier asks the autowired <code>CeremonyStepManagerFactory</code> to produce a fresh <code>CeremonyStepManager</code> and a fresh validator on top, so the singleton factory's state stays untouched. Use it when one route accepts a different list of origins than the rest of the application (multi-tenant, internal-vs-public, staging vs production, etc.).</p>
+<p><code>withAllowedOrigins(...)</code> / <code>withAllowSubdomains(bool)</code> override the accepted origins. There is no bundle configuration for them: set them on every verifier that needs them. The list replaces the default check, so it must contain the origin of the application itself. <code>withAllowSubdomains()</code> only applies together with <code>withAllowedOrigins()</code>: called alone, it is ignored. When set, the verifier asks the autowired <code>CeremonyStepManagerFactory</code> to produce a fresh <code>CeremonyStepManager</code> and a fresh validator on top, so the singleton factory's state stays untouched. Use it when one route accepts a different list of origins than the rest of the application (multi-tenant, internal-vs-public, staging vs production, etc.).</p>
+<p>Without allowed origins, configure <code>framework.trusted_hosts</code>, see <a href="../advanced-behaviors/cross-origin-authentication/#default-behavior">Default behavior</a>.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">$result</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">verifier</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="o">-&gt;</span><span class="na">forAttestation</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">)</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="o">-&gt;</span><span class="na">withAllowedOrigins</span><span class="p">([</span><span class="s1">'https://app.example.com'</span><span class="p">,</span> <span class="s1">'https://admin.example.com'</span><span class="p">])</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="o">-&gt;</span><span class="na">withAllowSubdomains</span><span class="p">(</span><span class="k">true</span><span class="p">)</span>
 </span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="o">-&gt;</span><span class="na">verify</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
 </span></code></pre></div>
-<p><code>withCeremonyOriginPinning(true)</code> requires the response to be produced on the very origin the ceremony was started on, in addition to the allow list. The options builders record the origin of the options request next to the challenge, and the verifier compares it with the <code>origin</code> of the client data. Scheme and host are compared case-insensitively and the default port is ignored, so <code>https://Example.com:443</code> and <code>https://example.com</code> match.</p>
+<p><code>withCeremonyOriginPinning(true)</code> requires the response to be produced on the very origin the ceremony was started on, in addition to the check of the allowed origins. The options builders record the origin of the options request next to the challenge, and the verifier compares it with the <code>origin</code> of the client data. Scheme and host are compared case-insensitively and the default port is ignored, so <code>https://Example.com:443</code> and <code>https://example.com</code> match.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">$result</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">verifier</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="o">-&gt;</span><span class="na">forAssertion</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">)</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="o">-&gt;</span><span class="na">withCeremonyOriginPinning</span><span class="p">()</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="o">-&gt;</span><span class="na">verify</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
 </span></code></pre></div>
-<p>Origins sharing a Relying Party ID rarely share a trust level. Without pinning, an assertion obtained on the lowest-trust entry of the allow list (an XSS on a marketing site, a customer-controlled subdomain) is replayable against the highest-trust one. The check is additive: the allow list still runs first, so pinning can only narrow what is accepted.</p>
+<p>Origins sharing a Relying Party ID rarely share a trust level. Without pinning, an assertion obtained on the lowest-trust entry of the allow list (an XSS on a marketing site, a customer-controlled subdomain) is replayable against the highest-trust one. The check is additive: the allowed origins are still checked, so pinning can only narrow what is accepted.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Pinning fails closed. A ceremony stored without an origin, by a previous version of the bundle whose items are still in the cache, or by custom code building the <code>Item</code> itself, is rejected. Keep it disabled for native application facets (<code>android:apk-key-hash:...</code>) and for flows whose options request and ceremony do not share an origin.</p>
+<p>Pinning fails closed. A ceremony stored without an origin, for instance by custom code building the <code>Item</code> itself, is rejected. Keep it disabled for native application facets (<code>android:apk-key-hash:...</code>) and for flows whose options request and ceremony do not share an origin.</p>
 </div>
-<p><code>withTopOriginValidator(...)</code> overrides the cross-origin top-origin validator scoped to this verification. Pass <code>null</code> to <strong>disable</strong> top-origin validation per call when the global <code>webauthn.top_origin_validator</code> is set but the current endpoint should not enforce it.</p>
+<p><code>withTopOriginValidator(...)</code> overrides the top-origin validator, scoped to this verification. Pass <code>null</code> to <strong>disable</strong> top-origin validation per call when the global <code>webauthn.top_origin_validator</code> is set but the current endpoint should not enforce it.</p>
 <p><code>withOptionsStorage(...)</code> and <code>withCredentialRepository(...)</code> override the challenge-storage backend and the credential lookup repository for this verification only. Useful for multi-tenant setups where some routes read/write to a tenant-scoped cache or credential store.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">$result</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">verifier</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="o">-&gt;</span><span class="na">forAssertion</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">)</span>
@@ -3449,21 +3449,30 @@
 <div class="language-php highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">try</span> <span class="p">{</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="nv">$result</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">verifier</span><span class="o">-&gt;</span><span class="na">forAssertion</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">verify</span><span class="p">(</span><span class="nv">$request</span><span class="p">);</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">}</span> <span class="k">catch</span> <span class="p">(</span><span class="nx">WebauthnAuthenticationFailureException</span> <span class="nv">$exception</span><span class="p">)</span> <span class="p">{</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="nv">$signal</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">signalFactory</span><span class="o">-&gt;</span><span class="na">forUnknownCredentialFromException</span><span class="p">(</span><span class="s1">'example.com'</span><span class="p">,</span> <span class="nv">$exception</span><span class="p">);</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">signalResponse</span><span class="o">-&gt;</span><span class="na">withSignals</span><span class="p">(</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="p">[</span><span class="s1">'error'</span> <span class="o">=&gt;</span> <span class="s1">'authentication failed'</span><span class="p">],</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>        <span class="nb">array_values</span><span class="p">(</span><span class="nb">array_filter</span><span class="p">([</span><span class="nv">$signal</span><span class="p">]))</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="p">);</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="p">}</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="nv">$credential</span> <span class="o">=</span> <span class="nv">$exception</span><span class="o">-&gt;</span><span class="na">publicKeyCredential</span><span class="p">;</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="nv">$signals</span> <span class="o">=</span> <span class="p">[];</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="k">if</span> <span class="p">(</span><span class="nv">$credential</span> <span class="o">!==</span> <span class="k">null</span> <span class="o">&amp;&amp;</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">credentialRecords</span><span class="o">-&gt;</span><span class="na">findOneByCredentialId</span><span class="p">(</span><span class="nv">$credential</span><span class="o">-&gt;</span><span class="na">rawId</span><span class="p">)</span> <span class="o">===</span> <span class="k">null</span><span class="p">)</span> <span class="p">{</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>        <span class="nv">$signals</span><span class="p">[]</span> <span class="o">=</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">signalFactory</span><span class="o">-&gt;</span><span class="na">forUnknownCredential</span><span class="p">(</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>            <span class="s1">'example.com'</span><span class="p">,</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>            <span class="nv">$credential</span><span class="o">-&gt;</span><span class="na">getPublicKeyCredentialDescriptor</span><span class="p">()</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="p">);</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>    <span class="p">}</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="k">return</span> <span class="nv">$this</span><span class="o">-&gt;</span><span class="na">signalResponse</span><span class="o">-&gt;</span><span class="na">withSignals</span><span class="p">([</span><span class="s1">'error'</span> <span class="o">=&gt;</span> <span class="s1">'authentication failed'</span><span class="p">],</span> <span class="nv">$signals</span><span class="p">);</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="p">}</span>
 </span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Check the repository before you emit the signal: the same exception is thrown for an unknown credential and for any other failure, and the signal may lead the authenticator to delete a valid passkey.</p>
+</div>
 <h2 id="storage">Storage<a class="headerlink" href="#storage" title="Link to this section">&para;</a></h2>
 <p>The helper reads ceremony options from the bundle's <code>OptionsStorage</code> automatically (the same one <a href="../options-helpers/">Options Helpers</a> write to). Use the bundle's helpers on both ends and you don't have to manage challenge storage at all.</p>
 <h3 id="scopes">Scopes<a class="headerlink" href="#scopes" title="Link to this section">&para;</a></h3>
 <p>The options helpers store the options with a scope, <code>helpers</code> unless <code>withScope()</code> names another one, and the verifier only redeems the options issued under its own scope. Options issued under another scope are refused with a 400 <code>The options were not issued by this endpoint.</code> A challenge obtained from one endpoint therefore cannot be redeemed against the requirements of another (user verification, attestation conveyance, allowed credentials):</p>
 <ul>
-<li>the verifiers refuse the options issued by the firewall and by the <code>webauthn.controllers</code> endpoints, and those endpoints refuse the options issued by the helpers;</li>
-<li>options stored without a scope, by code of your own, are still accepted.</li>
+<li>a verifier refuses the options issued under another scope;</li>
+<li>options stored without a scope, by code of your own, are accepted;</li>
+<li>the <code>WebauthnBadge</code> of the <a href="../firewall/#scope-of-the-options">firewall</a> redeems the options of the scope it is given, and accepts every scope when it is given none.</li>
 </ul>
 <p>Give each pair of endpoints whose requirements differ a scope of its own. Two pairs that share a scope accept each other's challenges.</p>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1">// Options endpoint</span>
@@ -3485,14 +3494,8 @@
 <div class="language-php highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">verifier</span><span class="o">-&gt;</span><span class="na">forAttestation</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">withSaveCredential</span><span class="p">(</span><span class="k">false</span><span class="p">);</span>    <span class="c1">// OK: attestation has it</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nv">$this</span><span class="o">-&gt;</span><span class="na">verifier</span><span class="o">-&gt;</span><span class="na">forAssertion</span><span class="p">(</span><span class="o">...</span><span class="p">)</span><span class="o">-&gt;</span><span class="na">withSaveCredential</span><span class="p">(</span><span class="k">false</span><span class="p">);</span>      <span class="c1">// ERROR: not on assertion</span>
 </span></code></pre></div>
-<h2 id="migration-from-attestationresponsecontroller-assertionresponsecontroller">Migration from <code>AttestationResponseController</code> / <code>AssertionResponseController</code><a class="headerlink" href="#migration-from-attestationresponsecontroller-assertionresponsecontroller" title="Link to this section">&para;</a></h2>
-<p>If you are still routing <code>/attestation/response</code> and <code>/assertion/response</code> through the bundle's controllers via <code>webauthn.controllers.creation.&lt;name&gt;</code> / <code>webauthn.controllers.request.&lt;name&gt;</code>, deprecated since 5.4.0 and removed in 6.0.0, the migration path is straightforward:</p>
-<ol>
-<li>Write a controller of your own that calls <code>WebauthnResponseVerifier</code>.</li>
-<li>Re-bind the existing route(s) to your controller via the <code>#[Route]</code> attribute.</li>
-<li>Drop the matching <code>webauthn.controllers.*</code> config block once the migration is complete.</li>
-</ol>
-<p>Your previous <code>SuccessHandler</code> / <code>FailureHandler</code> logic moves into the controller body: do whatever you need with the <code>WebauthnVerificationResult</code> (or with the caught <code>WebauthnAuthenticationFailureException</code>) and return the response yourself.</p>
+<h2 id="migration">Migration<a class="headerlink" href="#migration" title="Link to this section">&para;</a></h2>
+<p>If your application still uses the response controllers of the version 5.4, see <a href="../../migration/from-v5.4-to-v6.0/">the migration guide</a>.</p>
 <h2 id="see-also">See also<a class="headerlink" href="#see-also" title="Link to this section">&para;</a></h2>
 <ul>
 <li><a href="../options-helpers/">Options Helpers</a>: the matching helper for the request/options phase</li>
@@ -3519,7 +3522,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 19, 2026 08:10:48 UTC">November 19, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:46:09 UTC">December 29, 2026</span>
   </span>
 
     
