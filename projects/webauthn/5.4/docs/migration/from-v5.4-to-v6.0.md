@@ -151,7 +151,9 @@ The method set the deprecated name of the Relying Party. Remove the call: the se
 
 ### `CurrentUserEntityGuesser` takes no `$passkeyUserProviders`
 
-The argument received the user providers of the authenticators of the `webauthn` firewall, which is removed. The guesser checks the signed-in user against the provider of its firewall. Only code that builds the guesser itself is concerned: the bundle wires it.
+The argument received the user providers of the authenticators of the `webauthn` firewall, which is removed. The guesser checks the signed-in user against the provider of the firewall that handles the request, and no longer against the providers of the other firewalls. The bundle wires it, so only code that builds the guesser itself has to change.
+
+If your firewalls use different user providers, check that no username belongs to different people in two of them, see [Firewall](../symfony-bundle/firewall.md).
 
 ### `FailureHandler::onFailure()` declares its arguments
 

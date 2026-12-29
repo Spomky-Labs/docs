@@ -215,9 +215,9 @@ TO BE WRITTEN
 
 !!! danger
 
-    **One user entity repository for every firewall.** The user entity repository and the credential repository are shared by all the firewalls that enable `webauthn`, while each firewall loads the user of a session from its own user provider, by the name of the user entity. The usernames of your user entity repository are therefore a single namespace for the whole application: a user entity named `alice` signs in as the `alice` account of the provider of whichever `webauthn` firewall receives the assertion.
+    **One user entity repository for every firewall.** The user entity repository and the credential repository are shared by all the firewalls that sign users in with passkeys, through the `webauthn` authenticator or through a custom authenticator that returns a `WebauthnPassport`, while each firewall loads the user of a session from its own user provider, by the name of the user entity. The usernames of your user entity repository are therefore a single namespace for the whole application: a user entity named `alice` signs in as the `alice` account of the provider of whichever of these firewalls receives the assertion.
 
-    If two firewalls use different user providers, make sure that `findOneByUsername()` knows every account of every one of these providers, with the same comparison (letter case included), and that no username can exist in two of them for different people. Do not enable `webauthn` on a firewall whose accounts are unknown to the user entity repository.
+    This applies to every firewall that accepts passkeys and to every firewall whose users can reach a [creation controller](advanced-behaviors/register-authenticators.md). If two of them use different user providers, make sure that `findOneByUsername()` knows every account of every one of these providers, with the same comparison (letter case included), and that no username can exist in two of them for different people. Do not accept passkeys on a firewall whose accounts are unknown to the user entity repository.
 
 ## Authentication attributes
 
