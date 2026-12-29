@@ -1,0 +1,158 @@
+# Authenticator extensions (CTAP 2.1 / FIDO Alliance)
+
+WebAuthn delegates a number of authenticator-side capabilities to extensions defined by the FIDO Alliance CTAP 2.1 specification rather than by the W3C document. The framework ships first-class builders and typed output value objects for the four most common ones: `credProtect`, `credBlob` / `getCredBlob`, `minPinLength`, and the WebAuthn Level 3 update to `credProps`.
+
+All of these live under the `Webauthn\AuthenticationExtensions` namespace and plug into the regular extensions bag — see [Extensions](extensions.md) for the generic mechanism.
+
+## credProtect (CTAP 2.1 §12.1)
+
+Lets the relying party request a credential-protection policy at registration time. The W3C binding exposes it as the `credentialProtectionPolicy` string (with the optional `enforceCredentialProtectionPolicy` companion); the authenticator returns the policy actually applied as a CBOR uint inside `authData.extensions.credProtect`.
+
+### Requesting a policy
+
+`CredentialProtectionInputExtension` exposes named factories for the three policies plus the optional enforce flag:
+
+```php linenums="1"
+<?php
+
+declare(strict_types=1);
+
+use Webauthn\AuthenticationExtensions\AuthenticationExtensions;
+use Webauthn\AuthenticationExtensions\CredentialProtectionInputExtension;
+
+$extensions = AuthenticationExtensions::create([
+    CredentialProtectionInputExtension::userVerificationRequired(),
+    CredentialProtectionInputExtension::enforce(),  // optional companion
+]);
+```
+
+| Factory | `credentialProtectionPolicy` sent to the browser | Policy reported by the authenticator |
+| --- | --- | --- |
+| `userVerificationOptional()` | `'userVerificationOptional'` | `1`: UV optional |
+| `userVerificationOptionalWithCredentialIDList()` | `'userVerificationOptionalWithCredentialIDList'` | `2`: UV optional unless the credential is discoverable |
+| `userVerificationRequired()` | `'userVerificationRequired'` | `3`: UV always required |
+| `enforce()` | `enforceCredentialProtectionPolicy: true`, asks the user agent to fail rather than silently downgrade | |
+
+The request side uses the W3C string values, exposed as the `POLICY_USER_VERIFICATION_OPTIONAL`, `POLICY_USER_VERIFICATION_OPTIONAL_WITH_CREDENTIAL_ID_LIST` and `POLICY_USER_VERIFICATION_REQUIRED` constants of `CredentialProtectionInputExtension`. The authenticator answers with the CTAP integer, exposed by the constants of the same names on `CredentialProtectionOutput` (`1`, `2` and `3`).
+
+### Reading the applied policy
+
+`CredentialProtectionOutput::fromExtensions(...)` parses the uint that the authenticator wrote back. Compare it with the requested policy to detect silent downgrades on authenticators that do not honour `credProtect`:
+
+```php linenums="1"
+use Webauthn\AuthenticationExtensions\CredentialProtectionOutput;
+
+$applied = $authenticatorData->extensions !== null
+    ? CredentialProtectionOutput::fromExtensions($authenticatorData->extensions)
+    : null;
+if ($applied?->policy !== CredentialProtectionOutput::POLICY_USER_VERIFICATION_REQUIRED) {
+    // Authenticator silently downgraded; reject or warn the user.
+}
+```
+
+`$authenticatorData` is the authenticator data of the validated response: `$authenticatorAttestationResponse->attestationObject->authData` after a registration, `$authenticatorAssertionResponse->authenticatorData` after an authentication. Its `extensions` property is `null` when the authenticator returned no extension output, and the `fromExtensions()` methods of the output classes on this page do not accept `null`, hence the guard.
+
+## credBlob / getCredBlob (CTAP 2.1 §12.2)
+
+Stores up to 32 bytes of opaque data alongside a credential at registration time, then asks for those bytes back during a later assertion.
+
+### Storing a blob at registration
+
+```php linenums="1"
+use Webauthn\AuthenticationExtensions\AuthenticationExtensions;
+use Webauthn\AuthenticationExtensions\CredentialBlobInputExtension;
+
+$extensions = AuthenticationExtensions::create([
+    CredentialBlobInputExtension::withBlob($rawBytes),  // raw bytes ≤ 32 — base64url'd for transport
+]);
+```
+
+`withBlob()` rejects payloads above 32 bytes at construction time. The success flag the authenticator returns is exposed by the `stored` property (`bool`) of `CredentialBlobRegistrationOutput`; `false` means the authenticator dropped the blob:
+
+```php linenums="1"
+use Webauthn\AuthenticationExtensions\CredentialBlobRegistrationOutput;
+
+// after validation:
+$result = $authenticatorData->extensions !== null
+    ? CredentialBlobRegistrationOutput::fromExtensions($authenticatorData->extensions)
+    : null;
+$stored = $result?->stored === true;
+```
+
+### Retrieving the blob at assertion
+
+```php linenums="1"
+use Webauthn\AuthenticationExtensions\AuthenticationExtensions;
+use Webauthn\AuthenticationExtensions\CredentialBlobAssertionOutput;
+use Webauthn\AuthenticationExtensions\GetCredentialBlobInputExtension;
+
+$extensions = AuthenticationExtensions::create([
+    GetCredentialBlobInputExtension::enable(),
+]);
+
+// after validation:
+$blob = $authenticatorData->extensions !== null
+    ? CredentialBlobAssertionOutput::fromExtensions($authenticatorData->extensions)
+    : null;
+$bytes = $blob?->blob;  // raw bytes, 32 at most
+```
+
+The Stimulus base controller takes care of encoding/decoding transparently: registration `extensions.credBlob` strings are base64url-decoded to `ArrayBuffer` before `navigator.credentials.create()`, and the assertion `clientExtensionResults.credBlob` `ArrayBuffer` is re-encoded to base64url before the credential event is dispatched. JSON sent to the server round-trips cleanly through `CredentialBlobAssertionOutput`.
+
+## minPinLength (CTAP 2.1 §12.4)
+
+Enabled at registration time. When the relying party id is on the authenticator's enterprise allow-list, the authenticator returns the configured minimum PIN length as a CBOR uint inside `authData.extensions.minPinLength`.
+
+```php linenums="1"
+use Webauthn\AuthenticationExtensions\AuthenticationExtensions;
+use Webauthn\AuthenticationExtensions\MinPinLengthInputExtension;
+use Webauthn\AuthenticationExtensions\MinPinLengthOutput;
+
+$extensions = AuthenticationExtensions::create([
+    MinPinLengthInputExtension::enable(),
+]);
+
+// after validation:
+$minPinLength = $authenticatorData->extensions !== null
+    ? MinPinLengthOutput::fromExtensions($authenticatorData->extensions)
+    : null;
+$value = $minPinLength?->minPinLength;  // int|null
+```
+
+`MinPinLengthOutput::fromExtensions(...)` rejects non-integer or negative values defensively.
+
+## credProps and `authenticatorDisplayName` (WebAuthn L3 §10.1.3)
+
+WebAuthn Level 3 adds an `authenticatorDisplayName` field next to the existing `rk` flag in the `credProps` client extension output. The framework exposes a typed value object.
+
+```php linenums="1"
+<?php
+
+declare(strict_types=1);
+
+use Webauthn\AuthenticationExtensions\AuthenticationExtension;
+use Webauthn\AuthenticationExtensions\AuthenticationExtensions;
+use Webauthn\AuthenticationExtensions\CredentialPropertiesOutput;
+
+$extensions = AuthenticationExtensions::create([
+    AuthenticationExtension::create('credProps', true),
+]);
+
+$clientExtensionResults = $publicKeyCredential->response->clientExtensionResults;
+$credProps = $clientExtensionResults === null
+    ? null
+    : CredentialPropertiesOutput::fromExtensions($clientExtensionResults);
+$isPasskey = $credProps?->rk;
+$authenticatorName = $credProps?->authenticatorDisplayName;
+```
+
+`credProps` is a client extension result: the browser computes it, it is not part of the authenticator data, and the authenticator does not sign it. The serializer attaches the client extension results of the credential to `$publicKeyCredential->response`, so the client must send `clientExtensionResults` with the credential, as the Stimulus controllers do. `fromExtensions()` throws an `AuthenticationExtensionException` when `rk` is not a boolean or `authenticatorDisplayName` is not a string.
+
+## See also
+
+* [W3C WebAuthn L3 §10.1.3](https://www.w3.org/TR/webauthn-3/#sctn-authenticator-credential-properties-extension) — `credProps` extension
+* [CTAP 2.1 §12.1](https://fidoalliance.org/specs/fido-v2.1-ps-20210615/fido-client-to-authenticator-protocol-v2.1-ps-20210615.html#sctn-credProtect-extension) — `credProtect`
+* [CTAP 2.1 §12.2](https://fidoalliance.org/specs/fido-v2.1-ps-20210615/fido-client-to-authenticator-protocol-v2.1-ps-20210615.html#sctn-credBlob-extension) — `credBlob` / `getCredBlob`
+* [CTAP 2.1 §12.4](https://fidoalliance.org/specs/fido-v2.1-ps-20210615/fido-client-to-authenticator-protocol-v2.1-ps-20210615.html#sctn-minpinlength-extension) — `minPinLength`
+* [Extensions](extensions.md) — generic extension mechanism
+* [PRF Extension](prf-extension.md) — abstract over the authenticator implementation, `hmac-secret` being one of the possible backends

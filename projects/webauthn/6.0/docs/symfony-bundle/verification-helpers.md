@@ -1,0 +1,282 @@
+# Verification helpers (custom controllers)
+
+Companion of the [Options Helpers](options-helpers.md) for the **response side**: you write your own controllers and call a single helper to deserialise the body, validate the ceremony and return a typed result. Your controller stays in charge of what to do with that result (login, redirect, JSON envelope, Signal API payload, etc.).
+
+## The entry point
+
+`Webauthn\Bundle\Service\WebauthnResponseVerifier` is autowired and public. It exposes two factory methods, one per ceremony, returning a fluent verifier:
+
+```php
+$this->verifier->forAttestation(string $rpId): WebauthnAttestationVerifier
+$this->verifier->forAssertion(string $rpId): WebauthnAssertionVerifier
+```
+
+The terminal call `->verify($request)` returns a `WebauthnVerificationResult` value object exposing:
+
+* `credentialRecord` (`CredentialRecord`) the validated credential record (already persisted on attestation, updated in place on assertion)
+* `publicKeyCredential` (`PublicKeyCredential`) the deserialised request body, useful for the Signal API or contextual logging
+* `userEntity` (`?PublicKeyCredentialUserEntity`) the user entity loaded from `OptionsStorage`, when one was associated with the ceremony
+
+### Defaults
+
+* On attestation, the validated credential record is persisted automatically through your `CredentialRecordRepositoryInterface` (which must also implement `CanSaveCredentialRecord`). Disable with `withSaveCredential(false)` if your controller wants to own persistence.
+* On attestation, if the stored creation options carry the W3C `mediation: conditional` flag, the verifier automatically switches to the *conditional creation* ceremony manager (which relaxes the User Presence and User Verification checks). Nothing extra to do on the controller side.
+* On assertion, the credential matching the response's `rawId` is fetched via `CredentialRecordRepositoryInterface::findOneByCredentialId()`. Counter, backup state and `uvInitialized` are updated in place on the credential record, and the verifier does not save it. When your repository returns the managed Doctrine entity itself, a flush is enough. When it converts your entity into a `CredentialRecord`, as [in this documentation](credential-record-repository.md), call `saveCredentialRecord($result->credentialRecord)`: otherwise the counter never moves and a cloned authenticator is not detected.
+
+## Minimal controllers
+
+### Registration response
+
+```php title="src/Controller/Webauthn/RegisterResponseController.php" linenums="1"
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller\Webauthn;
+
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Attribute\Route;
+use Webauthn\Bundle\Security\Authentication\Exception\WebauthnAuthenticationFailureException;
+use Webauthn\Bundle\Service\WebauthnResponseVerifier;
+
+final class RegisterResponseController
+{
+    public function __construct(
+        private readonly WebauthnResponseVerifier $verifier,
+    ) {
+    }
+
+    #[Route('/webauthn/register', methods: ['POST'])]
+    public function __invoke(Request $request): JsonResponse
+    {
+        try {
+            $result = $this->verifier
+                ->forAttestation('example.com')
+                ->verify($request);
+        } catch (WebauthnAuthenticationFailureException $exception) {
+            return new JsonResponse(['error' => $exception->getMessage()], 401);
+        }
+
+        return new JsonResponse([
+            'status' => 'registered',
+            'credentialId' => base64_encode($result->credentialRecord->publicKeyCredentialId),
+        ]);
+    }
+}
+```
+
+### Authentication response
+
+```php title="src/Controller/Webauthn/LoginResponseController.php" linenums="1"
+#[Route('/webauthn/login', methods: ['POST'])]
+public function __invoke(Request $request): Response
+{
+    try {
+        $result = $this->verifier
+            ->forAssertion('example.com')
+            ->verify($request);
+    } catch (WebauthnAuthenticationFailureException $exception) {
+        return new JsonResponse(['error' => $exception->getMessage()], 401);
+    }
+
+    // Save the counter and the backup state updated by the verification
+    $this->credentialRecords->saveCredentialRecord($result->credentialRecord);
+
+    // Log the user in. Up to you: WebauthnToken, your own UserChecker, etc.
+    $this->loginUser($result->credentialRecord, $result->userEntity);
+
+    return new JsonResponse(['status' => 'authenticated']);
+}
+```
+
+`allowCredentials`, the user handle, the host and the challenge are all checked under the hood through the underlying validators and ceremony steps. Nothing else to wire on the controller side.
+
+## Configuring the ceremony
+
+Most of the ceremony configuration has already happened on the *options* side; the verifier exposes a small surface to override the bits that matter at validation time.
+
+### Common (both attestation and assertion)
+
+| Setter | Default |
+| --- | --- |
+| `withAllowedOrigins(array)` | an HTTPS origin on the host of the request, when it is the Relying Party ID or one of its subdomains |
+| `withAllowSubdomains(bool = true)` | `false`; ignored without `withAllowedOrigins()` |
+| `withCeremonyOriginPinning(bool = true)` | the global `webauthn.ceremony_origin_pinning` configuration (`false`) |
+| `withTopOriginValidator(?TopOriginValidator)` | the global `webauthn.top_origin_validator` (or none) |
+| `withOptionsStorage(OptionsStorage)` | the global `webauthn.options_storage` |
+| `withCredentialRepository(CredentialRecordRepositoryInterface)` | the global `webauthn.credential_repository` |
+| `withScope(string)` | `helpers`, see [Scopes](#scopes) |
+
+`withAllowedOrigins(...)` / `withAllowSubdomains(bool)` override the accepted origins. There is no bundle configuration for them: set them on every verifier that needs them. The list replaces the default check, so it must contain the origin of the application itself. `withAllowSubdomains()` only applies together with `withAllowedOrigins()`: called alone, it is ignored. When set, the verifier asks the autowired `CeremonyStepManagerFactory` to produce a fresh `CeremonyStepManager` and a fresh validator on top, so the singleton factory's state stays untouched. Use it when one route accepts a different list of origins than the rest of the application (multi-tenant, internal-vs-public, staging vs production, etc.).
+
+Without allowed origins, configure `framework.trusted_hosts`, see [Default behavior](advanced-behaviors/cross-origin-authentication.md#default-behavior).
+
+```php
+$result = $this->verifier
+    ->forAttestation('example.com')
+    ->withAllowedOrigins(['https://app.example.com', 'https://admin.example.com'])
+    ->withAllowSubdomains(true)
+    ->verify($request);
+```
+
+`withCeremonyOriginPinning(true)` requires the response to be produced on the very origin the ceremony was started on, in addition to the check of the allowed origins. The options builders record the origin of the options request next to the challenge, and the verifier compares it with the `origin` of the client data. Scheme and host are compared case-insensitively and the default port is ignored, so `https://Example.com:443` and `https://example.com` match.
+
+```php
+$result = $this->verifier
+    ->forAssertion('example.com')
+    ->withCeremonyOriginPinning()
+    ->verify($request);
+```
+
+Origins sharing a Relying Party ID rarely share a trust level. Without pinning, an assertion obtained on the lowest-trust entry of the allow list (an XSS on a marketing site, a customer-controlled subdomain) is replayable against the highest-trust one. The check is additive: the allowed origins are still checked, so pinning can only narrow what is accepted.
+
+!!! warning
+
+    Pinning fails closed. A ceremony stored without an origin, for instance by custom code building the `Item` itself, is rejected. Keep it disabled for native application facets (`android:apk-key-hash:...`) and for flows whose options request and ceremony do not share an origin.
+
+`withTopOriginValidator(...)` overrides the top-origin validator, scoped to this verification. Pass `null` to **disable** top-origin validation per call when the global `webauthn.top_origin_validator` is set but the current endpoint should not enforce it.
+
+`withOptionsStorage(...)` and `withCredentialRepository(...)` override the challenge-storage backend and the credential lookup repository for this verification only. Useful for multi-tenant setups where some routes read/write to a tenant-scoped cache or credential store.
+
+```php
+$result = $this->verifier
+    ->forAssertion('example.com')
+    ->withOptionsStorage($tenantA->optionsStorage)
+    ->withCredentialRepository($tenantA->credentialRepository)
+    ->verify($request);
+```
+
+### Attestation only
+
+| Setter | Default |
+| --- | --- |
+| `withSaveCredential(bool = true)` | `true` (auto-persist via `CanSaveCredentialRecord`) |
+| `withMetadata(MetadataStatementRepository, StatusReportRepository, CertificateChainValidator, bool $requireStatement = true)` | inherits the global `webauthn.metadata` config |
+| `withoutMetadata()` | inherits the global `webauthn.metadata` config |
+| `withEnterpriseAttestationTrustAnchors(array)` | the global `webauthn.metadata.enterprise_attestation_trust_anchors` |
+
+If your `CredentialRecordRepositoryInterface` does not implement `CanSaveCredentialRecord`, calling `verify()` with the default behaviour fails with a `WebauthnAuthenticationFailureException` whose previous exception is a `Webauthn\Bundle\Exception\MissingFeatureException`. Implement the interface or pass `withSaveCredential(false)` and persist yourself.
+
+#### Metadata statement validation
+
+When `webauthn.metadata.enabled: true` is set in YAML, every attestation verifier inherits the configured `MetadataStatementRepository` / `StatusReportRepository` / `CertificateChainValidator` services and runs the `CheckMetadataStatement` step. Most apps stop there.
+
+Two setters layer per-verifier overrides on top of that default:
+
+* **`withMetadata($mds, $status, $cert)`** swaps the three services for this verification only. Useful when one endpoint needs a different MDS source, or when the global `webauthn.metadata` toggle is off but you want metadata validation on a specific route:
+
+  ```php
+  $result = $this->verifier
+      ->forAttestation('example.com')
+      ->withMetadata($strictMds, $strictStatus, $strictCertChain)
+      ->verify($request);
+  ```
+
+  The fourth argument, `$requireStatement`, does not inherit `webauthn.metadata.require_statement`: it is `true` unless you pass `false`. See [Authenticators without a metadata statement](advanced-behaviors/attestation-and-metadata-statement.md#authenticators-without-a-metadata-statement).
+
+* **`withoutMetadata()`** opts the current verification out of metadata validation, even when the global toggle is on. Useful when a registration route has to accept authenticators that don't publish a Metadata Statement:
+
+  ```php
+  $result = $this->verifier
+      ->forAttestation('example.com')
+      ->withoutMetadata()
+      ->verify($request);
+  ```
+
+Both setters clone the autowired `CeremonyStepManagerFactory` before reconfiguring it, so the singleton's global state is untouched.
+
+`withEnterpriseAttestationTrustAnchors(array)` pins the trust anchors of the enterprise attestations for this verification only, for instance those of the organization a registration belongs to. See [Enterprise attestation](advanced-behaviors/attestation-and-metadata-statement.md#enterprise-attestation).
+
+### Assertion only
+
+| Setter | Default |
+| --- | --- |
+| `withCounterChecker(CounterChecker)` | the global `webauthn.counter_checker` |
+
+Override the signature counter checker for this assertion only. Useful for a permissive admin endpoint that accepts counter rollbacks while the rest of the application enforces strict counter monotonicity. The default global counter checker (`ThrowExceptionIfInvalid`) rejects any counter that is not strictly increasing.
+
+```php
+$result = $this->verifier
+    ->forAssertion('example.com')
+    ->withCounterChecker($lenientCounterChecker)
+    ->verify($request);
+```
+
+## Failure handling
+
+`verify()` throws in two well-defined ways:
+
+* `Symfony\Component\HttpKernel\Exception\BadRequestHttpException` for **malformed inputs**: wrong content type, empty body, deserialisation failure, unknown challenge in `OptionsStorage`, response type mismatch (assertion body posted to the attestation verifier or vice-versa), Relying Party ID mismatch. Symfony's HTTP layer turns these into HTTP 400 automatically; you don't have to catch them.
+* `Webauthn\Bundle\Security\Authentication\Exception\WebauthnAuthenticationFailureException` for **ceremony validation failures**: signature invalid, user handle mismatch, attestation rejected, etc. The errors raised while the credential is saved arrive the same way, as the previous exception: a repository that cannot save, or a credential that already exists. The exception carries the deserialised `PublicKeyCredential`, the underlying `AuthenticatorResponse`, the `PublicKeyCredentialOptions` it was checked against and the user entity (when known), so your controller can build a contextual response, including the [Signal API](../pure-php/advanced-behaviours/signal-api.md) `signalUnknownCredential` payload to drop a stale passkey from the platform UI.
+
+```php
+try {
+    $result = $this->verifier->forAssertion('example.com')->verify($request);
+} catch (WebauthnAuthenticationFailureException $exception) {
+    $credential = $exception->publicKeyCredential;
+    $signals = [];
+    if ($credential !== null && $this->credentialRecords->findOneByCredentialId($credential->rawId) === null) {
+        $signals[] = $this->signalFactory->forUnknownCredential(
+            'example.com',
+            $credential->getPublicKeyCredentialDescriptor()
+        );
+    }
+
+    return $this->signalResponse->withSignals(['error' => 'authentication failed'], $signals);
+}
+```
+
+!!! warning
+
+    Check the repository before you emit the signal: the same exception is thrown for an unknown credential and for any other failure, and the signal may lead the authenticator to delete a valid passkey.
+
+## Storage
+
+The helper reads ceremony options from the bundle's `OptionsStorage` automatically (the same one [Options Helpers](options-helpers.md) write to). Use the bundle's helpers on both ends and you don't have to manage challenge storage at all.
+
+### Scopes
+
+The options helpers store the options with a scope, `helpers` unless `withScope()` names another one, and the verifier only redeems the options issued under its own scope. Options issued under another scope are refused with a 400 `The options were not issued by this endpoint.` A challenge obtained from one endpoint therefore cannot be redeemed against the requirements of another (user verification, attestation conveyance, allowed credentials):
+
+* a verifier refuses the options issued under another scope;
+* options stored without a scope, by code of your own, are accepted;
+* the `WebauthnBadge` of the [firewall](firewall.md#scope-of-the-options) redeems the options of the scope it is given, and accepts every scope when it is given none.
+
+Give each pair of endpoints whose requirements differ a scope of its own. Two pairs that share a scope accept each other's challenges.
+
+```php
+// Options endpoint
+return $this->options
+    ->forRequest('example.com')
+    ->withUserVerification(AuthenticatorSelectionCriteria::USER_VERIFICATION_REQUIREMENT_REQUIRED)
+    ->withScope('step_up')
+    ->build($request);
+
+// Result endpoint
+$result = $this->verifier
+    ->forAssertion('example.com')
+    ->withScope('step_up')
+    ->verify($request);
+```
+
+An empty scope throws a `LogicException`. An `OptionsStorage` of your own must keep the scope of each `Item` (`getScope()`) and restore it with `withScope()`: options read back without a scope are accepted by every endpoint.
+
+## Why a single entry point?
+
+`WebauthnResponseVerifier` is the only service you inject in your controllers. The two verifiers it returns are typed (`WebauthnAttestationVerifier` and `WebauthnAssertionVerifier`), so the IDE autocomplete only proposes the methods that make sense for the ceremony at hand.
+
+```php
+$this->verifier->forAttestation(...)->withSaveCredential(false);    // OK: attestation has it
+$this->verifier->forAssertion(...)->withSaveCredential(false);      // ERROR: not on assertion
+```
+
+## Migration
+
+If your application still uses the response controllers of the version 5.4, see [the migration guide](../migration/from-v5.4-to-v6.0.md).
+
+## See also
+
+* [Options Helpers](options-helpers.md): the matching helper for the request/options phase
+* [Signal API](../pure-php/advanced-behaviours/signal-api.md): how to use the `WebauthnAuthenticationFailureException` context to push `signalUnknownCredential` payloads back to the client
+* [Conditional Create](../pure-php/advanced-behaviours/conditional-create.md): the ceremony the verifier auto-detects when stored options carry `mediation: conditional`
