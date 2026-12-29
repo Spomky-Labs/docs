@@ -2607,8 +2607,7 @@ turn. Any of the structures of RFC 9052 can be countersigned: a <code>COSE_Sign1
 </tr>
 </tbody>
 </table>
-<p>The <strong>full form</strong> (label 11) is a <code>COSE_Countersignature</code>, which is a <code>COSE_Signature</code> (§3.1): a <code>[protected,
-unprotected, signature]</code> entry with headers of its own (its algorithm, its key identifier) carried bare or under
+<p>The <strong>full form</strong> (label 11) is a <code>COSE_Countersignature</code>, which is a <code>COSE_Signature</code> (§3.1): a <code>[protected, unprotected, signature]</code> entry with headers of its own (its algorithm, its key identifier) carried bare or under
 the CBOR tag 19. The value of the parameter is one of them or an array of one or more; <code>getCountersignatures()</code>
 reads both into a list of <code>CoseSignature</code>. The <strong>abbreviated form</strong> (label 12) is the bare signature value: no
 headers, "the parameters for computing or verifying the abbreviated countersignature are provided by the same

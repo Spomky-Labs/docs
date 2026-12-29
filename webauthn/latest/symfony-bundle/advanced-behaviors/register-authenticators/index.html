@@ -2971,7 +2971,8 @@
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>
 <p><strong>Changed in v5.3.18:</strong> <code>CurrentUserEntityGuesser</code> refuses a signed-in user that is not the account passkeys sign in to (<a href="https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-xj53-6vp8-fg9v">GHSA-xj53-6vp8-fg9v</a>). It used to find the user entity from the identifier of the signed-in user only, and an identifier is unique within one user provider. When users could sign in through a user provider other than the one passkeys sign in with (another authenticator with its own <code>provider</code>, or another firewall), a user of that other provider with the same identifier as a passkey account received the creation options of that account and could register a passkey on it.</p>
-<p>The guesser now loads the name of the entity with the user providers passkeys sign in with, and answers "Unable to find the user entity" when the account they load is not the signed-in user: an account of an unrelated class, or with other roles or another password. Applications with a single user provider, and users signed in through the provider their passkeys use, are not affected. If one person exists in two providers, implement <code>EquatableInterface</code> on the signed-in user class so that it recognises its counterpart, or use a guesser of your own.</p>
+<p>The guesser now loads the name of the entity with the user provider of the current firewall and with those of the <code>webauthn</code> authenticators of all the firewalls, and answers "Unable to find the user entity" when the account they load is not the signed-in user: an account of an unrelated class, or with other roles or another password. Applications with a single user provider, and users signed in through the provider their passkeys use, are not affected. If one person exists in two providers, implement <code>EquatableInterface</code> on the signed-in user class so that it recognises its counterpart, or use a guesser of your own.</p>
+<p>The guesser does not ask the user provider of another firewall that signs passkeys in through a custom authenticator returning a <code>WebauthnPassport</code>: the bundle cannot tell which passport a custom authenticator returns. Usernames must form <a href="../../firewall/">a single namespace for the whole application</a>. If the same username can belong to different people in two user providers, restrict the creation routes to the users of the provider passkeys sign in with, or use a guesser of your own that checks the class of the signed-in user.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Info</p>
@@ -3070,7 +3071,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 4, 2026 10:33:56 UTC">December 4, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:25:23 UTC">December 29, 2026</span>
   </span>
 
     
