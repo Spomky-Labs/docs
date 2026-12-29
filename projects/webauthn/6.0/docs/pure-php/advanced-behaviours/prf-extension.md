@@ -1,0 +1,200 @@
+# PRF extension
+
+The [WebAuthn Pseudo-Random Function (PRF) extension](https://www.w3.org/TR/webauthn-3/#prf-extension) lets the relying party derive an authenticator-bound, salt-bound secret on the client. Because the secret is a deterministic function of `(credential, salt)`, it is the building block for **client-side encryption**: the authenticator returns the same bytes for the same salt as long as the credential lives, the relying party never sees them, and yet the user can decrypt their own data after a fresh assertion.
+
+The framework ships a fluent builder for the `prf` extension input plus first-class handling on the Stimulus side. The output is left to the application — what you do with `clientExtensionResults.prf.results.first` (typically: feed it through HKDF and use the output as an AES-GCM key) is yours to design.
+
+!!! danger
+
+    **A passkey deletion permanently destroys all PRF-protected data.** Every passkey owns its own PRF input-key inside the authenticator. The relying party never sees that key, the user agent never sees that key, and there is no API to export it. Re-creating a passkey produces a brand-new input-key, so anything sealed under the previous passkey is irrecoverable.
+
+    Production use of PRF therefore needs an explicit recovery story — a second passkey enrolled with shared salts, a server-side wrap escrowed behind a strong second factor, or a "you will lose this data if you lose this passkey" UX contract the user accepts. See Matt Miller's [May 2025 update](https://blog.millerti.me/2023/01/22/encrypting-data-in-the-browser-using-webauthn/) for the full rationale.
+
+## Building a PRF extension
+
+`Webauthn\AuthenticationExtensions\PseudoRandomFunctionInputExtensionBuilder` is the entry point. It produces a `PseudoRandomFunctionInputExtension` ready to be attached to your creation or request options.
+
+### Global salts (`eval`)
+
+Use `withInputs()` for the WebAuthn `eval` block — the canonical form during registration when the credential id is not yet known, and a usable fallback during authentication for credentials not covered by `evalByCredential`.
+
+```php linenums="1"
+<?php
+
+declare(strict_types=1);
+
+use Webauthn\AuthenticationExtensions\AuthenticationExtensions;
+use Webauthn\AuthenticationExtensions\PseudoRandomFunctionInputExtensionBuilder;
+use Webauthn\PublicKeyCredentialCreationOptions;
+
+$prf = PseudoRandomFunctionInputExtensionBuilder::create()
+    ->withInputs(random_bytes(32), random_bytes(32))  // first salt, optional second salt for results.second
+    ->build();
+
+$options = PublicKeyCredentialCreationOptions::create(
+    rp: $rpEntity,
+    user: $userEntity,
+    challenge: random_bytes(32),
+    extensions: AuthenticationExtensions::create([$prf]),
+);
+```
+
+The salts are passed in **raw bytes**. The builder takes care of base64url-encoding them so the JSON sent to the browser matches the W3C wire format. The second salt is optional; calling `withInputs()` again replaces the previous `eval` block instead of adding to it.
+
+### Per-credential salts (`evalByCredential`)
+
+During authentication, prefer `withCredentialInputs()` so each credential is queried with its own salt — for instance a salt rotated alongside a re-encrypted blob:
+
+```php linenums="1"
+$prf = PseudoRandomFunctionInputExtensionBuilder::create();
+foreach ($userCredentials as $credentialRecord) {
+    $prf = $prf->withCredentialInputs(
+        credentialId: $credentialRecord->publicKeyCredentialId,  // raw credential id bytes
+        first: $saltStore->saltFor($credentialRecord),
+    );
+}
+
+$options = PublicKeyCredentialRequestOptions::create(
+    challenge: random_bytes(32),
+    rpId: 'example.com',
+    allowCredentials: $allowList,
+    extensions: AuthenticationExtensions::create([$prf->build()]),
+);
+```
+
+!!! info
+
+    The W3C spec keys `evalByCredential` by the **base64url string** of the credential id. `withCredentialInputs()` expects the **raw** credential id bytes, the very bytes stored on the `CredentialRecord`, and encodes them itself.
+
+    Passing the base64url form instead produces a key that is encoded twice, and the user agent then refuses the ceremony with `'prf' extension contains 'evalByCredential' key that doesn't match any in allowedCredentials`.
+
+### Validation
+
+Calling `build()` without ever calling `withInputs()` or `withCredentialInputs()` throws `AuthenticationExtensionException`:
+
+```text
+Cannot build a PRF extension without any input. Call withInputs() or withCredentialInputs() first.
+```
+
+This catches a silent failure mode where the browser would simply ignore an empty `prf` block, leaving the relying party convinced PRF was active when it never was.
+
+### Detecting a multi-credential evaluation
+
+An authenticator may serve PRF in several ways. The CTAP `hmac-secret` extension is one of them, and the variant supporting evaluation at creation time and multi-credential `evalByCredential` queries is `hmac-secret-mc`, but the WebAuthn extension is abstract over that choice: the user agent decides how to satisfy the inputs you ship.
+
+`PseudoRandomFunctionInputExtensionBuilder::requiresMultipleCredentialEvaluation()` returns `true` when the builder carries `evalByCredential` entries for more than one credential, which is the shape it can detect on its own and the one requiring the richer authenticator support:
+
+```php linenums="1"
+$builder = PseudoRandomFunctionInputExtensionBuilder::create()
+    ->withCredentialInputs($credIdA, $saltA)
+    ->withCredentialInputs($credIdB, $saltB);
+
+if ($builder->requiresMultipleCredentialEvaluation()) {
+    // The authenticator must support evaluating several credentials at once;
+    // surface a fallback flow if it does not.
+}
+```
+
+!!! warning
+
+    The create-time eval case (`eval` set during a registration ceremony) needs the same level of support, but the builder cannot tell which ceremony its output will attach to, so flagging that case is the responsibility of the caller.
+
+## Reading the PRF output
+
+The browser surfaces the PRF result in the assertion's `clientExtensionResults.prf.results.first` (and optionally `.second`) as `ArrayBuffer`. Verifying the assertion through `AuthenticatorAssertionResponseValidator::check(...)` does not consume the output: the page reads it from `credential.getClientExtensionResults().prf.results` and pipes it into your application-level KDF, typically with Web Crypto.
+
+With the Stimulus controllers, read the results from the `credential` events, see [Stimulus integration](#stimulus-integration). They are never sent to the server.
+
+### PRF results never reach the server
+
+WebAuthn Level 3 states that authenticator extension outputs must not contain cleartext PRF outputs: the authenticator data is signed, so the client cannot strip anything from it before the credential is sent to the Relying Party. A conforming authenticator therefore exchanges the results outside of the authenticator data, and a `prf` entry appearing in the authenticator extension outputs signals a broken or hostile authenticator. Its value must not be treated as key material.
+
+`Webauthn\AuthenticationExtensions\PseudoRandomFunctionOutputChecker` rejects such a response. It is not registered by default. Opt in with:
+
+```php linenums="1"
+<?php
+
+declare(strict_types=1);
+
+use Webauthn\AuthenticationExtensions\ExtensionOutputCheckerHandler;
+use Webauthn\AuthenticationExtensions\PseudoRandomFunctionOutputChecker;
+
+$handler = ExtensionOutputCheckerHandler::create();
+$handler->add(new PseudoRandomFunctionOutputChecker());
+```
+
+In a Symfony application, declaring the service is enough: the bundle autoconfigures every `ExtensionOutputChecker` into the handler.
+
+```yaml title="config/services.yaml" linenums="1"
+services:
+    Webauthn\AuthenticationExtensions\PseudoRandomFunctionOutputChecker: ~
+```
+
+## Stimulus integration
+
+The `authentication` and `registration` controllers (and the `BaseController` they extend) handle PRF transparently:
+
+- **On the way out**, `extensions.prf.eval.{first,second}` and `extensions.prf.evalByCredential[*]` are decoded from base64url to `ArrayBuffer` before the `navigator.credentials.create()` / `get()` call.
+- **On the way back**, `clientExtensionResults.prf.results.{first,second}` are encoded as base64url strings on the credential of the `webauthn:authentication:credential` and `webauthn:registration:credential` events. The credential sent to `resultUrl`, or written into the `result` field with `submitViaForm`, leaves `prf.results` out: the results stay in the page.
+
+No additional configuration is required: return options with a `prf` extension and read the results from the event.
+
+```javascript linenums="1"
+document.addEventListener('webauthn:authentication:credential', (event) => {
+    const results = event.detail.credential.clientExtensionResults?.prf?.results;
+    if (results === undefined) {
+        return;
+    }
+
+    unlockVault(results.first, results.second);
+});
+```
+
+`unlockVault()` stands for your own code: `first` and `second` are base64url strings, typically decoded and fed through HKDF with Web Crypto, and `second` is only present when a second salt was sent. The events bubble, so a listener on `document` receives them, and they are dispatched before the credential is sent.
+
+!!! danger
+
+    The controllers never send `clientExtensionResults.prf.results` to the server ([GHSA-79w9-wmw2-9hh3](https://github.com/web-auth/webauthn-framework/security/advisories/GHSA-79w9-wmw2-9hh3)): these secrets would otherwise reach the backend and anything reading its requests (access logs, traces, error reports). If you write your own JavaScript, remove them from the credential before you send it.
+
+    The request body, the `result` field and the `webauthn:authentication:verify:request` and `webauthn:registration:verify:request` events carry a copy of the credential without `prf.results`. The other outputs, such as `prf.enabled`, are kept. Only the `credential` events carry the results.
+
+## Symfony bundle
+
+The bundle has no dedicated PRF configuration. Build the extension in your options controller and attach it with `withExtensions()` on the builder returned by the [Options Helpers](../../symfony-bundle/options-helpers.md), on `forCreation()` and `forRequest()` alike:
+
+```php linenums="1"
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Routing\Attribute\Route;
+use Webauthn\AuthenticationExtensions\PseudoRandomFunctionInputExtensionBuilder;
+
+#[Route('/webauthn/register/options', methods: ['POST'])]
+public function __invoke(Request $request): JsonResponse
+{
+    $prf = PseudoRandomFunctionInputExtensionBuilder::create()
+        ->withInputs($this->saltProvider->registrationSalt())
+        ->build();
+
+    return $this->options
+        ->forCreation('example.com', $this->guesser)
+        ->withExtensions([$prf])
+        ->build($request);
+}
+```
+
+`$this->options` is the autowired `Webauthn\Bundle\Service\WebauthnOptionsResponse`, `$this->guesser` your `UserEntityGuesser` and `$this->saltProvider` a service of your application. `withExtensions()` replaces the whole extension list, so pass every extension the ceremony needs in the same call.
+
+## Runnable demo
+
+The [webauthn-demos](https://github.com/web-auth/webauthn-demos) repository ships a complete client-side encryption demo under [`prf-demo/`](https://github.com/web-auth/webauthn-demos/tree/main/prf-demo) showing the typical PRF use case end-to-end:
+
+* `register.html` — registers a credential with `prf.eval` primed and persists the salts next to the credential server-side.
+* `vault.html` — re-issues the per-credential salts during authentication, derives an AES-GCM key from `prf.results.first` and an HMAC-SHA256 key from `prf.results.second` (HKDF, disjoint info strings), and stores AES-GCM-encrypted items + per-item HMAC server-side. The server only ever sees ciphertexts.
+* `offline.html` — same flow without a server, demonstrating airplane-mode decryption via a service worker cache and `localStorage` ciphertexts.
+
+Run it with `./same-origin/run.sh` from the `prf-demo` directory.
+
+## See also
+
+* [W3C WebAuthn PRF Extension](https://www.w3.org/TR/webauthn-3/#prf-extension)
+* [Extensions](extensions.md) — generic mechanism behind `PseudoRandomFunctionInputExtension`

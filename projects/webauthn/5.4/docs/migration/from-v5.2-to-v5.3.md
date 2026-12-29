@@ -230,8 +230,12 @@ import {
 const app = Application.start();
 app.register('web-auth--webauthn-stimulus--authentication', AuthenticationController);
 app.register('web-auth--webauthn-stimulus--registration', RegistrationController);
-app.register('web-auth--webauthn-stimulus', WebauthnController);
+app.register('web-auth--webauthn-stimulus', WebauthnController); // Combined controller
 ```
+
+!!! warning
+
+    `WebauthnController` is removed in 6.0.0. Once your templates use the two other controllers, remove its import and its registration.
 
 !!! danger
 
