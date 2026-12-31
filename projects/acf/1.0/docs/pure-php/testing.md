@@ -57,7 +57,7 @@ final class PostControllerTest extends WebTestCase
 | `assertAccessWasNotDeniedOn($attribute)` | |
 | `assertAccessWasDeniedBy($voter)` | Which voter closed the door |
 | `assertAccessDecisionCount($count)` | Catches a question asked twice, or not at all |
-| `getAccessDecisionEvents()` | The whole log, to assert on something the others do not cover |
+| `getAccessEventLog()` | The whole log, to assert on something the others do not cover |
 
 The two traits are named apart on purpose: `AccessOutcomeAssertionsTrait` is about an answer in your hand, `AccessControlAssertionsTrait` about a request that has run.
 
