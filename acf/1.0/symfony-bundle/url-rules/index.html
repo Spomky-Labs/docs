@@ -1053,10 +1053,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#when-both-cover-the-same-path" class="md-nav__link">
+  <a href="#one-key-holds-them-all" class="md-nav__link">
     <span class="md-ellipsis">
       
-        When both cover the same path
+        One key holds them all
       
     </span>
   </a>
@@ -1064,10 +1064,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#requires_channel-is-enforced-once" class="md-nav__link">
+  <a href="#moving-a-rule-with-several-roles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        requires_channel is enforced once
+        Moving a rule with several roles
       
     </span>
   </a>
@@ -1410,10 +1410,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#when-both-cover-the-same-path" class="md-nav__link">
+  <a href="#one-key-holds-them-all" class="md-nav__link">
     <span class="md-ellipsis">
       
-        When both cover the same path
+        One key holds them all
       
     </span>
   </a>
@@ -1421,10 +1421,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#requires_channel-is-enforced-once" class="md-nav__link">
+  <a href="#moving-a-rule-with-several-roles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        requires_channel is enforced once
+        Moving a rule with several roles
       
     </span>
   </a>
@@ -1515,7 +1515,7 @@
 </tr>
 </tbody>
 </table>
-<p><code>roles</code> and <code>allow_if</code> given together are combined as <code>AtLeastOneOf</code>: either one granting lets the request through. Symfony 8.2 deprecates both shapes in <code>security.access_control</code>, several <code>roles</code> in one rule and <code>roles</code> given with <code>allow_if</code>; they stay legal here, on purpose, as <a href="../../migration/known-divergences/#kept-on-purpose">Known divergences</a> explains. A rule moved into <code>access_control.rules</code> keeps working as it is, while one left in <code>security.access_control</code> raises SecurityBundle's deprecations, not this bundle's. Naming <code>request_matcher</code> alongside <code>path</code>, <code>host</code>, <code>port</code>, <code>ips</code>, <code>methods</code>, <code>attributes</code> or <code>route</code> raises, rather than quietly ignoring one of them. A rule with nothing in it raises too, which catches the stray <code>-</code> in YAML.</p>
+<p>Several <code>roles</code>, or <code>roles</code> and <code>allow_if</code> given together, are combined as <code>AtLeastOneOf</code>: any one granting lets the request through, whatever the combining algorithm. Symfony 8.2 deprecates both shapes in <code>security.access_control</code>, several <code>roles</code> in one rule and <code>roles</code> given with <code>allow_if</code>; they stay legal here, on purpose, as <a href="../../migration/known-divergences/#kept-on-purpose">Known divergences</a> explains. One left in <code>security.access_control</code> raises SecurityBundle's deprecations, not this bundle's; <a href="#moving-a-rule-with-several-roles">moving it</a> may take a rewrite. Naming <code>request_matcher</code> alongside <code>path</code>, <code>host</code>, <code>port</code>, <code>ips</code>, <code>methods</code>, <code>attributes</code> or <code>route</code> raises, rather than quietly ignoring one of them. A rule with nothing in it raises too, which catches the stray <code>-</code> in YAML.</p>
 <h2 id="they-are-not-a-duplicate-of-securitys">They are not a duplicate of Security's<a class="headerlink" href="#they-are-not-a-duplicate-of-securitys" title="Link to this section">&para;</a></h2>
 <p>The two sections are identical option for option, but their <strong>scopes differ</strong>, and this is the part worth knowing:</p>
 <table>
@@ -1535,25 +1535,30 @@
 </tbody>
 </table>
 <p>Security's rules feed <code>security.access_map</code>, consumed by a listener that is a link in each firewall's chain. <strong>A path outside every firewall can only be guarded here.</strong></p>
-<h2 id="when-both-cover-the-same-path">When both cover the same path<a class="headerlink" href="#when-both-cover-the-same-path" title="Link to this section">&para;</a></h2>
-<p>Both apply. The firewall runs first, at <code>kernel.request</code> priority 8, and this component's listener at 7. The result is the <strong>intersection</strong> of the permissions.</p>
-<p>A rule added here can therefore only tighten, never loosen. That is fail-closed and not dangerous, but it is silent: <strong>moving a rule from one key to the other without deleting the original leaves you with both</strong>, and the permissions of neither.</p>
-<p>Declaring rules on both keys at once raises at compile time. What does not raise is the case above, where a rule is <em>moved</em> rather than duplicated.</p>
-<h2 id="requires_channel-is-enforced-once"><code>requires_channel</code> is enforced once<a class="headerlink" href="#requires_channel-is-enforced-once" title="Link to this section">&para;</a></h2>
-<p>This is the precision that costs an afternoon if you miss it:</p>
-<ul>
-<li>with a firewall covering the path, <strong>the firewall enforces it</strong>,</li>
-<li>without one, <strong>this component's <code>ChannelListener</code> does</strong>,</li>
-<li>never both.</li>
-</ul>
-<p>When no rule declares <code>requires_channel</code>, that listener is not even registered.</p>
+<h2 id="one-key-holds-them-all">One key holds them all<a class="headerlink" href="#one-key-holds-them-all" title="Link to this section">&para;</a></h2>
+<p>Declaring rules on both keys raises at compile time, even when they cover different paths. Move the whole block at once: a rule moved while others stay behind stops the build, rather than leaving a path guarded twice.</p>
+<p>Whichever key holds them, this component enforces the rules, <code>requires_channel</code> included, and enforces each one once. The rules of <code>security.access_control</code> keep their scope: they hold in a firewall whose security is on, and nowhere else. They stay in the firewalls when your application <a href="../../migration/from-security/#what-your-application-customised-in-security">customised what enforces them</a>.</p>
+<h2 id="moving-a-rule-with-several-roles">Moving a rule with several roles<a class="headerlink" href="#moving-a-rule-with-several-roles" title="Link to this section">&para;</a></h2>
+<p>A rule naming several attributes can change its answer when it moves. In <code>security.access_control</code> the combining algorithm sees them all; in <code>access_control.rules</code> one grant is enough.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">security</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nt">access_decision_manager</span><span class="p">:</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="nt">strategy</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unanimous</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">access_control</span><span class="p">:</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">^/reports</span><span class="p p-Indicator">,</span><span class="nt"> roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ROLE_REPORTS</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">IS_AUTHENTICATED_FULLY</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<p>Under <code>unanimous</code>, this rule requires both. Moved as it is, it would let through whoever holds either. Say it in an expression instead:</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">access_control</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nt">rules</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">^/reports</span><span class="p p-Indicator">,</span><span class="nt"> allow_if</span><span class="p">:</span><span class="w"> </span><span class="s">"is_granted('ROLE_REPORTS')</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">is_granted('IS_AUTHENTICATED_FULLY')"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<p>Under <code>affirmative</code>, the default, a rule with several roles means the same on both keys, unless <code>allow_if_all_abstain</code> is on.</p>
 <h2 id="roles-and-the-attributes-you-can-put-there">Roles, and the attributes you can put there<a class="headerlink" href="#roles-and-the-attributes-you-can-put-there" title="Link to this section">&para;</a></h2>
 <p>Despite the name, <code>roles</code> takes attributes, not only roles. Anything a voter understands works: a role, an authentication state such as <code>IS_AUTHENTICATED_FULLY</code>, or an attribute of your own that a voter answers.</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">access_control</span><span class="p">:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nt">rules</span><span class="p">:</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">^/admin</span><span class="p p-Indicator">,</span><span class="nt"> roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ROLE_ADMIN</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">^/beta</span><span class="p p-Indicator">,</span><span class="nt"> roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">FEATURE_BETA</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">^/reports</span><span class="p p-Indicator">,</span><span class="nt"> allow_if</span><span class="p">:</span><span class="w"> </span><span class="s">"is_granted('VIEW_REPORTS')</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">request.getClientIp()</span><span class="nv"> </span><span class="s">matches</span><span class="nv"> </span><span class="s">'/^10\\./'"</span><span class="w"> </span><span class="p p-Indicator">}</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">access_control</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="nt">rules</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">^/admin</span><span class="p p-Indicator">,</span><span class="nt"> roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ROLE_ADMIN</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">^/beta</span><span class="p p-Indicator">,</span><span class="nt"> roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">FEATURE_BETA</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">^/reports</span><span class="p p-Indicator">,</span><span class="nt"> allow_if</span><span class="p">:</span><span class="w"> </span><span class="s">"is_granted('VIEW_REPORTS')</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">request.getClientIp()</span><span class="nv"> </span><span class="s">matches</span><span class="nv"> </span><span class="s">'/^10\\./'"</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 <p>The name is Security's, kept so a <code>security.yaml</code> moves across unchanged.</p>
 
@@ -1576,7 +1581,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 17:06:25 UTC">December 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 19:57:11 UTC">December 31, 2026</span>
   </span>
 
     

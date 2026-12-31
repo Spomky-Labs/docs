@@ -1272,6 +1272,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-your-application-customised-in-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What your application customised in Security
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rewriting-one" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1432,6 +1443,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-your-application-customised-in-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What your application customised in Security
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#rewriting-one" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1539,8 +1561,42 @@
 <p>A voter written against <code>Symfony\Component\Security\Core\Authorization\Voter\VoterInterface</code> is wrapped by <code>VoterAdapter</code> and consulted exactly as before. The bundle wires every one of them for you.</p>
 <p>This is the piece the whole migration rests on. Every application has voters extending Security's <code>Voter</code>, and without the adapter they would simply stop being consulted the day the decision manager is pointed here: no error, no deprecation, just access rules that quietly no longer apply.</p>
 <p><code>CacheableVoterInterface</code> is honoured: <code>supportsAttribute()</code> and <code>supportsType()</code> are asked the same strings by both stacks.</p>
+<p>They always get the token Security would have given them: a <code>NullToken</code> when nobody is logged in, an offline token for the user <code>is_granted_for_user()</code> names. A requester that is neither a token nor a Symfony user, a service account for instance, makes them abstain.</p>
 <p>Their priority follows them, read where SecurityBundle reads it: the <code>priority</code> of the <code>security.voter</code> tag, then a static <code>getDefaultPriority()</code>, then <code>#[AsTaggedItem]</code> on an autoconfigured voter.</p>
 <p>What they explain follows them too. Each reason added with <code>addReason()</code> stays apart in <code>$outcome-&gt;reasons</code>, and <code>Vote::$extraData</code> reaches <code>$outcome-&gt;extraData</code>. A combining algorithm of the application reading <code>$accessDecision-&gt;votes</code>, which Symfony hands it since 8.0, keeps reading the votes, their reasons and their data.</p>
+<h2 id="what-your-application-customised-in-security">What your application customised in Security<a class="headerlink" href="#what-your-application-customised-in-security" title="Link to this section">&para;</a></h2>
+<p>An application may put something of its own in the place of a service of Security, or around it. The bundle looks for it when the container is built, and what you put there keeps its say:</p>
+<table>
+<thead>
+<tr>
+<th>What you customised</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The decision manager, <code>access_decision_manager.service</code> included</td>
+<td><code>#[IsGranted]</code>, <code>is_granted()</code> in templates and the URL rules stay with Security, which asks yours</td>
+</tr>
+<tr>
+<td><code>security.authorization_checker</code></td>
+<td><code>#[IsGranted]</code> and <code>is_granted()</code> in templates stay with Security</td>
+</tr>
+<tr>
+<td><code>security.access_listener</code> or <code>security.channel_listener</code></td>
+<td>The URL rules stay in the firewalls</td>
+</tr>
+<tr>
+<td><code>security.access_map</code></td>
+<td>This component asks yours</td>
+</tr>
+<tr>
+<td>A voter of Security</td>
+<td>Yours is consulted instead of the native one</td>
+</tr>
+</tbody>
+</table>
+<p><code>#[AccessPolicy]</code>, the checker and <code>access_control_decision()</code> are this component's own and are answered here in every case. The <a href="../../symfony-bundle/profiler/#the-configuration-tab">Configuration tab</a> of the profiler panel says who answers what.</p>
 <h2 id="rewriting-one">Rewriting one<a class="headerlink" href="#rewriting-one" title="Link to this section">&para;</a></h2>
 <div class="language-php highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// Before</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">final</span> <span class="k">class</span> <span class="nc">PostVoter</span> <span class="k">extends</span> <span class="nx">Voter</span>
@@ -1585,7 +1641,7 @@
 </span></code></pre></div>
 <p>Three differences worth naming:</p>
 <ul>
-<li><strong><code>supports()</code> splits in two</strong>, so the two answers can be cached independently.</li>
+<li><strong><code>supports()</code> splits in two</strong>, so the answer on the attribute can be cached whatever the subject.</li>
 <li><strong>A boolean becomes a three-valued outcome.</strong> Returning <code>false</code> from <code>voteOnAttribute()</code> meant "deny"; here you choose between <code>deny()</code> and <code>abstain()</code>, and the difference is real. See <a href="../../access-control-in-a-nutshell/vocabulary/#the-three-answers-and-why-there-are-three">Vocabulary</a>.</li>
 <li><strong>The requester is not a token.</strong> Type-check what you need and abstain otherwise.</li>
 </ul>
@@ -1617,7 +1673,7 @@
 </tr>
 </tbody>
 </table>
-<p>The names are XACML's. The behaviours are identical, with one refinement: <code>majority</code> weighs votes where <code>consensus</code> counts them, and with every weight left at its default of <code>1</code> the two agree.</p>
+<p>The names are XACML's. The behaviours are identical, with one refinement: <code>majority</code> weighs votes where <code>consensus</code> counts them, and with every weight left at its default of <code>1</code> the two agree. A rule of <code>security.access_control</code> naming several roles is combined as Security combines it; <a href="../../symfony-bundle/url-rules/#moving-a-rule-with-several-roles">the same rule in <code>access_control.rules</code></a> is not.</p>
 <p><code>allow_if_all_abstain</code> moves from each strategy to the manager, so one setting is obeyed by every entry point rather than by the ones that remembered to pass it.</p>
 <p><strong>One behaviour differs and it is not ours.</strong> Security's <code>consensus</code> grants when both sides are equal; so does <code>majority</code>, <code>allow_if_equal_granted_denied</code> defaulting to <code>true</code>. That default exists because the parity test found the divergence: an earlier version denied on equality.</p>
 <h2 id="attributes-on-controllers">Attributes on controllers<a class="headerlink" href="#attributes-on-controllers" title="Link to this section">&para;</a></h2>
@@ -1651,7 +1707,7 @@
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">rules</span><span class="p">:</span>
 </span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> path</span><span class="p">:</span><span class="w"> </span><span class="nv">^/admin</span><span class="p p-Indicator">,</span><span class="nt"> roles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ROLE_ADMIN</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
-<p><strong>Move, do not copy.</strong> Declaring the same thing on both keys raises at compile time, which is the good case. The one that does not raise is moving a URL rule while leaving the original in place: both then apply and you get the intersection of the permissions, silently. See <a href="../../symfony-bundle/url-rules/#when-both-cover-the-same-path">URL Rules</a>.</p>
+<p><strong>Move, do not copy.</strong> Declaring the same thing on both keys raises at compile time, a URL rule left behind included. See <a href="../../symfony-bundle/url-rules/#one-key-holds-them-all">URL Rules</a>.</p>
 <p>And the scopes differ: Security's rules only apply inside a firewall, these apply everywhere.</p>
 <h2 id="roles">Roles<a class="headerlink" href="#roles" title="Link to this section">&para;</a></h2>
 <p><code>RoleVoter</code> reads roles from a Symfony token when it gets one. To stop depending on tokens, implement this component's own contract on your requester:</p>
@@ -1692,7 +1748,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 26, 2026 17:06:25 UTC">December 26, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 19:57:11 UTC">December 31, 2026</span>
   </span>
 
     
