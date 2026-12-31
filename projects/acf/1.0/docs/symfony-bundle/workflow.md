@@ -1,6 +1,6 @@
 # Workflow guards
 
-A workflow transition guarded by an expression is answered by this component, so `is_granted()` in a guard reaches the same voters as everywhere else.
+A workflow transition can be guarded by an expression, and `is_granted()` in a guard reaches the same voters as everywhere else. This component applies the guards of an application that has no Security.
 
 ```yaml
 framework:
@@ -24,9 +24,7 @@ framework:
 
 Guards all reach one listener, so each is matched against the transition it was written for.
 
-## The takeover is conditional
-
-Unlike the rest of the bridge, the guard listener is replaced **only when Security is absent**.
+## Who applies them
 
 | Your application | Which listener runs |
 |---|---|
@@ -34,11 +32,11 @@ Unlike the rest of the bridge, the guard listener is replaced **only when Securi
 | Both bundles | Symfony's |
 | This bundle alone | This component's |
 
-With Security installed, its guard listener already reaches this component through the decision manager, so replacing it would buy nothing and would cost the trust resolver an expression may name.
+With SecurityBundle, a guard is a question asked to Security, which consults [the voters you wrote for this component](../migration/from-security.md#a-voter-you-move-keeps-its-say-in-security) too.
 
 ## `symfony/security-core` has to be installed
 
-This is the one place where a package must be present and is never used.
+Even without SecurityBundle. This is the one place where a package must be present and is never used.
 
 ```bash
 composer require symfony/security-core

@@ -1,6 +1,6 @@
 # The profiler panel
 
-With `symfony/web-profiler-bundle` installed, an **Access Control** panel appears in the toolbar and shows every question the request asked.
+With `symfony/web-profiler-bundle` installed, an **Access Control** panel appears in the toolbar and shows every question this component was asked during the request. What Security was asked, by `#[IsGranted]` or a rule of `security.access_control` for instance, is in Security's own panel.
 
 It exists because a denial is deliberately silent in the response. The `403` says the door was closed; the panel says which door, who closed it, and why.
 
@@ -38,15 +38,17 @@ Your own composite policies get this without writing a line: the evaluator annou
 
 The default combining algorithm, whether the application named it or is on the default, and the voters that are registered, each linked to its file.
 
-It also says **which stack answered what**, which is the question to ask first during a migration:
+It also says **which stack answers what**:
 
 | Row | What it tells you |
 |---|---|
-| decisions | Whether the component, Security, or an application manager of your own decides |
-| `is_granted` | Which listener reads `#[IsGranted]` |
-| twig | Which extension publishes the template functions |
-
-An application that installed the bundle and sees Security still named there has a bridge that did not take over, which is exactly what you want to find out before shipping.
+| `#[AccessPolicy]` | Always this component |
+| URL rules | Which of the two keys declares them, and so who enforces them |
+| `#[IsGranted]` | Which listener reads it: Security's, or this component's without SecurityBundle |
+| `is_granted()` in templates | Which extension publishes it, in the same way |
+| Role hierarchy | Security's, read through an adapter, or the one of `access_control.role_hierarchy` |
+| Voters written for Security | How many of them this component consults |
+| Voters written for AccessControl | How many of them Security consults |
 
 ## In tests
 

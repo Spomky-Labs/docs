@@ -1,6 +1,6 @@
 # Configuration
 
-Everything lives under one root key, `access_control`. **There is no `enabled` flag: registering the bundle is the opt-in.**
+Everything lives under one root key, `access_control`. There is no `enabled` flag: registering the bundle is enough.
 
 ```yaml
 # config/packages/access_control.yaml
@@ -26,7 +26,7 @@ See [Combining Algorithms](../access-control-in-a-nutshell/combining-algorithms.
 
 ## If your application has Security, declare it there
 
-An application with SecurityBundle keeps declaring these under `security.access_decision_manager`, and the bridge reads them. **Do not declare the same thing on both keys.**
+An application with SecurityBundle keeps declaring the algorithm and the two `allow_if` settings under `security.access_decision_manager`, and the component follows them. **Do not declare the same thing on both keys.** `role_prefix` only applies to what is asked to this component.
 
 Saying it twice does not silently pick one: the bundle raises at compile time on two algorithms named at once, on two contradictory values of `allow_if_all_abstain`, on two role hierarchies, and on two sets of URL rules. A build that stops is the point; access rules that quietly loosen are what this avoids.
 

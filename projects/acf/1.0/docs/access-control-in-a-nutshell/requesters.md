@@ -103,7 +103,7 @@ This is what makes `#[AccessPolicy]`, the URL rules, the Twig functions and the 
 
 ## Asking on behalf of somebody else
 
-`RequesterBoundChecker` is the service that binds the current requester to a question, and is what `is_granted()` and the controller helpers go through.
+`RequesterBoundChecker` is the service that binds the current requester to a question. Without SecurityBundle, it is what `is_granted()` and the controller helpers go through.
 
 ```php
 $checker->isGranted('EDIT', $post);   // bool
