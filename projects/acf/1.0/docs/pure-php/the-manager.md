@@ -62,7 +62,7 @@ Given an event dispatcher, the manager announces:
 
 | Event | When |
 |---|---|
-| `AccessQueryEvent` | A question is asked |
+| `AccessQueryEvent` | A question has its answer. Everything announced since the previous one belongs to it |
 | `VoteEvent` | A voter answered |
 | `AccessDecisionEvent` | A decision was reached |
 | `AccessPolicyEvent` | Each node of an access policy tree was evaluated |

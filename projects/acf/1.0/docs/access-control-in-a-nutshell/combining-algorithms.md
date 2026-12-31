@@ -33,7 +33,7 @@ This is the only algorithm that reads the [weight](voters.md#weights) of an outc
 
 ### first\_applicable
 
-The first grant or denial met is the decision. **Voter order carries the meaning here**, where the three others are order independent: registering a voter before the others is what lets it overrule them. If every voter abstained, `allow_if_all_abstain` decides.
+The first grant or denial met is the decision. **Voter order carries the meaning here**, where the three others are order independent: registering a voter before the others is what lets it overrule them, by its [priority](voters.md#the-voters-that-ship) in a Symfony application. If every voter abstained, `allow_if_all_abstain` decides.
 
 ## Choosing where it applies
 

@@ -13,6 +13,8 @@ $accessControlManager->decide(new AccessRequest(null, 'PUBLIC_ACCESS'));
 
 A voter that does not understand a requester abstains. Nothing raises, nothing denies by accident.
 
+`null` says that nobody is asking. It is an answer in itself: every authentication state but `PUBLIC_ACCESS` is denied.
+
 ## Roles without Symfony Security
 
 `RoleVoter` reads roles from a Symfony `TokenInterface` when it gets one. Otherwise it reads them from any requester implementing this component's own contract:

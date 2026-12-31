@@ -52,7 +52,7 @@ In a Symfony application, that is all: implementing the interface is enough, aut
 
 ## The two `supports` methods are a filter, not an answer
 
-They exist so the manager can skip a voter without instantiating the question, and their answers are cached per attribute and per subject type. They are not where the decision goes.
+They exist so the manager can skip a voter that has nothing to say. The answer of `supportsAttribute()` is cached for each string attribute, so it must not depend on anything else; `supportsSubject()` is asked every time. They are not where the decision goes.
 
 Returning `true` from both and abstaining in `vote()` is correct and sometimes the only option: `supportsSubject()` receives the subject, not the request, so a voter whose applicability depends on the requester has to say `true` here and abstain there.
 
@@ -88,6 +88,15 @@ Only the `majority` combining algorithm reads it. It lets a voter be given more 
 | `access_control.voter.authenticated` | The six authentication states: `IS_AUTHENTICATED_FULLY`, `IS_AUTHENTICATED_REMEMBERED`, `IS_AUTHENTICATED`, `IS_IMPERSONATOR`, `IS_REMEMBERED` and `PUBLIC_ACCESS` |
 | `access_control.voter.closure` | An attribute given as a `Closure`, called with the request |
 | `ExpressionVoter` | An attribute given as an `Expression`, when `symfony/expression-language` is installed |
+
+In a Symfony application, `access_control.voter.authenticated` has the priority `250` and the three others `245`, those SecurityBundle gives its own. A voter of yours without a priority comes after them, which only matters under `first_applicable`:
+
+```yaml
+services:
+    App\Security\SuspendedAccountVoter:
+        tags:
+            - { name: access_control.voter, priority: 300 }
+```
 
 `RoleVoter` reads roles from a Symfony token when it gets one, and otherwise from any requester implementing `UserWithRoleInterface` or simply carrying a `getRoles()` method. That contract is this component's own: the notion of role is meant to leave Security, so nothing here types against Security's interfaces.
 
