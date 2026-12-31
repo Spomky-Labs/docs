@@ -6,7 +6,7 @@ description: When each library of Slabs releases its minor and major versions, w
 # Roadmap
 
 The libraries follow PHP and Symfony: minor versions in December and June, a new major version every two years
-after the Symfony LTS of November. This page is the plan as of 7 December 2026: dates are targets. It says when a
+after the Symfony LTS of November. This page is the plan as of 31 December 2026: dates are targets. It says when a
 version comes out, not what it contains: the content of a version is decided while it is developed, and its release
 notes list it. This page is also the reference for the maintained versions: the `SECURITY.md` of each repository
 points to it.
@@ -36,7 +36,8 @@ points to it.
    when it is funded, by sponsoring or by contract.
 7. **Release order**: within a wave, a library is released after the libraries it depends on. PKI Framework comes
    first, then CBOR PHP, COSE, JWT Framework, OTPHP, WebAuthn Framework, Web Push Framework, PWA Bundle and Access
-   Control Framework.
+   Control Framework. The first version of Access Control Framework, 1.0, comes in January 2027, after the wave of
+   December 2026; its next versions follow the waves.
 8. **Outside the rhythm**: AES Key Wrap, CBOR Bundle and DBSC Bundle have no planned version. AES Key Wrap, which COSE and JWT
    Framework depend on, has no Symfony dependency: its latest version receives bug and security fixes, with no end
    date, and a new version comes when a fix or a specification needs it, before the libraries that depend on it.
