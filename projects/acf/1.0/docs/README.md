@@ -33,7 +33,7 @@ Both are read-only subtree splits of [access-control-framework](https://github.c
 
 ## Coming from Symfony Security
 
-Installing the bundle changes nothing you can see. Your voters keep being consulted, `#[IsGranted]` is read, `is_granted()` answers in your templates, and the rules of your `security.yaml` are enforced. What changed is who decides. Moving to this component's own vocabulary is a second, separate migration you make at your own pace, and [The Two Migrations](migration/the-two-migrations.md) explains why confusing the two would cost you the adoption.
+Installing the bundle changes none of the answers your application gives. Security keeps deciding `#[IsGranted]`, `is_granted()` and the rules of your `security.yaml`; the component decides what you ask it, starting with `#[AccessPolicy]`, and the two consult the same voters. Moving to this component's own vocabulary is a second, separate migration you make at your own pace, and [The Two Migrations](migration/the-two-migrations.md) explains why confusing the two would cost you the adoption.
 
 ## Where to start
 

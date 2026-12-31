@@ -50,6 +50,8 @@ final readonly class PostVoter implements VoterInterface
 
 In a Symfony application, that is all: implementing the interface is enough, autoconfiguration tags the service `access_control.voter`.
 
+With SecurityBundle, the requester is the token of the current user, not the user itself: read it with `$requester->getUser()`, as [Coming From Security](../migration/from-security.md#rewriting-one) shows. A voter that only knows about `User` would abstain.
+
 ## The two `supports` methods are a filter, not an answer
 
 They exist so the manager can skip a voter that has nothing to say. The answer of `supportsAttribute()` is cached for each string attribute, so it must not depend on anything else; `supportsSubject()` is asked every time. They are not where the decision goes.
@@ -104,4 +106,4 @@ A role name and an authentication state are two different vocabularies, read by 
 
 ## Reusing voters written for Symfony Security
 
-They keep working, unchanged. `VoterAdapter` wraps a `Symfony\Component\Security\Core\Authorization\Voter\VoterInterface` so it answers questions asked here, and the bundle wires every one of them for you. See [Coming From Security](../migration/from-security.md).
+They keep working, unchanged. `VoterAdapter` wraps a `Symfony\Component\Security\Core\Authorization\Voter\VoterInterface` so it answers questions asked here, and the bundle wires every one of them for you. The bundle also has Security consult the voters written for this component. See [Coming From Security](../migration/from-security.md).

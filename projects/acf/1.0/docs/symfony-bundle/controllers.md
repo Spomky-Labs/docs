@@ -22,42 +22,37 @@ On the class rather than the method, the policy applies to every action. The att
 
 ## `#[IsGranted]` keeps working
 
-From the moment the bundle is registered, Symfony's `#[IsGranted]` is read by this component, not by Security. Nothing in your code changes.
+With SecurityBundle, Symfony's `#[IsGranted]` is read by Security, exactly as before the bundle was installed. It consults [the voters you wrote for this component](../migration/from-security.md#a-voter-you-move-keeps-its-say-in-security) as well.
 
 ```php
 #[IsGranted('EDIT', 'post')]
 public function edit(Post $post): Response
 ```
 
-The bridge listener matches Security's own behaviour, including the parts that are easy to get wrong: a subject given as an `Expression` is evaluated rather than taken as an argument name, and `methods` is matched case-insensitively.
+You can carry both attributes on two actions of the same controller, and even on the same action: each is a question of its own, and both have to be granted.
 
-A `statusCode` throws the exception class of that status, a `NotFoundHttpException` for a `404`, as Security does since Symfony 8.2, so a `catch` block, an exception listener or an error page chosen by class keeps working. A status without a class of its own throws an `HttpException` carrying it.
+### Without SecurityBundle
 
-Two listeners answering the same attribute would ask the requester twice for one question, and the profiler would show two. So the bundle removes Security's, rather than letting both run.
+The attribute comes from `symfony/security-http`. When that package is installed and SecurityBundle is not registered, this component reads the attribute, so an application that dropped its firewall keeps its controllers as they are.
 
-**What is lost, and it is confined.** Security's listener fills `setAttributes()`, `setSubject()` and `setAccessDecision()` on the exception it throws; this component's exception carries none of that. Nothing in Symfony reads those three accessors, so the loss only reaches application code that reads them in an `AccessDeniedHandlerInterface` or an error template.
+It answers as Security does, including the parts that are easy to get wrong: a subject given as an `Expression` is evaluated rather than taken as an argument name, and `methods` is matched case-insensitively. A `statusCode` throws the exception class of that status, a `NotFoundHttpException` for a `404`, as Security does since Symfony 8.2. A status without a class of its own throws an `HttpException` carrying it.
 
-### A subject read from the request payload
+The exception carries no attributes, subject or decision, unlike Security's. An error template that reads `setAttributes()`, `setSubject()` or `setAccessDecision()` has to do without.
 
-Until it is mapped, a `#[MapRequestPayload]`, `#[MapQueryString]` or `#[MapUploadedFile]` argument holds the attribute, not the object. When the subject reads such an argument, the listener maps it before the vote, as Security does since Symfony 8.2, and the voters receive the object:
+## A subject read from the request payload
 
-```php
-#[IsGranted('PUBLISH', 'draft')]
-public function publish(#[MapRequestPayload] Draft $draft): Response
-```
-
-The subject reads the argument when it names it, when it is an `Expression` that uses `args`, or when it is a closure. Mapping validates the payload, so an invalid one answers `422` before the vote. A check whose subject does not read the payload is answered first, and a refused requester gets a `403` before the payload is validated.
-
-The component follows the installed Security: with Symfony 8.1, nothing is mapped before the vote, and the voters receive the attribute.
-
-`#[AccessPolicy]`, `All`, `AtLeastOneOf` and `When` have the payload mapped in the same way, on every version of Symfony:
+Until it is mapped, a `#[MapRequestPayload]`, `#[MapQueryString]` or `#[MapUploadedFile]` argument holds the attribute, not the object. When a policy reads such an argument, the listener maps it before the vote, and the voters receive the object:
 
 ```php
 #[AccessPolicy('PUBLISH', new Argument('draft'))]
 public function publish(#[MapRequestPayload] Draft $draft): Response
 ```
 
+`All`, `AtLeastOneOf` and `When` have the payload mapped in the same way, on every version of Symfony. Mapping validates the payload, so an invalid one answers `422` before the vote. A policy that does not read the payload is answered first, and a refused requester gets a `403` before the payload is validated.
+
 A closure given as the attribute, and a policy class of your own, count as reading the payload: what they read cannot be known beforehand.
+
+`#[IsGranted]` does the same since Symfony 8.2, whoever reads it. With Symfony 8.1, nothing is mapped before its vote, and the voters receive the attribute.
 
 ## `isGranted()` and `denyAccessUnlessGranted()` without Security
 

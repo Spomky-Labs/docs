@@ -30,7 +30,7 @@ final class PostVoterTest extends TestCase
 
 ## Asserting on a request that has run
 
-`AccessControlAssertionsTrait` matches the questions a functional test asked, not an answer you hold. A `403` says the door was closed; these say **which** door, and why.
+`AccessControlAssertionsTrait` matches the questions this component was asked during a functional test, not an answer you hold. What Security was asked, by `#[IsGranted]` for instance, is not among them. A `403` says the door was closed; these say **which** door, and why.
 
 ```php
 use AccessControl\Bundle\Test\AccessControlAssertionsTrait;

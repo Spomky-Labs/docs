@@ -12,34 +12,34 @@ return [
 ];
 ```
 
-**There is no `enabled` flag. Registering the bundle is the opt-in**, and it is what makes the component take over the authorization entry points.
+There is no `enabled` flag: registering the bundle is enough.
 
 ## What registering it changes
 
-Immediately, and without touching a line of your code or your configuration:
+In an application that has SecurityBundle, no answer. Security keeps every question it is asked, and the component answers its own:
 
-| Entry point | Before | After |
-|---|---|---|
-| `#[IsGranted]` | Security's listener | [This component's](controllers.md#isgranted-keeps-working) |
-| `is_granted()` in Twig | Security's extension | [This component's](templates.md) |
-| `security.access_control` rules | Security's listener in each firewall | [This component's listener](url-rules.md#one-key-holds-them-all) |
-| `security.role_hierarchy` | Security | [Shared: one tree, both stacks](configuration.md#role-hierarchy) |
-| Your voters | Consulted by Security | [Consulted here, unchanged](../migration/from-security.md) |
-| Workflow guards | Security's listener | Security's, unless you have no Security |
+| Entry point | Who answers |
+|---|---|
+| `#[IsGranted]` | [Security](controllers.md#isgranted-keeps-working) |
+| `is_granted()` in Twig | [Security](templates.md) |
+| `security.access_control` rules | [Security, in each firewall](url-rules.md#one-key-holds-them-all) |
+| Workflow guards | [Security](workflow.md) |
+| `#[AccessPolicy]`, `All`, `AtLeastOneOf`, `When` | [This component](controllers.md) |
+| `access_control.rules` | [This component](url-rules.md) |
+| `access_control_decision()` in Twig | [This component](templates.md#saying-why-not-only-whether) |
+| The checker, `RequesterBoundChecker` | [This component](controllers.md#injecting-the-checker) |
 
-The answers do not change. Your `security.yaml` stays byte for byte what it was, and [what your application customised in Security](../migration/from-security.md#what-your-application-customised-in-security) keeps its say. See [The Two Migrations](../migration/the-two-migrations.md).
+The two share the current token, [the role hierarchy](configuration.md#role-hierarchy), the combining algorithm of `security.access_decision_manager`, and [the voters](../migration/from-security.md#your-voters-keep-working-unchanged), whichever side each one is written for.
 
-## Check it took over
+Your `security.yaml` stays byte for byte what it was. See [The Two Migrations](../migration/the-two-migrations.md).
 
-Open any page with the profiler on: the **Configuration** tab of the Access Control panel names which stack answers what. If it still says `security` where you expected `component`, the bridge did not take over and you want to know now rather than later. See [The Profiler Panel](profiler.md).
+## Check who answers what
 
-## One case where it will not install
-
-An application using **field level ACL** in its templates, that is `is_granted('EDIT', $post, 'title')`, cannot register this bundle: no voter here understands a `FieldVote`, and rather than answering `false`, which a template cannot tell from a real refusal, the function raises. See [Templates](templates.md#field-level-access-control-is-refused-loudly).
+Open a page guarded by `#[AccessPolicy]` with the profiler on. The **Configuration** tab of the Access Control panel names which stack answers what, and counts the voters each side consults for the other. See [The Profiler Panel](profiler.md).
 
 ## If you have no Security at all
 
-Everything above still applies, minus the takeovers. Two things need a word:
+Then every entry point above is this component's, `#[IsGranted]` and `is_granted()` included. Two things need a word:
 
 * `AbstractController::isGranted()` and `denyAccessUnlessGranted()` need [a trait](controllers.md#isgranted-and-denyaccessunlessgranted-without-security),
 * workflow guards need `symfony/security-core` **installed** though never used, see [Workflow Guards](workflow.md).

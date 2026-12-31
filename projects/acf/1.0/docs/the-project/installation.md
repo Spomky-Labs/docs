@@ -16,7 +16,7 @@ return [
 ];
 ```
 
-That is the whole of day one. If your application has SecurityBundle, nothing you can see changes: your voters keep being consulted, `#[IsGranted]` is read, `is_granted()` answers in your templates, and the rules of your `security.yaml` are enforced. What changed is who decides. See [The Two Migrations](../migration/the-two-migrations.md).
+That is the whole of day one. If your application has SecurityBundle, none of its answers change: Security keeps deciding `#[IsGranted]`, `is_granted()` and the rules of your `security.yaml`. You can now write `#[AccessPolicy]` next to them, and it consults the same voters. See [The Two Migrations](../migration/the-two-migrations.md).
 
 ## In any PHP application
 

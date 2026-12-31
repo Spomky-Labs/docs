@@ -10,15 +10,23 @@ composer require spomky-labs/access-control-bundle
 
 Register the bundle. That is all.
 
-Your configuration does not move. Your code does not move. The answers do not move. **What changed is who decides.**
+Your configuration does not move. Your code does not move. The answers do not move, because **nothing of Security is replaced**: it keeps answering everything it is asked.
 
-* Your voters keep being consulted, wrapped so they answer questions asked here.
-* `#[IsGranted]` is read by this component.
-* `is_granted()` answers in your templates.
-* The rules of your `security.yaml` are enforced.
-* Your role hierarchy is read from the service Security already built.
+* `#[IsGranted]` is read by Security.
+* `is_granted()` in your templates is Security's.
+* The rules of `security.access_control` are enforced by your firewalls.
+* Your workflow guards, and any service holding the authorization checker, ask Security.
 
-A `security.yaml` stays byte for byte what it was. Nothing is deprecated, nothing warns, nothing has to be rewritten.
+What the bundle adds is what you can now ask the component: [`#[AccessPolicy]`](../pure-php/access-policies.md) and its combinators, the [URL rules](../symfony-bundle/url-rules.md) of `access_control.rules`, the [checker](../symfony-bundle/controllers.md#injecting-the-checker), and [`access_control_decision()`](../symfony-bundle/templates.md#saying-why-not-only-whether) in templates.
+
+The two share what your application declares once:
+
+* **who is asking**: the token your firewall established,
+* **the role hierarchy** of `security.role_hierarchy`,
+* **the combining algorithm** of `security.access_decision_manager`,
+* **the voters**: each side consults those written for the other.
+
+So an action moved from `#[IsGranted('EDIT', 'post')]` to `#[AccessPolicy('EDIT', new Argument('post'))]` asks the same voters, and gets the same answer.
 
 If a migration guide starts with "adapt your voters", nobody migrates. So this one does not.
 
@@ -35,7 +43,7 @@ The second migration is moving to this component's own vocabulary, and it is opt
 | `security.role_hierarchy` | [`access_control.role_hierarchy`](../symfony-bundle/configuration.md#role-hierarchy) |
 | A token as the requester | [Anything at all](../access-control-in-a-nutshell/requesters.md) |
 
-There is no deadline. A codebase halfway through works: the two vocabularies answer the same voters.
+There is no deadline. A codebase halfway through works: the two vocabularies reach the same voters, whichever contract each voter is written for.
 
 ## The destination
 
@@ -46,7 +54,7 @@ That is not a thought experiment: it is a tested shape. Every piece is verified 
 | Shape | What it says |
 |---|---|
 | SecurityBundle alone | The reference behaviour |
-| Both bundles | The migration is seamless: same configuration, one bundle more, same answers |
+| Both bundles | Same configuration, one bundle more, same answers |
 | This bundle alone | The destination is reachable |
 
 The controller and the template are never written twice for the two stacks. That they do not change **is** the claim being tested.
@@ -54,15 +62,12 @@ The controller and the template are never written twice for the two stacks. That
 ## What to do first
 
 1. Install the bundle and change nothing else.
-2. Open a page with the profiler and check the [Configuration tab](../symfony-bundle/profiler.md#the-configuration-tab) says the component answers.
-3. Run your test suite. It should be green, and if it is not, the difference is a bug worth reporting.
+2. Run your test suite. It should be green, and if it is not, the difference is a bug worth reporting.
+3. Write your next requirement with `#[AccessPolicy]`, or move one `#[IsGranted]`, and look at it in the [profiler panel](../symfony-bundle/profiler.md).
 4. Then, only if you want to, start [moving your voters](from-security.md).
 
 ## What will not move on its own
 
-Two things raise rather than degrading quietly, and you want to know before you install:
+Declaring the same thing on both `security.*` and `access_control.*` raises at compile time: two combining algorithms, two role hierarchies, two sets of URL rules, contradictory `allow_if_all_abstain`.
 
-* **Field level ACL** in templates, `is_granted('EDIT', $post, 'title')`, is refused out loud. An application using it cannot install the bundle.
-* Declaring the same thing on both `security.*` and `access_control.*` raises at compile time: two combining algorithms, two role hierarchies, two sets of URL rules, contradictory `allow_if_all_abstain`.
-
-See [Known Divergences](known-divergences.md) for the full list of what differs, all of it deliberate.
+A few things Security understands have no counterpart here, such as field level ACL in a template or the recent authentication of Symfony 8.2. They keep working where they are, and [Known Divergences](known-divergences.md) lists them.

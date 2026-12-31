@@ -26,9 +26,9 @@ They line up with the attribute categories of ABAC and XACML, but two of the nam
 
 ## Why `subject` means the resource
 
-**`subject` is the thing being acted upon, not the actor.** That is what it has meant in Symfony for a decade: it is the word every application voter uses, the word of `#[IsGranted]`, the word of the Twig function, and the word of `AuthorizationCheckerInterface::isGranted()`, which this component's Security bridge implements.
+**`subject` is the thing being acted upon, not the actor.** That is what it has meant in Symfony for a decade: it is the word every application voter uses, the word of `#[IsGranted]`, the word of the Twig function, and the word of `AuthorizationCheckerInterface::isGranted()`.
 
-Renaming it would not remove the translation, it would move it to that seam, where every existing voter and every existing template would meet it. So `subject` stays, and the actor gets a name of its own: `requester`, which says more plainly than `subject` ever could who is doing the asking.
+Renaming it would not remove the translation, it would move it to every voter and every template that goes from one to the other. So `subject` stays, and the actor gets a name of its own: `requester`, which says more plainly than `subject` ever could who is doing the asking.
 
 If you come from XACML, this is the only place you have to make the substitution. If you come from Symfony, there is nothing to substitute.
 
