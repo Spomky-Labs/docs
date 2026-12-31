@@ -13,7 +13,7 @@ final class ImportCommand extends Command
 }
 ```
 
-The listener reads the attribute at `ConsoleEvents::COMMAND` and refuses before the command runs. On `__invoke()` rather than on the class, it works the same.
+The listener reads the attribute at `ConsoleEvents::COMMAND` and refuses before the command runs. On `__invoke()` rather than on the class, it works the same, an inherited `__invoke()` included. An attribute on a parent class does not guard its children: PHP attributes are not inherited.
 
 ## Who is asking, in a console
 

@@ -50,6 +50,15 @@ The subject reads the argument when it names it, when it is an `Expression` that
 
 The component follows the installed Security: with Symfony 8.1, nothing is mapped before the vote, and the voters receive the attribute.
 
+`#[AccessPolicy]`, `All`, `AtLeastOneOf` and `When` have the payload mapped in the same way, on every version of Symfony:
+
+```php
+#[AccessPolicy('PUBLISH', new Argument('draft'))]
+public function publish(#[MapRequestPayload] Draft $draft): Response
+```
+
+A closure given as the attribute, and a policy class of your own, count as reading the payload: what they read cannot be known beforehand.
+
 ## `isGranted()` and `denyAccessUnlessGranted()` without Security
 
 `AbstractController::isGranted()` and `denyAccessUnlessGranted()` raise a `LogicException` telling you to install SecurityBundle when Security is absent, whichever other stack the application registered. That check lives in FrameworkBundle, which this project does not patch.

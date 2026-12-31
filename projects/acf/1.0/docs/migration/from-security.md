@@ -10,9 +10,25 @@ This is the piece the whole migration rests on. Every application has voters ext
 
 `CacheableVoterInterface` is honoured: `supportsAttribute()` and `supportsType()` are asked the same strings by both stacks.
 
+They always get the token Security would have given them: a `NullToken` when nobody is logged in, an offline token for the user `is_granted_for_user()` names. A requester that is neither a token nor a Symfony user, a service account for instance, makes them abstain.
+
 Their priority follows them, read where SecurityBundle reads it: the `priority` of the `security.voter` tag, then a static `getDefaultPriority()`, then `#[AsTaggedItem]` on an autoconfigured voter.
 
 What they explain follows them too. Each reason added with `addReason()` stays apart in `$outcome->reasons`, and `Vote::$extraData` reaches `$outcome->extraData`. A combining algorithm of the application reading `$accessDecision->votes`, which Symfony hands it since 8.0, keeps reading the votes, their reasons and their data.
+
+## What your application customised in Security
+
+An application may put something of its own in the place of a service of Security, or around it. The bundle looks for it when the container is built, and what you put there keeps its say:
+
+| What you customised | What happens |
+|---|---|
+| The decision manager, `access_decision_manager.service` included | `#[IsGranted]`, `is_granted()` in templates and the URL rules stay with Security, which asks yours |
+| `security.authorization_checker` | `#[IsGranted]` and `is_granted()` in templates stay with Security |
+| `security.access_listener` or `security.channel_listener` | The URL rules stay in the firewalls |
+| `security.access_map` | This component asks yours |
+| A voter of Security | Yours is consulted instead of the native one |
+
+`#[AccessPolicy]`, the checker and `access_control_decision()` are this component's own and are answered here in every case. The [Configuration tab](../symfony-bundle/profiler.md#the-configuration-tab) of the profiler panel says who answers what.
 
 ## Rewriting one
 
@@ -63,7 +79,7 @@ final readonly class PostVoter implements VoterInterface
 
 Three differences worth naming:
 
-* **`supports()` splits in two**, so the two answers can be cached independently.
+* **`supports()` splits in two**, so the answer on the attribute can be cached whatever the subject.
 * **A boolean becomes a three-valued outcome.** Returning `false` from `voteOnAttribute()` meant "deny"; here you choose between `deny()` and `abstain()`, and the difference is real. See [Vocabulary](../access-control-in-a-nutshell/vocabulary.md#the-three-answers-and-why-there-are-three).
 * **The requester is not a token.** Type-check what you need and abstain otherwise.
 
@@ -78,7 +94,7 @@ Give a reason. It is what the profiler, the log and the test assertions read.
 | `consensus` | `majority` |
 | `priority` | `first_applicable` |
 
-The names are XACML's. The behaviours are identical, with one refinement: `majority` weighs votes where `consensus` counts them, and with every weight left at its default of `1` the two agree.
+The names are XACML's. The behaviours are identical, with one refinement: `majority` weighs votes where `consensus` counts them, and with every weight left at its default of `1` the two agree. A rule of `security.access_control` naming several roles is combined as Security combines it; [the same rule in `access_control.rules`](../symfony-bundle/url-rules.md#moving-a-rule-with-several-roles) is not.
 
 `allow_if_all_abstain` moves from each strategy to the manager, so one setting is obeyed by every entry point rather than by the ones that remembered to pass it.
 
@@ -127,7 +143,7 @@ access_control:
         - { path: ^/admin, roles: [ROLE_ADMIN] }
 ```
 
-**Move, do not copy.** Declaring the same thing on both keys raises at compile time, which is the good case. The one that does not raise is moving a URL rule while leaving the original in place: both then apply and you get the intersection of the permissions, silently. See [URL Rules](../symfony-bundle/url-rules.md#when-both-cover-the-same-path).
+**Move, do not copy.** Declaring the same thing on both keys raises at compile time, a URL rule left behind included. See [URL Rules](../symfony-bundle/url-rules.md#one-key-holds-them-all).
 
 And the scopes differ: Security's rules only apply inside a firewall, these apply everywhere.
 

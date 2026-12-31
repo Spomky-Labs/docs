@@ -24,7 +24,7 @@ They are those of `security.access_control`, with the same normalisations, so a 
 | `allow_if` | An expression. Requires `symfony/expression-language` |
 | `requires_channel` | `http` or `https` |
 
-`roles` and `allow_if` given together are combined as `AtLeastOneOf`: either one granting lets the request through. Symfony 8.2 deprecates both shapes in `security.access_control`, several `roles` in one rule and `roles` given with `allow_if`; they stay legal here, on purpose, as [Known divergences](../migration/known-divergences.md#kept-on-purpose) explains. A rule moved into `access_control.rules` keeps working as it is, while one left in `security.access_control` raises SecurityBundle's deprecations, not this bundle's. Naming `request_matcher` alongside `path`, `host`, `port`, `ips`, `methods`, `attributes` or `route` raises, rather than quietly ignoring one of them. A rule with nothing in it raises too, which catches the stray `-` in YAML.
+Several `roles`, or `roles` and `allow_if` given together, are combined as `AtLeastOneOf`: any one granting lets the request through, whatever the combining algorithm. Symfony 8.2 deprecates both shapes in `security.access_control`, several `roles` in one rule and `roles` given with `allow_if`; they stay legal here, on purpose, as [Known divergences](../migration/known-divergences.md#kept-on-purpose) explains. One left in `security.access_control` raises SecurityBundle's deprecations, not this bundle's; [moving it](#moving-a-rule-with-several-roles) may take a rewrite. Naming `request_matcher` alongside `path`, `host`, `port`, `ips`, `methods`, `attributes` or `route` raises, rather than quietly ignoring one of them. A rule with nothing in it raises too, which catches the stray `-` in YAML.
 
 ## They are not a duplicate of Security's
 
@@ -36,23 +36,33 @@ The two sections are identical option for option, but their **scopes differ**, a
 
 Security's rules feed `security.access_map`, consumed by a listener that is a link in each firewall's chain. **A path outside every firewall can only be guarded here.**
 
-## When both cover the same path
+## One key holds them all
 
-Both apply. The firewall runs first, at `kernel.request` priority 8, and this component's listener at 7. The result is the **intersection** of the permissions.
+Declaring rules on both keys raises at compile time, even when they cover different paths. Move the whole block at once: a rule moved while others stay behind stops the build, rather than leaving a path guarded twice.
 
-A rule added here can therefore only tighten, never loosen. That is fail-closed and not dangerous, but it is silent: **moving a rule from one key to the other without deleting the original leaves you with both**, and the permissions of neither.
+Whichever key holds them, this component enforces the rules, `requires_channel` included, and enforces each one once. The rules of `security.access_control` keep their scope: they hold in a firewall whose security is on, and nowhere else. They stay in the firewalls when your application [customised what enforces them](../migration/from-security.md#what-your-application-customised-in-security).
 
-Declaring rules on both keys at once raises at compile time. What does not raise is the case above, where a rule is *moved* rather than duplicated.
+## Moving a rule with several roles
 
-## `requires_channel` is enforced once
+A rule naming several attributes can change its answer when it moves. In `security.access_control` the combining algorithm sees them all; in `access_control.rules` one grant is enough.
 
-This is the precision that costs an afternoon if you miss it:
+```yaml
+security:
+    access_decision_manager:
+        strategy: unanimous
+    access_control:
+        - { path: ^/reports, roles: [ROLE_REPORTS, IS_AUTHENTICATED_FULLY] }
+```
 
-* with a firewall covering the path, **the firewall enforces it**,
-* without one, **this component's `ChannelListener` does**,
-* never both.
+Under `unanimous`, this rule requires both. Moved as it is, it would let through whoever holds either. Say it in an expression instead:
 
-When no rule declares `requires_channel`, that listener is not even registered.
+```yaml
+access_control:
+    rules:
+        - { path: ^/reports, allow_if: "is_granted('ROLE_REPORTS') and is_granted('IS_AUTHENTICATED_FULLY')" }
+```
+
+Under `affirmative`, the default, a rule with several roles means the same on both keys, unless `allow_if_all_abstain` is on.
 
 ## Roles, and the attributes you can put there
 

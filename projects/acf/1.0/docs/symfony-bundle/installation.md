@@ -22,12 +22,12 @@ Immediately, and without touching a line of your code or your configuration:
 |---|---|---|
 | `#[IsGranted]` | Security's listener | [This component's](controllers.md#isgranted-keeps-working) |
 | `is_granted()` in Twig | Security's extension | [This component's](templates.md) |
-| `security.access_control` rules | Security's access map | This component's decision manager |
+| `security.access_control` rules | Security's listener in each firewall | [This component's listener](url-rules.md#one-key-holds-them-all) |
 | `security.role_hierarchy` | Security | [Shared: one tree, both stacks](configuration.md#role-hierarchy) |
 | Your voters | Consulted by Security | [Consulted here, unchanged](../migration/from-security.md) |
 | Workflow guards | Security's listener | Security's, unless you have no Security |
 
-The answers do not change. Your `security.yaml` stays byte for byte what it was. See [The Two Migrations](../migration/the-two-migrations.md).
+The answers do not change. Your `security.yaml` stays byte for byte what it was, and [what your application customised in Security](../migration/from-security.md#what-your-application-customised-in-security) keeps its say. See [The Two Migrations](../migration/the-two-migrations.md).
 
 ## Check it took over
 

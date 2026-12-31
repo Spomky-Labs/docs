@@ -26,13 +26,21 @@ These raise rather than degrading. A refusal a caller cannot tell from a real on
 
 ## Kept on purpose
 
-**A URL rule with several `roles`, or with `roles` and `allow_if` together.** Symfony 8.2 deprecates both in `security.access_control` ([symfony/symfony#65056](https://github.com/symfony/symfony/pull/65056)), so that its decision manager can drop the hidden `$allowMultipleAttributes` flag of `decide()` ([symfony/symfony#54060](https://github.com/symfony/symfony/issues/54060)). This component has no such flag: such a rule becomes an `AtLeastOneOf` composite, a combinator of its own whose meaning is written down, so the reason for the deprecation does not apply and `access_control.rules` keeps both shapes. The same rules left in `security.access_control` raise Symfony's deprecations, which belong to SecurityBundle.
+**A URL rule with several `roles`, or with `roles` and `allow_if` together.** Symfony 8.2 deprecates both in `security.access_control` ([symfony/symfony#65056](https://github.com/symfony/symfony/pull/65056)), so that its decision manager can drop the hidden `$allowMultipleAttributes` flag of `decide()` ([symfony/symfony#54060](https://github.com/symfony/symfony/issues/54060)). This component has no such flag, so the reason for the deprecation does not apply and `access_control.rules` keeps both shapes: such a rule becomes an `AtLeastOneOf` composite, granted as soon as one of its attributes is, whatever the combining algorithm.
+
+The same rule left in `security.access_control` gets Security's answer, where the algorithm counts: `unanimous` refuses it when a single attribute is denied. It also raises Symfony's deprecations, which belong to SecurityBundle. [Moving a rule with several roles](../symfony-bundle/url-rules.md#moving-a-rule-with-several-roles) says how to keep the answer.
 
 ## Known and accepted
 
-**`access_decision().strategy` on an application algorithm.** When Security's own function is answered through this component's adapter, an application strategy that is `Stringable` is reported by its string rather than by its class. Reading it back from a definition is not possible, and the string is what the developer wrote.
+**`access_decision().strategy` on an application algorithm.** Security reports a `Stringable` strategy by its string. Answered through this component's adapter, the function reports its class: the string cannot be read from a service definition. The four algorithms Symfony ships keep the name `security.yaml` gives them.
 
-**`access_decision().votes[].voter`** names the decision manager for every vote rather than the individual voter. An `AccessOutcome` does not know which voter produced it: the pairing lives on the decision, in `CastVote`, because the manager is the only place that knows both. Reading this component's own [`access_control_decision()`](../symfony-bundle/templates.md) gives you the real voters.
+**`access_decision().votes[].voter`** names a voter of your application by its own class, as Security does. A native voter is named by this component's class, `AccessControl\Voter\RBAC\RoleVoter` instead of Security's `RoleVoter`. The list holds every vote, where Security stops at the one that settles the answer.
+
+**A voter that reads all the attributes of a rule at once.** Security hands `vote()` every attribute of a rule in one call, except under `unanimous`. This component asks about one attribute at a time and combines the answers as Security does. A voter extending Security's `Voter` looks at each attribute on its own and answers the same; one that grants only when it finds two of them together never does.
+
+**A service of Security customised by a late compiler pass.** What your application puts in the place of a service of Security, or around it, [keeps its say](from-security.md#what-your-application-customised-in-security). This bundle looks for it in a compiler pass of priority `100`, so what a pass of a lower priority adds is not seen, except around `security.access_map`, which is asked on every request. Declare the decorator in your services rather than in a compiler pass.
+
+**An authentication state asked about somebody else, inside an expression.** `is_granted_for_user(user, 'IS_AUTHENTICATED')` raises on both sides, that state meaning nothing for a user who is not the current one. Inside an `Expression`, `is_authenticated()` raises with Security and answers `false` here.
 
 **The console exit code is 113 and is not configurable.** It is `ConsoleCommandEvent::RETURN_CODE_DISABLED`, what the console already means by "this command was not allowed to run". An exit status is read by the scripts the application owns, and the [escape hatch](../symfony-bundle/console.md#choosing-your-own-exit-code) is a listener on `ConsoleEvents::ERROR`.
 
