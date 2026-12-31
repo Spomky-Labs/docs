@@ -17,7 +17,7 @@ $this->verifier->forAssertion(string $rpId): WebauthnAssertionVerifier
 
 The terminal call `->verify($request)` returns a `WebauthnVerificationResult` value object exposing:
 
-* `credentialRecord` (`CredentialRecord`) the validated credential record (already persisted on attestation, updated in place on assertion)
+* `credentialRecord` (`CredentialRecord`) the validated credential record (already saved, on attestation and on assertion)
 * `publicKeyCredential` (`PublicKeyCredential`) the deserialised request body, useful for the Signal API or contextual logging
 * `userEntity` (`?PublicKeyCredentialUserEntity`) the user entity loaded from `OptionsStorage`, when one was associated with the ceremony
 
@@ -25,7 +25,7 @@ The terminal call `->verify($request)` returns a `WebauthnVerificationResult` va
 
 * On attestation, the validated credential record is persisted automatically through your `CredentialRecordRepositoryInterface` (which must also implement `CanSaveCredentialRecord`). Disable with `withSaveCredential(false)` if your controller wants to own persistence.
 * On attestation, if the stored creation options carry the W3C `mediation: conditional` flag, the verifier automatically switches to the *conditional creation* ceremony manager (which relaxes User Verification per the spec). Nothing extra to do on the controller side.
-* On assertion, the credential matching the response's `rawId` is fetched via `CredentialRecordRepositoryInterface::findOneByCredentialId()`. Counter, backup state and `uvInitialized` are updated in place; persistence of these updates is left to the repository (Doctrine flushes through the unit of work, exactly like the legacy controller).
+* On assertion, the credential matching the response's `rawId` is fetched via `CredentialRecordRepositoryInterface::findOneByCredentialId()`. Counter, backup state and `uvInitialized` are updated, then the record is saved through your repository when it implements `CanSaveCredentialRecord` or the deprecated `CanSaveCredentialSource`. `saveCredentialRecord()` must therefore update an existing record, and the verification fails when the record cannot be saved. A repository without either interface is only read: save `$result->credentialRecord` yourself, otherwise the counter never moves and a cloned authenticator is not detected. Versions 5.4.0 to 5.4.3 did not save the record: update to 5.4.4.
 
 ## Minimal controllers
 
@@ -193,7 +193,7 @@ Both setters clone the autowired `CeremonyStepManagerFactory` before reconfiguri
 | --- | --- |
 | `withCounterChecker(CounterChecker)` | the global `webauthn.counter_checker` |
 
-Override the signature counter checker for this assertion only. Useful for a permissive admin endpoint that accepts counter rollbacks while the rest of the application enforces strict counter monotonicity. The default global counter checker (`ThrowExceptionIfInvalid`) rejects any counter that is not strictly increasing.
+Override the signature counter checker for this assertion only. Useful for a permissive admin endpoint that accepts counter rollbacks while the rest of the application enforces strict counter monotonicity. The default global counter checker (`ThrowExceptionIfInvalid`) rejects any counter that is not strictly increasing. The counter accepted by your checker is saved even when it is lower than the stored one: the other endpoints then compare the next assertion with that lower value.
 
 ```php
 $result = $this->verifier

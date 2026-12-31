@@ -13,7 +13,7 @@ $this->verifier->forAssertion(string $rpId): WebauthnAssertionVerifier
 
 The terminal call `->verify($request)` returns a `WebauthnVerificationResult` value object exposing:
 
-* `credentialRecord` (`CredentialRecord`) the validated credential record (already persisted on attestation, updated in place on assertion)
+* `credentialRecord` (`CredentialRecord`) the validated credential record (already saved, on attestation and on assertion)
 * `publicKeyCredential` (`PublicKeyCredential`) the deserialised request body, useful for the Signal API or contextual logging
 * `userEntity` (`?PublicKeyCredentialUserEntity`) the user entity loaded from `OptionsStorage`, when one was associated with the ceremony
 
@@ -21,7 +21,7 @@ The terminal call `->verify($request)` returns a `WebauthnVerificationResult` va
 
 * On attestation, the validated credential record is persisted automatically through your `CredentialRecordRepositoryInterface` (which must also implement `CanSaveCredentialRecord`). Disable with `withSaveCredential(false)` if your controller wants to own persistence.
 * On attestation, if the stored creation options carry the W3C `mediation: conditional` flag, the verifier automatically switches to the *conditional creation* ceremony manager (which relaxes the User Presence and User Verification checks). Nothing extra to do on the controller side.
-* On assertion, the credential matching the response's `rawId` is fetched via `CredentialRecordRepositoryInterface::findOneByCredentialId()`. Counter, backup state and `uvInitialized` are updated in place on the credential record, and the verifier does not save it. When your repository returns the managed Doctrine entity itself, a flush is enough. When it converts your entity into a `CredentialRecord`, as [in this documentation](credential-record-repository.md), call `saveCredentialRecord($result->credentialRecord)`: otherwise the counter never moves and a cloned authenticator is not detected.
+* On assertion, the credential matching the response's `rawId` is fetched via `CredentialRecordRepositoryInterface::findOneByCredentialId()`. Counter, backup state and `uvInitialized` are updated, then the record is saved through your repository when it implements `CanSaveCredentialRecord`. `saveCredentialRecord()` must therefore update an existing record, and the verification fails when the record cannot be saved. A repository without this interface is only read: save `$result->credentialRecord` yourself, otherwise the counter never moves and a cloned authenticator is not detected. Version 6.0.0 did not save the record: update to 6.0.1.
 
 ## Minimal controllers
 
@@ -79,9 +79,6 @@ public function __invoke(Request $request): Response
     } catch (WebauthnAuthenticationFailureException $exception) {
         return new JsonResponse(['error' => $exception->getMessage()], 401);
     }
-
-    // Save the counter and the backup state updated by the verification
-    $this->credentialRecords->saveCredentialRecord($result->credentialRecord);
 
     // Log the user in. Up to you: WebauthnToken, your own UserChecker, etc.
     $this->loginUser($result->credentialRecord, $result->userEntity);
@@ -194,7 +191,7 @@ Both setters clone the autowired `CeremonyStepManagerFactory` before reconfiguri
 | --- | --- |
 | `withCounterChecker(CounterChecker)` | the global `webauthn.counter_checker` |
 
-Override the signature counter checker for this assertion only. Useful for a permissive admin endpoint that accepts counter rollbacks while the rest of the application enforces strict counter monotonicity. The default global counter checker (`ThrowExceptionIfInvalid`) rejects any counter that is not strictly increasing.
+Override the signature counter checker for this assertion only. Useful for a permissive admin endpoint that accepts counter rollbacks while the rest of the application enforces strict counter monotonicity. The default global counter checker (`ThrowExceptionIfInvalid`) rejects any counter that is not strictly increasing. The counter accepted by your checker is saved even when it is lower than the stored one: the other endpoints then compare the next assertion with that lower value.
 
 ```php
 $result = $this->verifier
