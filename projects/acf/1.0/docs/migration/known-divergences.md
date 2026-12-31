@@ -32,15 +32,17 @@ The same rule left in `security.access_control` is answered by Security, where t
 
 ## Known and accepted
 
-**Recent authentication.** `IS_AUTHENTICATED_RECENTLY` and `IS_AUTHENTICATED_VERY_RECENTLY`, new in Symfony 8.2, belong to Security. No voter here answers them, so `#[AccessPolicy('IS_AUTHENTICATED_RECENTLY')]` is refused to everybody, or **granted to everybody when `allow_if_all_abstain` is on**. The same goes for `is_recently_authenticated()`, `is_very_recently_authenticated()` and `current_user()` in an expression, which raise a `SyntaxError`. Leave these requirements on `#[IsGranted]` or in `security.access_control`.
+**Recent authentication.** `IS_AUTHENTICATED_RECENTLY` and `IS_AUTHENTICATED_VERY_RECENTLY`, new in Symfony 8.2, get the same answer on both sides. What follows a refusal differs: Security sends the user to authenticate again, this component answers `403`. Leave these requirements on `#[IsGranted]` or in `security.access_control` when the user must be able to authenticate again. With Symfony 8.1, nothing tells how old an authentication is and both states are refused.
 
 **The re-authentication a voter asks for.** Since Symfony 8.2, a voter can ask for one with `Vote::requestReAuthentication()`. Security starts it when it is the one that asked the voter. When this component did, the refusal is a `403`.
+
+**`current_user()` in an expression**, new in Symfony 8.2, raises a `SyntaxError` here.
 
 **The expression functions of your application.** Those added with the `security.expression_language_provider` tag are known to Security alone. In an `Expression` given to this component, they raise a `SyntaxError`.
 
 **A closure used as an attribute** is called with the `AccessRequest` and the checker, where Security gives it an `IsGrantedContext` and the subject.
 
-**`PUBLIC_ACCESS` next to another requirement.** Security only reads it when it is alone in a rule. Here it is an attribute like any other, which everybody holds: [a rule of `access_control.rules`](../symfony-bundle/url-rules.md#moving-a-rule-with-several-roles) that names it is open to everybody, whatever else it names.
+**`PUBLIC_ACCESS` next to another requirement.** Security only reads it when it is alone. Here it is an attribute like any other, which everybody holds: an `AtLeastOneOf` that names it is granted to everybody, whatever else it names. [A rule of `access_control.rules`](../symfony-bundle/url-rules.md#moving-a-rule-with-several-roles) that puts it next to a role or to `allow_if` raises at compile time.
 
 **An authentication state asked about somebody else, inside an expression.** `is_granted_for_user(user, 'IS_AUTHENTICATED')` raises on both sides, that state meaning nothing for a user who is not the current one. Inside an `Expression`, `is_authenticated()` raises with Security and answers `false` here.
 

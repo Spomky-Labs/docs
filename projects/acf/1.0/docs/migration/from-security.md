@@ -131,7 +131,7 @@ Three things to look at when you move one:
 
 * **A closure does not have the same signature.** Security calls it with an `IsGrantedContext` and the subject, this component with the `AccessRequest` and the checker.
 * **An expression only knows the functions of this component.** Those your application adds with `security.expression_language_provider` raise a `SyntaxError` here.
-* **`IS_AUTHENTICATED_RECENTLY` and `IS_AUTHENTICATED_VERY_RECENTLY`**, of Symfony 8.2, are not known here. Leave these on `#[IsGranted]`.
+* **`IS_AUTHENTICATED_RECENTLY` and `IS_AUTHENTICATED_VERY_RECENTLY`**, of Symfony 8.2, get the same answer here, but a refusal is a `403` and [does not send the user to authenticate again](known-divergences.md#known-and-accepted). Leave these on `#[IsGranted]` when it must.
 
 ## Configuration
 

@@ -64,16 +64,16 @@ access_control:
 
 Under `affirmative`, the default, a rule with several roles means the same on both keys, unless `allow_if_all_abstain` is on.
 
-**`PUBLIC_ACCESS` is the exception, under every algorithm.** Security only reads it when it is alone in a rule: next to a role or to `allow_if`, nobody answers it, and the other requirement decides. Here everybody holds it, so the rule is open to everybody:
+**`PUBLIC_ACCESS` stands alone in a rule.** Security only reads it when it is alone: next to a role or to `allow_if`, nobody answers it, and the other requirement decides. Here everybody holds it, so it would open the rule to everybody. Such a rule raises at compile time:
 
 ```yaml
 access_control:
     rules:
-        # Open to everybody. Security would have required ROLE_ADMIN.
+        # Raises. Security would have required ROLE_ADMIN.
         - { path: ^/preview, roles: [PUBLIC_ACCESS, ROLE_ADMIN] }
 ```
 
-Drop `PUBLIC_ACCESS` from such a rule before you move it.
+Drop `PUBLIC_ACCESS` to keep the answer Security gave.
 
 ## Roles, and the attributes you can put there
 

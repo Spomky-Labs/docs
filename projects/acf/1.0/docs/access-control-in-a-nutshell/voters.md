@@ -87,7 +87,7 @@ Only the `majority` combining algorithm reads it. It lets a voter be given more 
 | Service | What it decides |
 |---|---|
 | `access_control.voter.role` | Attributes that start with the role prefix, `ROLE_` by default, against the roles the requester holds, expanded through the role hierarchy |
-| `access_control.voter.authenticated` | The six authentication states: `IS_AUTHENTICATED_FULLY`, `IS_AUTHENTICATED_REMEMBERED`, `IS_AUTHENTICATED`, `IS_IMPERSONATOR`, `IS_REMEMBERED` and `PUBLIC_ACCESS` |
+| `access_control.voter.authenticated` | The eight authentication states: `IS_AUTHENTICATED_VERY_RECENTLY`, `IS_AUTHENTICATED_RECENTLY`, `IS_AUTHENTICATED_FULLY`, `IS_AUTHENTICATED_REMEMBERED`, `IS_AUTHENTICATED`, `IS_IMPERSONATOR`, `IS_REMEMBERED` and `PUBLIC_ACCESS` |
 | `access_control.voter.closure` | An attribute given as a `Closure`, called with the request |
 | `ExpressionVoter` | An attribute given as an `Expression`, when `symfony/expression-language` is installed |
 
