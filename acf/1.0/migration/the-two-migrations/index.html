@@ -1473,15 +1473,22 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>composer<span class="w"> </span>require<span class="w"> </span>spomky-labs/access-control-bundle
 </span></code></pre></div>
 <p>Register the bundle. That is all.</p>
-<p>Your configuration does not move. Your code does not move. The answers do not move. <strong>What changed is who decides.</strong></p>
+<p>Your configuration does not move. Your code does not move. The answers do not move, because <strong>nothing of Security is replaced</strong>: it keeps answering everything it is asked.</p>
 <ul>
-<li>Your voters keep being consulted, wrapped so they answer questions asked here.</li>
-<li><code>#[IsGranted]</code> is read by this component.</li>
-<li><code>is_granted()</code> answers in your templates.</li>
-<li>The rules of your <code>security.yaml</code> are enforced.</li>
-<li>Your role hierarchy is read from the service Security already built.</li>
+<li><code>#[IsGranted]</code> is read by Security.</li>
+<li><code>is_granted()</code> in your templates is Security's.</li>
+<li>The rules of <code>security.access_control</code> are enforced by your firewalls.</li>
+<li>Your workflow guards, and any service holding the authorization checker, ask Security.</li>
 </ul>
-<p>A <code>security.yaml</code> stays byte for byte what it was. Nothing is deprecated, nothing warns, nothing has to be rewritten.</p>
+<p>What the bundle adds is what you can now ask the component: <a href="../../pure-php/access-policies/"><code>#[AccessPolicy]</code></a> and its combinators, the <a href="../../symfony-bundle/url-rules/">URL rules</a> of <code>access_control.rules</code>, the <a href="../../symfony-bundle/controllers/#injecting-the-checker">checker</a>, and <a href="../../symfony-bundle/templates/#saying-why-not-only-whether"><code>access_control_decision()</code></a> in templates.</p>
+<p>The two share what your application declares once:</p>
+<ul>
+<li><strong>who is asking</strong>: the token your firewall established,</li>
+<li><strong>the role hierarchy</strong> of <code>security.role_hierarchy</code>,</li>
+<li><strong>the combining algorithm</strong> of <code>security.access_decision_manager</code>,</li>
+<li><strong>the voters</strong>: each side consults those written for the other.</li>
+</ul>
+<p>So an action moved from <code>#[IsGranted('EDIT', 'post')]</code> to <code>#[AccessPolicy('EDIT', new Argument('post'))]</code> asks the same voters, and gets the same answer.</p>
 <p>If a migration guide starts with "adapt your voters", nobody migrates. So this one does not.</p>
 <h2 id="then-at-your-own-pace">Then, at your own pace<a class="headerlink" href="#then-at-your-own-pace" title="Link to this section">&para;</a></h2>
 <p>The second migration is moving to this component's own vocabulary, and it is optional, file by file:</p>
@@ -1519,7 +1526,7 @@
 </tr>
 </tbody>
 </table>
-<p>There is no deadline. A codebase halfway through works: the two vocabularies answer the same voters.</p>
+<p>There is no deadline. A codebase halfway through works: the two vocabularies reach the same voters, whichever contract each voter is written for.</p>
 <h2 id="the-destination">The destination<a class="headerlink" href="#the-destination" title="Link to this section">&para;</a></h2>
 <p>An application that no longer has Symfony Security at all, and still expresses everything it used to.</p>
 <p>That is not a thought experiment: it is a tested shape. Every piece is verified under <strong>three</strong> shapes, and it is the third that finds what is missing.</p>
@@ -1537,7 +1544,7 @@
 </tr>
 <tr>
 <td>Both bundles</td>
-<td>The migration is seamless: same configuration, one bundle more, same answers</td>
+<td>Same configuration, one bundle more, same answers</td>
 </tr>
 <tr>
 <td>This bundle alone</td>
@@ -1549,17 +1556,13 @@
 <h2 id="what-to-do-first">What to do first<a class="headerlink" href="#what-to-do-first" title="Link to this section">&para;</a></h2>
 <ol>
 <li>Install the bundle and change nothing else.</li>
-<li>Open a page with the profiler and check the <a href="../../symfony-bundle/profiler/#the-configuration-tab">Configuration tab</a> says the component answers.</li>
 <li>Run your test suite. It should be green, and if it is not, the difference is a bug worth reporting.</li>
+<li>Write your next requirement with <code>#[AccessPolicy]</code>, or move one <code>#[IsGranted]</code>, and look at it in the <a href="../../symfony-bundle/profiler/">profiler panel</a>.</li>
 <li>Then, only if you want to, start <a href="../from-security/">moving your voters</a>.</li>
 </ol>
 <h2 id="what-will-not-move-on-its-own">What will not move on its own<a class="headerlink" href="#what-will-not-move-on-its-own" title="Link to this section">&para;</a></h2>
-<p>Two things raise rather than degrading quietly, and you want to know before you install:</p>
-<ul>
-<li><strong>Field level ACL</strong> in templates, <code>is_granted('EDIT', $post, 'title')</code>, is refused out loud. An application using it cannot install the bundle.</li>
-<li>Declaring the same thing on both <code>security.*</code> and <code>access_control.*</code> raises at compile time: two combining algorithms, two role hierarchies, two sets of URL rules, contradictory <code>allow_if_all_abstain</code>.</li>
-</ul>
-<p>See <a href="../known-divergences/">Known Divergences</a> for the full list of what differs, all of it deliberate.</p>
+<p>Declaring the same thing on both <code>security.*</code> and <code>access_control.*</code> raises at compile time: two combining algorithms, two role hierarchies, two sets of URL rules, contradictory <code>allow_if_all_abstain</code>.</p>
+<p>A few things Security understands have no counterpart here, such as field level ACL in a template or the recent authentication of Symfony 8.2. They keep working where they are, and <a href="../known-divergences/">Known Divergences</a> lists them.</p>
 
 
 
@@ -1580,7 +1583,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 21:36:10 UTC">December 31, 2026</span>
   </span>
 
     

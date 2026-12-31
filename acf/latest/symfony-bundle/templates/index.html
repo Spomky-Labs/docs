@@ -1081,17 +1081,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-left-to-security" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What is left to Security
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#field-level-access-control-is-refused-loudly" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1410,17 +1399,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-left-to-security" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What is left to Security
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#field-level-access-control-is-refused-loudly" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1469,14 +1447,15 @@
 
 <h1 id="templates">Templates<a class="headerlink" href="#templates" title="Link to this section">&para;</a></h1>
 <h2 id="is_granted"><code>is_granted()</code><a class="headerlink" href="#is_granted" title="Link to this section">&para;</a></h2>
-<p>Nothing changes. From the moment the bundle is registered, this component answers it.</p>
+<p>Nothing changes in your templates.</p>
 <div class="language-twig highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">{%</span> <span class="k">if</span> <span class="nv">is_granted</span><span class="o">(</span><span class="s1">'EDIT'</span><span class="o">,</span> <span class="nv">post</span><span class="o">)</span> <span class="cp">%}</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="x">    &lt;a href="</span><span class="cp">{{</span> <span class="nv">path</span><span class="o">(</span><span class="s1">'post_edit'</span><span class="o">,</span> <span class="o">{</span><span class="nv">id</span><span class="o">:</span> <span class="nv">post.id</span><span class="o">})</span> <span class="cp">}}</span><span class="x">"&gt;Edit&lt;/a&gt;</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cp">{%</span> <span class="k">endif</span> <span class="cp">%}</span>
 </span></code></pre></div>
 <div class="language-twig highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">{%</span> <span class="k">if</span> <span class="nv">is_granted_for_user</span><span class="o">(</span><span class="nv">otherUser</span><span class="o">,</span> <span class="s1">'EDIT'</span><span class="o">,</span> <span class="nv">post</span><span class="o">)</span> <span class="cp">%}</span>
 </span></code></pre></div>
-<p>Leaving both extensions to publish <code>is_granted()</code> would raise nothing: Twig silently keeps whichever was initialised last, so the answer would depend on the order of <code>config/bundles.php</code>. The bundle therefore replaces Security's Twig extension with one that publishes everything else and not these two.</p>
+<p><strong>With SecurityBundle, both functions are Security's</strong>, as before the bundle was installed. <strong>Without it, this component publishes them.</strong></p>
+<p>It never does both: Twig silently keeps whichever extension was initialised last, so the answer would depend on the order of <code>config/bundles.php</code>.</p>
 <h2 id="saying-why-not-only-whether">Saying <em>why</em>, not only <em>whether</em><a class="headerlink" href="#saying-why-not-only-whether" title="Link to this section">&para;</a></h2>
 <div class="language-twig highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">{%</span> <span class="k">set</span> <span class="nv">decision</span> <span class="o">=</span> <span class="nv">access_control_decision</span><span class="o">(</span><span class="s1">'EDIT'</span><span class="o">,</span> <span class="nv">post</span><span class="o">)</span> <span class="cp">%}</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
@@ -1486,18 +1465,13 @@
 </span></code></pre></div>
 <p><code>access_control_decision_for_user(user, 'EDIT', post)</code> asks the same question about somebody else.</p>
 <p><strong>They carry names of their own, and not Security's <code>access_decision()</code>.</strong> The two shapes diverge: <code>decision</code> here is a <code>DecisionVote</code> enum where Security's is an <code>isGranted</code> boolean, and <code>reason</code> is a property where Security's is <code>getMessage()</code>. A function whose return type depended on which bundles are installed would be a trap, so both live side by side during a migration and you move at your own pace.</p>
-<p><code>access_decision()</code> keeps being published by Security when it is installed, and keeps answering Security's object.</p>
-<h2 id="what-is-left-to-security">What is left to Security<a class="headerlink" href="#what-is-left-to-security" title="Link to this section">&para;</a></h2>
-<p>When SecurityBundle is installed, these keep working untouched, being authentication rather than authorization:</p>
-<p><code>impersonation_url()</code>, <code>impersonation_path()</code>, <code>impersonation_exit_url()</code>, <code>impersonation_exit_path()</code>, <code>access_decision()</code>, <code>access_decision_for_user()</code>.</p>
-<p>Each is delegated by name rather than borrowed wholesale. Twig reads the owner of a function off the object its callable is bound to, and compiles a call that fails at runtime when that object is not a registered extension. The cost of naming them is that a function Security adds in a later release would be left out, so the list is checked against Security's own extension and <strong>a stranger raises at build time</strong> rather than disappearing quietly.</p>
+<p>Both functions are published whether SecurityBundle is there or not. Security's own functions, <code>access_decision()</code> and the impersonation ones among them, stay with it.</p>
 <h2 id="field-level-access-control-is-refused-loudly">Field level access control is refused, loudly<a class="headerlink" href="#field-level-access-control-is-refused-loudly" title="Link to this section">&para;</a></h2>
-<p>Security's <code>is_granted()</code> accepts a third <code>$field</code> argument, which goes through <code>symfony/acl</code>. No voter here understands a <code>FieldVote</code>.</p>
-<p>Rather than answering <code>false</code>, which a template cannot tell from a real refusal, the function raises:</p>
+<p>Security's <code>is_granted()</code> accepts a third <code>$field</code> argument, which goes through <code>symfony/acl</code>. With SecurityBundle, it keeps working: the function is Security's.</p>
+<p>No voter of this component understands a <code>FieldVote</code>. So in an application without SecurityBundle, rather than answering <code>false</code>, which a template cannot tell from a real refusal, the function raises:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Passing a $field to the "is_granted()" function is field level access control,
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>which goes through symfony/acl and is not carried over by the AccessControl component.
 </span></code></pre></div>
-<p><strong>An application using field level ACL in its templates cannot install this bundle.</strong> That is deliberate: a refusal indistinguishable from a real one is the same family of fault as a guard that lets somebody through.</p>
 <h2 id="without-twig">Without Twig<a class="headerlink" href="#without-twig" title="Link to this section">&para;</a></h2>
 <p>The functions come from <code>twig/twig</code>, which is optional. Without it, nothing is published and nothing fails; the <a href="../controllers/#injecting-the-checker">checker</a> answers the same questions from PHP.</p>
 
@@ -1520,7 +1494,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 21:36:10 UTC">December 31, 2026</span>
   </span>
 
     

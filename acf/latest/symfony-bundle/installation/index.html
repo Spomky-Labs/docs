@@ -958,21 +958,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#check-it-took-over" class="md-nav__link">
+  <a href="#check-who-answers-what" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Check it took over
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#one-case-where-it-will-not-install" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One case where it will not install
+        Check who answers what
       
     </span>
   </a>
@@ -1399,21 +1388,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#check-it-took-over" class="md-nav__link">
+  <a href="#check-who-answers-what" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Check it took over
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#one-case-where-it-will-not-install" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        One case where it will not install
+        Check who answers what
       
     </span>
   </a>
@@ -1476,57 +1454,57 @@
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="nx">AccessControl\Bundle\AccessControlBundle</span><span class="o">::</span><span class="na">class</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">'all'</span> <span class="o">=&gt;</span> <span class="k">true</span><span class="p">],</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">];</span>
 </span></code></pre></div>
-<p><strong>There is no <code>enabled</code> flag. Registering the bundle is the opt-in</strong>, and it is what makes the component take over the authorization entry points.</p>
+<p>There is no <code>enabled</code> flag: registering the bundle is enough.</p>
 <h2 id="what-registering-it-changes">What registering it changes<a class="headerlink" href="#what-registering-it-changes" title="Link to this section">&para;</a></h2>
-<p>Immediately, and without touching a line of your code or your configuration:</p>
+<p>In an application that has SecurityBundle, no answer. Security keeps every question it is asked, and the component answers its own:</p>
 <table>
 <thead>
 <tr>
 <th>Entry point</th>
-<th>Before</th>
-<th>After</th>
+<th>Who answers</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>#[IsGranted]</code></td>
-<td>Security's listener</td>
-<td><a href="../controllers/#isgranted-keeps-working">This component's</a></td>
+<td><a href="../controllers/#isgranted-keeps-working">Security</a></td>
 </tr>
 <tr>
 <td><code>is_granted()</code> in Twig</td>
-<td>Security's extension</td>
-<td><a href="../templates/">This component's</a></td>
+<td><a href="../templates/">Security</a></td>
 </tr>
 <tr>
 <td><code>security.access_control</code> rules</td>
-<td>Security's listener in each firewall</td>
-<td><a href="../url-rules/#one-key-holds-them-all">This component's listener</a></td>
-</tr>
-<tr>
-<td><code>security.role_hierarchy</code></td>
-<td>Security</td>
-<td><a href="../configuration/#role-hierarchy">Shared: one tree, both stacks</a></td>
-</tr>
-<tr>
-<td>Your voters</td>
-<td>Consulted by Security</td>
-<td><a href="../../migration/from-security/">Consulted here, unchanged</a></td>
+<td><a href="../url-rules/#one-key-holds-them-all">Security, in each firewall</a></td>
 </tr>
 <tr>
 <td>Workflow guards</td>
-<td>Security's listener</td>
-<td>Security's, unless you have no Security</td>
+<td><a href="../workflow/">Security</a></td>
+</tr>
+<tr>
+<td><code>#[AccessPolicy]</code>, <code>All</code>, <code>AtLeastOneOf</code>, <code>When</code></td>
+<td><a href="../controllers/">This component</a></td>
+</tr>
+<tr>
+<td><code>access_control.rules</code></td>
+<td><a href="../url-rules/">This component</a></td>
+</tr>
+<tr>
+<td><code>access_control_decision()</code> in Twig</td>
+<td><a href="../templates/#saying-why-not-only-whether">This component</a></td>
+</tr>
+<tr>
+<td>The checker, <code>RequesterBoundChecker</code></td>
+<td><a href="../controllers/#injecting-the-checker">This component</a></td>
 </tr>
 </tbody>
 </table>
-<p>The answers do not change. Your <code>security.yaml</code> stays byte for byte what it was, and <a href="../../migration/from-security/#what-your-application-customised-in-security">what your application customised in Security</a> keeps its say. See <a href="../../migration/the-two-migrations/">The Two Migrations</a>.</p>
-<h2 id="check-it-took-over">Check it took over<a class="headerlink" href="#check-it-took-over" title="Link to this section">&para;</a></h2>
-<p>Open any page with the profiler on: the <strong>Configuration</strong> tab of the Access Control panel names which stack answers what. If it still says <code>security</code> where you expected <code>component</code>, the bridge did not take over and you want to know now rather than later. See <a href="../profiler/">The Profiler Panel</a>.</p>
-<h2 id="one-case-where-it-will-not-install">One case where it will not install<a class="headerlink" href="#one-case-where-it-will-not-install" title="Link to this section">&para;</a></h2>
-<p>An application using <strong>field level ACL</strong> in its templates, that is <code>is_granted('EDIT', $post, 'title')</code>, cannot register this bundle: no voter here understands a <code>FieldVote</code>, and rather than answering <code>false</code>, which a template cannot tell from a real refusal, the function raises. See <a href="../templates/#field-level-access-control-is-refused-loudly">Templates</a>.</p>
+<p>The two share the current token, <a href="../configuration/#role-hierarchy">the role hierarchy</a>, the combining algorithm of <code>security.access_decision_manager</code>, and <a href="../../migration/from-security/#your-voters-keep-working-unchanged">the voters</a>, whichever side each one is written for.</p>
+<p>Your <code>security.yaml</code> stays byte for byte what it was. See <a href="../../migration/the-two-migrations/">The Two Migrations</a>.</p>
+<h2 id="check-who-answers-what">Check who answers what<a class="headerlink" href="#check-who-answers-what" title="Link to this section">&para;</a></h2>
+<p>Open a page guarded by <code>#[AccessPolicy]</code> with the profiler on. The <strong>Configuration</strong> tab of the Access Control panel names which stack answers what, and counts the voters each side consults for the other. See <a href="../profiler/">The Profiler Panel</a>.</p>
 <h2 id="if-you-have-no-security-at-all">If you have no Security at all<a class="headerlink" href="#if-you-have-no-security-at-all" title="Link to this section">&para;</a></h2>
-<p>Everything above still applies, minus the takeovers. Two things need a word:</p>
+<p>Then every entry point above is this component's, <code>#[IsGranted]</code> and <code>is_granted()</code> included. Two things need a word:</p>
 <ul>
 <li><code>AbstractController::isGranted()</code> and <code>denyAccessUnlessGranted()</code> need <a href="../controllers/#isgranted-and-denyaccessunlessgranted-without-security">a trait</a>,</li>
 <li>workflow guards need <code>symfony/security-core</code> <strong>installed</strong> though never used, see <a href="../workflow/">Workflow Guards</a>.</li>
@@ -1554,7 +1532,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 19:57:11 UTC">December 31, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 21:36:10 UTC">December 31, 2026</span>
   </span>
 
     

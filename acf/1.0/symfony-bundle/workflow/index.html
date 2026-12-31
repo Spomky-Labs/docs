@@ -1115,10 +1115,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-takeover-is-conditional" class="md-nav__link">
+  <a href="#who-applies-them" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The takeover is conditional
+        Who applies them
       
     </span>
   </a>
@@ -1355,10 +1355,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-takeover-is-conditional" class="md-nav__link">
+  <a href="#who-applies-them" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The takeover is conditional
+        Who applies them
       
     </span>
   </a>
@@ -1402,7 +1402,7 @@
 
 
 <h1 id="workflow-guards">Workflow guards<a class="headerlink" href="#workflow-guards" title="Link to this section">&para;</a></h1>
-<p>A workflow transition guarded by an expression is answered by this component, so <code>is_granted()</code> in a guard reaches the same voters as everywhere else.</p>
+<p>A workflow transition can be guarded by an expression, and <code>is_granted()</code> in a guard reaches the same voters as everywhere else. This component applies the guards of an application that has no Security.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">framework</span><span class="p">:</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="nt">workflows</span><span class="p">:</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">        </span><span class="nt">article</span><span class="p">:</span>
@@ -1421,8 +1421,7 @@
 </span></code></pre></div>
 <p><code>subject</code> in a guard is the object the workflow is applied to. <code>is_valid(subject)</code> keeps working: Workflow adds it to the language it borrows from Security, and it has nothing to do with access.</p>
 <p>Guards all reach one listener, so each is matched against the transition it was written for.</p>
-<h2 id="the-takeover-is-conditional">The takeover is conditional<a class="headerlink" href="#the-takeover-is-conditional" title="Link to this section">&para;</a></h2>
-<p>Unlike the rest of the bridge, the guard listener is replaced <strong>only when Security is absent</strong>.</p>
+<h2 id="who-applies-them">Who applies them<a class="headerlink" href="#who-applies-them" title="Link to this section">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1445,9 +1444,9 @@
 </tr>
 </tbody>
 </table>
-<p>With Security installed, its guard listener already reaches this component through the decision manager, so replacing it would buy nothing and would cost the trust resolver an expression may name.</p>
+<p>With SecurityBundle, a guard is a question asked to Security, which consults <a href="../../migration/from-security/#a-voter-you-move-keeps-its-say-in-security">the voters you wrote for this component</a> too.</p>
 <h2 id="symfonysecurity-core-has-to-be-installed"><code>symfony/security-core</code> has to be installed<a class="headerlink" href="#symfonysecurity-core-has-to-be-installed" title="Link to this section">&para;</a></h2>
-<p>This is the one place where a package must be present and is never used.</p>
+<p>Even without SecurityBundle. This is the one place where a package must be present and is never used.</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>composer<span class="w"> </span>require<span class="w"> </span>symfony/security-core
 </span></code></pre></div>
 <p>Symfony's <code>FrameworkExtension</code> refuses a workflow guard at compile time unless <code>symfony/security-core</code> is installed, and it does so <strong>before</strong> this bundle's compiler pass gets a chance to replace the listener. Without it the container simply does not build:</p>
@@ -1476,7 +1475,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 21:36:10 UTC">December 31, 2026</span>
   </span>
 
     

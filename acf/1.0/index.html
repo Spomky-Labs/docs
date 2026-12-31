@@ -1456,7 +1456,7 @@
 </table>
 <p>Both are read-only subtree splits of <a href="https://github.com/spomky-labs/access-control-framework">access-control-framework</a>, where issues and pull requests belong.</p>
 <h2 id="coming-from-symfony-security">Coming from Symfony Security<a class="headerlink" href="#coming-from-symfony-security" title="Link to this section">&para;</a></h2>
-<p>Installing the bundle changes nothing you can see. Your voters keep being consulted, <code>#[IsGranted]</code> is read, <code>is_granted()</code> answers in your templates, and the rules of your <code>security.yaml</code> are enforced. What changed is who decides. Moving to this component's own vocabulary is a second, separate migration you make at your own pace, and <a href="migration/the-two-migrations/">The Two Migrations</a> explains why confusing the two would cost you the adoption.</p>
+<p>Installing the bundle changes none of the answers your application gives. Security keeps deciding <code>#[IsGranted]</code>, <code>is_granted()</code> and the rules of your <code>security.yaml</code>; the component decides what you ask it, starting with <code>#[AccessPolicy]</code>, and the two consult the same voters. Moving to this component's own vocabulary is a second, separate migration you make at your own pace, and <a href="migration/the-two-migrations/">The Two Migrations</a> explains why confusing the two would cost you the adoption.</p>
 <h2 id="where-to-start">Where to start<a class="headerlink" href="#where-to-start" title="Link to this section">&para;</a></h2>
 <ul>
 <li><a href="the-project/the-project/">What is Access Control?</a> if you want the shape of the thing first.</li>
@@ -1483,7 +1483,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 6, 2026 14:08:11 UTC">November 6, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 21:36:10 UTC">December 31, 2026</span>
   </span>
 
     
