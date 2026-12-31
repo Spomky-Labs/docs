@@ -70,4 +70,4 @@ The controller and the template are never written twice for the two stacks. That
 
 Declaring the same thing on both `security.*` and `access_control.*` raises at compile time: two combining algorithms, two role hierarchies, two sets of URL rules, contradictory `allow_if_all_abstain`.
 
-A few things Security understands have no counterpart here, such as field level ACL in a template or the recent authentication of Symfony 8.2. They keep working where they are, and [Known Divergences](known-divergences.md) lists them.
+A few things Security understands have no counterpart here, such as field level ACL in a template or the re-authentication of Symfony 8.2. They keep working where they are, and [Known Divergences](known-divergences.md) lists them.
